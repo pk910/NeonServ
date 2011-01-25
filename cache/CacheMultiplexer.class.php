@@ -67,7 +67,7 @@ class CacheMultiplexer {
 		for($bot = BotHandler::getBot(); $bot != null; $bot = BotHandler::getBot($bot)) {
 			if($bot->getBotUser() != null) {
 				$seeQuit = false;
-				for($chan = $user->getChannels(); $chan != null; $chan = user->getChannels($chan)) {
+				for($chan = $user->getChannels(); $chan != null; $chan = $user->getChannels($chan)) {
 					if($bot->getBotUser()->isOnChannel($chan)) {
 						$seeQuit = true;
 						break;
