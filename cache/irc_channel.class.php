@@ -1,0 +1,114 @@
+<?php
+
+class IRC_Channel {
+	public $nextchannel;
+	private $name;
+	private $firstuser;
+	private $modes;
+	
+	public function IRC_Channel($name) {
+		$this->name = $name;
+	}
+	
+	public function getName() {
+		return $this->name;
+	}
+	
+	public function addUser($user) {
+		if(!is_a($user,"IRC_User")) return;
+		if($this->firstuser == null) {
+			$this->firstuser = $user;
+			return;
+		}
+		for($cuser = $this->firstuser; $cuser != null; $cuser = $cuser->nextuser) {
+			if($cuser->nextuser == null) {
+				$cuser->nextuser = $user;
+				break;
+			}
+		}
+	}
+	
+	public function delUser($user) {
+		if(!is_a($user,"IRC_User")) return;
+		$prevuser = null;
+		for($cuser = $this->firstuser; $cuser != null; $cuser = $cuser->nextuser) {
+			if($cuser->getUser() == $user) {
+				if($prevuser == null) {
+					$this->firstuser = $cuser->nextuser;
+				} else {
+					$prevuser->nextuser = $cuser->nextuser;
+				}
+				break;
+			} else
+				$prevuser = $cuser;
+		}
+	}
+	
+	public function userOnChan($user) {
+		if(!is_a($user,"IRC_User")) return;
+		for($cuser = $this->firstuser; $cuser != null; $cuser = $cuser->nextuser) {
+			if($cuser->getUser() == $user) 
+				return true;
+		}
+		return false;
+	}
+	
+	public function getUsers($lastUser = null) {
+		if($lastUser == null) {
+			return ($this->firstuser == null ? null : $this->firstuser->getUser());
+		}
+		if(!is_a($lastUser,"IRC_User")) return;
+		for($user = $this->firstuser; $user != null; $user = $user->nextuser) {
+			if($user->getUser() == $lastUser) 
+				return ($user->nextuser == null ? null : $user->nextuser->getUser());
+		}
+		return null;
+	}
+	
+	public function setMode($modes) {
+		$params = explode(" ",$modes);
+		$modes = $params[0];
+		$param = 1;
+		$add = true;
+		for($i=0;$i<strlen($modes);$i++) {
+			switch($modes[$i]) {
+			case "+":
+				$add = true;
+				break;
+			case "-":
+				$add = false;
+				break;
+			case "o":
+			case "v":
+				$nick = $params[$param++];
+				for($user = $this->firstuser; $user != null; $user = $user->nextuser) {
+					if(strtolower($user->getUser()->getNick()) == strtolower($nick)) {
+						if(!$user->setMode($modes[$i],$add)) return false;
+						break;
+					}
+				}
+				break;
+			case "A":
+			case "a":
+			case "l":
+			case "k":
+			case "U":
+				if($add && $this->modes[$modes[$i]]) return false;
+				if(!$add && !$this->modes[$modes[$i]]) return false;
+				if($add) $this->modes[$modes[$i]] = $params[$param++];
+				else unset($this->modes[$modes[$i]]);
+				break;
+			default:
+				if($add && $this->modes[$modes[$i]]) return false;
+				if(!$add && !$this->modes[$modes[$i]]) return false;
+				if($add) $this->modes[$modes[$i]] = true;
+				else unset($this->modes[$modes[$i]]);
+				break;	
+			}
+		}
+		return true;
+	}
+	
+}
+
+?>

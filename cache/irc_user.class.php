@@ -1,0 +1,117 @@
+<?php
+
+class IRC_User {
+	public $nextuser;
+	private $nick,$user,$host,$auth;
+	define("FLAG_BOT",0x0001);
+	define("FLAG_REGISTERING",0x0002);
+	private $flags;
+	private $firstchan;
+	
+	public function IRC_User($nick, $user, $host) {
+		$this->nick = $nick;
+		$this->user = $user;
+		$this->host = $host;
+	}
+	
+	public function getNick() {
+		return $this->nick;
+	}
+	
+	public function setBot($isBot) {
+		if($isBot) {
+			$this->flags |= FLAG_BOT;
+		} else {
+			$this->flags &= ~FLAG_BOT;
+		}
+	}
+	
+	public function isBot() {
+		return (($this->flags & FLAG_BOT) > 0);
+	}
+	
+	public function setRegistering() {
+		$this->flags |= FLAG_REGISTERING;
+	}
+	
+	public function clrRegistering() {
+		$this->flags &= ~FLAG_REGISTERING;
+	}
+	
+	public function isRegistering() {
+		return (($this->flags & FLAG_REGISTERING) > 0);
+	}
+	
+	public function register($host) {
+		$this->host = $host;
+	}
+	
+	public function setIdent($ident) {
+		$this->user = $ident;
+	}
+	
+	public function setHost($host) {
+		$this->host = $host;
+	}
+	
+	public function setAuth($auth) {
+		if($auth == "*" || $auth == "0") return;
+		$this->auth = $auth;
+	}
+	
+	public function getAuth() {
+		return $this->auth;
+	}
+	
+	public function addChannel($channel) {
+		if(!is_a($channel,"IRC_Channel")) return;
+		if($this->firstchan == null) {
+			$this->firstchan = $channel;
+			return;
+		}
+		for($chan = $this->firstchan; $chan != null; $chan = $chan->nextchannel) {
+			if($chan->nextchannel == null) {
+				$chan->nextchannel = $channel;
+				break;
+			}
+		}
+	}
+	
+	public function delChannel($channel) {
+		if(!is_a($channel,"IRC_Channel")) return;
+		$prevchan = null;
+		for($chan = $this->firstchan; $chan != null; $chan = $chan->nextchannel) {
+			if($chan->getChannel() == $channel) {
+				if($prevchan == null) {
+					$this->firstchan = $chan->nextchannel;
+				} else {
+					$prevchan->nextchannel = $chan->nextchannel;
+				}
+				break;
+			} else
+				$prevchan = $chan;
+		}
+	}
+	
+	public function isOnChannel($channel) {
+		if(!is_a($channel,"IRC_Channel")) return;
+		for($chan = $this->firstchan; $chan != null; $chan = $chan->nextchannel) {
+			if($chan->getChannel() == $channel) return true;
+		}
+		return false;
+	}
+	
+	public function getChannels($lastChannel = null) {
+		if($lastChannel == null) {
+			return ($this->firstchan == null ? null : $this->firstchan->getChannel());
+		}
+		if(!is_a($lastChannel,"IRC_Channel")) return;
+		for($chan = $this->firstchan; $chan != null; $chan = $chan->nextchannel) {
+			if($chan->getChannel() == $lastChannel) return ($chan->nextchannel == null ? null : $chan->nextchannel->getChannel());
+		}
+		return null;
+	}
+	
+}
+
+?>
