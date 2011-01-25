@@ -19,4 +19,6 @@ $settings['nick'] = "TestServ";
 $settings['ident'] = "test";
 $settings['realname'] = "TestServ Name";
 
+BotHandler::addBot($settings);
+
 ?>

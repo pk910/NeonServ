@@ -7,7 +7,7 @@ require_once("irc_chanuser.class.php");
 class IRC_Cache {
 	private static $firstuser;
 	private static $firstchannel;
-	define("FLAG_CHECKBOTS",0x0001);
+	private const FLAG_CHECKBOTS = 0x0001;
 	private static $loopflags;
 	
 	/* public static void loop(void)

@@ -3,8 +3,8 @@
 class IRC_ChanUser {
 	public $nextchannel;
 	public $nextuser;
-	define("MODE_CHANOP",0x1);
-	define("MODE_VOICED",0x2);
+	private const MODE_CHANOP = 0x1;
+	private const MODE_VOICED = 0x2;
 	private $channel;
 	private $user;
 	private $mode;
