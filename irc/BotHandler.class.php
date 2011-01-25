@@ -11,7 +11,7 @@ class BotHandler {
 	
 	public static function addBot($settings) {
 		if(self::$firstbot == null) {
-			self::$firstbot = new Bot(settings);
+			self::$firstbot = new Bot($settings);
 		} else {
 			for($bot = self::$firstbot; $bot != null; $bot = $bot->nextbot) {
 				if($bot->nextbot == null) {

@@ -8,7 +8,7 @@ class Bot {
 	private $settings;
 	private $botUser;
 	
-	public function Bot($settings) {
+	public function __construct($settings) {
 		$this->socket = new Client();
 		$this->lastConnect = 0;
 		$this->settings = $settings;

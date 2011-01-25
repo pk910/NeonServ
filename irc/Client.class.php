@@ -4,6 +4,7 @@ class Client {
 	private $socket;
 	
 	public function connect($settings) {
+		print_r($settings);
 		if($settings['bind'])
 			$options = array('socket' => array('bindto' => $this->settings['bind'].":0"));
 		else
@@ -13,6 +14,8 @@ class Client {
 		if($sock) {
 			stream_set_blocking($sock,0);
 			$this->socket = $sock;
+		} else {
+			echo $errstr;
 		}
 	}
 	
@@ -41,6 +44,7 @@ class Client {
 			$line = @fgets($this->socket);
 			$line=trim($line);
 			if(!empty($line)) {
+				echo"[recv] ".$line."\n";
 				return $line;
 			}
 		}
@@ -49,7 +53,8 @@ class Client {
 	
 	public function send($line, $newline = "\r\n") {
 		if($this->socket == null) return;
-		fwrite($this->socket,$text.$newline);
+		echo"[send] ".$line."\n";
+		fwrite($this->socket,$line.$newline);
 	}
 }
 
