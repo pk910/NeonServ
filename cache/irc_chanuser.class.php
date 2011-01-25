@@ -3,8 +3,8 @@
 class IRC_ChanUser {
 	public $nextchannel;
 	public $nextuser;
-	private const MODE_CHANOP = 0x1;
-	private const MODE_VOICED = 0x2;
+	const MODE_CHANOP = 0x1;
+	const MODE_VOICED = 0x2;
 	private $channel;
 	private $user;
 	private $mode;
@@ -26,16 +26,16 @@ class IRC_ChanUser {
 	public function setMode($mode,$add) {
 		switch($mode) {
 		case "o":
-			if($add && ($this->mode & MODE_CHANOP) > 0) return false;
-			if(!$add && ($this->mode & MODE_CHANOP) == 0) return false;
-			if($add) $this->mode |= MODE_CHANOP;
-			else $this->mode &= ~MODE_CHANOP;
+			if($add && ($this->mode & self::MODE_CHANOP) > 0) return false;
+			if(!$add && ($this->mode & self::MODE_CHANOP) == 0) return false;
+			if($add) $this->mode |= self::MODE_CHANOP;
+			else $this->mode &= ~self::MODE_CHANOP;
 			break;
 		case "v":
-			if($add && ($this->mode & MODE_VOICED) > 0) return false;
-			if(!$add && ($this->mode & MODE_VOICED) == 0) return false;
-			if($add) $this->mode |= MODE_VOICED;
-			else $this->mode &= ~MODE_VOICED;
+			if($add && ($this->mode & self::MODE_VOICED) > 0) return false;
+			if(!$add && ($this->mode & self::MODE_VOICED) == 0) return false;
+			if($add) $this->mode |= self::MODE_VOICED;
+			else $this->mode &= ~self::MODE_VOICED;
 			break;
 		}
 		return true;

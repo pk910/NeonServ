@@ -7,7 +7,7 @@ require_once("irc_chanuser.class.php");
 class IRC_Cache {
 	private static $firstuser;
 	private static $firstchannel;
-	private const FLAG_CHECKBOTS = 0x0001;
+	const FLAG_CHECKBOTS = 0x0001;
 	private static $loopflags;
 	
 	/* public static void loop(void)
@@ -17,7 +17,7 @@ class IRC_Cache {
 		$prevchan = null;
 		for($chan = self::$firstchannel; $chan != null; $chan = $chan->nextchannel) {
 			$keep = false;
-			if((self::$loopflags & FLAG_CHECKBOTS) > 0) {
+			if((self::$loopflags & self::FLAG_CHECKBOTS) > 0) {
 				for($user = $chan->getUsers(); $user != null; $user = $chan->getUsers($user)) {
 					if($user->isBot()) $keep = true;
 				}
@@ -104,7 +104,7 @@ class IRC_Cache {
 	* this function should be called when a bot gets removed or parted a channel
 	*/
 	public static function recheckBots() {
-		self::$loopflags |= FLAG_CHECKBOTS;
+		self::$loopflags |= self::FLAG_CHECKBOTS;
 	}
 	
 	/* public static IRC_User getUserByMask(String $hostmask)
@@ -195,7 +195,7 @@ class IRC_Cache {
 	public static function delBot($bot) {
 		if(!is_a($bot,"IRC_User")) return;
 		$bot->setBot(false);
-		self::$loopflags |= FLAG_CHECKBOTS;
+		self::$loopflags |= self::FLAG_CHECKBOTS;
 	}
 	
 	/* private static IRC_Channel getChannel(String $name, boolean $create = false)

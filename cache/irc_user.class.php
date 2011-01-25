@@ -3,8 +3,8 @@
 class IRC_User {
 	public $nextuser;
 	private $nick,$user,$host,$auth;
-	define("FLAG_BOT",0x0001);
-	define("FLAG_REGISTERING",0x0002);
+	const FLAG_BOT = 0x0001;
+	const FLAG_REGISTERING = 0x0002;
 	private $flags;
 	private $firstchan;
 	
@@ -20,26 +20,26 @@ class IRC_User {
 	
 	public function setBot($isBot) {
 		if($isBot) {
-			$this->flags |= FLAG_BOT;
+			$this->flags |= self::FLAG_BOT;
 		} else {
-			$this->flags &= ~FLAG_BOT;
+			$this->flags &= ~self::FLAG_BOT;
 		}
 	}
 	
 	public function isBot() {
-		return (($this->flags & FLAG_BOT) > 0);
+		return (($this->flags & self::FLAG_BOT) > 0);
 	}
 	
 	public function setRegistering() {
-		$this->flags |= FLAG_REGISTERING;
+		$this->flags |= self::FLAG_REGISTERING;
 	}
 	
 	public function clrRegistering() {
-		$this->flags &= ~FLAG_REGISTERING;
+		$this->flags &= ~self::FLAG_REGISTERING;
 	}
 	
 	public function isRegistering() {
-		return (($this->flags & FLAG_REGISTERING) > 0);
+		return (($this->flags & self::FLAG_REGISTERING) > 0);
 	}
 	
 	public function register($host) {
