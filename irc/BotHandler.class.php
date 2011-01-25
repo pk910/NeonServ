@@ -22,11 +22,8 @@ class BotHandler {
 		}
 	}
 	
-	public static function getBot() {
-		return self::$firstbot;
-	}
-	
 	public static function getBot($lastBot) {
+		if($lastBot == null) return self::$firstbot;
 		return $lastBot->nextbot;
 	}
 	
