@@ -23,7 +23,7 @@ class IRC_Cache {
 				}
 			} else 
 				$keep = ($chan->getUsers() != null);
-			if(!$keep) {
+			if(!$keep && !WhoisHandler::channelInUse($chan)) {
 				if($prevchan == null)
 					self::$firstchannel = $chan->nextchannel;
 				else
@@ -153,7 +153,7 @@ class IRC_Cache {
 	public static function getUserByNick($nick, $create = true) {
 		if($nick != null) {
 			for($irc_user = self::$firstuser; $irc_user != null; $irc_user = $irc_user->nextuser) {
-				if(strtolower($irc_user.getNick()) == strtolower($nick)) {
+				if(strtolower($irc_user->getNick()) == strtolower($nick)) {
 					return $irc_user;
 				}
 			}
@@ -202,7 +202,7 @@ class IRC_Cache {
 	* returns an existing channel object (or creates a new one if $create is true) based on the channels name passed in $name
 	* channels with no users in it gets removed by the garbage collector
 	*/
-	private static function getChannel($name, $create = false) {
+	public static function getChannel($name, $create = false) {
 		if(!is_string($name)) return;
 		for($channel = self::$firstchannel; $channel != null; $channel = $channel->nextchannel) {
 			if(strtolower($channel->getName()) == strtolower($name)) {
@@ -219,12 +219,16 @@ class IRC_Cache {
 	}
 	
 	/* public static boolean join(IRC_User $user, String $chan)
+	*  public static boolean join(IRC_User $user, IRC_ChanUser $chan)
 	* adds the channel object to the users channel list and adds the user object to the channels user list
 	* should only be called by the CacheMultiplexter!
 	*/
 	public static function join($user, $chan) {
-		if(!is_a($user,"IRC_User") || !is_string($chan)) return;
-		$channel = self::getChannel($chan,true);
+		if(!is_a($user,"IRC_User") || !(is_string($chan) || is_a($chan,"IRC_Channel"))) return;
+		if(is_a($chan,"IRC_Channel"))
+			$channel = $chan;
+		else
+			$channel = self::getChannel($chan,true);
 		$chanuser = new IRC_ChanUser($user,$channel);
 		if($user->isOnChannel($channel) || $channel->userOnChan($user)) return false;
 		$user->addChannel($chanuser);
@@ -233,12 +237,16 @@ class IRC_Cache {
 	}
 	
 	/* public static boolean part(IRC_User $user, String $chan)
+	*  public static boolean part(IRC_User $user, IRC_ChanUser $chan)
 	* removed the channel object from the users channel list and removes the user object from the channels user list
 	* should only be called by the CacheMultiplexter!
 	*/
 	public static function part($user, $chan) {
-		if(!is_a($user,"IRC_User") || !is_string($chan)) return;
-		$channel = self::getChannel($chan,true);
+		if(!is_a($user,"IRC_User") || !(is_string($chan) || is_a($chan,"IRC_Channel"))) return;
+		if(is_a($chan,"IRC_Channel"))
+			$channel = $chan;
+		else
+			$channel = self::getChannel($chan,true);
 		if($user->isOnChannel($channel)) {
 			$user->delChannel($channel);
 			$channel->delUser($user);

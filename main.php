@@ -11,7 +11,7 @@ new CacheMultiplexer();
 
 
 $settings = array();
-$settings['server'] = "pk910.de";
+$settings['server'] = "94.23.28.59";
 $settings['port'] = 6667;
 $settings['ssl'] = false;
 $settings['bind'] = false;
@@ -19,6 +19,9 @@ $settings['bind'] = false;
 $settings['nick'] = "TestServ";
 $settings['ident'] = "test";
 $settings['realname'] = "TestServ Name";
+
+$settings['whoisHost'] = true;
+
 
 BotHandler::addBot($settings);
 

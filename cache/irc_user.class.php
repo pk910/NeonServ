@@ -56,6 +56,7 @@ class IRC_User {
 	
 	public function setAuth($auth) {
 		if($auth == "*" || $auth == "0") return;
+		if($this->auth != null) return; //don't allow to change Auth if it is already set! (maybe we want to fake the authname of a user  e.g. when someone changed it's auth)
 		$this->auth = $auth;
 	}
 	
@@ -64,7 +65,7 @@ class IRC_User {
 	}
 	
 	public function addChannel($channel) {
-		if(!is_a($channel,"IRC_Channel")) return;
+		if(!is_a($channel,"IRC_ChanUser")) return;
 		if($this->firstchan == null) {
 			$this->firstchan = $channel;
 			return;

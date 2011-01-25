@@ -15,7 +15,7 @@ class IRC_Channel {
 	}
 	
 	public function addUser($user) {
-		if(!is_a($user,"IRC_User")) return;
+		if(!is_a($user,"IRC_ChanUser")) return;
 		if($this->firstuser == null) {
 			$this->firstuser = $user;
 			return;
@@ -51,6 +51,33 @@ class IRC_Channel {
 				return true;
 		}
 		return false;
+	}
+	
+	public function getUserFlags($user,$intvalue = false) {
+		if(!is_a($user,"IRC_User")) return;
+		for($cuser = $this->firstuser; $cuser != null; $cuser = $cuser->nextuser) {
+			if($cuser->getUser() == $user) 
+				return $cuser->getFlags($intvalue);
+		}
+		return null;
+	}
+	
+	public function addUserFlags($user,$flags) {
+		if(!is_a($user,"IRC_User")) return;
+		for($cuser = $this->firstuser; $cuser != null; $cuser = $cuser->nextuser) {
+			if($cuser->getUser() == $user) 
+				return $cuser->setFlags($flags);
+		}
+		return null;
+	}
+	
+	public function delUserFlags($user,$flags) {
+		if(!is_a($user,"IRC_User")) return;
+		for($cuser = $this->firstuser; $cuser != null; $cuser = $cuser->nextuser) {
+			if($cuser->getUser() == $user) 
+				return $cuser->clrFlags($flags);
+		}
+		return null;
 	}
 	
 	public function getUsers($lastUser = null) {

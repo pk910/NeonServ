@@ -4,7 +4,7 @@ class CacheMultiplexer {
 	private static $myclass;
 	
 	public function CacheMultiplexer() {
-		self::$myclass = this;
+		self::$myclass = $this;
 	}
 	
 	public static function join($user, $chan, $botJoin) {
@@ -21,6 +21,7 @@ class CacheMultiplexer {
 				}
 			}
 			if(!$anotherBot) {
+				WhoisHandler::recheckAll($channel, self::$myclass, "joinDone", array($user, $chan),true);
 				return;
 			}
 		}
@@ -29,7 +30,7 @@ class CacheMultiplexer {
 	public function joinDone($user, $chan, $whois) {
 		$channel = IRC_Cache::getChannel($chan);
 		for($bot = BotHandler::getBot(); $bot != null; $bot = BotHandler::getBot($bot)) {
-			if($bot->getBotUser() != null && $bot->getBotUser()->isOnChannel($channel)) 
+			if($bot->getBotUser()->isOnChannel($channel)) 
 				$bot->join($user, $channel);
 		}
 	}

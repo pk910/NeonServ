@@ -4,7 +4,6 @@ class Client {
 	private $socket;
 	
 	public function connect($settings) {
-		print_r($settings);
 		if($settings['bind'])
 			$options = array('socket' => array('bindto' => $this->settings['bind'].":0"));
 		else
@@ -14,8 +13,6 @@ class Client {
 		if($sock) {
 			stream_set_blocking($sock,0);
 			$this->socket = $sock;
-		} else {
-			echo $errstr;
 		}
 	}
 	
@@ -24,7 +21,7 @@ class Client {
 		$read = array($this->socket);
 		$write= null;
 		$except=null;
-		$n=stream_select($read, $write, $except, 0);
+		$n=@stream_select($read, $write, $except, 0);
 		if($n === FALSE || feof($this->socket)) {
 			$this->socket = false;
 			return false;
@@ -36,7 +33,7 @@ class Client {
 		$read = array($this->socket);
 		$write= null;
 		$except=null;
-		$n=stream_select($read, $write, $except, 0);
+		$n=@stream_select($read, $write, $except, 0);
 		if($n === FALSE || feof($this->socket)) {
 			$this->socket = false;
 			return null;

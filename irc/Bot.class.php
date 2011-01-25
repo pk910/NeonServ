@@ -121,11 +121,19 @@ class Bot {
 	}
 	
 	public function join($user, $channel) {
-		echo "join: ".$user->getNick()." (".$user->getAuth().") on ".$channel->getName();
+		echo "join: ".$user->getNick()." (".$user->getAuth().") on ".$channel->getName()."\n";
+		if($user == $this->botUser) {
+			for($cuser = $channel->getUsers(); $cuser != null; $cuser = $channel->getUsers($cuser)) {
+				echo $cuser->getNick()." (".$cuser->getAuth().") is on ".$channel->getName()."\n";
+			}
+		}
 	}
 	
 	public function part($user, $channel, $reason) {
-		echo "part: ".$user->getNick()." (".$user->getAuth().") from ".$channel->getName()."  ".$reason;
+		echo "part: ".$user->getNick()." (".$user->getAuth().") from ".$channel->getName()."  ".$reason."\n";
+		for($cuser = $channel->getUsers(); $cuser != null; $cuser = $channel->getUsers($cuser)) {
+			echo $cuser->getNick()." (".$cuser->getAuth().") is on ".$channel->getName()."\n";
+		}
 	}
 	
 	public function kick($user, $channel, $target, $reason) {
@@ -133,7 +141,7 @@ class Bot {
 	}
 	
 	public function quit($user, $reason) {
-		echo "quit: ".$user->getNick()." (".$user->getAuth().")  ".$reason;
+		echo "quit: ".$user->getNick()." (".$user->getAuth().")  ".$reason."\n";
 	}
 }
 
