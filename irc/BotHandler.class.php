@@ -4,12 +4,12 @@ require_once("Bot.class.php");
 class BotHandler {
 	private static $firstbot;
 	
-	public static loop() {
+	public static function loop() {
 		if(self::$firstbot == null) return true;
 		return !self::$firstbot->loop();
 	}
 	
-	public static void addBot($settings) {
+	public static function addBot($settings) {
 		if(self::$firstbot == null) {
 			self::$firstbot = new Bot(settings);
 		} else {
