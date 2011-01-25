@@ -21,4 +21,9 @@ $settings['realname'] = "TestServ Name";
 
 BotHandler::addBot($settings);
 
+while(true) {
+	$wait = BotHandler::loop();
+	if($wait) usleep(1000000/100);
+}
+
 ?>
