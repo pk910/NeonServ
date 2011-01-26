@@ -34,24 +34,24 @@ class modcmd {
 	public static function bind($bot,$type,$typematch,$class,$function,$mask = null) {
 		if(!method_exists($class,$function)) return;
 		$newbind = new Bind($bot,$type,$typematch,$class,$function,$mask);
-		for($bind = $this->binds; $bind != null; $bind = $bind->nextbind) {
-			if($bind->matching($bot,$type) && $bind->targetclass == $class && $bind->targetfunction == $function) return; //bind already existing!
+		for($bind = self::$binds; $bind != null; $bind = $bind->nextbind) {
+			if($bind->match($bot,$type) && $bind->targetclass == $class && $bind->targetfunction == $function) return; //bind already existing!
 			if($bind->nextbind == null) {
 				$bind->nextbind = $newbind;
 				break;
 			}
 		}
-		if($this->binds == null) {
-			$this->binds = $newbind;
+		if(self::$binds == null) {
+			self::$binds = $newbind;
 		}
 	}
 	
 	public static function unbind($bot,$type,$typematch,$class,$function) {
-		$prevbind = null
-		for($bind = $this->binds; $bind != null; $bind = $bind->nextbind) {
-			if($bind->matching($bot,$type) && $bind->targetclass == $class && $bind->targetfunction == $function) {
+		$prevbind = null;
+		for($bind = self::$binds; $bind != null; $bind = $bind->nextbind) {
+			if($bind->match($bot,$type) && $bind->targetclass == $class && $bind->targetfunction == $function) {
 				if($prevbind == null)
-					$this->binds = $bind->nextbind;
+					self::$binds = $bind->nextbind;
 				else
 					$prevbind->nextbind = $bind->nextbind;
 			} else {
@@ -61,11 +61,11 @@ class modcmd {
 	}
 	
 	public static function unbindBot($bot) {
-		$prevbind = null
-		for($bind = $this->binds; $bind != null; $bind = $bind->nextbind) {
+		$prevbind = null;
+		for($bind = self::$binds; $bind != null; $bind = $bind->nextbind) {
 			if($bind->bot == $bot) {
 				if($prevbind == null)
-					$this->binds = $bind->nextbind;
+					self::$binds = $bind->nextbind;
 				else
 					$prevbind->nextbind = $bind->nextbind;
 			} else {
@@ -74,8 +74,8 @@ class modcmd {
 		}
 	}
 	
-	private function triggerBind($bot,$type,$params) {
-		for($bind = $this->binds; $bind != null; $bind = $bind->nextbind) {
+	private static function triggerBind($bot,$type,$params) {
+		for($bind = self::$binds; $bind != null; $bind = $bind->nextbind) {
 			if($bind->match($bot,$type)) {
 				call_user_func_array(array($bind->targetclass,$bind->targetfunction),$params);
 			}
@@ -83,37 +83,37 @@ class modcmd {
 	}
 	
 	public static function fire_join($bot,$user,$channel) {
-		$this->triggerBind($bot,BIND_JOIN,array($bot,$user,$channel));
+		self::triggerBind($bot,BIND_JOIN,array($bot,$user,$channel));
 	}
 	
 	public static function fire_part($bot,$user,$channel,$reason) {
-		$this->triggerBind($bot,BIND_PART,array($bot,$user,$channel,$reason));
+		self::triggerBind($bot,BIND_PART,array($bot,$user,$channel,$reason));
 	}
 	
 	public static function fire_kick($bot,$user,$channel,$target,$reason) {
-		$this->triggerBind($bot,BIND_KICK,array($bot,$user,$channel,$target,$reason));
+		self::triggerBind($bot,BIND_KICK,array($bot,$user,$channel,$target,$reason));
 	}
 	
 	public static function fire_quit($bot,$user,$reason) {
-		$this->triggerBind($bot,BIND_QUIT,array($bot,$user,$reason));
+		self::triggerBind($bot,BIND_QUIT,array($bot,$user,$reason));
 	}
 	
 	public static function fire_mode($bot,$user,$modes) {
-		$this->triggerBind($bot,BIND_MODE,array($bot,$user,$modes));
+		self::triggerBind($bot,BIND_MODE,array($bot,$user,$modes));
 	}
 	
 	public static function fire_topic($bot,$user,$channel,$oldtopic,$newtopic) {
-		$this->triggerBind($bot,BIND_TOPIC,array($bot,$user,$channel,$oldtopic,$newtopic));
+		self::triggerBind($bot,BIND_TOPIC,array($bot,$user,$channel,$oldtopic,$newtopic));
 	}
 	
 	public static function fire_nick($bot,$user,$oldnick) {
-		$this->triggerBind($bot,BIND_NICK,array($bot,$user,$oldnick));
+		self::triggerBind($bot,BIND_NICK,array($bot,$user,$oldnick));
 	}
 	
 	public static function fire_privmsg($bot,$user,$channel,$text) {
 		$foundbind = false;
 		$split = explode(" ",$text);
-		for($bind = $this->binds; $bind != null; $bind = $bind->nextbind) {
+		for($bind = self::$binds; $bind != null; $bind = $bind->nextbind) {
 			if($bind->match($bot,($channel == null ? BIND_MSG : BIND_PUB),$split[0])) {
 				call_user_func_array(array($bind->targetclass,$bind->targetfunction),array($bot,$user,$channel,$split[0],array_slice($split,1)));
 				$foundbind = true;
@@ -122,9 +122,10 @@ class modcmd {
 		$checkcmd = ($channel == null); //check cmd if it's a query. otherwise we have to check the trigger first
 		if($channel != null) {
 			$trigger = Database::getChannelTrigger($bot,$channel);
-			if(strtolower(substr($split[0],0,strlen($trigger))) == strtolower($trigger)) {
+			if(strtolower(substr($text,0,strlen($trigger))) == strtolower($trigger)) {
 				$checkcmd = true;
-				$split[0] = substr($split[0],strlen($trigger));
+				$newtext = substr($split[0],strlen($trigger));
+				$split = explode(" ",$newtext);
 			}
 		}
 		if($checkcmd) {
@@ -133,23 +134,23 @@ class modcmd {
 				if($split[$i] != "") $cutsplit[] = $split[$i];
 			}
 			$foundchan = false;
-			if($split[0][0] == "#") {
-				$channel = IRC_Cache::getChannel($split[0]);
+			if($cutsplit[0][0] == "#") {
+				$channel = IRC_Cache::getChannel($cutsplit[0]);
 				$foundchan = true;
-				$command = $split[1];
+				$command = $cutsplit[1];
 				$offset = 1;
 			}
-			if(!$foundchan && $split[1][0] == "#") {
-				$channel = IRC_Cache::getChannel($split[1]);
+			if(!$foundchan && count($cutsplit) > 1 && $cutsplit[1][0] == "#") {
+				$channel = IRC_Cache::getChannel($cutsplit[1]);
 				$foundchan = true;
-				$command = $split[0];
+				$command = $cutsplit[0];
 				$offset = 1;
 			}
 			if(!$foundchan) {
 				$offset = 0;
-				$command = $split[0];
+				$command = $cutsplit[0];
 			}
-			for($bind = $this->binds; $bind != null; $bind = $bind->nextbind) {
+			for($bind = self::$binds; $bind != null; $bind = $bind->nextbind) {
 				if($bind->match($bot,BIND_CMD,$command)) {
 					$params = array();
 					$mask = explode(" ",$bind->mask);
@@ -161,7 +162,7 @@ class modcmd {
 						if($mask[$i] == "%C")
 							$params[] = $channel;
 						if(is_numeric(substr($mask[$i],1)))
-							$params[] = $cutsplit[$offset + substr($mask[$i],1)];
+							$params[] = (count($cutsplit)-1 >= ($offset + substr($mask[$i],1)) ? $cutsplit[$offset + substr($mask[$i],1)] : null);
 						if(is_numeric(substr($mask[$i],1,-1)) && $mask[$i][strlen($mask[$i])-1] == "-") {
 							$splitpos = 0;
 							$cutsplitpos = 0;
@@ -179,7 +180,7 @@ class modcmd {
 			}
 		}
 		if(!$foundbind) {
-			$this->triggerBind($bot,($channel == null ? BIND_MSGM : BIND_PUBM),array($bot,$user,$channel,$text));
+			self::triggerBind($bot,($channel == null ? BIND_MSGM : BIND_PUBM),array($bot,$user,$channel,$text));
 		}
 	}
 	

@@ -14,7 +14,7 @@ class Bind {
 		$this->mask = $mask;
 	}
 	
-	public function matching($bot,$type,$typematch = null) {
+	public function match($bot,$type,$typematch = null) {
 		if($bot != $this->bot) return false;
 		if($type != $this->type) return false;
 		if($typematch != null && $typematch != $this->typematch) return false;

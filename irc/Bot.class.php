@@ -13,12 +13,15 @@ class Bot {
 		$this->socket = new Client();
 		$this->lastConnect = 0;
 		$this->settings = $settings;
-		if(!$useclass && class_exists($this->settings['botclass'])) {
+		if(!$useclass) {
+			$useclass = $settings['botclass'];
+			if(!class_exists($useclass)) {
+				require_once("bots/".$useclass.".class.php");
+			}
 			$useclass = new $useclass();
-		} elseif($useclass) {
-			if(method_exists($useclass,"addBot"))
-				$useclass->addBot($this);
 		}
+		if(method_exists($useclass,"addBot"))
+			$useclass->addBot($this);
 		$this->botclass = $useclass; //just a reference to store this object in the memory
 	}
 	
@@ -147,11 +150,11 @@ class Bot {
 			CacheMultiplexer::topic($from,$tokens[$offset+1],$tokens[$offset+2]);
 			break;
 		case "PRIVMSG":
-			if($tokens[$offset+1] == "#")
+			if($tokens[$offset+1][0] == "#")
 				$channel = IRC_Cache::getChannel($tokens[$offset+1]);
 			else
 				$channel = null;
-			modcmd::fire_privmsg($this,$user,$channel,$tokens[$offset+2]);
+			modcmd::fire_privmsg($this,$from,$channel,$tokens[$offset+2]);
 			break;
 		case "332":
 			$channel = IRC_Cache::getChannel($tokens[$offset+2]);
