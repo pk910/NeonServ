@@ -238,7 +238,7 @@ class IRC_Cache {
 	
 	/* public static boolean part(IRC_User $user, String $chan)
 	*  public static boolean part(IRC_User $user, IRC_ChanUser $chan)
-	* removed the channel object from the users channel list and removes the user object from the channels user list
+	* removes the channel object from the users channel list and removes the user object from the channels user list
 	* should only be called by the CacheMultiplexter!
 	*/
 	public static function part($user, $chan) {
@@ -255,6 +255,11 @@ class IRC_Cache {
 		return false;
 	}
 	
+	/* public static boolean mode(IRC_User $user, String $chan, String $modes)
+	*  public static boolean mode(IRC_User $user, IRC_ChanUser $chan, String $modes)
+	* parses the mode string and stores the new channel modes in the channel object
+	* should only be called by the CacheMultiplexter!
+	*/
 	public static function mode($user, $chan, $modes) {
 		if(!is_a($user,"IRC_User") || !(is_string($chan) || is_a($chan,"IRC_Channel"))) return;
 		if(is_a($chan,"IRC_Channel"))
@@ -262,6 +267,17 @@ class IRC_Cache {
 		else
 			$channel = self::getChannel($chan,true);
 		return $channel->setMode($modes);
+	}
+	
+	/* public static boolean nick(IRC_User $user, String $newnick)
+	* renames the user
+	* should only be called by the CacheMultiplexter!
+	*/
+	public static function nick($user, $newnick) {
+		if(!is_a($user,"IRC_User")) return;
+		if($user->getNick() == $newnick) return false;
+		$user->setNick($newnick);
+		return true;
 	}
 	
 	/* public static boolean quit(IRC_User $user)

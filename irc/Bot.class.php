@@ -93,9 +93,9 @@ class Bot {
 			$this->socket->send("PONG ".$tokens[$offset+1]);
 			break;
 		case "001":
-			$this->botUser = IRC_Cache::newUser($this->settings['nick'], $this->settings['ident'], null);
+			$this->botUser = IRC_Cache::newUser($tokens[$offset+1], $this->settings['ident'], null);
 			IRC_Cache::addBot($this->botUser);
-			$channels = Database:getBotChannels($this);
+			$channels = Database::getBotChannels($this);
 			$joinstr = "";
 			foreach($channels as $channel) {
 				if(strlen($joinstr)+6+strlen($channel) >= 511) {
@@ -123,7 +123,11 @@ class Bot {
 			CacheMultiplexer::quit($from,$tokens[$offset+1],($from == $this->botUser));
 			break;
 		case "MODE":
-			CacheMultiplexer::mode($from,$tokens[$offset+1],implode(" ",array_slice($tokens,2)));
+			if($tokens[$offset+1] == "#")
+				CacheMultiplexer::mode($from,$tokens[$offset+1],implode(" ",array_slice($tokens,3)));
+			break;
+		case "NICK":
+			CacheMultiplexer::nick($from,$tokens[$offset+1]);
 			break;
 		case "TOPIC":
 			CacheMultiplexer::topic($from,$tokens[$offset+1],$tokens[$offset+2]);
@@ -140,6 +144,9 @@ class Bot {
 			break;
 		case "354":
 			WhoisHandler::recv354($tokens);
+			break;
+		case "433": //Nick in use
+			$this->socket->send("NICK ".$tokens[$offset+1]."_");
 			break;
 		
 		}

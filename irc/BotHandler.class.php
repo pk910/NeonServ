@@ -7,7 +7,7 @@ class BotHandler {
 	public static function loadBots() {
 		$bots = Database::getBots();
 		foreach($bots as $settings) {
-			$this->addBot($settings);
+			self::addBot($settings);
 		}
 	}
 	

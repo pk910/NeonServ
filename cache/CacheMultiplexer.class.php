@@ -80,6 +80,23 @@ class CacheMultiplexer {
 		}
 	}
 	
+	public static function nick($user, $newnick, $botPart) {
+		if(!IRC_Cache::nick($user)) return;
+		for($bot = BotHandler::getBot(); $bot != null; $bot = BotHandler::getBot($bot)) {
+			if($bot->getBotUser() != null  && method_exists($bot,"nick")) {
+				$seeNick = false;
+				for($chan = $user->getChannels(); $chan != null; $chan = $user->getChannels($chan)) {
+					if($bot->getBotUser()->isOnChannel($chan)) {
+						$seeNick = true;
+						break;
+					}
+				}
+				if($seeNick)
+					$bot->nick($user, $newnick);
+			}
+		}
+	}
+	
 	public static function mode($user, $chan, $modes) {
 		if(!IRC_Cache::mode($user,$chan,$modes)) return;
 		WhoisHandler::getAuth($user, self::$myclass, "modeDone", array($user, $chan, $modes));
@@ -99,7 +116,7 @@ class CacheMultiplexer {
 		$channel->setTopic($newtopic);
 		WhoisHandler::getAuth($user, self::$myclass, "topicDone", array($user, $chan, $oldtopic, $newtopic));
 	}
-	public function modeDone($user, $chan, $oldtopic, $newtopic) {
+	public function topicDone($user, $chan, $oldtopic, $newtopic) {
 		$channel = IRC_Cache::getChannel($chan);
 		for($bot = BotHandler::getBot(); $bot != null; $bot = BotHandler::getBot($bot)) {
 			if($bot->getBotUser() != null && $bot->getBotUser()->isOnChannel($channel) && method_exists($bot,"topic")) 
