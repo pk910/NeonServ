@@ -4,26 +4,13 @@ error_reporting(E_ALL);
 require_once("cache/irc_cache.class.php");
 require_once("cache/CacheMultiplexer.class.php");
 require_once("irc/BotHandler.class.php");
-require_once("irc/WhoisHandler.class.php"); //TODO!
-
+require_once("irc/WhoisHandler.class.php");
+require_once("database/Database.class.php");
+require_once("modcmd/modcmd.class.php");
 
 new CacheMultiplexer();
 
-
-$settings = array();
-$settings['server'] = "94.23.28.59";
-$settings['port'] = 6667;
-$settings['ssl'] = false;
-$settings['bind'] = false;
-
-$settings['nick'] = "TestServ";
-$settings['ident'] = "test";
-$settings['realname'] = "TestServ Name";
-
-$settings['whoisHost'] = true;
-
-
-BotHandler::addBot($settings);
+BotHandler::loadBots();
 
 while(true) {
 	$wait = BotHandler::loop();

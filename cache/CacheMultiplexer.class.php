@@ -30,7 +30,7 @@ class CacheMultiplexer {
 	public function joinDone($user, $chan, $whois) {
 		$channel = IRC_Cache::getChannel($chan);
 		for($bot = BotHandler::getBot(); $bot != null; $bot = BotHandler::getBot($bot)) {
-			if($bot->getBotUser()->isOnChannel($channel)) 
+			if($bot->getBotUser()->isOnChannel($channel) && method_exists($bot,"join")) 
 				$bot->join($user, $channel);
 		}
 	}
@@ -40,7 +40,7 @@ class CacheMultiplexer {
 		if($botPart) IRC_Cache::recheckBots();
 		$channel = IRC_Cache::getChannel($chan);
 		for($bot = BotHandler::getBot(); $bot != null; $bot = BotHandler::getBot($bot)) {
-			if($bot->getBotUser() != null && $bot->getBotUser()->isOnChannel($channel)) 
+			if($bot->getBotUser() != null && $bot->getBotUser()->isOnChannel($channel) && method_exists($bot,"part")) 
 				$bot->part($user, $channel, $reason);
 		}
 	}
@@ -53,7 +53,7 @@ class CacheMultiplexer {
 	public function kickDone($user, $chan, $target, $reason, $whois) {
 		$channel = IRC_Cache::getChannel($chan);
 		for($bot = BotHandler::getBot(); $bot != null; $bot = BotHandler::getBot($bot)) {
-			if($bot->getBotUser() != null && $bot->getBotUser()->isOnChannel($channel)) 
+			if($bot->getBotUser() != null && $bot->getBotUser()->isOnChannel($channel) && method_exists($bot,"kick")) 
 				$bot->kick($user, $channel, $target, $reason);
 		}
 	}
@@ -66,7 +66,7 @@ class CacheMultiplexer {
 		if(!IRC_Cache::quit($user)) return;
 		if($botPart) IRC_Cache::recheckBots();
 		for($bot = BotHandler::getBot(); $bot != null; $bot = BotHandler::getBot($bot)) {
-			if($bot->getBotUser() != null) {
+			if($bot->getBotUser() != null  && method_exists($bot,"quit")) {
 				$seeQuit = false;
 				for($chan = $user->getChannels(); $chan != null; $chan = $user->getChannels($chan)) {
 					if($bot->getBotUser()->isOnChannel($chan)) {
@@ -77,6 +77,33 @@ class CacheMultiplexer {
 				if($seeQuit)
 					$bot->quit($user, $reason);
 			}
+		}
+	}
+	
+	public static function mode($user, $chan, $modes) {
+		if(!IRC_Cache::mode($user,$chan,$modes)) return;
+		WhoisHandler::getAuth($user, self::$myclass, "modeDone", array($user, $chan, $modes));
+	}
+	public function modeDone($user, $chan, $target, $reason, $whois) {
+		$channel = IRC_Cache::getChannel($chan);
+		for($bot = BotHandler::getBot(); $bot != null; $bot = BotHandler::getBot($bot)) {
+			if($bot->getBotUser() != null && $bot->getBotUser()->isOnChannel($channel) && method_exists($bot,"mode")) 
+				$bot->mode($user, $channel, $modes);
+		}
+	}
+	
+	public static function topic($user, $chan, $newtopic) {
+		$channel = IRC_Cache::getChannel($chan);
+		$oldtopic = $channel->getTopic();
+		if($oldtopic == $newtopic) return;
+		$channel->setTopic($newtopic);
+		WhoisHandler::getAuth($user, self::$myclass, "topicDone", array($user, $chan, $oldtopic, $newtopic));
+	}
+	public function modeDone($user, $chan, $oldtopic, $newtopic) {
+		$channel = IRC_Cache::getChannel($chan);
+		for($bot = BotHandler::getBot(); $bot != null; $bot = BotHandler::getBot($bot)) {
+			if($bot->getBotUser() != null && $bot->getBotUser()->isOnChannel($channel) && method_exists($bot,"topic")) 
+				$bot->topic($user, $channel, $oldtopic, $newtopic);
 		}
 	}
 	

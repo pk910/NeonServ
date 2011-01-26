@@ -4,6 +4,13 @@ require_once("Bot.class.php");
 class BotHandler {
 	private static $firstbot;
 	
+	public static function loadBots() {
+		$bots = Database::getBots();
+		foreach($bots as $settings) {
+			$this->addBot($settings);
+		}
+	}
+	
 	public static function loop() {
 		if(self::$firstbot == null) return true;
 		return !self::$firstbot->loop();

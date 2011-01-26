@@ -5,6 +5,7 @@ class IRC_Channel {
 	private $name;
 	private $firstuser;
 	private $modes;
+	private $topic;
 	
 	public function IRC_Channel($name) {
 		$this->name = $name;
@@ -134,6 +135,14 @@ class IRC_Channel {
 			}
 		}
 		return true;
+	}
+	
+	public function setTopic($topic) {
+		$this->topic = $topic;
+	}
+	
+	public function getTopic() {
+		return $this->topic;
 	}
 	
 }

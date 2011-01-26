@@ -255,6 +255,15 @@ class IRC_Cache {
 		return false;
 	}
 	
+	public static function mode($user, $chan, $modes) {
+		if(!is_a($user,"IRC_User") || !(is_string($chan) || is_a($chan,"IRC_Channel"))) return;
+		if(is_a($chan,"IRC_Channel"))
+			$channel = $chan;
+		else
+			$channel = self::getChannel($chan,true);
+		return $channel->setMode($modes);
+	}
+	
 	/* public static boolean quit(IRC_User $user)
 	* removes the user object from the user list of all channels the user was on and removes the user
 	* should only be called by the CacheMultiplexter!

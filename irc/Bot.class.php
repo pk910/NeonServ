@@ -1,5 +1,5 @@
 <?php
-require_once("Client.class.php"); //TODO!
+require_once("Client.class.php");
 
 class Bot {
 	public $nextbot;
@@ -20,6 +20,10 @@ class Bot {
 	
 	public function getBotSettings() {
 		return $this->settings;
+	}
+	
+	public function getBotID() {
+		return $this->settings['id'];
 	}
 	
 	public function send($line) {
@@ -91,7 +95,19 @@ class Bot {
 		case "001":
 			$this->botUser = IRC_Cache::newUser($this->settings['nick'], $this->settings['ident'], null);
 			IRC_Cache::addBot($this->botUser);
-			$this->send("JOIN #pktest");
+			$channels = Database:getBotChannels($this);
+			$joinstr = "";
+			foreach($channels as $channel) {
+				if(strlen($joinstr)+6+strlen($channel) >= 511) {
+					$this->socket->send("JOIN ".$joinstr);
+					$joinstr = "";
+				}
+				if($joinstr != "") $joinstr.=",";
+				$joinstr.=$channel;
+			}
+			if($joinstr != "") {
+				$this->socket->send("JOIN ".$joinstr);
+			}
 			break;
 		case "JOIN":
 			CacheMultiplexer::join($from,$tokens[$offset+1],($from == $this->botUser));
@@ -106,8 +122,18 @@ class Bot {
 		case "QUIT":
 			CacheMultiplexer::quit($from,$tokens[$offset+1],($from == $this->botUser));
 			break;
+		case "MODE":
+			CacheMultiplexer::mode($from,$tokens[$offset+1],implode(" ",array_slice($tokens,2)));
+			break;
+		case "TOPIC":
+			CacheMultiplexer::topic($from,$tokens[$offset+1],$tokens[$offset+2]);
+			break;
 		case "PRIVMSG":
-			//TODO
+			// TODO!
+			break;
+		case "332":
+			$channel = IRC_Cache::getChannel($tokens[$offset+2]);
+			$channel->setTopic($tokens[$offset+3]);
 			break;
 		case "315":
 			WhoisHandler::recv315($tokens);
@@ -138,6 +164,14 @@ class Bot {
 	
 	public function kick($user, $channel, $target, $reason) {
 		
+	}
+	
+	public function mode($user, $channel, $modes) {
+		
+	}
+	
+	public function topic($user, $channel, $oldtopic, $newtopic) {
+	
 	}
 	
 	public function quit($user, $reason) {
