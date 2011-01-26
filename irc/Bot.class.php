@@ -7,11 +7,25 @@ class Bot {
 	private $lastConnect;
 	private $settings;
 	private $botUser;
+	private $botclass;
 	
-	public function __construct($settings) {
+	public function __construct($settings,$useclass = false) {
 		$this->socket = new Client();
 		$this->lastConnect = 0;
 		$this->settings = $settings;
+		if(!$useclass && class_exists($this->settings['botclass'])) {
+			$useclass = new $useclass();
+		} elseif($useclass) {
+			if(method_exists($useclass,"addBot"))
+				$useclass->addBot($this);
+		}
+		$this->botclass = $useclass; //just a reference to store this object in the memory
+	}
+	
+	public function close() {
+		$this->send("QUIT :Bye :D");
+		IRC_Cache::delBot($this->botUser);
+		$this->botUser = null;
 	}
 	
 	public function getBotUser() {
@@ -133,7 +147,11 @@ class Bot {
 			CacheMultiplexer::topic($from,$tokens[$offset+1],$tokens[$offset+2]);
 			break;
 		case "PRIVMSG":
-			// TODO!
+			if($tokens[$offset+1] == "#")
+				$channel = IRC_Cache::getChannel($tokens[$offset+1]);
+			else
+				$channel = null;
+			modcmd::fire_privmsg($this,$user,$channel,$tokens[$offset+2]);
 			break;
 		case "332":
 			$channel = IRC_Cache::getChannel($tokens[$offset+2]);
@@ -154,35 +172,31 @@ class Bot {
 	}
 	
 	public function join($user, $channel) {
-		echo "join: ".$user->getNick()." (".$user->getAuth().") on ".$channel->getName()."\n";
-		if($user == $this->botUser) {
-			for($cuser = $channel->getUsers(); $cuser != null; $cuser = $channel->getUsers($cuser)) {
-				echo $cuser->getNick()." (".$cuser->getAuth().") is on ".$channel->getName()."\n";
-			}
-		}
+		modcmd::fire_join($this,$user,$channel);
 	}
 	
 	public function part($user, $channel, $reason) {
-		echo "part: ".$user->getNick()." (".$user->getAuth().") from ".$channel->getName()."  ".$reason."\n";
-		for($cuser = $channel->getUsers(); $cuser != null; $cuser = $channel->getUsers($cuser)) {
-			echo $cuser->getNick()." (".$cuser->getAuth().") is on ".$channel->getName()."\n";
-		}
+		modcmd::fire_part($this,$user,$channel,$reason);
 	}
 	
 	public function kick($user, $channel, $target, $reason) {
-		
+		modcmd::fire_kick($this,$user,$channel,$target,$reason);
 	}
 	
 	public function mode($user, $channel, $modes) {
-		
+		modcmd::fire_mode($this,$user,$channel,$modes);
 	}
 	
 	public function topic($user, $channel, $oldtopic, $newtopic) {
-	
+		modcmd::fire_topic($this,$user,$channel,$oldtopic,$newtopic);
 	}
 	
 	public function quit($user, $reason) {
-		echo "quit: ".$user->getNick()." (".$user->getAuth().")  ".$reason."\n";
+		modcmd::fire_quit($this,$user,$reason);
+	}
+	
+	public function nick($user, $oldnick) {
+		modcmd::fire_nick($this,$user,$oldnick);
 	}
 }
 

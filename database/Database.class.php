@@ -17,6 +17,7 @@ class Database {
 		$settings['ident'] = "test";
 		$settings['realname'] = "TestServ Name";
 		$settings['whoisHost'] = true;
+		$settings['botclass'] = "TestServ";
 		$bots[] = $settings;
 		return $bots;
 	}

@@ -81,7 +81,8 @@ class CacheMultiplexer {
 	}
 	
 	public static function nick($user, $newnick, $botPart) {
-		if(!IRC_Cache::nick($user)) return;
+		$oldnick = $user->getNick();
+		if(!IRC_Cache::nick($user,$newnick)) return;
 		for($bot = BotHandler::getBot(); $bot != null; $bot = BotHandler::getBot($bot)) {
 			if($bot->getBotUser() != null  && method_exists($bot,"nick")) {
 				$seeNick = false;
@@ -92,7 +93,7 @@ class CacheMultiplexer {
 					}
 				}
 				if($seeNick)
-					$bot->nick($user, $newnick);
+					$bot->nick($user, $oldnick);
 			}
 		}
 	}

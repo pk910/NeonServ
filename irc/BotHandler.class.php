@@ -29,6 +29,22 @@ class BotHandler {
 		}
 	}
 	
+	public static function delBot($delbot) {
+		$prevbot = null;
+		for($bot = self::$firstbot; $bot != null; $bot = $bot->nextbot) {
+			if($bot == $delbot) {
+				$bot->close();
+				modcmd::unbindBot($bot);
+				if($prevbot == null)
+					self::$firstbot = $bot->nextbot;
+				else
+					$prevbot->nextbot = $bot->nextbot;
+			} else {
+				$prevbot = $bot;
+			}
+		}
+	}
+	
 	public static function getBot($lastBot = null) {
 		if($lastBot == null) return self::$firstbot;
 		return $lastBot->nextbot;

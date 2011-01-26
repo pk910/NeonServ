@@ -10,6 +10,12 @@ require_once("modcmd/modcmd.class.php");
 
 new CacheMultiplexer();
 
+function __autoload($classname) {
+	if(file_exists("bots/".$classname.".class.php")) {
+		require_once("bots/".$classname.".class.php");
+	}
+}
+
 BotHandler::loadBots();
 
 while(true) {

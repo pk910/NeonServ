@@ -1,4 +1,6 @@
 <?php
+require_once("Bind.class.php");
+
 //         TYPE                PARAMETERS
 define("BIND_JOIN",0x0001);  //Bot $bot, IRC_User $user, IRC_Channel $channel											a user joined a channel
 define("BIND_PART",0x0002);  //Bot $bot, IRC_User $user, IRC_Channel $channel, String $reason							a user left a channel
@@ -6,21 +8,181 @@ define("BIND_KICK",0x0003);  //Bot $bot, IRC_User $user, IRC_Channel $channel, I
 define("BIND_QUIT",0x0004);  //Bot $bot, IRC_User $user, String $reason													a user disconnected from the network
 define("BIND_MODE",0x0005);  //Bot $bot, IRC_User $user, String $modes													a user set a channel mode
 define("BIND_TOPIC",0x0006); //Bot $bot, IRC_User $user, String $oldtopic, String $newtopic								a user changed the channel topic
-define("BIND_PUB",0x0007);   //Bot $bot, IRC_User $user, IRC_Channel $channel, String $command, String[] $parameters	a user sent something to a channel beginning with $command ($typematch used)
-define("BIND_PUBM",0x0008);  //Bot $bot, IRC_User $user, IRC_Channel $channel, String $text								a user sent something to a channel (no other BIND_PUB or BIND_CMD matching)
-define("BIND_MSG",0x0009);   //Bot $bot, IRC_User $user, IRC_Channel $channel, String $command, String[] $parameters	a user sent something to the bot beginning with $command ($typematch used)
-define("BIND_MSGM",0x000A);  //Bot $bot, IRC_User $user, IRC_Channel $channel, String $text								a user sent something to the bot (no other BIND_PUB or BIND_CMD matching)
+define("BIND_NICK",0x0007);  //Bot $bot, IRC_User $user, String $oldnick												a user changed it's nick
+define("BIND_PUB",0x0008);   //Bot $bot, IRC_User $user, IRC_Channel $channel, String $command, String[] $parameters	a user sent something to a channel beginning with $command ($typematch used)
+define("BIND_PUBM",0x0009);  //Bot $bot, IRC_User $user, IRC_Channel $channel, String $text								a user sent something to a channel (no other BIND_PUB or BIND_CMD matching)
+define("BIND_MSG",0x000A);   //Bot $bot, IRC_User $user, IRC_Channel $channel, String $command, String[] $parameters	a user sent something to the bot beginning with $command ($typematch used)  $channel is NULL!
+define("BIND_MSGM",0x000B);  //Bot $bot, IRC_User $user, IRC_Channel $channel, String $text								a user sent something to the bot (no other BIND_PUB or BIND_CMD matching)  $channel is NULL!
 
 //Special bind type for commands (channel trigger and combinations like +#channel or +command #channel gets parsed)
 //Note: $channel can be NULL if the command gets passed as an query without a channel name in the command
-define("BIND_CMD",0x000B);   //Bot $bot, IRC_User $user, IRC_Channel $channel, String $command, String[] $parameters 	a user sent a command $command beginning with the bots channel trigger ($typematch used)
+//there also has to be passed a parameter mask:
+//%B = Bot $bot
+//%U = User $user
+//%C = Channel $channel
+//%1 = parameter 1
+//%2 = parameter 2
+//...
+//%1- = all parameters from parameter 1 to end
+//%2- = all parameters from parameter 2 to end
+//...
+define("BIND_CMD",0x000C);   //$mask 	a user sent a command $command beginning with the bots channel trigger ($typematch used)
 
 class modcmd {
+	private static $binds;
 	
-	public static function bind($bot,$type,$typematch,$class,$function) {
-	
+	public static function bind($bot,$type,$typematch,$class,$function,$mask = null) {
+		if(!method_exists($class,$function)) return;
+		$newbind = new Bind($bot,$type,$typematch,$class,$function,$mask);
+		for($bind = $this->binds; $bind != null; $bind = $bind->nextbind) {
+			if($bind->matching($bot,$type) && $bind->targetclass == $class && $bind->targetfunction == $function) return; //bind already existing!
+			if($bind->nextbind == null) {
+				$bind->nextbind = $newbind;
+				break;
+			}
+		}
+		if($this->binds == null) {
+			$this->binds = $newbind;
+		}
 	}
-
+	
+	public static function unbind($bot,$type,$typematch,$class,$function) {
+		$prevbind = null
+		for($bind = $this->binds; $bind != null; $bind = $bind->nextbind) {
+			if($bind->matching($bot,$type) && $bind->targetclass == $class && $bind->targetfunction == $function) {
+				if($prevbind == null)
+					$this->binds = $bind->nextbind;
+				else
+					$prevbind->nextbind = $bind->nextbind;
+			} else {
+				$prevbind = $bind;
+			}
+		}
+	}
+	
+	public static function unbindBot($bot) {
+		$prevbind = null
+		for($bind = $this->binds; $bind != null; $bind = $bind->nextbind) {
+			if($bind->bot == $bot) {
+				if($prevbind == null)
+					$this->binds = $bind->nextbind;
+				else
+					$prevbind->nextbind = $bind->nextbind;
+			} else {
+				$prevbind = $bind;
+			}
+		}
+	}
+	
+	private function triggerBind($bot,$type,$params) {
+		for($bind = $this->binds; $bind != null; $bind = $bind->nextbind) {
+			if($bind->match($bot,$type)) {
+				call_user_func_array(array($bind->targetclass,$bind->targetfunction),$params);
+			}
+		}
+	}
+	
+	public static function fire_join($bot,$user,$channel) {
+		$this->triggerBind($bot,BIND_JOIN,array($bot,$user,$channel));
+	}
+	
+	public static function fire_part($bot,$user,$channel,$reason) {
+		$this->triggerBind($bot,BIND_PART,array($bot,$user,$channel,$reason));
+	}
+	
+	public static function fire_kick($bot,$user,$channel,$target,$reason) {
+		$this->triggerBind($bot,BIND_KICK,array($bot,$user,$channel,$target,$reason));
+	}
+	
+	public static function fire_quit($bot,$user,$reason) {
+		$this->triggerBind($bot,BIND_QUIT,array($bot,$user,$reason));
+	}
+	
+	public static function fire_mode($bot,$user,$modes) {
+		$this->triggerBind($bot,BIND_MODE,array($bot,$user,$modes));
+	}
+	
+	public static function fire_topic($bot,$user,$channel,$oldtopic,$newtopic) {
+		$this->triggerBind($bot,BIND_TOPIC,array($bot,$user,$channel,$oldtopic,$newtopic));
+	}
+	
+	public static function fire_nick($bot,$user,$oldnick) {
+		$this->triggerBind($bot,BIND_NICK,array($bot,$user,$oldnick));
+	}
+	
+	public static function fire_privmsg($bot,$user,$channel,$text) {
+		$foundbind = false;
+		$split = explode(" ",$text);
+		for($bind = $this->binds; $bind != null; $bind = $bind->nextbind) {
+			if($bind->match($bot,($channel == null ? BIND_MSG : BIND_PUB),$split[0])) {
+				call_user_func_array(array($bind->targetclass,$bind->targetfunction),array($bot,$user,$channel,$split[0],array_slice($split,1)));
+				$foundbind = true;
+			}
+		}
+		$checkcmd = ($channel == null); //check cmd if it's a query. otherwise we have to check the trigger first
+		if($channel != null) {
+			$trigger = Database::getChannelTrigger($bot,$channel);
+			if(strtolower(substr($split[0],0,strlen($trigger))) == strtolower($trigger)) {
+				$checkcmd = true;
+				$split[0] = substr($split[0],strlen($trigger));
+			}
+		}
+		if($checkcmd) {
+			$cutsplit = array();
+			for($i=0;$i<count($split);$i++) {
+				if($split[$i] != "") $cutsplit[] = $split[$i];
+			}
+			$foundchan = false;
+			if($split[0][0] == "#") {
+				$channel = IRC_Cache::getChannel($split[0]);
+				$foundchan = true;
+				$command = $split[1];
+				$offset = 1;
+			}
+			if(!$foundchan && $split[1][0] == "#") {
+				$channel = IRC_Cache::getChannel($split[1]);
+				$foundchan = true;
+				$command = $split[0];
+				$offset = 1;
+			}
+			if(!$foundchan) {
+				$offset = 0;
+				$command = $split[0];
+			}
+			for($bind = $this->binds; $bind != null; $bind = $bind->nextbind) {
+				if($bind->match($bot,BIND_CMD,$command)) {
+					$params = array();
+					$mask = explode(" ",$bind->mask);
+					for($i=0;$i<count($mask);$i++) {
+						if($mask[$i] == "%B")
+							$params[] = $bot;
+						if($mask[$i] == "%U")
+							$params[] = $user;
+						if($mask[$i] == "%C")
+							$params[] = $channel;
+						if(is_numeric(substr($mask[$i],1)))
+							$params[] = $cutsplit[$offset + substr($mask[$i],1)];
+						if(is_numeric(substr($mask[$i],1,-1)) && $mask[$i][strlen($mask[$i])-1] == "-") {
+							$splitpos = 0;
+							$cutsplitpos = 0;
+							while($split <= count($split)) {	//we have to cut leading spaces again because we want to allow doubled spaces in strings (e.g. topic)
+								if($split[$i] != "") $cutsplit++;
+								$split++;
+								if($cutsplit == $offset + substr($mask[$i],1,-1)) break;
+							}
+							$params[] = implode(" ",array_slice($split,$split));
+						}
+					}
+					call_user_func_array(array($bind->targetclass,$bind->targetfunction),$params);
+					$foundbind = true;
+				}
+			}
+		}
+		if(!$foundbind) {
+			$this->triggerBind($bot,($channel == null ? BIND_MSGM : BIND_PUBM),array($bot,$user,$channel,$text));
+		}
+	}
+	
 }
 
 ?>
