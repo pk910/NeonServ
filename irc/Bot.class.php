@@ -43,8 +43,21 @@ class Bot {
 		return $this->settings['id'];
 	}
 	
-	public function send($line) {
-		$this->socket->send($line);
+	public function send() {
+		$args = func_get_args();
+		if(count($args) > 0) {
+			if(is_a($args[0],"IRC_Channel"))
+				$this->socket->send("PRIVMSG ".$args[0]->getName()." :".$args[1]);
+			else if(is_a($args[0],"IRC_User"))
+				$this->socket->send("PRIVMSG ".$args[0]->getNick()." :".$args[1]);
+			else if(is_string($args[0]) && strtoupper($args[0]) == "NOTICE") {
+				if(is_a($args[1],"IRC_Channel"))
+					$this->socket->send("NOTICE ".$args[1]->getName()." :".$args[2]);
+				else if(is_a($args[1],"IRC_User"))
+					$this->socket->send("NOTICE ".$args[1]->getNick()." :".$args[2]);
+			}
+		} else
+			$this->socket->send($args[0]);
 	}
 	
 	public function loop() {

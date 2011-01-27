@@ -124,7 +124,7 @@ class modcmd {
 			$trigger = Database::getChannelTrigger($bot,$channel);
 			if(strtolower(substr($text,0,strlen($trigger))) == strtolower($trigger)) {
 				$checkcmd = true;
-				$newtext = substr($split[0],strlen($trigger));
+				$newtext = substr($text,strlen($trigger));
 				$split = explode(" ",$newtext);
 			}
 		}
@@ -162,7 +162,7 @@ class modcmd {
 						if($mask[$i] == "%C")
 							$params[] = $channel;
 						if(is_numeric(substr($mask[$i],1)))
-							$params[] = (count($cutsplit)-1 >= ($offset + substr($mask[$i],1)) ? $cutsplit[$offset + substr($mask[$i],1)] : null);
+							$params[] = (($offset + substr($mask[$i],1)) <= count($cutsplit)-1 ? $cutsplit[$offset + substr($mask[$i],1)] : null);
 						if(is_numeric(substr($mask[$i],1,-1)) && $mask[$i][strlen($mask[$i])-1] == "-") {
 							$splitpos = 0;
 							$cutsplitpos = 0;

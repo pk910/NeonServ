@@ -17,7 +17,7 @@ class TestBot {
 	}
 	
 	public function test($bot,$user,$channel,$arg) {
-		echo"triggered test() with arg = ".$arg."\n";
+		$bot->send($channel,"triggered test() with arg = ".$arg);
 	}
 	
 }
