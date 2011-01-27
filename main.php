@@ -9,6 +9,7 @@ require_once("database/Database.class.php");
 require_once("modcmd/modcmd.class.php");
 
 new CacheMultiplexer();
+new modcmd();
 
 BotHandler::loadBots();
 

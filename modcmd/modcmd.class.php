@@ -30,6 +30,11 @@ define("BIND_CMD",0x000C);   //$mask 	a user sent a command $command beginning w
 
 class modcmd {
 	private static $binds;
+	private static $modcmd;
+	
+	public function modcmd() {
+		self::$modcmd = $this;
+	}
 	
 	public static function bind($bot,$type,$typematch,$class,$function,$mask = null) {
 		if(!method_exists($class,$function)) return;
@@ -152,35 +157,65 @@ class modcmd {
 			}
 			for($bind = self::$binds; $bind != null; $bind = $bind->nextbind) {
 				if($bind->match($bot,BIND_CMD,$command)) {
-					$params = array();
-					$mask = explode(" ",$bind->mask);
-					for($i=0;$i<count($mask);$i++) {
-						if($mask[$i] == "%B")
-							$params[] = $bot;
-						if($mask[$i] == "%U")
-							$params[] = $user;
-						if($mask[$i] == "%C")
-							$params[] = $channel;
-						if(is_numeric(substr($mask[$i],1)))
-							$params[] = (($offset + substr($mask[$i],1)) <= count($cutsplit)-1 ? $cutsplit[$offset + substr($mask[$i],1)] : null);
-						if(is_numeric(substr($mask[$i],1,-1)) && $mask[$i][strlen($mask[$i])-1] == "-") {
-							$splitpos = 0;
-							$cutsplitpos = 0;
-							while($split <= count($split)) {	//we have to cut leading spaces again because we want to allow doubled spaces in strings (e.g. topic)
-								if($split[$i] != "") $cutsplit++;
-								$split++;
-								if($cutsplit == $offset + substr($mask[$i],1,-1)) break;
-							}
-							$params[] = implode(" ",array_slice($split,$split));
-						}
-					}
-					call_user_func_array(array($bind->targetclass,$bind->targetfunction),$params);
 					$foundbind = true;
+					WhoisHandler::getAuth($user,self::$modcmd,"fire_privmsg_auth",array($bot,$user,$channel,$split));
+					break;
 				}
 			}
 		}
 		if(!$foundbind) {
-			self::triggerBind($bot,($channel == null ? BIND_MSGM : BIND_PUBM),array($bot,$user,$channel,$text));
+				self::triggerBind($bot,($channel == null ? BIND_MSGM : BIND_PUBM),array($bot,$user,$channel,$text));
+		}
+	}
+	
+	public function fire_privmsg_auth($bot,$user,$channel,$split,$whois) {
+		$cutsplit = array();
+		for($i=0;$i<count($split);$i++) {
+			if($split[$i] != "") $cutsplit[] = $split[$i];
+		}
+		$foundchan = false;
+		if($cutsplit[0][0] == "#") {
+			$channel = IRC_Cache::getChannel($cutsplit[0]);
+			$foundchan = true;
+			$command = $cutsplit[1];
+			$offset = 1;
+		}
+		if(!$foundchan && count($cutsplit) > 1 && $cutsplit[1][0] == "#") {
+			$channel = IRC_Cache::getChannel($cutsplit[1]);
+			$foundchan = true;
+			$command = $cutsplit[0];
+			$offset = 1;
+		}
+		if(!$foundchan) {
+			$offset = 0;
+			$command = $cutsplit[0];
+		}
+		for($bind = self::$binds; $bind != null; $bind = $bind->nextbind) {
+			if($bind->match($bot,BIND_CMD,$command)) {
+				$params = array();
+				$mask = explode(" ",$bind->mask);
+				for($i=0;$i<count($mask);$i++) {
+					if($mask[$i] == "%B")
+						$params[] = $bot;
+					if($mask[$i] == "%U")
+						$params[] = $user;
+					if($mask[$i] == "%C")
+						$params[] = $channel;
+					if(is_numeric(substr($mask[$i],1)))
+						$params[] = (($offset + substr($mask[$i],1)) <= count($cutsplit)-1 ? $cutsplit[$offset + substr($mask[$i],1)] : null);
+					if(is_numeric(substr($mask[$i],1,-1)) && $mask[$i][strlen($mask[$i])-1] == "-") {
+						$splitpos = 0;
+						$cutsplitpos = 0;
+						while($split <= count($split)) {	//we have to cut leading spaces again because we want to allow doubled spaces in strings (e.g. topic)
+							if($split[$i] != "") $cutsplit++;
+							$split++;
+							if($cutsplit == $offset + substr($mask[$i],1,-1)) break;
+						}
+						$params[] = implode(" ",array_slice($split,$split));
+					}
+				}
+				call_user_func_array(array($bind->targetclass,$bind->targetfunction),$params);
+			}
 		}
 	}
 	

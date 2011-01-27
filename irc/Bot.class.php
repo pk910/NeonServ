@@ -45,7 +45,7 @@ class Bot {
 	
 	public function send() {
 		$args = func_get_args();
-		if(count($args) > 0) {
+		if(count($args) > 1) {
 			if(is_a($args[0],"IRC_Channel"))
 				$this->socket->send("PRIVMSG ".$args[0]->getName()." :".$args[1]);
 			else if(is_a($args[0],"IRC_User"))
