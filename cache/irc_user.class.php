@@ -18,6 +18,10 @@ class IRC_User {
 		return $this->nick;
 	}
 	
+	public function setNick($nick) {
+		$this->nick = $nick;
+	}
+	
 	public function setBot($isBot) {
 		if($isBot) {
 			$this->flags |= self::FLAG_BOT;
