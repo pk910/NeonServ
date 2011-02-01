@@ -47,6 +47,15 @@ class IRC_User {
 	}
 	
 	public function register($host) {
+		$exp1 = explode(".",$this->host);
+		if(strlen($exp[count($exp1)-1]) > 4) {
+			$oldauth = $exp[0];
+			$exp2 = explode(".",$host);
+			if(strlen($exp[count($exp2)-1]) > 4) {
+				$newauth = $exp[1];
+				Database::changeAuth($oldauth,$newauth);
+			}
+		}
 		$this->host = $host;
 	}
 	
@@ -58,9 +67,9 @@ class IRC_User {
 		$this->host = $host;
 	}
 	
-	public function setAuth($auth) {
+	public function setAuth($auth,$force) {
 		if($auth == "*" || $auth == "0") return;
-		if($this->auth != null) return; //don't allow to change Auth if it is already set! (maybe we want to fake the authname of a user  e.g. when someone changed it's auth)
+		if($this->auth != null && !$force) return; //don't allow to change Auth if it is already set! (maybe we want to fake the authname of a user  e.g. when someone changed it's auth)
 		$this->auth = $auth;
 	}
 	
