@@ -13,6 +13,8 @@ define("BIND_PUB",0x0008);   //Bot $bot, IRC_User $user, IRC_Channel $channel, S
 define("BIND_PUBM",0x0009);  //Bot $bot, IRC_User $user, IRC_Channel $channel, String $text								a user sent something to a channel (no other BIND_PUB or BIND_CMD matching)
 define("BIND_MSG",0x000A);   //Bot $bot, IRC_User $user, IRC_Channel $channel, String $command, String[] $parameters	a user sent something to the bot beginning with $command ($typematch used)  $channel is NULL!
 define("BIND_MSGM",0x000B);  //Bot $bot, IRC_User $user, IRC_Channel $channel, String $text								a user sent something to the bot (no other BIND_PUB or BIND_CMD matching)  $channel is NULL!
+define("BIND_RAW",0x000C);   //Bot $bot, IRC_User $user, String[] $tokens												simple raw bind ($typematch used)
+
 
 //Special bind type for commands (channel trigger and combinations like +#channel or +command #channel gets parsed)
 //Note: $channel can be NULL if the command gets passed as an query without a channel name in the command
@@ -26,7 +28,7 @@ define("BIND_MSGM",0x000B);  //Bot $bot, IRC_User $user, IRC_Channel $channel, S
 //%1- = all parameters from parameter 1 to end
 //%2- = all parameters from parameter 2 to end
 //...
-define("BIND_CMD",0x000C);   //$mask 	a user sent a command $command beginning with the bots channel trigger ($typematch used)
+define("BIND_CMD",0x000D);   //$mask 	a user sent a command $command beginning with the bots channel trigger ($typematch used)
 
 class modcmd {
 	private static $binds;
@@ -79,9 +81,9 @@ class modcmd {
 		}
 	}
 	
-	private static function triggerBind($bot,$type,$params) {
+	private static function triggerBind($bot,$type,$params,$typematch = null) {
 		for($bind = self::$binds; $bind != null; $bind = $bind->nextbind) {
-			if($bind->match($bot,$type)) {
+			if($bind->match($bot,$type,$typematch)) {
 				call_user_func_array(array($bind->targetclass,$bind->targetfunction),$params);
 			}
 		}
@@ -113,6 +115,10 @@ class modcmd {
 	
 	public static function fire_nick($bot,$user,$oldnick) {
 		self::triggerBind($bot,BIND_NICK,array($bot,$user,$oldnick));
+	}
+	
+	public static function fire_raw($bot,$tokens) {
+		self::triggerBind($bot,BIND_RAW,array($bot,$tokens),$tokens[0]);
 	}
 	
 	public static function fire_privmsg($bot,$user,$channel,$text) {

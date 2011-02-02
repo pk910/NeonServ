@@ -86,8 +86,14 @@ class Database {
 	*/
 	public static function getBotChannels($bot) {
 		if(!is_a($bot,"Bot")) return;
-		//bot id ($settings['id']) can be requested with $bot->getBotID();
-		return array("#pktest");
+		$botid = $bot->getBotID();
+		$channels = array();
+		$result = self::query("SELECT `channels`.`name` FROM `bot_channels` LEFT JOIN `channels` ON `bot_channels`.`chanid` = `channels`.`id` WHERE `bot_channels`.`botid` = '".$botid."'");
+		if(mysql_num_rows($result) == 0) return $binds;
+		while($chan = mysql_fetch_row($result)) {
+			$channels[] = $chan[0];
+		}
+		return $channels;
 	}
 	
 	/* public String getChannelTrigger(Bot $bot, IRC_Channel $channel)

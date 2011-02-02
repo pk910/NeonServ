@@ -203,9 +203,9 @@ class Bot {
 		case "433": //Nick in use
 			$this->socket->send("NICK ".$tokens[$offset+1]."_");
 			break;
-		
+		default:
+			modcmd::fire_raw($from,array_slice($tokens,$offset));
 		}
-		
 	}
 	
 	public function join($user, $channel) {
