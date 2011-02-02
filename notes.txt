@@ -1,0 +1,3 @@
+Objects are not freed if the referencing object gets destructed
+http://bugs.php.net/bug.php?id=33595
+currently this bug will occur in IRC_Cache and all other classes...
