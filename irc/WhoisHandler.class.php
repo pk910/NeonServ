@@ -5,6 +5,7 @@ class WhoisHandler {
 	private static $firstentry;
 	const TYPE_GETAUTH = 1;
 	const TYPE_RECHECKALL = 2;
+	const TYPE_CHECKUSER = 3;
 	private static $lastID = 0;
 	
 	//WhoisHandler::getAuth($user, self::$myclass, "joinDone", array($user, $chan));
@@ -24,7 +25,7 @@ class WhoisHandler {
 			$whoisBot = null;
 			for($bot = BotHandler::getBot(); $bot != null; $bot = BotHandler::getBot($bot)) {
 				$botSettings = $bot->getBotSettings();
-				if($botSettings['whoisHost']) {
+				if($botSettings['whoisbot']) {
 					$whoisBot = $bot;
 					break;
 				}
@@ -54,7 +55,7 @@ class WhoisHandler {
 			$whoisBot = null;
 			for($bot = BotHandler::getBot(); $bot != null; $bot = BotHandler::getBot($bot)) {
 				$botSettings = $bot->getBotSettings();
-				if($botSettings['whoisHost']) {
+				if($botSettings['whoisbot']) {
 					$whoisBot = $bot;
 					break;
 				}
@@ -62,6 +63,38 @@ class WhoisHandler {
 			if($whoisBot == null) $whoisBot = BotHandler::getBot();
 			if($whoisBot == null) return;
 			$whoisBot->send("WHO ".$channel->getName().",".$id." d%tuhnaf,".$id);
+		}
+	}
+	
+	public static function checkUser($user, $targetclass, $targetmethod, $params) {
+		$newentry = new WhoisEntry();
+		$params[] = $newentry;
+		$newentry->type = self::TYPE_CHECKUSER;
+		$newentry->targetclass = $targetclass;
+		$newentry->targetmethod = $targetmethod;
+		$newentry->params = $params;
+		if(($irc_user = IRC_Cache::getUserByAuth($user)) != null) {
+			$newentry->found = true;
+			$newentry->auth = $irc_user->getAuth();
+			self::callFunction($newentry);
+		} else if(($auth = Database::getAuthIfExisting($user)) != null) {
+			$newentry->found = true;
+			$newentry->auth = $auth;
+			self::callFunction($newentry);
+		} else {
+			$newentry->auth = $user;
+			$id = self::addEntry($newentry);
+			$whoisBot = null;
+			for($bot = BotHandler::getBot(); $bot != null; $bot = BotHandler::getBot($bot)) {
+				$botSettings = $bot->getBotSettings();
+				if($botSettings['whoisbot']) {
+					$whoisBot = $bot;
+					break;
+				}
+			}
+			if($whoisBot == null) $whoisBot = BotHandler::getBot();
+			if($whoisBot == null) return;
+			$whoisBot->send("PRIVMSG AuthServ :whois *".$user);
 		}
 	}
 	
@@ -116,6 +149,50 @@ class WhoisHandler {
 			break;
 		}
 		self::delEntry($whois);
+	}
+	
+	public static function recvAuthServNotice($text) {
+		if(preg_match("/Account information for (.*):/",$text)) {
+			$whois = null;
+			for($entry = self::$firstentry; $entry != null; $entry = $entry->nextentry) {
+				if($entry->type == self::TYPE_CHECKUSER) {
+					$whois = $entry;
+					break;
+				}
+			}
+			if($whois == null) return;
+			$whois->auth = substr($text,25,-2);
+			$whois->found = true;
+			self::callFunction($whois);
+			self::delEntry($whois);
+		} elseif(preg_match("/Account (.*) has not been registered./",$text)) {
+			$whois = null;
+			for($entry = self::$firstentry; $entry != null; $entry = $entry->nextentry) {
+				if($entry->type == self::TYPE_CHECKUSER) {
+					$whois = $entry;
+					break;
+				}
+			}
+			if($whois == null) return;
+			$whois->found = false;
+			self::callFunction($whois);
+			self::delEntry($whois);
+		}
+	}
+	
+	public static function recv401() {
+		$preventry = null;
+		for($entry = self::$firstentry; $entry != null; $entry = $entry->nextentry) {
+			if($entry->type == self::TYPE_CHECKUSER) {
+				if($preventry == null) {
+					self::$firstentry = $entry->nextentry;
+				} else {
+					$preventry->nextentry = $entry->nextentry;
+				}
+			} else {
+				$preventry = $entry;
+			}
+		}
 	}
 	
 	private static function addEntry($newentry) {

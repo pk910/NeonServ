@@ -67,7 +67,7 @@ class IRC_User {
 		$this->host = $host;
 	}
 	
-	public function setAuth($auth,$force) {
+	public function setAuth($auth,$force = false) {
 		if($auth == "*" || $auth == "0") return;
 		if($this->auth != null && !$force) return; //don't allow to change Auth if it is already set! (maybe we want to fake the authname of a user  e.g. when someone changed it's auth)
 		$this->auth = $auth;

@@ -26,6 +26,9 @@ class Bot {
 	}
 	
 	public function close() {
+		if(method_exists($this->botclass,"delBot")) {
+			$this->botclass->delBot($this);
+		}
 		$this->send("QUIT :Bye :D");
 		IRC_Cache::delBot($this->botUser);
 		$this->botUser = null;
@@ -88,6 +91,13 @@ class Bot {
 		return $noWait;
 	}
 	
+	public function shutdown() {
+		if($this->nextbot != null) {
+			$this->nextbot->shutdown();
+		}
+		$this->close();
+	}
+	
 	function getTokens($line) {
 		$b=0;
 		$l=false;
@@ -114,6 +124,7 @@ class Bot {
 		$tokens = $this->getTokens($line);
 		if($tokens[0] == null) return;
 		$offset = 0;
+		$from = null;
 		if($tokens[0][0] == ':') {
 			$from = IRC_Cache::getUserByMask(substr($tokens[0],1));
 			$offset = 1;
@@ -168,6 +179,16 @@ class Bot {
 			else
 				$channel = null;
 			modcmd::fire_privmsg($this,$from,$channel,$tokens[$offset+2]);
+			break;
+		case "NOTICE":
+			if($from && strtolower($from->getNick()) == "authserv") {
+				WhoisHandler::recvAuthServNotice($tokens[$offset+2]);
+			}
+			break;
+		case "401": //No such nick
+			if(strtolower($tokens[$offset+2]) == "authserv") {
+				WhoisHandler::recv401();
+			}
 			break;
 		case "332":
 			$channel = IRC_Cache::getChannel($tokens[$offset+2]);

@@ -11,6 +11,11 @@ class BotHandler {
 		}
 	}
 	
+	public static function shutdown() {
+		if(self::$firstbot == null) return;
+		self::$firstbot->shutdown();
+	}
+	
 	public static function loop() {
 		if(self::$firstbot == null) return true;
 		return !self::$firstbot->loop();

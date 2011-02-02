@@ -8,8 +8,10 @@ class Database {
 			global $mysql;
 			self::$mysql = $mysql;
 			self::$mysql['res'] = array();
-			self::$mysql['conn'] = mysql_connect(self::$mysql['host'],self::$mysql['user'],self::$mysql['pass']) or return false;
-			mysql_select_db(self::$mysql['base']) or return false;
+			$retn = true;
+			self::$mysql['conn'] = mysql_connect(self::$mysql['host'],self::$mysql['user'],self::$mysql['pass']) or $retn=false;
+			mysql_select_db(self::$mysql['base']) or $retn=false;
+			return $retn;
 		} else return false;
 	}
 	
@@ -22,14 +24,19 @@ class Database {
 	
 	private static function query($query) {
 		if(!mysql_ping()) {
-			self::$mysql['conn'] = mysql_connect() or return false;
-			mysql_select_db(self::$mysql['base']) or return false;
+			self::$mysql['conn'] = mysql_connect();
+			if(!self::$mysql['conn']) return null;
+			if(!mysql_select_db(self::$mysql['base'])) return null;
 		}
 		$result = mysql_query($query) or print(mysql_error());
 		if(preg_match("/^SELECT(.*)/i",$query)) {
 			self::$mysql['res'][] = $result;
 		}
 		return $result;
+	}
+	
+	private static function load() {
+		
 	}
 	
 	/* public static array getBots()
@@ -51,7 +58,13 @@ class Database {
 	public static function loadBotBinds($bot) {
 		if(!is_a($bot,"Bot")) return;
 		$botid = $bot->getBotID();
-		
+		$binds = array();
+		$result = self::query("SELECT * FROM `bot_binds` WHERE `botid` = '".$botid."'");
+		if(mysql_num_rows($result) == 0) return $binds;
+		while($bind = mysql_fetch_array($result)) {
+			$binds[] = $bind;
+		}
+		return $binds;
 	}
 	
 	/* public static void changeAuth(String $oldauth, String $newauth)
@@ -59,6 +72,13 @@ class Database {
 	*/
 	public static function changeAuth($oldauth,$newauth) {
 		
+	}
+	
+	/* public static String getAuthIfExisting(String $auth)
+	* this function returns the given Username with correct case if it's known
+	*/
+	public static function getAuthIfExisting($auth) {
+		return null;
 	}
 	
 	/* public static array getBotChannels(Bot $bot)

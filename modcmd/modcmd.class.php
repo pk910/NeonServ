@@ -195,6 +195,10 @@ class modcmd {
 				$params = array();
 				$mask = explode(" ",$bind->mask);
 				for($i=0;$i<count($mask);$i++) {
+					if($mask[$i][0] != "%") {
+						$params[] = $mask[$i];
+						continue;
+					}
 					if($mask[$i] == "%B")
 						$params[] = $bot;
 					if($mask[$i] == "%U")
@@ -206,12 +210,12 @@ class modcmd {
 					if(is_numeric(substr($mask[$i],1,-1)) && $mask[$i][strlen($mask[$i])-1] == "-") {
 						$splitpos = 0;
 						$cutsplitpos = 0;
-						while($split <= count($split)) {	//we have to cut leading spaces again because we want to allow doubled spaces in strings (e.g. topic)
-							if($split[$i] != "") $cutsplit++;
-							$split++;
-							if($cutsplit == $offset + substr($mask[$i],1,-1)) break;
+						while($splitpos < count($split)) {	//we have to cut leading spaces again because we want to allow doubled spaces in strings (e.g. topic)
+							if($split[$splitpos] != "") $cutsplitpos++;
+							$splitpos++;
+							if($cutsplitpos == $offset + substr($mask[$i],1,-1)) break;
 						}
-						$params[] = implode(" ",array_slice($split,$split));
+						$params[] = implode(" ",array_slice($split,$splitpos));
 					}
 				}
 				call_user_func_array(array($bind->targetclass,$bind->targetfunction),$params);

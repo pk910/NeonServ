@@ -46,6 +46,11 @@ class IRC_Cache {
 		}
 	}
 	
+	public static function shutdown() {
+		self::$firstuser = null;
+		self::$firstchannel = null;
+	}
+	
 	/* private static void addUser(IRC_User $user)
 	* adds a new user object to the object list
 	*/
@@ -166,6 +171,18 @@ class IRC_Cache {
 			return $newuser;
 		} else
 			return null;
+	}
+	
+	/* public static IRC_User getUserByAuth(String $auth)
+	* returns a existing user object based on $auth
+	*/
+	public static function getUserByAuth($auth) {
+		for($irc_user = self::$firstuser; $irc_user != null; $irc_user = $irc_user->nextuser) {
+			if(strtolower($irc_user->getAuth()) == strtolower($auth)) {
+				return $irc_user;
+			}
+		}
+		return null;
 	}
 	
 	/* public static IRC_User newUser(String $nick, String $ident, String $host)

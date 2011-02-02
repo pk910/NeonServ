@@ -15,6 +15,9 @@ class WhoisEntry {
 	
 	//Type2
 	public $channel;
+	
+	//Type3
+	public $auth;
 }
 
 ?>

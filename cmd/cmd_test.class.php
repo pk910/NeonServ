@@ -1,0 +1,16 @@
+<?php
+
+class cmd_test {
+	public static $parameters = "%B %U %C %1";
+	
+	public function run_test($bot,$from,$chan,$arg) {
+		WhoisHandler::checkUser($arg,$this,"test2",array($bot,$from,$chan,$arg));
+	}
+	
+	public function test2($bot,$from,$chan,$arg,$whois) {
+		$bot->send($chan,"triggered function run_test with arg = ".$arg."  ".($whois->found ? "found: ".$whois->auth : "not found"));
+	}
+	
+}
+
+?>
