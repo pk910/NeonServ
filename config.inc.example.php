@@ -1,5 +1,5 @@
 <?php
-define("CONFIG_LOADED",1)
+define("CONFIG_LOADED",1);
 
 $mysql['host']="";
 $mysql['user']="";
