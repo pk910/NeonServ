@@ -6,7 +6,6 @@ class TestBot {
 		modcmd::bind($bot, BIND_JOIN, null, $this, "join");
 		$binds = Database::loadBotBinds($bot);
 		foreach($binds as $bind) {
-			echo$bind['command']."\n";
 			if(CMDManager::functionExists($bind['function'])) {
 				modcmd::bind($bot, BIND_CMD, $bind['command'], $this, "loadcmd", $bind['function']." ".CMDManager::getFunctionArgs($bind['function']));
 			}

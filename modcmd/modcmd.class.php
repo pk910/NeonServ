@@ -41,15 +41,16 @@ class modcmd {
 	public static function bind($bot,$type,$typematch,$class,$function,$mask = null) {
 		if(!method_exists($class,$function)) return;
 		$newbind = new Bind($bot,$type,$typematch,$class,$function,$mask);
+		if(self::$binds == null) {
+			self::$binds = $newbind;
+			return;
+		}
 		for($bind = self::$binds; $bind != null; $bind = $bind->nextbind) {
-			if($bind->match($bot,$type) && $bind->targetclass == $class && $bind->targetfunction == $function) return; //bind already existing!
+			if($bind->match($bot,$type,$typematch) && $bind->targetclass == $class && $bind->targetfunction == $function) return; //bind already existing!
 			if($bind->nextbind == null) {
 				$bind->nextbind = $newbind;
 				break;
 			}
-		}
-		if(self::$binds == null) {
-			self::$binds = $newbind;
 		}
 	}
 	
