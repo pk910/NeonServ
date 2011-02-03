@@ -1,0 +1,72 @@
+<?php
+
+class DB_Channel {
+	public $nextchan;
+	private $id,$name,$settings,$lastuse;
+	private $loaded;
+	private $firstuser;
+	const LOADED_CORE  = 0x0001;
+	const LOADED_USERS = 0x0002;
+	const LOADED_BANS  = 0x0004;
+	
+	
+	public function DB_Channel($data) {
+		if(is_array($data))
+			$this->pass_core_data($data);
+		else
+			$this->name = $data;
+	}
+	
+	public function pass_core_data($data) {
+		if(is_array($data)) {
+			$this->name = $data['channel_name'];
+			unset($data['channel_name']);
+			$this->id = $data['channel_id'];
+			unset($data['channel_id']);
+			$this->settings = array();
+			foreach($data as $index => $value) {
+				if(substr($index,0,8) == "channel_") {
+					$this->settings[$index] = $value;
+				}
+			}
+			$this->loaded |= self::LOADED_CORE;
+		}
+	}
+	
+	public function triggered() {
+		$this->lastuse = time();
+	}
+	
+	public function isinuse() {
+		return ((time() - $this->lastuse) < 600);
+	}
+	
+	public function addUser($chanuser) {
+		if($this->firstuser == null) {
+			$this->firstuser = $chanuser;
+			return;
+		}
+		for($user = $this->firstuser; $user != null; $user = $user->nextuser) {
+			if($user->nextuser == null) {
+				$user->nextuser = $chanuser;
+				return;
+			}
+		}
+	}
+	
+	public function getUsers($lastuser = null) {
+		if(($this->loaded & self::LOADED_USERS) == 0) {
+			Database::loadUsers($this);
+			$this->loaded |= self::LOADED_USERS;
+		}
+		
+		
+	}
+	
+	public function getID() {
+		return $this->id;
+	}
+	
+}
+
+?>

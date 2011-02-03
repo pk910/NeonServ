@@ -1,7 +1,12 @@
 <?php
+require_once("DB_Channel.class.php");
+require_once("DB_User.class.php");
+require_once("DB_ChanUser.class.php");
+
 
 class Database {
 	private static $mysql;
+	private static $firstchan,$firstuser;
 	
 	public static function init() {
 		if(defined("CONFIG_LOADED")) {
@@ -88,7 +93,7 @@ class Database {
 		if(!is_a($bot,"Bot")) return;
 		$botid = $bot->getBotID();
 		$channels = array();
-		$result = self::query("SELECT `channels`.`name` FROM `bot_channels` LEFT JOIN `channels` ON `bot_channels`.`chanid` = `channels`.`id` WHERE `bot_channels`.`botid` = '".$botid."'");
+		$result = self::query("SELECT `channels`.`channel_name` FROM `bot_channels` LEFT JOIN `channels` ON `bot_channels`.`chanid` = `channels`.`channel_id` WHERE `bot_channels`.`botid` = '".$botid."'");
 		if(mysql_num_rows($result) == 0) return $binds;
 		while($chan = mysql_fetch_row($result)) {
 			$channels[] = $chan[0];
@@ -104,7 +109,116 @@ class Database {
 		//bot id ($settings['id']) can be requested with $bot->getBotID();
 		return "+";
 	}
-
+	
+	/* public String getChannel(IRC_Channel $channel)
+	* returns a instance of DB_Channel for the channel
+	*/
+	public static function getChannel($channel,$create = true) {
+		if(!is_a($channel,"IRC_Channel") && !is_string($channel)) return;
+		if(is_a($channel,"IRC_Channel"))
+			$channame = $channel->getName();
+		else
+			$channame = $channel;
+		//bot id ($settings['id']) can be requested with $bot->getBotID();
+		$lastchan = null;
+		for($chan = self::$firstchan; $chan != null; $chan = $chan->nextchan) {
+			$lastchan = $chan;
+			if(strtolower($chan->getName()) == strtolower($channame)) {
+				$chan->triggered();
+				return $chan;
+			}
+		}
+		if(!$create) return null;
+		$result = self::query("SELECT * FROM `channels` WHERE `channel_name` = '".mysql_real_escape_string($channame)."'");
+		if(mysql_num_rows($result) > 0) {
+			$newchan = new DB_Channel(mysql_fetch_array($result));
+			if($lastchan == null) self::$firstchan = $newchan;
+			else $lastchan->nextchan = $newchan;
+			return $newchan;
+		}
+		return null;
+	}
+	
+	/* public String getUser(IRC_User $user)
+	* returns a instance of DB_User for the user
+	*/
+	public static function getUser($user,$create = true) {
+		if(!is_a($user,"IRC_User") && !is_string($user)) return;
+		if(is_a($user,"IRC_User"))
+			$username = $user->getAuth();
+		else
+			$username = $user;
+		if($username == null) return null;
+		//bot id ($settings['id']) can be requested with $bot->getBotID();
+		$lastuser = null;
+		for($user = self::$firstuser; $user != null; $user = $user->nextuser) {
+			$lastuser = $user;
+			if(strtolower($user->getUser()) == strtolower($username)) {
+				$user->triggered();
+				return $user;
+			}
+		}
+		if(!$create) return null;
+		$result = self::query("SELECT * FROM `users` WHERE `user_user` = '".mysql_real_escape_string($username)."'");
+		if(mysql_num_rows($result) > 0) {
+			$newuser = new DB_User(mysql_fetch_array($result));
+			if($lastuser == null) self::$firstuser = $newuser;
+			else $lastuser->nextuser = $newuser;
+			return $newuser;
+		}
+		return null;
+	}
+	
+	public static function loadUsers($chan) {
+		$result = self::query("SELECT * FROM `chanusers` LEFT JOIN `users` ON `user_id` = `chanuser_uid` WHERE `chanuser_cid` = '".$chan->getID()."'");
+		if(mysql_num_rows($result) > 0) {
+			while($chanuser = mysql_fetch_array($result)) {
+				$user = self::getUser($chanuser['user_user'],false);
+				if($user)
+					$user->pass_core_data($chanuser);
+				else {
+					$user = new IRC_User($chanuser);
+					if(self::$firstuser == null)
+						self::$firstuser = $user;
+					else {
+						for($cuser = self::$firstuser; $cuser != null; $cuser = $cuser->nextuser) {
+							if($cuser->nextuser == null) {
+								$cuser->nextuser = $user;
+								break;
+							}
+						}
+					}
+				}
+				new DB_ChanUser($user,$chan,$chanuser);
+			}
+		}
+	}
+	
+	public static function loadChannels($user) {
+		$result = self::query("SELECT * FROM `chanusers` LEFT JOIN `channels` ON `channel_id` = `chanuser_cid` WHERE `chanuser_uid` = '".$chan->getID()."'");
+		if(mysql_num_rows($result) > 0) {
+			while($chanuser = mysql_fetch_array($result)) {
+				$chan = self::getChannel($chanuser['channel_name'],false);
+				if($chan)
+					$chan->pass_core_data($chanuser);
+				else {
+					$chan = new IRC_Channel($chanuser);
+					if(self::$firstchan == null)
+						self::$firstchan = $chan;
+					else {
+						for($cchan = self::$firstchan; $cchan != null; $cchan = $cchan->nextchan) {
+							if($cchan->nextchan == null) {
+								$cchan->nextchan = $chan;
+								break;
+							}
+						}
+					}
+				}
+				new DB_ChanUser($user,$chan,$chanuser);
+			}
+		}
+	}
+	
 }
 
 ?>
