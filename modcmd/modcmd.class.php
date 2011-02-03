@@ -222,7 +222,7 @@ class modcmd {
 							$splitpos++;
 							if($cutsplitpos == $offset + substr($mask[$i],1,-1)) break;
 						}
-						$params[] = implode(" ",array_slice($split,$splitpos));
+						$params[] = (count($split) > $splitpos ? implode(" ",array_slice($split,$splitpos)) : null);
 					}
 				}
 				call_user_func_array(array($bind->targetclass,$bind->targetfunction),$params);

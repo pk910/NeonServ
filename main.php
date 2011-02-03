@@ -10,11 +10,13 @@ require_once("irc/WhoisHandler.class.php");
 require_once("database/Database.class.php");
 require_once("modcmd/modcmd.class.php");
 require_once("cmd/CMDManager.class.php");
+require_once("lang/lang.class.php");
 
 require_once("config.inc.php");
 
 new CacheMultiplexer();
 new modcmd();
+new lang();
 
 //check for PCNTL
 if(extension_loaded('pcntl')) define("USE_PCNTL",true);
