@@ -1,7 +1,8 @@
 <?php
 
 class cmd_users {
-	public static $parameters = "%B %U %C %DC %1 %2 %3";
+	public static $forcedparams = "%B %U %C %DC";
+	public static $defaultparams = "%1 %2 %3";
 	public static $forcedflags = 0;
 	public static $min_params = 0;
 	

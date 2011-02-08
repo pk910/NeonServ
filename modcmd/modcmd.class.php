@@ -241,6 +241,8 @@ class modcmd {
 						$params[] = $user;
 					if($mask[$i] == "%C")
 						$params[] = $channel;
+					if($mask[$i] == "%PC") 
+						$params[] = count($cutsplit)-1;
 					if($mask[$i] == "%DC") {
 						$params[] = ($channel == null ? null : (($db_channel = Database::getChannel($channel)) != null ? ($db_channel->isDisabled() ? null : $db_channel) : null));
 					}

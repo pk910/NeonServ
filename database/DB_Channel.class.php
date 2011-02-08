@@ -26,7 +26,7 @@ class DB_Channel {
 			$this->settings = array();
 			foreach($data as $index => $value) {
 				if(substr($index,0,8) == "channel_") {
-					$this->settings[$index] = $value;
+					$this->settings[substr($index,8)] = $value;
 				}
 			}
 			$this->loaded |= self::LOADED_CORE;

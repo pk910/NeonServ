@@ -24,7 +24,15 @@ class CMDManager {
 	public static function getFunctionArgs($name) {
 		if(self::functionExists($name)) {
 			$class = "cmd_".$name;
-			return $class::$parameters;
+			return $class::$forcedparams;
+		} else
+			return null;
+	}
+	
+	public static function getFunctionDefaultArgs($name) {
+		if(self::functionExists($name)) {
+			$class = "cmd_".$name;
+			return $class::$forcedparams;
 		} else
 			return null;
 	}

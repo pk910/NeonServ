@@ -8,18 +8,26 @@ class TestBot {
 		foreach($binds as $bind) {
 			if(CMDManager::functionExists($bind['function'])) {
 				if(CMDManager::getFunctionFlags($bind['function']) & CMDFLAG_DATABASECHAN) $dc = "%DC"; else $dc = "null";
-				modcmd::bind($bot, BIND_CMD, $bind['command'], $this, "loadcmd", $bind['function']." %B %U %C ".$dc." ".CMDManager::getFunctionArgs($bind['function']));
+				if($bind['parameters'] != "") {
+					$params = " ".$bind['parameters'];
+				} elseif(CMDManager::getFunctionDefaultArgs($bind['function']) != "") {
+					$params = " ".CMDManager::getFunctionDefaultArgs($bind['function']);
+				} else {
+					$params = "";
+				}
+				modcmd::bind($bot, BIND_CMD, $bind['command'], $this, "loadcmd", $bind['function']." %B %U %C ".$dc." %PC ".CMDManager::getFunctionArgs($bind['function']).$params);
 			}
 		}
 	}
 	
 	public function loadcmd() {
 		$args = func_get_args();
-		$offset = 4;
+		$offset = 5;
 		$bot = $args[1];
 		$from = $args[2];
 		$chan = $args[3];
 		$db_chan = $args[4];
+		$paramcount = $args[5];
 		$flags = CMDManager::getFunctionFlags($args[0]);
 		$user = Database::getUser($from);
 		$lang = ($user == null ? DEFAULT_LANG : $user->getLang());
@@ -36,11 +44,7 @@ class TestBot {
 			return;
 		}
 		$minparams = CMDManager::getFunctionMinArgs($args[0]);
-		$haveparams = 0;
-		for($i = $offset+1; $i < count($args); $i++) {
-			if($args[$i] != null) $haveparams++;
-		}
-		if($haveparams < $minparams) {
+		if($paramcount < $minparams) {
 			$bot->send("NOTICE",$from,lang::output($lang,"LESS_PARAMCOUNT"));
 			return;
 		}

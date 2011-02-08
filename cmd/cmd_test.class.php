@@ -1,9 +1,10 @@
 <?php
 
 class cmd_test {
-	public static $parameters = "%B %U %C %1";
+	public static $forcedparams = "%B %U %C %1";
+	public static $defaultparams = "";
 	public static $forcedflags = 0;
-	public static $min_params = 0;
+	public static $min_params = 1;
 	
 	public static function init() {
 	}
