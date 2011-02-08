@@ -2,11 +2,16 @@
 
 class DB_User {
 	public $nextuser;
-	private $id,$user,$settings,$lastuse;
+	private $id,$user,$settings,$lastuse,$flags,$access;
 	private $loaded;
 	private $firstchan;
 	const LOADED_CORE  = 0x0001;
 	const LOADED_CHANS = 0x0002;
+	
+	const FLAG_GOD      = 0x0001;
+	const FLAG_BOTADMIN = 0x0002;
+	const FLAG_BOTOPER  = 0x0004;
+	const FLAG_BOTSUPP  = 0x0008;
 	
 	
 	public function DB_User($data) {
@@ -17,15 +22,34 @@ class DB_User {
 	}
 	
 	public function pass_core_data($data) {
-		if(is_array($data)) {
+		if(is_array($data) && ($this->loaded & self::LOADED_CORE) == 0) {
 			$this->user = $data['user_user'];
 			unset($data['user_user']);
 			$this->id = $data['user_id'];
 			unset($data['user_id']);
 			$this->settings = array();
+			$this->flags = 0;
 			foreach($data as $index => $value) {
 				if(substr($index,0,5) == "user_") {
-					$this->settings[$index] = $value;
+					switch(strtolower(substr($index,5))) {
+						case "god":
+							if($value == "1") $this->flags |= self::FLAG_GOD;
+							break;
+						case "botadmin":
+							if($value == "1") $this->flags |= self::FLAG_BOTADMIN;
+							break;
+						case "botoper":
+							if($value == "1") $this->flags |= self::FLAG_BOTOPER;
+							break;
+						case "botsupp":
+							if($value == "1") $this->flags |= self::FLAG_BOTSUPP;
+							break;
+						case "access":
+							$this->access = $value;
+							break;
+						default:
+							$this->settings[substr($index,5)] = $value;
+					}
 				}
 			}
 			$this->loaded |= self::LOADED_CORE;
@@ -73,8 +97,42 @@ class DB_User {
 		return $this->user;
 	}
 	
+	public function getAccess() {
+		return $this->access;
+	}
+	
 	public function getLang() {
 		return DEFAULT_LANG; //TODO
+	}
+	
+	public function getGodMode() {
+		return (($this->flags & self::FLAG_GOD) > 0);
+	}
+	
+	public function isBotAdmin() {
+		return (($this->flags & self::FLAG_BOTADMIN) > 0);
+	}
+	
+	public function isBotOper() {
+		return (($this->flags & self::FLAG_BOTOPER) > 0);
+	}
+	
+	public function isBotSupp() {
+		return (($this->flags & self::FLAG_BOTSUPP) > 0);
+	}
+	
+	public function getChannelAccess($channel,$override = true) {
+		$chanaccess = 0;
+		for($chanuser = $this->firstchan; $chanuser != null; $chanuser = $chanuser->nextchan) {
+			if($chanuser->getChannel() == $channel) {
+				$chanaccess = $chanuser->getAccess();
+				break;
+			}
+		}
+		if(($channel->getSetting("nogaccess") == "1" && !$this->isBotAdmin()) || !$this->getGodMode()) {
+			return $chanaccess;
+		}
+		return ($this->getAccess() > $chanaccess ? $this->getAccess() : $chanaccess);
 	}
 	
 }

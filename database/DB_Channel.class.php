@@ -76,6 +76,10 @@ class DB_Channel {
 	public function isDisabled() {
 		return false; //TODO
 	}
+	
+	public function getSetting($setting) {
+		return $this->settings[$setting];
+	}
 }
 
 ?>

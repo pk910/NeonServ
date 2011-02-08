@@ -180,6 +180,18 @@ class modcmd {
 		for($i=0;$i<count($split);$i++) {
 			if($split[$i] != "") $cutsplit[] = $split[$i];
 		}
+		if($channel && ($db_channel = Database::getChannel($channel))) {
+			$pubcmd = $db_channel->getSetting("pubcmd");
+			if($pubcmd > 0) {
+				$db_user = Database::getUser($user);
+				$access = ($db_user == null ? 0 : $db_user->getChannelAccess($db_channel));
+				if($access < $pubcmd) {
+					$lang = ($db_user == null ? DEFAULT_LANG : $db_user->getLang());
+					$bot->send("NOTICE",$user,lang::output($lang,"PUBCMD",$channel->getName()));
+					return;
+				}
+			}
+		}
 		$foundchan = false;
 		if($cutsplit[0][0] == "#") {
 			$channel = IRC_Cache::getChannel($cutsplit[0]);
@@ -196,6 +208,22 @@ class modcmd {
 		if(!$foundchan) {
 			$offset = 0;
 			$command = $cutsplit[0];
+		}
+		if($channel != null) {
+			$notjoined = !$channel->userOnChan($user);
+			if($notjoined) {
+				$db_channel = Database::getChannel($channel);
+				if($db_channel) {
+					$db_user = Database::getUser($user);
+					$access = ($db_user == null ? 0 : $db_user->getChannelAccess($db_channel));
+					if($access > 0) $notjoined = false;
+				}
+			}
+			if($notjoined) {
+				if(!isset($db_user)) $db_user = Database::getUser($user);
+				$lang = ($db_user == null ? DEFAULT_LANG : $db_user->getLang());
+				$bot->send("NOTICE",$user,lang::output($lang,"CMD_NOT_JOINED",$channel->getName()));
+			}
 		}
 		for($bind = self::$binds; $bind != null; $bind = $bind->nextbind) {
 			if($bind->match($bot,BIND_CMD,$command)) {
