@@ -1,4 +1,10 @@
 <?php
+require_once("Tools.class.php");
+
+define("CMDFLAG_VALIDCHAN", 0x0001);
+define("CMDFLAG_DATABASECHAN", 0x0002);
+define("CMDFLAG_VALIDAUTH", 0x0004);
+
 
 class CMDManager {
 	
@@ -17,6 +23,22 @@ class CMDManager {
 		if(self::functionExists($name)) {
 			$class = "cmd_".$name;
 			return $class::$parameters;
+		} else
+			return null;
+	}
+	
+	public static function getFunctionFlags($name) {
+		if(self::functionExists($name)) {
+			$class = "cmd_".$name;
+			return $class::$forcedflags;
+		} else
+			return null;
+	}
+	
+	public static function getFunctionMinArgs($name) {
+		if(self::functionExists($name)) {
+			$class = "cmd_".$name;
+			return $class::$min_params;
 		} else
 			return null;
 	}

@@ -58,12 +58,23 @@ class DB_User {
 			Database::loadChannels($this);
 			$this->loaded |= self::LOADED_CHANS;
 		}
-		
+		if($lastchan == null)
+			return $this->firstchan;
+		else
+			return $lastchan->nextchan;
 		
 	}
 	
 	public function getID() {
 		return $this->id;
+	}
+	
+	public function getUsername() {
+		return $this->user;
+	}
+	
+	public function getLang() {
+		return DEFAULT_LANG; //TODO
 	}
 	
 }

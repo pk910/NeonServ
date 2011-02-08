@@ -15,10 +15,10 @@
   $lang[] = array("TIME_MINUTES","minutes");
   $lang[] = array("TIME_SECOND","second");
   $lang[] = array("TIME_SECONDS","seconds");
-  $lang[] = array("LESS_PARAMCOUNT","%s requires more parameters.");
+  $lang[] = array("LESS_PARAMCOUNT","This command requires more parameters.");
   $lang[] = array("CMD_CHANNEL","You must provide the name of a channel that exists.");
   $lang[] = array("CMD_PRIVILEGED","%s is a privileged command.");
-  $lang[] = array("CMD_AUTH","You need to be authenticated with AuthServ to use %s.");
+  $lang[] = array("CMD_AUTH","You need to be authenticated with AuthServ to use this command.");
   $lang[] = array("USER_NOT_EXIST","User with nick %s does not exist.");
   $lang[] = array("AUTH_NOT_EXIST","Account %s has not been registered.");
   $lang[] = array("USER_NOT_AUTHED","%s must first authenticate with AuthServ.");

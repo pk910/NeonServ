@@ -4,7 +4,7 @@ class Bind {
 	public $nextbind;
 	public $bot,$type,$typematch,$targetclass,$targetfunction,$count,$mask;
 	
-	public function Bind($bot,$type,$typematch,$class,$function,$mask) {
+	public function Bind($bot,$type,$typematch,$class,$function,$mask,$flags = 0) {
 		$this->bot = $bot;
 		$this->type = $type;
 		$this->typematch = $typematch;

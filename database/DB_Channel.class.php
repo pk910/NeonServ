@@ -59,14 +59,19 @@ class DB_Channel {
 			Database::loadUsers($this);
 			$this->loaded |= self::LOADED_USERS;
 		}
-		
-		
+		if($lastuser == null)
+			return $this->firstuser;
+		else
+			return $lastuser->nextuser;
 	}
 	
 	public function getID() {
 		return $this->id;
 	}
 	
+	public function isDisabled() {
+		return false; //TODO
+	}
 }
 
 ?>

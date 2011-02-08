@@ -26,6 +26,18 @@ class DB_ChanUser {
 		return $this->id;
 	}
 	
+	public function getChannel() {
+		return $this->chan;
+	}
+	
+	public function getUser() {
+		return $this->user;
+	}
+	
+	public function getAccess() {
+		return $this->access;
+	}
+	
 }
 
 ?>

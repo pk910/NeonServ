@@ -2,6 +2,8 @@
 
 class cmd_test {
 	public static $parameters = "%B %U %C %1";
+	public static $forcedflags = 0;
+	public static $min_params = 0;
 	
 	public function run_test($bot,$from,$chan,$arg) {
 		WhoisHandler::checkUser($arg,$this,"test2",array($bot,$from,$chan,$arg));

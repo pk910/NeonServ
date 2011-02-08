@@ -1,5 +1,7 @@
 <?php
 
+define("DEFAULT_LANG",1);
+
 class lang {
 	public static $lang;
 	private $langs;
