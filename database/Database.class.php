@@ -153,7 +153,7 @@ class Database {
 		$lastuser = null;
 		for($user = self::$firstuser; $user != null; $user = $user->nextuser) {
 			$lastuser = $user;
-			if(strtolower($user->getUser()) == strtolower($username)) {
+			if(strtolower($user->getUsername()) == strtolower($username)) {
 				$user->triggered();
 				return $user;
 			}

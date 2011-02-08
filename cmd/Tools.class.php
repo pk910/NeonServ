@@ -13,12 +13,12 @@ class Table {
 		$this->table['set'] = array();
 		$this->table['data'] = array();
 		$this->table['set']['col'] = $colums;
-		for($i = 0; $i < $table['set']['col']; $i++) {
+		for($i = 0; $i < $this->table['set']['col']; $i++) {
 			$this->table['set']['max'.$i] = 0;
 		}
 	}
 	
-	public static function add() {
+	public function add() {
 		$args = func_get_args();
 		if(count($args) < $this->table['set']['col']) return;
 		$row = array();
@@ -30,13 +30,13 @@ class Table {
 		return true;
 	}
 	
-	public static function end() {
+	public function end() {
 		$space = "                                                                                       ";
 		$output = array();
-		for($i = 0; $i < $this->table['set']['col']-1; $i++) {
+		for($row = 0; $row < count($this->table['data']); $row++) {
 			$out = "";
-			for($row = 0; $row < count($this->table['data']); $row++) {
-				$this->table['data'][$row][$i] .= substr($space,0,strlen($this->table['data'][$row][$i])-$this->table['set']['max'.$i]+1);
+			for($i = 0; $i < $this->table['set']['col']; $i++) {
+				$this->table['data'][$row][$i] .= substr($space,0,$this->table['set']['max'.$i] - strlen($this->table['data'][$row][$i]) + 1);
 				$out .= $this->table['data'][$row][$i];
 			}
 			$output[] = $out;

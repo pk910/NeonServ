@@ -2,8 +2,12 @@
 
 class cmd_users {
 	public static $parameters = "%B %U %C %DC %1 %2 %3";
-	public static $forcedflags = CMDFLAG_VALIDCHAN | CMDFLAG_DATABASECHAN;
+	public static $forcedflags = 0;
 	public static $min_params = 0;
+	
+	public static function init() {
+		self::$forcedflags = CMDFLAG_VALIDCHAN | CMDFLAG_DATABASECHAN;
+	}
 	
 	public function run_users($bot, $from, $chan, $channel, $match, $min_accs, $max_accs) {
 		if($channel == null) {
@@ -31,6 +35,7 @@ class cmd_users {
 				$onchan[strtolower($cuser->getAuth())] = true;
 			}
 		}
+		$usercount = 0;
 		for($cuser = $channel->getUsers(); $cuser != null; $cuser = $channel->getUsers($cuser)) {
 			if($cuser->getAccess() >= $min_accs && $cuser->getAccess() <= $max_accs && preg_match("/^".$pmatch."\$/i",$cuser->getUser()->getUsername())) {
 				$tmp[] = $cuser;
@@ -49,9 +54,13 @@ class cmd_users {
 		$table = new Table(4);
 		$lang = ($user == null ? DEFAULT_LANG : $user->getLang());
 		$table->add(lang::output($lang,"USERS_ACCESS"), lang::output($lang,"USERS_ACCOUNT"), lang::output($lang,"USERS_STATE"), lang::output($lang,"USERS_SEEN"));
-		if(count($tmp) == 0) return array(lang::output($lang,"LIST_NONE"));
+		if(count($tmp) == 0) {
+			$out = $table->end();
+			$out[] = lang::output($lang,"LIST_NONE");
+			return $out;
+		}
 		foreach($tmp as $chanuser) {
-			if($onchan[strtolower($chanuser->getUsername())]) {
+			if($onchan[strtolower($chanuser->getUser()->getUsername())]) {
 				$seen = lang::output($lang,"USERS_SEEN_HERE");
 			} else if($chanuser->getLastSeen() == 0) {
 				$seen = lang::output($lang,"USERS_SEEN_NEVER");
@@ -63,7 +72,7 @@ class cmd_users {
 			} else {
 				$state = lang::output($lang,"USERS_STATE_NORMAL");
 			}
-			$table->add($chanuser->getAccess(), $chanuser->getUsername(), $state, $seen);
+			$table->add($chanuser->getAccess(), $chanuser->getUser()->getUsername(), $state, $seen);
 		}
 		return $table->end();
 	}

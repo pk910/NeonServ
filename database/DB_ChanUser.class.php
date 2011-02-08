@@ -38,6 +38,10 @@ class DB_ChanUser {
 		return $this->access;
 	}
 	
+	public function isSuspended() {
+		return false; //TODO
+	}
+	
 }
 
 ?>

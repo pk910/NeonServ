@@ -69,6 +69,10 @@ class DB_Channel {
 		return $this->id;
 	}
 	
+	public function getName() {
+		return $this->name;
+	}
+	
 	public function isDisabled() {
 		return false; //TODO
 	}
