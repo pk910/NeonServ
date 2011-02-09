@@ -2,9 +2,9 @@
 
 class cmd_adduser {
 	public static $forcedparams = "%B %U %DC";
-	public static $defaultparams = "%1";
+	public static $defaultparams = "%1 %2";
 	public static $forcedflags = 0;
-	public static $min_params = 0;
+	public static $min_params = 2;
 	private $lang,$user;
 	
 	public static function init() {
