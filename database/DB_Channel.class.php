@@ -2,7 +2,7 @@
 
 class DB_Channel {
 	public $nextchan;
-	private $id,$name,$settings,$lastuse;
+	private $id,$name,$settings,$lastuse,$trigger;
 	private $loaded;
 	private $firstuser;
 	const LOADED_CORE  = 0x0001;
@@ -26,7 +26,14 @@ class DB_Channel {
 			$this->settings = array();
 			foreach($data as $index => $value) {
 				if(substr($index,0,8) == "channel_") {
-					$this->settings[substr($index,8)] = $value;
+					$index = substr($index,8);
+					switch(strtolower($index)) {
+						case "trigger":
+							$this->trigger = $value;
+							break;
+						default:
+							$this->settings[$index] = $value;
+						}
 				}
 			}
 			$this->loaded |= self::LOADED_CORE;
@@ -70,6 +77,10 @@ class DB_Channel {
 	}
 	
 	public function getName() {
+		return $this->name;
+	}
+	
+	public function getTrigger() {
 		return $this->name;
 	}
 	

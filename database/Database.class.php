@@ -107,7 +107,8 @@ class Database {
 	public static function getChannelTrigger($bot,$channel) {
 		if(!is_a($bot,"Bot") || !is_a($channel,"IRC_Channel")) return;
 		//bot id ($settings['id']) can be requested with $bot->getBotID();
-		return "+";
+		$db_channel = self::getChannel($channel);
+		return ($db_channel == null ? "+" : $db_channel->getTrigger());
 	}
 	
 	/* public String getChannel(IRC_Channel $channel)
