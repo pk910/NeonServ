@@ -81,7 +81,7 @@ class DB_Channel {
 	}
 	
 	public function getTrigger() {
-		return $this->name;
+		return $this->trigger;
 	}
 	
 	public function isDisabled() {
