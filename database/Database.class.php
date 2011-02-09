@@ -185,7 +185,7 @@ class Database {
 			self::query("INSERT INTO `users` (`user_user`) VALUES ('".mysql_real_escape_string($username)."');");
 			$userid = mysql_insert_id();
 			$result = self::query("SELECT * FROM `users` WHERE `user_id` = '".$userid."'");
-			$db_user = new IRC_User(mysql_fetch_array($result));
+			$db_user = new DB_User(mysql_fetch_array($result));
 		}
 		return $db_user;
 	}
@@ -200,7 +200,7 @@ class Database {
 		self::query("INSERT INTO `chanusers` (`chanuser_cid`,`chanuser_uid`,`chanuser_access`) VALUES ('".$chan->getID()."','".$user->getID()."','".mysql_real_escape_string($access)."');");
 		$chanuserid = mysql_insert_id();
 		$result = self::query("SELECT * FROM `chanusers` WHERE `chanuser_id` = '".$chanuserid."'");
-		$db_chanuser = new IRC_ChanUser($user,$chan,mysql_fetch_array($result));
+		$db_chanuser = new DB_ChanUser($user,$chan,mysql_fetch_array($result));
 		return $db_chanuser;
 	}
 	
@@ -212,7 +212,7 @@ class Database {
 				if($user)
 					$user->pass_core_data($chanuser);
 				else {
-					$user = new IRC_User($chanuser);
+					$user = new DB_User($chanuser);
 					if(self::$firstuser == null)
 						self::$firstuser = $user;
 					else {
@@ -237,7 +237,7 @@ class Database {
 				if($chan)
 					$chan->pass_core_data($chanuser);
 				else {
-					$chan = new IRC_Channel($chanuser);
+					$chan = new DB_Channel($chanuser);
 					if(self::$firstchan == null)
 						self::$firstchan = $chan;
 					else {
@@ -251,6 +251,20 @@ class Database {
 				}
 				new DB_ChanUser($user,$chan,$chanuser);
 			}
+		}
+	}
+	
+	public static function loadChannel($channel) {
+		$result = self::query("SELECT * FROM `channels` WHERE `channel_name` = '".$channel->getName()."'");
+		if(mysql_num_rows($result) > 0) {
+			$channel->pass_core_data(mysql_fetch_array($result));
+		}
+	}
+	
+	public static function loadUser($user) {
+		$result = self::query("SELECT * FROM `users` WHERE `user_user` = '".$channel->getUsername()."'");
+		if(mysql_num_rows($result) > 0) {
+			$user->pass_core_data(mysql_fetch_array($result));
 		}
 	}
 	

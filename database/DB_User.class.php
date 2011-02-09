@@ -56,6 +56,13 @@ class DB_User {
 		}
 	}
 	
+	private function check_core() {
+		if(($this->loaded & self::LOADED_CORE) == 0) {
+			Database::loadChannel($this);
+			$this->loaded |= self::LOADED_CORE;
+		}
+	}
+	
 	public function triggered() {
 		$this->lastuse = time();
 	}
@@ -110,6 +117,7 @@ class DB_User {
 	}
 	
 	public function getID() {
+		$this->check_core();
 		return $this->id;
 	}
 	
@@ -118,30 +126,40 @@ class DB_User {
 	}
 	
 	public function getAccess() {
+		$this->check_core();
 		return $this->access;
 	}
 	
 	public function getLang() {
+		$this->check_core();
 		return DEFAULT_LANG; //TODO
 	}
 	
 	public function getGodMode() {
+		$this->check_core();
 		return (($this->flags & self::FLAG_GOD) > 0);
 	}
 	
 	public function isBotAdmin() {
+		$this->check_core();
 		return (($this->flags & self::FLAG_BOTADMIN) > 0);
 	}
 	
 	public function isBotOper() {
+		$this->check_core();
 		return (($this->flags & self::FLAG_BOTOPER) > 0);
 	}
 	
 	public function isBotSupp() {
+		$this->check_core();
 		return (($this->flags & self::FLAG_BOTSUPP) > 0);
 	}
 	
 	public function getChannelAccess($channel,$override = true) {
+		if(($this->loaded & self::LOADED_CHANS) == 0) {
+			Database::loadChannels($this);
+			$this->loaded |= self::LOADED_CHANS;
+		}
 		$chanaccess = 0;
 		for($chanuser = $this->firstchan; $chanuser != null; $chanuser = $chanuser->nextchan) {
 			if($chanuser->getChannel() == $channel) {

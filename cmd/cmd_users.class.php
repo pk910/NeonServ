@@ -57,7 +57,7 @@ class cmd_users {
 			return $out;
 		}
 		foreach($tmp as $chanuser) {
-			if($onchan[strtolower($chanuser->getUser()->getUsername())]) {
+			if(array_key_exists(strtolower($chanuser->getUser()->getUsername()),$onchan)) {
 				$seen = lang::output($lang,"USERS_SEEN_HERE");
 			} else if($chanuser->getLastSeen() == 0) {
 				$seen = lang::output($lang,"USERS_SEEN_NEVER");

@@ -54,7 +54,7 @@ class DB_ChanUser {
 	}
 	
 	public function getLastSeen() {
-		return $this->seen();
+		return $this->seen;
 	}
 	
 	public function isSuspended() {

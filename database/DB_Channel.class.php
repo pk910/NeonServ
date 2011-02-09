@@ -40,6 +40,13 @@ class DB_Channel {
 		}
 	}
 	
+	private function check_core() {
+		if(($this->loaded & self::LOADED_CORE) == 0) {
+			Database::loadChannel($this);
+			$this->loaded |= self::LOADED_CORE;
+		}
+	}
+	
 	public function triggered() {
 		$this->lastuse = time();
 	}
@@ -74,6 +81,7 @@ class DB_Channel {
 	}
 	
 	public function getID() {
+		$this->check_core();
 		return $this->id;
 	}
 	
@@ -82,14 +90,17 @@ class DB_Channel {
 	}
 	
 	public function getTrigger() {
+		$this->check_core();
 		return $this->trigger;
 	}
 	
 	public function isDisabled() {
+		$this->check_core();
 		return false; //TODO
 	}
 	
 	public function getSetting($setting) {
+		$this->check_core();
 		return $this->settings[$setting];
 	}
 }
