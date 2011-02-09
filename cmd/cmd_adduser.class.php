@@ -1,0 +1,70 @@
+<?php
+
+class cmd_adduser {
+	public static $forcedparams = "%B %U %DC";
+	public static $defaultparams = "%1";
+	public static $forcedflags = 0;
+	public static $min_params = 0;
+	private $lang,$user;
+	
+	public static function init() {
+		self::$forcedflags = CMDFLAG_VALIDCHAN | CMDFLAG_DATABASECHAN | CMDFLAG_VALIDAUTH;
+	}
+	
+	public function run_adduser($bot, $from, $channel, $target, $access) {
+		$this->user = Database::getUser($from);
+		$this->lang = ($this->user == null ? DEFAULT_LANG : $this->user->getLang());
+		if(!is_numeric($access) || $access < 1 || $access > 500) {
+			$bot->send("NOTICE",$from,lang::output($this->lang,"ADDUSER_BAD_ACCESS",$access));
+			return;
+		}
+		$uaccess = $this->user->getChannelAccess($channel);
+		if($uaccess < $channel->getSetting("canadd") && !$this->user->getGodMode()) {
+			$bot->send("NOTICE",$from,lang::output($this->lang,"ACCESS_DENIED",$channel->getName()));
+			return;
+		}
+		if($access > $uaccess-1) { //We don't use  $access >= $uaccess  because users can also pass 499.9 ...  (499.9 >= 500) = FALSE  and the entry would be added (rounded to 500)
+			$bot->send("NOTICE",$from,lang::output($this->lang,"ADDUSER_LOW_ACCESS"));
+			return;
+		}
+		if($target[0] == "*") {
+			WhoisHandler::checkUser(substr($target,1),$this,"checkedAuth",array($bot, $from, $channel, $access));
+		} else {
+			WhoisHandler::getAuth($target,$this,"checkedUser",array($bot, $from, $channel, $access));
+		}
+	}
+	
+	public function checkedAuth($bot, $from, $channel, $access, $whois) {
+		if(!$whois->found) {
+			$bot->send("NOTICE",$from,lang::output($this->lang,"AUTH_NOT_EXIST",$whois->auth));
+			return;
+		}
+		$this->adduser($bot,$from,$channel, $access,$whois->auth);
+	}
+	
+	public function checkedUser($bot, $from, $channel, $access, $whois) {
+		if(!$whois->found) {
+			$bot->send("NOTICE",$from,lang::output($this->lang,"USER_NOT_EXIST",$whois->getAuthUser->getNick()));
+			return;
+		}
+		$this->adduser($bot,$from,$channel,$access,$whois->getAuthUser->getAuth(),$whois->getAuthUser->getNick());
+	}
+	
+	public function adduser($bot, $from, $channel, $access, $auth, $nick = null) {
+		if($auth == null && $nick != null) {
+			$bot->send("NOTICE",$from,lang::output($this->lang,"USER_NOT_AUTHED",$nick));
+			return;
+		}
+		$user = Database::getUser($auth);
+		if($user == null) {
+			//TODO: Add a new user to the database
+		} elseif(($chanuser = $user->getChannel($channel)) != null) { //User is already on the userlist
+			$bot->send("NOTICE",$from,lang::output($this->lang,"ADDUSER_ALREADY_ADDED",$auth,$channel->getName(),$chanuser->getAccess()));
+			return;
+		}
+		//TODO: add the user
+	}
+	
+}
+
+?>

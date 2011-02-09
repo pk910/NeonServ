@@ -41,6 +41,7 @@ class cmd_a {
 	public function showAccess($bot,$from,$channel,$auth,$nick = null) {
 		if($auth == null && $nick != null) {
 			$bot->send("NOTICE",$from,lang::output($this->lang,"USER_NOT_AUTHED",$nick));
+			return;
 		}
 		$user = Database::getUser($auth);
 		if($user == null) {
