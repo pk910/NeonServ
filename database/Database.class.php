@@ -195,7 +195,7 @@ class Database {
 	}
 	
 	public static function loadChannels($user) {
-		$result = self::query("SELECT * FROM `chanusers` LEFT JOIN `channels` ON `channel_id` = `chanuser_cid` WHERE `chanuser_uid` = '".$chan->getID()."'");
+		$result = self::query("SELECT * FROM `chanusers` LEFT JOIN `channels` ON `channel_id` = `chanuser_cid` WHERE `chanuser_uid` = '".$user->getID()."'");
 		if(mysql_num_rows($result) > 0) {
 			while($chanuser = mysql_fetch_array($result)) {
 				$chan = self::getChannel($chanuser['channel_name'],false);

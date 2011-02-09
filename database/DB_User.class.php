@@ -89,6 +89,25 @@ class DB_User {
 		
 	}
 	
+	public function getChannel($channel) {
+		if(($this->loaded & self::LOADED_CHANS) == 0) {
+			Database::loadChannels($this);
+			$this->loaded |= self::LOADED_CHANS;
+		}
+		if(is_a($channel,"IRC_Channel")) {
+			$channel = $channel->getName();
+		}
+		if(is_a($channel,"DB_Channel")) {
+			$channel = $channel->getName();
+		}
+		for($cchan = $this->firstchan; $cchan != null; $cchan = $cchan->nextchan) {
+			if(strtolower($cchan->getChannel()->getName()) == strtolower($channel)) {
+				return $cchan;
+			}
+		}
+		return null;
+	}
+	
 	public function getID() {
 		return $this->id;
 	}

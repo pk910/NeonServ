@@ -11,10 +11,6 @@ class cmd_users {
 	}
 	
 	public function run_users($bot, $from, $chan, $channel, $match, $min_accs, $max_accs) {
-		if($channel == null) {
-			$bot->send("NOTICE",$from,lang::output($lang,"USERS_ACCESS"));
-			return;
-		}
 		if($match == null) $match = "*";
 		if($min_accs == null) $min_accs = 1;
 		if($max_accs == null) $max_accs = 500;

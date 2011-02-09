@@ -3,19 +3,30 @@
 class DB_ChanUser {
 	public $nextuser;
 	public $nextchan;
-	private $id,$user,$chan,$access,$settings;
+	private $id,$user,$chan,$access,$settings,$infoline,$seen;
 	
 	public function DB_ChanUser($user,$chan,$data) {
 		$this->user = $user;
 		$this->chan = $chan;
 		$this->id = $data['chanuser_id'];
 		unset($data['chanuser_id']);
-		$this->access = $data['chanuser_access'];
-		unset($data['chanuser_access']);
 		$this->settings = array();
 		foreach($data as $index => $value) {
 			if(substr($index,0,9) == "chanuser_") {
-				$this->settings[$index] = $value;
+				$index = substr($index,9);
+				switch(strtolower($index)) {
+					case"access":
+						$this->access = $value;
+						break;
+					case"info":
+						$this->infoline = ($value == "" ? null : $value);
+						break;
+					case"seen":
+						$this->seen = $value;
+						break;
+					default:
+						$this->settings[$index] = $value;
+				}
 			}
 		}
 		$user->addChan($this);
@@ -36,6 +47,14 @@ class DB_ChanUser {
 	
 	public function getAccess() {
 		return $this->access;
+	}
+	
+	public function getInfoLine() {
+		return $this->infoline;
+	}
+	
+	public function getLastSeen() {
+		return $this->seen();
 	}
 	
 	public function isSuspended() {

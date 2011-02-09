@@ -49,6 +49,14 @@ class TestBot {
 			return;
 		}
 		if(($func = CMDManager::getInstance($args[0])) == null) return;
+		/* debugging only (shows the type of the passed variables)
+		foreach(array_slice($args,$offset+1) as $entry) {
+			if(is_object($entry))
+				echo "[object] ".get_class($entry)."\n";
+			else
+				echo gettype($entry)."\n";
+		}
+		*/
 		call_user_func_array(array($func,"run_".$args[0]),array_slice($args,$offset+1));
 	}
 	
