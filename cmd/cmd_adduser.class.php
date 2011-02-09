@@ -57,12 +57,15 @@ class cmd_adduser {
 		}
 		$user = Database::getUser($auth);
 		if($user == null) {
-			//TODO: Add a new user to the database
+			//Add a new user to the database
+			$user = Database::newUser($auth);
 		} elseif(($chanuser = $user->getChannel($channel)) != null) { //User is already on the userlist
 			$bot->send("NOTICE",$from,lang::output($this->lang,"ADDUSER_ALREADY_ADDED",$auth,$channel->getName(),$chanuser->getAccess()));
 			return;
 		}
-		//TODO: add the user
+		//add the user
+		$chanuser = Database::newChanUser($channel,$user,$access);
+		$bot->send("NOTICE",$from,lang::output($this->lang,"ADDUSER_ADDED",$auth,$channel->getName(),$access));
 	}
 	
 }

@@ -111,7 +111,7 @@ class Database {
 		return ($db_channel == null ? "+" : $db_channel->getTrigger());
 	}
 	
-	/* public String getChannel(IRC_Channel $channel)
+	/* public DB_Channel getChannel(IRC_Channel $channel)
 	* returns a instance of DB_Channel for the channel
 	*/
 	public static function getChannel($channel,$create = true) {
@@ -168,6 +168,40 @@ class Database {
 			return $newuser;
 		}
 		return null;
+	}
+	
+	/* public DB_User newUser(IRC_User $user)
+	* returns a new instance of DB_Channel for the channel
+	*/
+	public static function newUser($user) {
+		if(!is_a($user,"IRC_User") && !is_string($user)) return;
+		if(is_a($user,"IRC_User"))
+			$username = $user->getAuth();
+		else
+			$username = $user;
+		$db_user = self::getUser($user);
+		if($db_user == null) {
+			//just add a new entry in the databse
+			self::query("INSERT INTO `users` (`user_user`) VALUES ('".mysql_real_escape_string($username)."');");
+			$userid = mysql_insert_id();
+			$result = self::query("SELECT * FROM `users` WHERE `user_id` = '".$userid."'");
+			$db_user = new IRC_User(mysql_fetch_array($result));
+		}
+		return $db_user;
+	}
+	
+	/* public DB_ChanUser newChanUser(DB_Channel $chan, DB_User $user)
+	* returns a new instance of DB_ChanUser
+	*/
+	public static function newChanUser($chan,$user,$access = 1) {
+		if(!is_a($chan,"DB_Channel") || !is_a($user,"DB_User")) return;
+		$db_chanuser = $user->getChannel($chan);
+		if($db_chanuser != null) return $db_chanuser;
+		self::query("INSERT INTO `chanusers` (`chanuser_cid`,`chanuser_uid`,`chanuser_access`) VALUES ('".$chan->getID()."','".$user->getID()."','".mysql_real_escape_string($access)."');");
+		$chanuserid = mysql_insert_id();
+		$result = self::query("SELECT * FROM `chanusers` WHERE `chanuser_id` = '".$chanuserid."'");
+		$db_chanuser = new IRC_ChanUser($user,$chan,mysql_fetch_array($result));
+		return $db_chanuser;
 	}
 	
 	public static function loadUsers($chan) {
