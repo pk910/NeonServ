@@ -80,6 +80,7 @@ class Bot {
 				$this->lastConnect = time();
 				$this->socket->connect($this->settings);
 				if($this->socket->connected()) {
+					$this->socket->send("PASS ".$this->settings['pass']);
 					$this->socket->send("USER ".$this->settings['ident']." \"\" \"\" :".$this->settings['realname']);
 					$this->socket->send("NICK ".$this->settings['nick']);
 				}
@@ -134,6 +135,9 @@ class Bot {
 			$this->socket->send("PONG ".$tokens[$offset+1]);
 			break;
 		case "001":
+			if($this->settings['automodes'] != "") {
+				$this->socket->send("MODE ".$tokens[$offset+1]." ".$this->settings['automodes']);
+			}
 			$this->botUser = IRC_Cache::newUser($tokens[$offset+1], $this->settings['ident'], null);
 			IRC_Cache::addBot($this->botUser);
 			$channels = Database::getBotChannels($this);

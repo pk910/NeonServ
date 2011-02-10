@@ -85,6 +85,20 @@ class DB_User {
 		}
 	}
 	
+	public function delChan($cchan) {
+		$prevchan = null;
+		for($chan = $this->firstchan; $chan != null; $chan = $chan->nextchan) {
+			if($chan->getChannel() == $cchan) {
+				if($prevchan == null)
+					$this->firstchan = $chan->nextchan;
+				else
+					$prevchan->nextchan = $chan->nextchan;
+			} else {
+				$prevchan = $chan;
+			}
+		}
+	}
+	
 	public function getChannels($lastchan = null) {
 		if(($this->loaded & self::LOADED_CHANS) == 0) {
 			Database::loadChannels($this);

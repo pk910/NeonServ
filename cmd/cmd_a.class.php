@@ -72,9 +72,9 @@ class cmd_a {
 		elseif($user->isBotSupp())
 			$out.= lang::output($this->lang,"A_IS_SUPP",($nick == null ? $auth : $nick));
 		$bot->send("NOTICE",$from,$out);
-		if($chanuser->isSuspended())
+		if($chanuser != null && $chanuser->isSuspended())
 			$bot->send("NOTICE",$from,$this->output($this->lang,"A_SUSPENDED",($nick == null ? $auth : $nick),$channel->getName()));
-		if(($infoline = $chanuser->getInfoLine()) != null)
+		if($chanuser != null && ($infoline = $chanuser->getInfoLine()) != null)
 			$bot->send("NOTICE",$from,$this->output($this->lang,"A_INFOLINE",$infoline));
 	}
 	

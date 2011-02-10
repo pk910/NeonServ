@@ -69,6 +69,20 @@ class DB_Channel {
 		}
 	}
 	
+	public function delUser($cuser) {
+		$prevuser = null;
+		for($user = $this->firstuser; $user != null; $user = $user->nextuser) {
+			if($user->getUser() == $cuser) {
+				if($prevuser == null)
+					$this->firstuser = $chan->nextuser;
+				else
+					$prevuser->nextuser = $user->nextuser;
+			} else {
+				$prevuser = $user;
+			}
+		}
+	}
+	
 	public function getUsers($lastuser = null) {
 		if(($this->loaded & self::LOADED_USERS) == 0) {
 			Database::loadUsers($this);

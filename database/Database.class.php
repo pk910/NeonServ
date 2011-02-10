@@ -204,6 +204,15 @@ class Database {
 		return $db_chanuser;
 	}
 	
+	public static function delChanUser($chanuser) {
+		if(!is_a($chanuser,"DB_ChanUser")) return;
+		$db_channel = $chanuser->getChannel();
+		$db_user = $chanuser->getUser();
+		self::query("DELETE FROM `chanusers` WHERE `chanuser_id` = '".$chanuser->getID()."';");
+		$db_channel->delUser($db_user);
+		$db_user->delChan($db_channel);
+	}
+	
 	public static function loadUsers($chan) {
 		$result = self::query("SELECT * FROM `chanusers` LEFT JOIN `users` ON `user_id` = `chanuser_uid` WHERE `chanuser_cid` = '".$chan->getID()."'");
 		if(mysql_num_rows($result) > 0) {
