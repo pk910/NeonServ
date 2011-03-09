@@ -25,6 +25,13 @@ class Database {
 			mysql_free_result($result);
 			unset(self::$mysql['res'][$id]);
 		}
+		if(!USE_PCNTL) {
+			//save all unsaved datas!
+		}
+	}
+	
+	public static function shutdown() {
+		//save all unsaved datas!
 	}
 	
 	private static function query($query) {

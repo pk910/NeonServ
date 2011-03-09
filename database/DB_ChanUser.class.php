@@ -3,7 +3,8 @@
 class DB_ChanUser {
 	public $nextuser;
 	public $nextchan;
-	private $id,$user,$chan,$access,$settings,$infoline,$seen;
+	private $id,$user,$chan,$access,$settings,$infoline,$seen,$save;
+	const SAVE_ACCESS = 0x0001;
 	
 	public function DB_ChanUser($user,$chan,$data) {
 		$this->user = $user;
@@ -33,6 +34,14 @@ class DB_ChanUser {
 		$chan->addUser($this);
 	}
 	
+	public function saved() {
+		$this->save = 0;
+	}
+	
+	public function isUnsaved() {
+		return ($this->save > 0);
+	}
+	
 	public function getID() {
 		return $this->id;
 	}
@@ -59,6 +68,13 @@ class DB_ChanUser {
 	
 	public function isSuspended() {
 		return false; //TODO
+	}
+	
+	public function setAccess($access) {
+		//need's to be saved!
+		$this->access = $access;
+		$this->save |= self::SAVE_ACCESS;
+		//Database::save(); // TODO
 	}
 	
 }

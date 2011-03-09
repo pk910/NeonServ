@@ -30,7 +30,7 @@ class cmd_adduser {
 		if($target[0] == "*") {
 			WhoisHandler::checkUser(substr($target,1),$this,"checkedAuth",array($bot, $from, $channel, $access));
 		} else {
-			WhoisHandler::getAuth($target,$this,"checkedUser",array($bot, $from, $channel, $access));
+			WhoisHandler::getAuth(IRC_Cache::getUserByNick($target),$this,"checkedUser",array($bot, $from, $channel, $access));
 		}
 	}
 	

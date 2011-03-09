@@ -23,7 +23,7 @@ class cmd_deluser {
 		if($target[0] == "*") {
 			$this->deluser($bot, $from, $channel, substr($target,1));
 		} else {
-			WhoisHandler::getAuth($target,$this,"checkedUser",array($bot, $from, $channel));
+			WhoisHandler::getAuth(IRC_Cache::getUserByNick($target),$this,"checkedUser",array($bot, $from, $channel));
 		}
 	}
 	
