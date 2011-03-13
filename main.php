@@ -11,6 +11,7 @@ require_once("database/Database.class.php");
 require_once("modcmd/modcmd.class.php");
 require_once("cmd/CMDManager.class.php");
 require_once("lang/lang.class.php");
+require_once("timer/Timer.class.php");
 
 require_once("config.inc.php");
 
@@ -39,6 +40,7 @@ while(true) {
 	$wait = BotHandler::loop(); //loop through all bots
 	Database::cleanup(); //clean up Database (free mysql querys, etc)
 	if(USE_PCNTL) pcntl_signal_dispatch();
+	if(Timer::timer_loop()) $wait = false; 
 	if($wait) usleep(1000000/100);
 }
 
