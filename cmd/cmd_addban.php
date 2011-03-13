@@ -1,0 +1,85 @@
+<?php
+
+class cmd_addban {
+	public static $forcedparams = "%B %U %DC";
+	public static $defaultparams = "%1 %2-";
+	public static $forcedflags = 0;
+	public static $min_params = 1;
+	private $lang,$user,$access,$textbot;
+	
+	public static function init() {
+		self::$forcedflags = CMDFLAG_VALIDCHAN | CMDFLAG_DATABASECHAN | CMDFLAG_VALIDAUTH;
+	}
+	
+	public function settextbot($bot) {
+		$this->textbot = $bot;
+	}
+	
+	public function run_addban($bot, $from, $channel, $mask, $reason) {
+		if($this->textbot == null) $this->textbot = $bot;
+		$this->user = Database::getUser($from);
+		$this->lang = ($this->user == null ? DEFAULT_LANG : $this->user->getLang());
+		$this->access = $this->user->getChannelAccess($channel);
+		if($access < $channel->getSetting("staticban") && !$this->user->getGodMode()) {
+			$this->textbot->send("NOTICE",$from,lang::output($this->lang,"ACCESS_DENIED",$channel->getName()));
+			return;
+		}
+		WhoisHandler::recheckAll($chan,$this,"recheckedAll",array($bot, $from, $channel, $mask, $reason));
+	}
+	
+	public function recheckedAll($bot, $from, $channel, $mask, $reason, $users) {
+		$exp[0] = explode("!",$mask,2);
+		$exp[1] = explode("@",$mask,2);
+		if(count($exp[0]) == 1 && count($exp[1]) == 1) {
+			WhoisHandler::checkUser($target,$this,"checkedUser",array($bot, $from, $channel, $mask, $reason, $users));
+		} else {
+			$this->addban($bot,$from,$channel,$mask,$reason,$users);
+		}
+	}
+	
+	public function checkedUser($bot, $from, $channel, $mask, $reason, $users, $whois) {
+		if(!$whois->found) {
+			$this->addban($bot,$from,$channel,$mask,$reason,$users);
+			return;
+		}
+		//generate $mask
+		$this->addban($bot,$from,$channel,$mask,$reason,$users);
+	}
+	
+	public function addban($bot, $from, $channel, $mask, $reason, $users) {
+		$mask = Tools::generateBanmask($mask);
+		$ban = new DB_Ban($channel,$mask);
+		$ban->setReason($reason);
+		$ban->setOwner($from->getNick());
+		if(($cban = $channel->getMatchingBan($mask)) != null) {
+			$this->textbot->send("NOTICE",$from,lang::output($this->lang,"BAN_ALREADY",$cban->getmask(),$channel->getName()));
+			return;
+		}
+		$matching = array();
+		for($cuser = $whois->channel->getUsers(); $cuser != null; $cuser = $whois->channel->getUsers($cuser)) {
+			if($ban->match($cuser)) {
+				if($cuser->getAuth() != null && $user = Database::getUser($cuser,false)) {
+					$uaccess = $user->getChannelAccess($channel,false);
+					$minaccess = $channel->getProtectionMinAccess($uaccess);
+					if($access < $minaccess) {
+						//PROTECTED!
+						$this->textbot->send("NOTICE",$from,lang::output($this->lang,"BAN_PROTECTED",$cuser->getNick()));
+						return;
+					}
+				}
+				//TODO: check if user is protected (+k - Network Service)
+				
+				$matching[] = $cuser;
+			}
+		}
+		$bot->send("MODE ".$channel->getName()." +b ".$mask);
+		foreach($matching as $user) {
+			$bot->send("KICK ".$channel->getName()." ".$user->getNick()." :(".$ban->getOwner().") ".$ban->getReason());
+		}
+		$channel->addBan($ban);
+		$this->textbot->send("NOTICE",$from,lang::output($this->lang,"ADDBAN_ADDED",$mask,$channel->getName()));
+	}
+	
+}
+
+?>

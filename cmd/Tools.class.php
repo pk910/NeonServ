@@ -40,6 +40,41 @@ class Tools {
 		return $str;
 	}
 	
+	public static function preg_prepare($string,$wildcards = true,$pregstart = "#") {
+		$in = array("\\","^",".","$","|","(",")","[","]","+","?","{","}",",",$pregstart);
+		if(!$wildcards) array_push($in,"*");
+		$out = array();
+		foreach($in as $item) {
+			$out[] = "\\".$item;
+		}
+		if($wildcards) { 
+			array_push($in,"*");
+			array_push($out,"(.*)");
+		}
+		$string = str_replace($in,$out,$string);
+		return $string;
+	}
+	
+	public static function generateBanmask($input) {
+		if($input == "") return "";
+		if(preg_match("#(.*)!(.*)@(.*)#i")) {
+			//x!y@z
+			return $input;
+		} else if(preg_match("#(.*)@(.*)#i")) {
+			//y@z
+			return "*!".$input;
+		} else if(preg_match("#(.*)!(.*)#i")) {
+			//x!y
+			return $input."@*";
+		} else if(preg_match("#^~(.*)#i")) {
+			//y
+			return "*!".$input."@*";
+		} else {
+			//x
+			return $input."!*@*";
+		}
+	}
+	
 }
 
 class Table {

@@ -126,6 +126,9 @@ class IRC_User {
 		return null;
 	}
 	
+	public function getHostmask() {
+		return $this->nick."!".$this->user."@".$this->host;
+	}
 }
 
 ?>

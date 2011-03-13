@@ -2,9 +2,9 @@
 
 class DB_Ban {
 	public $nextban;
-	private $id,$chan,$mask,$triggered,$timeout,$owner;
+	private $id,$chan,$mask,$triggered,$timeout,$owner,$reason;
 	private $save,$timerID;
-	
+	const SAVE_REASON = 0x0001;
 	
 	public function DB_Ban($chan,$data = null) {
 		if(is_array($data)) {
@@ -13,15 +13,26 @@ class DB_Ban {
 			$this->triggered = $data['ban_triggered'];
 			$this->timeout = $data['ban_timeout'];
 			$this->owner = $data['ban_owner'];
+			$this->owner = $data['ban_reason'];
 			$chan->addBan($this,true);
 			if($this->timeout > 0) {
 				$seconds = $this->timeout - time();
 				if($seconds <= 0) {
-					$this->timeout();//timeout
+					$this->timeout(); //timeout
 				} else {
 					$this->timerID = Timer::addTimer($seconds,$this,"timeout",array());
 				}
 			}
+		} elseif(is_string($data)) {
+			$this->mask = $data;
+			$this->triggered = time();
+		}
+	}
+	
+	public function destroy() {
+		if($this->timerID) {
+			Timer::killTimer($this->timerID);
+			$this->timerID = 0;
 		}
 	}
 	
@@ -54,18 +65,46 @@ class DB_Ban {
 		return $this->owner;
 	}
 	
+	public function setOwner($owner) {
+		$this->owner = $owner;
+	}
+	
+	public function getReason() {
+		return $this->reason;
+	}
+	
+	public function setReason($reason) {
+		$this->save |= self::SAVE_REASON;
+		$this->reason = $reason;
+	}
+	
 	public function getTimeout() {
 		return $this->timeout;
 	}
 	
+	public function setTimeout($seconds) {
+		$this->timeout = time() + $seconds;
+	}
+	
 	public function getUnsavedFields() {
 		$fields = array();
+		if(($this->save & self::SAVE_REASON) > 0) $fields['ban_reason'] = $this->reason;
 		return $fields;
 	}
 	
 	public function freeChan() {
 		$this->chan = $chan->getName();
 	}
+	
+	public function match($object) {
+		$mask = null;
+		if(is_a($object,"DB_Ban")) $mask = $object->getMask();
+		if(is_a($object,"IRC_User")) $mask = $object->getHostmask();
+		if(is_string($object)) $mask = $object;
+		return preg_match("#^".Tools::preg_prepare($this->mask)."$#i",$mask)
+	}
+	
+	
 }
 
 ?>

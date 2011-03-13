@@ -113,6 +113,7 @@ class DB_Channel {
 				return;
 			}
 			if($ban->match($cban)) { //delete this ban (overrided by $ban)
+				$cban->destroy();
 				if($prevban == null)
 					$this->firstban = $cban->nextban;
 				else
@@ -151,6 +152,15 @@ class DB_Channel {
 			return $lastban->nextban;
 	}
 	
+	public function getMatchingBan($mask) {
+		for($cban = $this->firstban; $cban != null; $cban = $cban->nextban) {
+			if($cban->match($mask)) {
+				return $cban;
+			}
+		}
+		return null;
+	}
+	
 	public function saved() {
 		$this->save = 0;
 	}
@@ -181,6 +191,21 @@ class DB_Channel {
 	public function getSetting($setting) {
 		$this->check_core();
 		return $this->settings[$setting];
+	}
+	
+	public function getProtectionMinAccess($access) {
+		$protect = $this->getSetting("protect");
+		switch ($protect) {
+			case 0:
+			case 1:
+				return $access + 1;
+				break;
+			case 2:
+				return $access;
+				break;
+			case 3:
+				return 0;
+		}
 	}
 	
 	public function getUnsavedFields() {

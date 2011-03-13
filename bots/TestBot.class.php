@@ -24,6 +24,7 @@ class TestBot {
 		$args = func_get_args();
 		$offset = 5;
 		$bot = $args[1];
+		$textbot = $bot;
 		$from = $args[2];
 		$chan = $args[3];
 		$db_chan = $args[4];
@@ -32,20 +33,20 @@ class TestBot {
 		$user = Database::getUser($from);
 		$lang = ($user == null ? DEFAULT_LANG : $user->getLang());
 		if(($flags & CMDFLAG_VALIDCHAN) && $chan == null) {
-			$bot->send("NOTICE",$from,lang::output($lang,"CMD_CHANNEL"));
+			$textbot->send("NOTICE",$from,lang::output($lang,"CMD_CHANNEL"));
 			return;
 		}
 		if(($flags & CMDFLAG_DATABASECHAN) && $db_chan == null) {
-			$bot->send("NOTICE",$from,lang::output($lang,"CMD_CHANNEL"));
+			$textbot->send("NOTICE",$from,lang::output($lang,"CMD_CHANNEL"));
 			return;
 		}
 		if(($flags & CMDFLAG_VALIDAUTH) && $from->getAuth() == null) {
-			$bot->send("NOTICE",$from,lang::output($lang,"CMD_AUTH"));
+			$textbot->send("NOTICE",$from,lang::output($lang,"CMD_AUTH"));
 			return;
 		}
 		$minparams = CMDManager::getFunctionMinArgs($args[0]);
 		if($paramcount < $minparams) {
-			$bot->send("NOTICE",$from,lang::output($lang,"LESS_PARAMCOUNT"));
+			$textbot->send("NOTICE",$from,lang::output($lang,"LESS_PARAMCOUNT"));
 			return;
 		}
 		if(($func = CMDManager::getInstance($args[0])) == null) return;
@@ -57,6 +58,9 @@ class TestBot {
 				echo gettype($entry)."\n";
 		}
 		*/
+		if($bot != $textbot && method_exists($func,"settextbot")) {
+			$func->settextbot($textbot);
+		}
 		call_user_func_array(array($func,"run_".$args[0]),array_slice($args,$offset+1));
 	}
 	
