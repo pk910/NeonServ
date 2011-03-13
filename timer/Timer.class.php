@@ -4,7 +4,7 @@ require_once("TimerEntry.class.php");
 class Timer {
 	private static $firsttimer;
 	
-	public static function timer_loop() {
+	public static function loop() {
 		$mtime = time();
 		$ret = false;
 		$prevtimer = null;
@@ -24,7 +24,7 @@ class Timer {
 		return $ret;
 	}
 
-	public static function timer($seconds,$class,$command,$parameter) {
+	public static function newTimer($seconds,$class,$command,$parameter) {
 		$newtimer = new TimerEntry($seconds,$class,$command,$parameter);
 		$existing = true;
 		while($existing) {
@@ -50,7 +50,7 @@ class Timer {
 		return $newtimer->getID();
 	}
 	
-	public static function kill_timer($id) {
+	public static function killTimer($id) {
 		$prevtimer = null;
 		for($timer = self::$firsttimer; $timer != null; $timer = $timer->nexttimer) {
 			if($timer->getID() == $id) {

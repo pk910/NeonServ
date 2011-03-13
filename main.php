@@ -40,7 +40,7 @@ while(true) {
 	$wait = BotHandler::loop(); //loop through all bots
 	Database::cleanup(); //clean up Database (free mysql querys, etc)
 	if(USE_PCNTL) pcntl_signal_dispatch();
-	if(Timer::timer_loop()) $wait = false; 
+	if(Timer::loop()) $wait = false; 
 	if($wait) usleep(1000000/100);
 }
 

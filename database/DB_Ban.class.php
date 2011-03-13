@@ -19,7 +19,7 @@ class DB_Ban {
 				if($seconds <= 0) {
 					$this->timeout();//timeout
 				} else {
-					$this->timerID = Timer::timer($seconds,$this,"timeout",array());
+					$this->timerID = Timer::addTimer($seconds,$this,"timeout",array());
 				}
 			}
 		}
