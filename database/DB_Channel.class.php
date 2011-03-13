@@ -4,7 +4,7 @@ class DB_Channel {
 	public $nextchan;
 	private $id,$name,$settings,$lastuse,$trigger;
 	private $loaded,$save;
-	private $firstuser;
+	private $firstuser,$firstban;
 	const LOADED_CORE  = 0x0001;
 	const LOADED_USERS = 0x0002;
 	const LOADED_BANS  = 0x0004;
@@ -15,6 +15,12 @@ class DB_Channel {
 			$this->pass_core_data($data);
 		else
 			$this->name = $data;
+	}
+	
+	public function destroy() {
+		for($cban = $this->firstban; $cban != null; $cban = $cban->nextban) {
+			$cban->freeChan();
+		}
 	}
 	
 	public function pass_core_data($data) {
@@ -92,6 +98,57 @@ class DB_Channel {
 			return $this->firstuser;
 		else
 			return $lastuser->nextuser;
+	}
+	
+	public function addBan($ban,$init = false) {
+		if($this->firstban == null) {
+			$this->firstban = $ban;
+			return;
+		}
+		$prevban = null;
+		for($cban = $this->firstban; $cban != null; $cban = $cban->nextban) {
+			if($cban->match($ban)) return;
+			if($cban->nextban == null) {
+				$cban->nextban = $ban;
+				return;
+			}
+			if($ban->match($cban)) { //delete this ban (overrided by $ban)
+				if($prevban == null)
+					$this->firstban = $cban->nextban;
+				else
+					$prevban->nextban = $cban->nextban;
+			} else {
+				$prevban = $cban;
+			}
+		}
+		if(!$init) {
+			$ban->setID(Database::addBan($this,$ban));
+		}
+	}
+	
+	public function delBan($ban) {
+		$prevban = null;
+		for($cban = $this->firstban; $cban != null; $cban = $cban->nextban) {
+			if($cban == $ban) {
+				if($prevban == null)
+					$this->firstban = $cban->nextban;
+				else
+					$prevban->nextban = $cban->nextban;
+			} else {
+				$prevban = $cban;
+			}
+		}
+	}
+	
+	public function getBans($lastban = null) {
+		if(($this->loaded & self::LOADED_BANS) == 0) {
+			Database::loadBans($this);
+			$this->loaded |= self::LOADED_BANS;
+		}
+		if($lastban == null)
+			return $this->firstban;
+		else
+			return $lastban->nextban;
 	}
 	
 	public function saved() {

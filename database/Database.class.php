@@ -2,6 +2,7 @@
 require_once("DB_Channel.class.php");
 require_once("DB_User.class.php");
 require_once("DB_ChanUser.class.php");
+require_once("DB_Ban.class.php");
 
 
 class Database {
@@ -41,6 +42,7 @@ class Database {
 			if(is_a($class,"DB_ChanUser")) { $table = "chanusers"; $idfield = "chanuser_id"; }
 			if(is_a($class,"DB_Channel")) { $table = "channels"; $idfield = "channel_id"; }
 			if(is_a($class,"DB_User")) { $table = "users"; $idfield = "user_id"; }
+			if(is_a($class,"DB_Ban")) { $table = "bans"; $idfield = "ban_id"; }
 			$query = "UPDATE `".$table."` SET ";
 			$fields = $class->getUnsavedFields();
 			$i = 0;
@@ -63,6 +65,9 @@ class Database {
 			self::save_class($chan);
 			for($chanuser = $chan->getUsers(); $chanuser != null; $chanuser = $chan->getUsers($chanuser)) {
 				self::save_class($chanuser);
+			}
+			for($ban = $chan->getBans(); $ban != null; $ban = $chan->getBans($ban)) {
+				self::save_class($ban);
 			}
 		}
 		for($user = self::$firstuser; $user != null; $user = $user->nextuser) {
@@ -310,6 +315,15 @@ class Database {
 		}
 	}
 	
+	public static function loadBans($chan) {
+		$result = self::query("SELECT * FROM `bans` WHERE `ban_channel` = '".$chan->getID()."'");
+		if(mysql_num_rows($result) > 0) {
+			while($ban = mysql_fetch_array($result)) {
+				new DB_Ban($chan,$ban);
+			}
+		}
+	}
+	
 	public static function loadChannel($channel) {
 		$result = self::query("SELECT * FROM `channels` WHERE `channel_name` = '".$channel->getName()."'");
 		if(mysql_num_rows($result) > 0) {
@@ -322,6 +336,15 @@ class Database {
 		if(mysql_num_rows($result) > 0) {
 			$user->pass_core_data(mysql_fetch_array($result));
 		}
+	}
+	
+	public static function delBanByID($id) {
+		self::query("DELETE FROM `bans` WHERE `ban_id` = '".$id."'");
+	}
+	
+	public static function addBan($chan,$ban) {
+		self::query("INSERT INTO `bans` (`ban_channel`,`ban_mask`,`ban_triggered`,`ban_timeout`,`ban_owner`) VALUES ('".$chan->getID()."','".mysql_real_escape_string($ban->getMask())."','".time()."','".$ban->getTimeout()."','".mysql_real_escape_string($ban->getOwner())."')");
+		return mysql_insert_id();
 	}
 	
 }
