@@ -5,12 +5,17 @@ class cmd_a {
 	public static $defaultparams = "%1";
 	public static $forcedflags = 0;
 	public static $min_params = 0;
-	private $lang,$user;
+	private $lang,$user,$textbot;
 	
 	public static function init() {
 	}
 	
+	public function settextbot($bot) {
+		$this->textbot = $bot;
+	}
+	
 	public function run_a($bot, $from, $channel, $target) {
+		if($this->textbot == null) $this->textbot = $bot;
 		$this->user = Database::getUser($from);
 		$this->lang = ($this->user == null ? DEFAULT_LANG : $this->user->getLang());
 		if($target == "" || strtolower($target) == strtolower($from->getNick())) {
@@ -24,7 +29,7 @@ class cmd_a {
 	
 	public function checkedAuth($bot, $from, $channel, $whois) {
 		if(!$whois->found) {
-			$bot->send("NOTICE",$from,lang::output($this->lang,"AUTH_NOT_EXIST",$whois->auth));
+			$this->textbot->send("NOTICE",$from,lang::output($this->lang,"AUTH_NOT_EXIST",$whois->auth));
 			return;
 		}
 		$this->showAccess($bot,$from,$channel,$whois->auth);
@@ -32,7 +37,7 @@ class cmd_a {
 	
 	public function checkedUser($bot, $from, $channel, $whois) {
 		if(!$whois->found) {
-			$bot->send("NOTICE",$from,lang::output($this->lang,"USER_NOT_EXIST",$whois->getAuthUser->getNick()));
+			$this->textbot->send("NOTICE",$from,lang::output($this->lang,"USER_NOT_EXIST",$whois->getAuthUser->getNick()));
 			return;
 		}
 		$this->showAccess($bot,$from,$channel,$whois->getAuthUser->getAuth(),$whois->getAuthUser->getNick());
@@ -40,7 +45,7 @@ class cmd_a {
 	
 	public function showAccess($bot,$from,$channel,$auth,$nick = null) {
 		if($auth == null && $nick != null) {
-			$bot->send("NOTICE",$from,lang::output($this->lang,"USER_NOT_AUTHED",$nick));
+			$this->textbot->send("NOTICE",$from,lang::output($this->lang,"USER_NOT_AUTHED",$nick));
 			return;
 		}
 		$user = Database::getUser($auth);
@@ -50,7 +55,7 @@ class cmd_a {
 				$out = lang::output($this->lang,"A_KNOWN_AUTH",$auth,0,$channel->getName());
 			else
 				$out = lang::output($this->lang,"A_KNOWN_NICK",$nick,$auth,0,$channel->getName());
-			$bot->send("NOTICE",$from,$out);
+			$this->textbot->send("NOTICE",$from,$out);
 			return;
 		}
 		$chanuser = $user->getChannel($channel);
@@ -71,11 +76,11 @@ class cmd_a {
 			$out.= lang::output($this->lang,"A_IS_OPER",($nick == null ? $auth : $nick));
 		elseif($user->isBotSupp())
 			$out.= lang::output($this->lang,"A_IS_SUPP",($nick == null ? $auth : $nick));
-		$bot->send("NOTICE",$from,$out);
+		$this->textbot->send("NOTICE",$from,$out);
 		if($chanuser != null && $chanuser->isSuspended())
-			$bot->send("NOTICE",$from,$this->output($this->lang,"A_SUSPENDED",($nick == null ? $auth : $nick),$channel->getName()));
+			$this->textbot->send("NOTICE",$from,$this->output($this->lang,"A_SUSPENDED",($nick == null ? $auth : $nick),$channel->getName()));
 		if($chanuser != null && ($infoline = $chanuser->getInfoLine()) != null)
-			$bot->send("NOTICE",$from,$this->output($this->lang,"A_INFOLINE",$infoline));
+			$this->textbot->send("NOTICE",$from,$this->output($this->lang,"A_INFOLINE",$infoline));
 	}
 	
 	

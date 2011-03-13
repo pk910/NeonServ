@@ -3,7 +3,7 @@
 class DB_Channel {
 	public $nextchan;
 	private $id,$name,$settings,$lastuse,$trigger;
-	private $loaded;
+	private $loaded,$save;
 	private $firstuser;
 	const LOADED_CORE  = 0x0001;
 	const LOADED_USERS = 0x0002;
@@ -94,6 +94,14 @@ class DB_Channel {
 			return $lastuser->nextuser;
 	}
 	
+	public function saved() {
+		$this->save = 0;
+	}
+	
+	public function isUnsaved() {
+		return ($this->save > 0);
+	}
+	
 	public function getID() {
 		$this->check_core();
 		return $this->id;
@@ -116,6 +124,11 @@ class DB_Channel {
 	public function getSetting($setting) {
 		$this->check_core();
 		return $this->settings[$setting];
+	}
+	
+	public function getUnsavedFields() {
+		$fields = array();
+		return $fields;
 	}
 }
 

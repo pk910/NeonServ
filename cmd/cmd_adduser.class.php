@@ -5,26 +5,31 @@ class cmd_adduser {
 	public static $defaultparams = "%1 %2";
 	public static $forcedflags = 0;
 	public static $min_params = 2;
-	private $lang,$user;
+	private $lang,$user,$textbot;
 	
 	public static function init() {
 		self::$forcedflags = CMDFLAG_VALIDCHAN | CMDFLAG_DATABASECHAN | CMDFLAG_VALIDAUTH;
 	}
 	
+	public function settextbot($bot) {
+		$this->textbot = $bot;
+	}
+	
 	public function run_adduser($bot, $from, $channel, $target, $access) {
+		if($this->textbot == null) $this->textbot = $bot;
 		$this->user = Database::getUser($from);
 		$this->lang = ($this->user == null ? DEFAULT_LANG : $this->user->getLang());
 		if(!is_numeric($access) || $access < 1 || $access > 500) {
-			$bot->send("NOTICE",$from,lang::output($this->lang,"ADDUSER_BAD_ACCESS",$access));
+			$this->textbot->send("NOTICE",$from,lang::output($this->lang,"ADDUSER_BAD_ACCESS",$access));
 			return;
 		}
 		$uaccess = $this->user->getChannelAccess($channel);
 		if($uaccess < $channel->getSetting("canadd") && !$this->user->getGodMode()) {
-			$bot->send("NOTICE",$from,lang::output($this->lang,"ACCESS_DENIED",$channel->getName()));
+			$this->textbot->send("NOTICE",$from,lang::output($this->lang,"ACCESS_DENIED",$channel->getName()));
 			return;
 		}
 		if($access > $uaccess-1) { //We don't use  $access >= $uaccess  because users can also pass 499.9 ...  (499.9 >= 500) = FALSE  and the entry would be added (rounded to 500)
-			$bot->send("NOTICE",$from,lang::output($this->lang,"ADDUSER_LOW_ACCESS"));
+			$this->textbot->send("NOTICE",$from,lang::output($this->lang,"ADDUSER_LOW_ACCESS"));
 			return;
 		}
 		if($target[0] == "*") {
@@ -36,7 +41,7 @@ class cmd_adduser {
 	
 	public function checkedAuth($bot, $from, $channel, $access, $whois) {
 		if(!$whois->found) {
-			$bot->send("NOTICE",$from,lang::output($this->lang,"AUTH_NOT_EXIST",$whois->auth));
+			$this->textbot->send("NOTICE",$from,lang::output($this->lang,"AUTH_NOT_EXIST",$whois->auth));
 			return;
 		}
 		$this->adduser($bot,$from,$channel, $access,$whois->auth);
@@ -44,7 +49,7 @@ class cmd_adduser {
 	
 	public function checkedUser($bot, $from, $channel, $access, $whois) {
 		if(!$whois->found) {
-			$bot->send("NOTICE",$from,lang::output($this->lang,"USER_NOT_EXIST",$whois->getAuthUser->getNick()));
+			$this->textbot->send("NOTICE",$from,lang::output($this->lang,"USER_NOT_EXIST",$whois->getAuthUser->getNick()));
 			return;
 		}
 		$this->adduser($bot,$from,$channel,$access,$whois->getAuthUser->getAuth(),$whois->getAuthUser->getNick());
@@ -52,7 +57,7 @@ class cmd_adduser {
 	
 	public function adduser($bot, $from, $channel, $access, $auth, $nick = null) {
 		if($auth == null && $nick != null) {
-			$bot->send("NOTICE",$from,lang::output($this->lang,"USER_NOT_AUTHED",$nick));
+			$this->textbot->send("NOTICE",$from,lang::output($this->lang,"USER_NOT_AUTHED",$nick));
 			return;
 		}
 		$user = Database::getUser($auth);
@@ -60,12 +65,12 @@ class cmd_adduser {
 			//Add a new user to the database
 			$user = Database::newUser($auth);
 		} elseif(($chanuser = $user->getChannel($channel)) != null) { //User is already on the userlist
-			$bot->send("NOTICE",$from,lang::output($this->lang,"ADDUSER_ALREADY_ADDED",$auth,$channel->getName(),$chanuser->getAccess()));
+			$this->textbot->send("NOTICE",$from,lang::output($this->lang,"ADDUSER_ALREADY_ADDED",$auth,$channel->getName(),$chanuser->getAccess()));
 			return;
 		}
 		//add the user
 		$chanuser = Database::newChanUser($channel,$user,$access);
-		$bot->send("NOTICE",$from,lang::output($this->lang,"ADDUSER_ADDED",$auth,$channel->getName(),$access));
+		$this->textbot->send("NOTICE",$from,lang::output($this->lang,"ADDUSER_ADDED",$auth,$channel->getName(),$access));
 	}
 	
 }

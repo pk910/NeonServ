@@ -2,7 +2,7 @@
 
 class DB_User {
 	public $nextuser;
-	private $id,$user,$settings,$lastuse,$flags,$access;
+	private $id,$user,$settings,$lastuse,$flags,$access,$save;
 	private $loaded;
 	private $firstchan;
 	const LOADED_CORE  = 0x0001;
@@ -130,6 +130,14 @@ class DB_User {
 		return null;
 	}
 	
+	public function saved() {
+		$this->save = 0;
+	}
+	
+	public function isUnsaved() {
+		return ($this->save > 0);
+	}
+	
 	public function getID() {
 		$this->check_core();
 		return $this->id;
@@ -187,6 +195,10 @@ class DB_User {
 		return ($this->getAccess() > $chanaccess ? $this->getAccess() : $chanaccess);
 	}
 	
+	public function getUnsavedFields() {
+		$fields = array();
+		return $fields;
+	}
 }
 
 ?>

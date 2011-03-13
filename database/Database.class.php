@@ -27,11 +27,50 @@ class Database {
 		}
 		if(!USE_PCNTL) {
 			//save all unsaved datas!
+			self::save();
 		}
 	}
 	
 	public static function shutdown() {
 		//save all unsaved datas!
+		self::save();
+	}
+	
+	public static function save_class($class) {
+		if($class->isUnsaved()) {
+			if(is_a($class,"DB_ChanUser")) { $table = "chanusers"; $idfield = "chanuser_id"; }
+			if(is_a($class,"DB_Channel")) { $table = "channels"; $idfield = "channel_id"; }
+			if(is_a($class,"DB_User")) { $table = "users"; $idfield = "user_id"; }
+			$query = "UPDATE `".$table."` SET ";
+			$fields = $class->getUnsavedFields();
+			$i = 0;
+			foreach($fields as $name => $value) {
+				if($i > 0) $query.=", ";
+				$query .= "`".$name."` = '".mysql_real_escape_string($value)."'";
+			}
+			$query .= " WHERE `".$idfield."` = '".$class->getID()."'";
+			self::query($query);
+			$class->saved();
+		}
+	}
+	
+	public static function save($class = null) {
+		if($class != null) {
+			if(USE_PCNTL) self::save_class($class);
+			return;
+		}
+		for($chan = self::$firstchan; $chan != null; $chan = $chan->nextchan) {
+			self::save_class($chan);
+			for($chanuser = $chan->getUsers(); $chanuser != null; $chanuser = $chan->getUsers($chanuser)) {
+				self::save_class($chanuser);
+			}
+		}
+		for($user = self::$firstuser; $user != null; $user = $user->nextuser) {
+			self::save_class($user);
+			for($chanuser = $user->getChannels(); $chanuser != null; $chanuser = $user->getChannels($chanuser)) {
+				self::save_class($chanuser);
+			}
+		}
 	}
 	
 	private static function query($query) {
@@ -40,6 +79,7 @@ class Database {
 			if(!self::$mysql['conn']) return null;
 			if(!mysql_select_db(self::$mysql['base'])) return null;
 		}
+		echo$query."\n";
 		$result = mysql_query($query) or print(mysql_error());
 		if(preg_match("/^SELECT(.*)/i",$query)) {
 			self::$mysql['res'][] = $result;

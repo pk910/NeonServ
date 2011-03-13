@@ -5,12 +5,18 @@ class cmd_users {
 	public static $defaultparams = "%1 %2 %3";
 	public static $forcedflags = 0;
 	public static $min_params = 0;
+	private $textbot;
 	
 	public static function init() {
 		self::$forcedflags = CMDFLAG_VALIDCHAN | CMDFLAG_DATABASECHAN;
 	}
 	
+	public function settextbot($bot) {
+		$this->textbot = $bot;
+	}
+	
 	public function run_users($bot, $from, $chan, $channel, $match, $min_accs, $max_accs) {
+		if($this->textbot == null) $this->textbot = $bot;
 		if($match == null) $match = "*";
 		if($min_accs == null) $min_accs = 1;
 		if($max_accs == null) $max_accs = 500;
@@ -42,9 +48,9 @@ class cmd_users {
 		usort($tmp,array($this,"sort_by_access"));
 		$lines = $this->generateUserlist($user, $tmp, $onchan);
 		foreach($lines as $line) {
-			$bot->send("NOTICE",$from,$line);
+			$this->textbot->send("NOTICE",$from,$line);
 		}
-		$bot->send("NOTICE",$from,lang::output($lang,($match == "*" ? "USERS_END" : "USERS_END_MATCH"),$usercount,count($tmp)));
+		$this->textbot->send("NOTICE",$from,lang::output($lang,($match == "*" ? "USERS_END" : "USERS_END_MATCH"),$usercount,count($tmp)));
 	}
 	
 	private function generateUserlist($user, $tmp, $onchan) {
