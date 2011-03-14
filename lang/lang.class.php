@@ -1,4 +1,5 @@
 <?php
+require_once("Help.class.php");
 
 define("DEFAULT_LANG",1);
 
@@ -46,7 +47,22 @@ class lang {
 				$this->langs[$langid] = array();
 			}
 			if($langid == 0) continue;
+			if($entry[0] == "help") {
+				Help::init($langid,$entry[1]);
+			}
 			$this->langs[$langid][$entry[0]] = $entry[1];
+		}
+		return $langid;
+	}
+	
+	public static function getLangID($name) {
+		return self::$lang->_getLangID($name);
+	}
+	
+	public function _getLangID($name) {
+		foreach($this->langs as $langid => $lang) {
+			if(strtolower($lang['name']) == strtolower($name)) return $llangid;
+			if(strtolower($lang['tag']) == strtolower($name)) return $llangid;
 		}
 	}
 	

@@ -3,6 +3,7 @@
   $lang[] = array("id",1);
   $lang[] = array("name","english");
   $lang[] = array("tag","com");
+  $lang[] = array("help","com.help.txt");
   $lang[] = array("TIME_YEAR","year");
   $lang[] = array("TIME_YEARS","years");
   $lang[] = array("TIME_MONTH","month");

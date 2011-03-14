@@ -233,10 +233,11 @@ class modcmd {
 		for($bind = self::$binds; $bind != null; $bind = $bind->nextbind) {
 			if($bind->match($bot,BIND_CMD,$command)) {
 				$params = array();
-				
+				$staticparams = 0;
 				$mask = explode(" ",$bind->mask);
 				for($i=0;$i<count($mask);$i++) {
 					if($mask[$i][0] != "%") {
+						$staticparams++;
 						$params[] = $mask[$i];
 						continue;
 					}
@@ -247,7 +248,7 @@ class modcmd {
 					if($mask[$i] == "%C")
 						$params[] = $channel;
 					if($mask[$i] == "%PC") 
-						$params[] = count($cutsplit)-1;
+						$params[] = count($cutsplit)-1+$staticparams;
 					if($mask[$i] == "%DC") {
 						$params[] = ($channel == null ? null : (($db_channel = Database::getChannel($channel)) != null ? ($db_channel->isDisabled() ? null : $db_channel) : null));
 					}
