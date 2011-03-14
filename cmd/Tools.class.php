@@ -57,16 +57,16 @@ class Tools {
 	
 	public static function generateBanmask($input) {
 		if($input == "") return "";
-		if(preg_match("#(.*)!(.*)@(.*)#i")) {
+		if(preg_match("#(.*)!(.*)@(.*)#i",$input)) {
 			//x!y@z
 			return $input;
-		} else if(preg_match("#(.*)@(.*)#i")) {
+		} else if(preg_match("#(.*)@(.*)#i",$input)) {
 			//y@z
 			return "*!".$input;
-		} else if(preg_match("#(.*)!(.*)#i")) {
+		} else if(preg_match("#(.*)!(.*)#i",$input)) {
 			//x!y
 			return $input."@*";
-		} else if(preg_match("#^~(.*)#i")) {
+		} else if(preg_match("#^~(.*)#i",$input)) {
 			//y
 			return "*!".$input."@*";
 		} else {

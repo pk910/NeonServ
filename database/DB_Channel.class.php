@@ -89,8 +89,8 @@ class DB_Channel {
 		}
 	}
 	
-	public function getUsers($lastuser = null) {
-		if(($this->loaded & self::LOADED_USERS) == 0) {
+	public function getUsers($lastuser = null, $loadifmissing = true) {
+		if(($this->loaded & self::LOADED_USERS) == 0 && $loadifmissing) {
 			Database::loadUsers($this);
 			$this->loaded |= self::LOADED_USERS;
 		}
@@ -101,16 +101,13 @@ class DB_Channel {
 	}
 	
 	public function addBan($ban,$init = false) {
-		if($this->firstban == null) {
-			$this->firstban = $ban;
-			return;
-		}
 		$prevban = null;
+		$break = false;
 		for($cban = $this->firstban; $cban != null; $cban = $cban->nextban) {
 			if($cban->match($ban)) return;
 			if($cban->nextban == null) {
 				$cban->nextban = $ban;
-				return;
+				$break = true;
 			}
 			if($ban->match($cban)) { //delete this ban (overrided by $ban)
 				$cban->destroy();
@@ -121,6 +118,10 @@ class DB_Channel {
 			} else {
 				$prevban = $cban;
 			}
+			if($break) break;
+		}
+		if($this->firstban == null) {
+			$this->firstban = $ban;
 		}
 		if(!$init) {
 			$ban->setID(Database::addBan($this,$ban));
@@ -141,8 +142,8 @@ class DB_Channel {
 		}
 	}
 	
-	public function getBans($lastban = null) {
-		if(($this->loaded & self::LOADED_BANS) == 0) {
+	public function getBans($lastban = null, $loadifmissing = true) {
+		if(($this->loaded & self::LOADED_BANS) == 0 && $loadifmissing) {
 			Database::loadBans($this);
 			$this->loaded |= self::LOADED_BANS;
 		}

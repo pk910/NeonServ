@@ -101,7 +101,7 @@ class DB_Ban {
 		if(is_a($object,"DB_Ban")) $mask = $object->getMask();
 		if(is_a($object,"IRC_User")) $mask = $object->getHostmask();
 		if(is_string($object)) $mask = $object;
-		return preg_match("#^".Tools::preg_prepare($this->mask)."$#i",$mask)
+		return preg_match("#^".Tools::preg_prepare($this->mask)."$#i",$mask);
 	}
 	
 	

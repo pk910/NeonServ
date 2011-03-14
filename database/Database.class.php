@@ -63,16 +63,16 @@ class Database {
 		}
 		for($chan = self::$firstchan; $chan != null; $chan = $chan->nextchan) {
 			self::save_class($chan);
-			for($chanuser = $chan->getUsers(); $chanuser != null; $chanuser = $chan->getUsers($chanuser)) {
+			for($chanuser = $chan->getUsers(null,false); $chanuser != null; $chanuser = $chan->getUsers($chanuser,false)) {
 				self::save_class($chanuser);
 			}
-			for($ban = $chan->getBans(); $ban != null; $ban = $chan->getBans($ban)) {
+			for($ban = $chan->getBans(null,false); $ban != null; $ban = $chan->getBans($ban,false)) {
 				self::save_class($ban);
 			}
 		}
 		for($user = self::$firstuser; $user != null; $user = $user->nextuser) {
 			self::save_class($user);
-			for($chanuser = $user->getChannels(); $chanuser != null; $chanuser = $user->getChannels($chanuser)) {
+			for($chanuser = $user->getChannels(null,false); $chanuser != null; $chanuser = $user->getChannels($chanuser,false)) {
 				self::save_class($chanuser);
 			}
 		}

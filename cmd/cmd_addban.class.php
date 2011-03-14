@@ -1,7 +1,7 @@
 <?php
 
 class cmd_addban {
-	public static $forcedparams = "%B %U %DC";
+	public static $forcedparams = "%B %U %C %DC";
 	public static $defaultparams = "%1 %2-";
 	public static $forcedflags = 0;
 	public static $min_params = 1;
@@ -15,12 +15,12 @@ class cmd_addban {
 		$this->textbot = $bot;
 	}
 	
-	public function run_addban($bot, $from, $channel, $mask, $reason) {
+	public function run_addban($bot, $from, $chan, $channel, $mask, $reason) {
 		if($this->textbot == null) $this->textbot = $bot;
 		$this->user = Database::getUser($from);
 		$this->lang = ($this->user == null ? DEFAULT_LANG : $this->user->getLang());
 		$this->access = $this->user->getChannelAccess($channel);
-		if($access < $channel->getSetting("staticban") && !$this->user->getGodMode()) {
+		if($this->access < $channel->getSetting("staticban") && !$this->user->getGodMode()) {
 			$this->textbot->send("NOTICE",$from,lang::output($this->lang,"ACCESS_DENIED",$channel->getName()));
 			return;
 		}
@@ -56,7 +56,7 @@ class cmd_addban {
 			return;
 		}
 		$matching = array();
-		for($cuser = $whois->channel->getUsers(); $cuser != null; $cuser = $whois->channel->getUsers($cuser)) {
+		for($cuser = $users->channel->getUsers(); $cuser != null; $cuser = $users->channel->getUsers($cuser)) {
 			if($ban->match($cuser)) {
 				if($cuser->getAuth() != null && $user = Database::getUser($cuser,false)) {
 					$uaccess = $user->getChannelAccess($channel,false);

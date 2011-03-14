@@ -99,8 +99,8 @@ class DB_User {
 		}
 	}
 	
-	public function getChannels($lastchan = null) {
-		if(($this->loaded & self::LOADED_CHANS) == 0) {
+	public function getChannels($lastchan = null, $loadifmissing = true) {
+		if(($this->loaded & self::LOADED_CHANS) == 0 && $loadifmissing) {
 			Database::loadChannels($this);
 			$this->loaded |= self::LOADED_CHANS;
 		}
