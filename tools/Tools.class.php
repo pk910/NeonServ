@@ -81,6 +81,40 @@ class Tools {
 		}
 	}
 	
+	public static function debug_backtrace() {
+		$backtrace = debug_backtrace();
+		$output="";
+		$i=0;
+		foreach($backtrace as $trace) {
+			$args=self::debug_backtrace_arg($trace['args'],true);
+			$output.="#".$i."  ".(array_key_exists("class",$trace) ? $trace['class'].$trace['type'] : "").$trace['function']."(".$args.")".(array_key_exists("file",$trace) ? " called at [".$trace['file'].":".$trace['line']."]" : "")."\n";
+			$i++;
+		}
+		return $output;
+	}
+	
+	private static function debug_backtrace_arg($targs,$followarray) {
+		$args="";
+		foreach($targs as $arg) {
+			if($args != "") $args.=", ";
+			$args.=gettype($arg);
+			if(is_object($arg)) {
+				$args.=" ".get_class($arg);
+			} elseif(is_string($arg)) {
+				$args.=" \"".$arg."\"";
+			} elseif(is_integer($arg) || is_float($arg)) {
+				$args.=" ".$arg;
+			} elseif(is_bool($arg)) {
+				$args.=" ".($arg ? "true" : "false");
+			} elseif(is_integer($arg)) {
+				$args.=" ".$arg;
+			} elseif(is_array($arg)) {
+				$args.="[".count($arg)."] (".($followarray ? self::debug_backtrace_arg($arg,false) : "").")";
+			}
+		}
+		return $args;
+	}
+	
 }
 
 ?>
