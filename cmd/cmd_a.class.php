@@ -5,6 +5,7 @@ class cmd_a {
 	public static $defaultparams = "%1";
 	public static $forcedflags = 0;
 	public static $min_params = 0;
+	public static $require_access = 0;
 	private $lang,$user,$textbot;
 	
 	public static function init() {
@@ -70,12 +71,6 @@ class cmd_a {
 			$out = lang::output($this->lang,($godmode ? "A_KNOWN_NICK_GOD" : "A_KNOWN_NICK"),$nick,$auth,$access,$channel->getName());
 		if(($gaccess = $user->getAccess()) > 0)
 			$out .= lang::output($this->lang,"A_GLOBAL_ACCESS",$gaccess);
-		if($user->isBotAdmin())
-			$out.= lang::output($this->lang,"A_IS_ADMIN",($nick == null ? $auth : $nick));
-		elseif($user->isBotOper())
-			$out.= lang::output($this->lang,"A_IS_OPER",($nick == null ? $auth : $nick));
-		elseif($user->isBotSupp())
-			$out.= lang::output($this->lang,"A_IS_SUPP",($nick == null ? $auth : $nick));
 		$this->textbot->send("NOTICE",$from,$out);
 		if($chanuser != null && $chanuser->isSuspended())
 			$this->textbot->send("NOTICE",$from,$this->output($this->lang,"A_SUSPENDED",($nick == null ? $auth : $nick),$channel->getName()));

@@ -5,6 +5,7 @@ class cmd_adduser {
 	public static $defaultparams = "%1 %2";
 	public static $forcedflags = 0;
 	public static $min_params = 2;
+	public static $require_access = "#canadd";
 	private $lang,$user,$textbot;
 	
 	public static function init() {

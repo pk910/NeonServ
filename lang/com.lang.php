@@ -40,9 +40,6 @@
   $lang[] = array("A_KNOWN_AUTH_GOD","%s has access %s in %s and has security override enabled.");
   $lang[] = array("A_KNOWN_AUTH","%s has access %s in %s.");
   $lang[] = array("A_GLOBAL_ACCESS", " (global access: %s)");
-  $lang[] = array("A_IS_ADMIN"," %s is a bot admin.");
-  $lang[] = array("A_IS_OPER"," %s is a bot operator.");
-  $lang[] = array("A_IS_SUPP"," %s is a bot supporter.");
   $lang[] = array("A_SUSPENDED","%s's access to %s has been suspended.");
   $lang[] = array("A_INFOLINE","Infoline: %s");
   $lang[] = array("SUSPEND_ALREADY","%s is already suspended.");
@@ -267,12 +264,8 @@
   $lang[] = array("OPEN_ACCESS_MODE","There are modes preventing joining you %s set, but you don't have the access to remove them.");
   $lang[] = array("OPEN_DONE","%s is now opened for you.");
   $lang[] = array("TIMEBAN_DURATION","%s is not a valid time string!");
-  $lang[] = array("COMMANDS_TOP1","command");
-  $lang[] = array("COMMANDS_TOP2","function");
-  $lang[] = array("COMMANDS_TOP3","requires");
   $lang[] = array("SHOWINVIS_TOP","Invisible users on %s:");
   $lang[] = array("SHOWINVIS_NONE","there are no invisible users on %s:");
-  
   $lang[] = array("CSERVSYNC_UNKNOWN","%s is an unknown bot.");
   $lang[] = array("USERS_SEEN_HERE","Here");
   $lang[] = array("USERS_SEEN_NEVER","Never");
@@ -304,14 +297,19 @@
   $lang[] = array("PUBCMD","Public commands in %s are restricted.");
   $lang[] = array("ADDFUN_DONE","Added funcommand %s.");
   $lang[] = array("DELFUN_DONE","removed funcommand %s.");
-  
   $lang[] = array("PEEK_TOP","%s state:");
   $lang[] = array("PEEK_LINE1","Topic:         %s");
   $lang[] = array("PEEK_LINE2","Modes:         %s");
   $lang[] = array("PEEK_LINE3","User Count:    %s (%s channel operators, %s voiced, %s normal)");
   $lang[] = array("PEEK_LINE4","Ops:           %s");
-  
   $lang[] = array("TIMEBAN_ADDED","Temponary banned %s for %s from %s.");
   //$lang[] = array("","");
-  
+  $lang[] = array("CMD_GODMODE","You must have security override (helping mode) on to use this command.");
+  $lang[] = array("COMMANDS_TOP1","Command");
+  $lang[] = array("COMMANDS_TOP2","Global Access");
+  $lang[] = array("COMMANDS_TOP3","Channel Access");
+  $lang[] = array("COMMANDS_MATCHES","There are %s commands.");
+  $lang[] = array("COMMANDS_MATCHE","There is %s command.");
+  $lang[] = array("COMMANDS_MATCHINGS","%s commands matching %s.");
+  $lang[] = array("COMMANDS_MATCHING","%s command matching %s.");
 ?>

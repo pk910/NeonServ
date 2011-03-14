@@ -5,6 +5,7 @@ class cmd_deluser {
 	public static $defaultparams = "%1";
 	public static $forcedflags = 0;
 	public static $min_params = 1;
+	public static $require_access = "#candel";
 	private $lang,$user,$access,$textbot;
 	
 	public static function init() {

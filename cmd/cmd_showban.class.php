@@ -5,6 +5,7 @@ class cmd_showban {
 	public static $defaultparams = "%1";
 	public static $forcedflags = 0;
 	public static $min_params = 0;
+	public static $require_access = 0;
 	private $textbot;
 	
 	public static function init() {

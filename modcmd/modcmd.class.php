@@ -30,6 +30,10 @@ define("BIND_RAW",0x000C);   //Bot $bot, IRC_User $user, String[] $tokens							
 //...
 define("BIND_CMD",0x000D);   //$mask 	a user sent a command $command beginning with the bots channel trigger ($typematch used)
 
+
+//bind Flags
+define("BINDFLAG_NEEDGOD",0x0001);
+
 class modcmd {
 	private static $binds;
 	private static $modcmd;

@@ -9,10 +9,6 @@ class DB_User {
 	const LOADED_CHANS = 0x0002;
 	
 	const FLAG_GOD      = 0x0001;
-	const FLAG_BOTADMIN = 0x0002;
-	const FLAG_BOTOPER  = 0x0004;
-	const FLAG_BOTSUPP  = 0x0008;
-	
 	
 	public function DB_User($data) {
 		if(is_array($data))
@@ -160,21 +156,6 @@ class DB_User {
 	public function getGodMode() {
 		$this->check_core();
 		return (($this->flags & self::FLAG_GOD) > 0);
-	}
-	
-	public function isBotAdmin() {
-		$this->check_core();
-		return (($this->flags & self::FLAG_BOTADMIN) > 0);
-	}
-	
-	public function isBotOper() {
-		$this->check_core();
-		return (($this->flags & self::FLAG_BOTOPER) > 0);
-	}
-	
-	public function isBotSupp() {
-		$this->check_core();
-		return (($this->flags & self::FLAG_BOTSUPP) > 0);
 	}
 	
 	public function getChannelAccess($channel,$override = true) {
