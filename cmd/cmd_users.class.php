@@ -32,7 +32,7 @@ class cmd_users {
 		$lang = ($user == null ? DEFAULT_LANG : $user->getLang());
 		$tmp = array();
 		$onchan = array();
-		$pmatch = str_replace("*","(.*)",$match);
+		$pmatch = Tools::preg_prepare($match);
 		for($cuser = $whois->channel->getUsers(); $cuser != null; $cuser = $whois->channel->getUsers($cuser)) {
 			if($cuser->getAuth() != null) {
 				$onchan[strtolower($cuser->getAuth())] = true;
@@ -40,7 +40,7 @@ class cmd_users {
 		}
 		$usercount = 0;
 		for($cuser = $channel->getUsers(); $cuser != null; $cuser = $channel->getUsers($cuser)) {
-			if($cuser->getAccess() >= $min_accs && $cuser->getAccess() <= $max_accs && preg_match("/^".$pmatch."\$/i",$cuser->getUser()->getUsername())) {
+			if($cuser->getAccess() >= $min_accs && $cuser->getAccess() <= $max_accs && preg_match("#^".$pmatch."\$#i",$cuser->getUser()->getUsername())) {
 				$tmp[] = $cuser;
 			}
 			$usercount++;

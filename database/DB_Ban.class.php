@@ -13,7 +13,7 @@ class DB_Ban {
 			$this->triggered = $data['ban_triggered'];
 			$this->timeout = $data['ban_timeout'];
 			$this->owner = $data['ban_owner'];
-			$this->owner = $data['ban_reason'];
+			$this->reason = $data['ban_reason'];
 			$chan->addBan($this,true);
 			if($this->timeout > 0) {
 				$seconds = $this->timeout - time();
@@ -76,6 +76,10 @@ class DB_Ban {
 	public function setReason($reason) {
 		$this->save |= self::SAVE_REASON;
 		$this->reason = $reason;
+	}
+	
+	public function getTriggered() {
+		return $this->triggered;
 	}
 	
 	public function getTimeout() {

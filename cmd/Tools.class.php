@@ -15,27 +15,27 @@ class Tools {
 			$anz--;
 			$days=floor($time/(60*60*24));
 			if($str != "") $str.=" ";
-			$str.=$days.$this->main->lang->output($lang,"TIME_DAY".($years != 1 ? "S" : ""),array());
+			$str.=$days.lang::output($lang,"TIME_DAY".($days != 1 ? "S" : ""),array());
 			$time=$time-((60*60*24)*$days);
 		}
 		if($time>(60*60) && $anz > 0) {
 			$anz--;
 			$stunden=floor($time/(60*60));
 			if($str != "") $str.=" ";
-			$str.=$stunden.$this->main->lang->output($lang,"TIME_HOUR".($years != 1 ? "S" : ""),array());
+			$str.=$stunden.lang::output($lang,"TIME_HOUR".($stunden != 1 ? "S" : ""),array());
 			$time=$time-((60*60)*$stunden);
 		}
 		if($time>(60) && $anz > 0) {
 			$anz--;
 			$min=floor($time/(60));
 			if($str != "") $str.=" ";
-			$str.=$min.$this->main->lang->output($lang,"TIME_MINUTE".($years != 1 ? "S" : ""),array());
+			$str.=$min.lang::output($lang,"TIME_MINUTE".($min != 1 ? "S" : ""),array());
 			$time=$time-((60)*$min);
 		}
 		if(($time>1 || $str == "") && $anz > 0){
 			$anz--;
 			if($str != "") $str.=" ";
-			$str.=$time.$this->main->lang->output($lang,"TIME_SECOND".($years != 1 ? "S" : ""),array());
+			$str.=$time.lang::output($lang,"TIME_SECOND".($time != 1 ? "S" : ""),array());
 		}
 		return $str;
 	}
