@@ -22,6 +22,7 @@ define("BIND_RAW",0x000C);   //Bot $bot, IRC_User $user, String[] $tokens							
 //%B = Bot $bot
 //%U = User $user
 //%C = Channel $channel
+//%DC = DB_Channel $channel  (Database Object of the channel)
 //%1 = parameter 1
 //%2 = parameter 2
 //...
