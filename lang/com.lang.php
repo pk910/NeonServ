@@ -132,7 +132,6 @@
   $lang[] = array("MYACCESS_GACCESS","global access: %s");
   $lang[] = array("MYACCESS_GACCESS_GOD","global access: %s (security override enabled)");
   $lang[] = array("MYACCESS_END","You have access on %s channels. You are owner of %s channels");
-  $lang[] = array("OP_ALREADY","User %s is already opped on %s.");
   $lang[] = array("OP_DONE","Opped users in %s.");
   $lang[] = array("DEOP_ALREADY","User %s isn't opped on %s.");
   $lang[] = array("DEOP_DONE","Deopped users in %s.");
@@ -312,4 +311,5 @@
   $lang[] = array("COMMANDS_MATCHE","There is %s command.");
   $lang[] = array("COMMANDS_MATCHINGS","%s commands matching %s.");
   $lang[] = array("COMMANDS_MATCHING","%s command matching %s.");
+  $lang[] = array("NOPROCESS","%s could not process some of the nicks you provided.");
 ?>

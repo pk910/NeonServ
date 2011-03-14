@@ -10,6 +10,9 @@ class WhoisHandler {
 	
 	//WhoisHandler::getAuth($user, self::$myclass, "joinDone", array($user, $chan));
 	public static function getAuth($user, $targetclass, $targetmethod, $params) {
+		if(is_string($user)) {
+			$user = irc_cache::getUserByNick($user);
+		}
 		$newentry = new WhoisEntry();
 		$params[] = $newentry;
 		$newentry->type = self::TYPE_GETAUTH;
