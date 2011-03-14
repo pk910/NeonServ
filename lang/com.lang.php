@@ -135,7 +135,6 @@
   $lang[] = array("OP_DONE","Opped users in %s.");
   $lang[] = array("DEOP_ALREADY","User %s isn't opped on %s.");
   $lang[] = array("DEOP_DONE","Deopped users in %s.");
-  $lang[] = array("VOICE_ALREADY","User %s is already voiced on %s.");
   $lang[] = array("VOICE_DONE","Voiced users in %s.");
   $lang[] = array("DEVOICE_ALREADY","User %s isn't voiced on %s.");
   $lang[] = array("DEVOICE_DONE","Devoiced users in %s.");

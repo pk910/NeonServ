@@ -91,7 +91,7 @@ class cmd_op {
 		$this->finishOp($from,$chan);
 	}
 	
-	public function finishOp($from,$chan) {
+	private function finishOp($from,$chan) {
 		if($this->modecount > 0) {
 			$this->bot->send("MODE ".$chan->getName()." ".$this->modestr);
 			$this->modestr = "";
