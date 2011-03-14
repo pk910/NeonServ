@@ -111,6 +111,7 @@ class DB_Channel {
 			}
 			if($ban->match($cban)) { //delete this ban (overrided by $ban)
 				$cban->destroy();
+				Database::delBanByID($cban->getID());
 				if($prevban == null)
 					$this->firstban = $cban->nextban;
 				else
@@ -130,6 +131,8 @@ class DB_Channel {
 	
 	public function delBan($ban) {
 		$prevban = null;
+		Database::delBanByID($ban->getID());
+		$ban->destroy();
 		for($cban = $this->firstban; $cban != null; $cban = $cban->nextban) {
 			if($cban == $ban) {
 				if($prevban == null)
@@ -153,9 +156,22 @@ class DB_Channel {
 			return $lastban->nextban;
 	}
 	
-	public function getMatchingBan($mask) {
-		for($cban = $this->firstban; $cban != null; $cban = $cban->nextban) {
+	public function getMatchingBan($mask, $lastBan = null) {
+		if($lastBan == null) $lastBan = $this->firstban;
+		else $lastBan = $lastban->nextban;
+		for($cban = $lastBan; $cban != null; $cban = $cban->nextban) {
 			if($cban->match($mask)) {
+				return $cban;
+			}
+		}
+		return null;
+	}
+	
+	public function getBansMatching($ban, $lastBan = null) {
+		if($lastBan == null) $lastBan = $this->firstban;
+		else $lastBan = $lastBan->nextban;
+		for($cban = $lastBan; $cban != null; $cban = $cban->nextban) {
+			if($ban->match($cban)) {
 				return $cban;
 			}
 		}

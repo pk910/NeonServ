@@ -28,6 +28,7 @@ class Database {
 		}
 		if(!USE_PCNTL) {
 			//save all unsaved datas!
+			//this is very cpu inefficient (looping through each channel user chanuser ban every time)
 			self::save();
 		}
 	}
@@ -238,6 +239,15 @@ class Database {
 			$userid = mysql_insert_id();
 			$result = self::query("SELECT * FROM `users` WHERE `user_id` = '".$userid."'");
 			$db_user = new DB_User(mysql_fetch_array($result));
+			if(self::$firstuser == null) self::$firstuser = $db_user;
+			else {
+				for($user = self::$firstuser; $user != null; $user = $user->nextuser) {
+					if($user->nextuser == null) {
+						$user->nextuser = $db_user;
+						break;
+					}
+				}
+			}
 		}
 		return $db_user;
 	}

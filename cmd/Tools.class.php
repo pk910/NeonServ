@@ -59,13 +59,17 @@ class Tools {
 		if($input == "") return "";
 		if(preg_match("#(.*)!(.*)@(.*)#i",$input)) {
 			//x!y@z
-			return $input;
+			$exp=explode("!",$input);
+			$exp2=explode("@",$exp[1]);
+			return ($exp[0] == "" ? "*" : $exp[0])."!".($exp2[0] == "" ? "*" : $exp2[0])."@".($exp2[1] == "" ? "*" : $exp2[1]);
 		} else if(preg_match("#(.*)@(.*)#i",$input)) {
 			//y@z
-			return "*!".$input;
+			$exp=explode("@",$input);
+			return "*!".($exp[0] == "" ? "*" : $exp[0])."@".($exp[1] == "" ? "*" : $exp[1]);
 		} else if(preg_match("#(.*)!(.*)#i",$input)) {
 			//x!y
-			return $input."@*";
+			$exp=explode("!",$input);
+			return ($exp[0] == "" ? "*" : $exp[0])."!".($exp[1] == "" ? "*" : $exp[1])."@*";
 		} else if(preg_match("#^~(.*)#i",$input)) {
 			//y
 			return "*!".$input."@*";

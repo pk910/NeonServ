@@ -19,8 +19,8 @@ class cmd_addban {
 		if($this->textbot == null) $this->textbot = $bot;
 		$this->user = Database::getUser($from);
 		$this->lang = ($this->user == null ? DEFAULT_LANG : $this->user->getLang());
-		$this->access = $this->user->getChannelAccess($channel);
-		if($this->access < $channel->getSetting("staticban") && !$this->user->getGodMode()) {
+		$this->access =($this->user == null ? 0 : $this->user->getChannelAccess($channel));
+		if($this->access < $channel->getSetting("staticban") && ($this->user == null || !$this->user->getGodMode())) {
 			$this->textbot->send("NOTICE",$from,lang::output($this->lang,"ACCESS_DENIED",$channel->getName()));
 			return;
 		}
@@ -61,7 +61,7 @@ class cmd_addban {
 				if($cuser->getAuth() != null && $user = Database::getUser($cuser,false)) {
 					$uaccess = $user->getChannelAccess($channel,false);
 					$minaccess = $channel->getProtectionMinAccess($uaccess);
-					if($access < $minaccess) {
+					if($this->access < $minaccess) {
 						//PROTECTED!
 						$this->textbot->send("NOTICE",$from,lang::output($this->lang,"BAN_PROTECTED",$cuser->getNick()));
 						return;
