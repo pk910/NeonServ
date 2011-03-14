@@ -24,6 +24,9 @@ new lang();
 if(extension_loaded('pcntl')) define("USE_PCNTL",true);
 else define("USE_PCNTL",false);
 
+//some definitions
+define("VOICEANDOP",true);
+
 //init Database
 if(!Database::init()) die("Unable to init Database");
 
