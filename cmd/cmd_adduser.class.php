@@ -25,7 +25,7 @@ class cmd_adduser {
 			return;
 		}
 		$uaccess = ($this->user == null ? 0 : $this->user->getChannelAccess($channel));
-		if($uaccess < $channel->getSetting("canadd") && ($this->user == null || !$this->user->getGodMode()) {
+		if($uaccess < $channel->getSetting("canadd") && ($this->user == null || !$this->user->getGodMode())) {
 			$this->textbot->send("NOTICE",$from,lang::output($this->lang,"ACCESS_DENIED",$channel->getName()));
 			return;
 		}

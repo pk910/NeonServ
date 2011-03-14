@@ -4,7 +4,7 @@ class cmd_delme {
 	public static $forcedparams = "%B %U %DC";
 	public static $defaultparams = "%1";
 	public static $forcedflags = 0;
-	public static $min_params = 1;
+	public static $min_params = 0;
 	public static $require_access = "1";
 	private $lang,$user,$access,$textbot;
 	
@@ -25,7 +25,7 @@ class cmd_delme {
 			//pretent channel owners from deleting theirselves
 			$this->textbot->send("NOTICE",$from,lang::output($this->lang,"DELME_OWNER",$channel->getName()));
 		} elseif($access > 0) {
-			$chanuser = $user->getChannel($channel);
+			$chanuser = $this->user->getChannel($channel);
 			$code=substr(md5("blaa".$this->user->getUsername().$access.$chanuser->getID()),0,7);
 			if(strtolower($valid) == strtolower($code)) {
 				Database::delChanUser($chanuser);
