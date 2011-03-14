@@ -174,7 +174,7 @@ class Bot {
 			CacheMultiplexer::quit($from,$tokens[$offset+1],($from == $this->botUser));
 			break;
 		case "MODE":
-			if($tokens[$offset+1] == "#")
+			if($tokens[$offset+1][0] == "#")
 				CacheMultiplexer::mode($from,$tokens[$offset+1],implode(" ",array_slice($tokens,3)));
 			break;
 		case "NICK":

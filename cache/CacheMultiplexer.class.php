@@ -102,7 +102,7 @@ class CacheMultiplexer {
 		if(!IRC_Cache::mode($user,$chan,$modes)) return;
 		WhoisHandler::getAuth($user, self::$myclass, "modeDone", array($user, $chan, $modes));
 	}
-	public function modeDone($user, $chan, $target, $reason, $whois) {
+	public function modeDone($user, $chan, $modes, $whois) {
 		$channel = IRC_Cache::getChannel($chan);
 		for($bot = BotHandler::getBot(); $bot != null; $bot = BotHandler::getBot($bot)) {
 			if($bot->getBotUser() != null && $bot->getBotUser()->isOnChannel($channel) && method_exists($bot,"mode")) 
