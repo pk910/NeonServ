@@ -12,6 +12,7 @@ require_once("modcmd/modcmd.class.php");
 require_once("cmd/CMDManager.class.php");
 require_once("lang/lang.class.php");
 require_once("timer/Timer.class.php");
+require_once("tools/Tools.class.php");
 
 require_once("config.inc.php");
 
