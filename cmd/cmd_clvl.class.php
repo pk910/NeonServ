@@ -24,8 +24,8 @@ class cmd_clvl {
 			$this->textbot->send("NOTICE",$from,lang::output($this->lang,"ADDUSER_BAD_ACCESS",$access));
 			return;
 		}
-		$uaccess = $this->user->getChannelAccess($channel);
-		if($uaccess < $channel->getSetting("canclvl") && !$this->user->getGodMode()) {
+		$uaccess = ($this->user == null ? 0 : $this->user->getChannelAccess($channel));
+		if($uaccess < $channel->getSetting("canclvl") && ($this->user == null || !$this->user->getGodMode())) {
 			$this->textbot->send("NOTICE",$from,lang::output($this->lang,"ACCESS_DENIED",$channel->getName()));
 			return;
 		}

@@ -25,7 +25,7 @@ class cmd_showcommands {
 		$bindcount = 0;
 		$binds = Database::loadBotBinds($bot);
 		foreach($binds as $bind) {
-			if(preg_match("#".$pmatch."#i",$bind['command'])) {
+			if(preg_match("#^".$pmatch."\$#i",$bind['command'])) {
 				$bindlist[] = $bind;
 			}
 			$bindcount++;

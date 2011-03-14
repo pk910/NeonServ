@@ -20,9 +20,9 @@ class cmd_deluser {
 		if($this->textbot == null) $this->textbot = $bot;
 		$this->user = Database::getUser($from);
 		$this->lang = ($this->user == null ? DEFAULT_LANG : $this->user->getLang());
-		$uaccess = $this->user->getChannelAccess($channel);
+		$uaccess = ($this->user == null ? 0 : $this->user->getChannelAccess($channel));
 		$this->access = $uaccess;
-		if($uaccess < $channel->getSetting("candel") && !$this->user->getGodMode()) {
+		if($uaccess < $channel->getSetting("candel") && ($this->user == null || !$this->user->getGodMode())) {
 			$this->textbot->send("NOTICE",$from,lang::output($this->lang,"ACCESS_DENIED",$channel->getName()));
 			return;
 		}
