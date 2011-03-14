@@ -5,6 +5,7 @@ class Bot {
 	public $nextbot;
 	private $socket;
 	private $lastConnect;
+	private $lastPingPong;
 	private $settings;
 	private $botUser;
 	private $botclass;
@@ -68,8 +69,13 @@ class Bot {
 		if($this->socket->connected()) {
 			$recv = $this->socket->recv();
 			if($recv != null) {
+				
 				$this->parseLine($recv);
 				$noWait = true;
+			}
+			if(time() - $this->lastPingPong > 60 && time() - $this->lastConnect > 60) {
+				$this->lastPingPong = time();
+				$this->socket->send("PING ".time());
 			}
 		} else {
 			if($this->botUser != null) {
@@ -133,6 +139,7 @@ class Bot {
 		switch (strtoupper($tokens[$offset])) {
 		case "PING":
 			$this->socket->send("PONG ".$tokens[$offset+1]);
+			$this->lastPingPong = time();
 			break;
 		case "001":
 			if($this->settings['automodes'] != "") {
