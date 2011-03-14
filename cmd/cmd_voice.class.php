@@ -34,7 +34,7 @@ class cmd_voice {
 		foreach($targets as $target) {
 			if($target[0] == "*") {
 				if(!in_array(substr($target,1),$voiceauth)) {
-					$voiceauth[]=substr($target,1);
+					$voiceauth[]=strtolower(substr($target,1));
 					$waitforrecheck = true; //we have to wait till recheckAll is finished
 				}
 			} else {
