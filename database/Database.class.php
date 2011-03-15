@@ -81,7 +81,7 @@ class Database {
 	
 	private static function query($query) {
 		if(!mysql_ping()) {
-			self::$mysql['conn'] = mysql_connect();
+			self::$mysql['conn'] = mysql_connect(self::$mysql['host'],self::$mysql['user'],self::$mysql['pass']);
 			if(!self::$mysql['conn']) return null;
 			if(!mysql_select_db(self::$mysql['base'])) return null;
 		}
