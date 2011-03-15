@@ -1,6 +1,7 @@
 <?php
 
 class TestBot {
+	private $textbot;
 	
 	public function addBot($bot) {
 		modcmd::bind($bot, BIND_JOIN, null, $this, "join");
@@ -25,7 +26,7 @@ class TestBot {
 		$offset = 8;
 		$command = $args[1];
 		$bot = $args[2];
-		$textbot = $bot;
+		$textbot = ($this->textbot ? $this->textbot : $bot);
 		$from = $args[3];
 		$chan = $args[4];
 		$db_chan = $args[5];
@@ -84,12 +85,53 @@ class TestBot {
 	}
 	
 	public function join($bot,$user,$channel) {
-		echo "join: ".$user->getNick()." (".$user->getAuth().") on ".$channel->getName()."\n";
-		if($user == $bot->getBotUser()) {
-			for($cuser = $channel->getUsers(); $cuser != null; $cuser = $channel->getUsers($cuser)) {
-				echo $cuser->getNick()." (".$cuser->getAuth().") is on ".$channel->getName()."\n";
-			}
+		$db_channel = Database::getChannel($channel);
+		if($db_channel == null) return;
+		$db_user = Database::getUser($user);
+		$db_chanuser = ($db_user == null ? null : $db_user->getChannel($db_channel));
+		$textbot = ($this->textbot ? $this->textbot : $bot);
+		//check for active bans
+		$ban = $db_channel->getMatchingBan($user);
+		if($ban != null) {
+			$bot->send("MODE ".$channel->getName()." +b ".$ban->getMask());
+			$bot->send("KICK ".$channel->getName()." ".$user->getNick()." :(".$ban->getOwner().") ".$ban->getReason());
+			return null;
 		}
+		//[END] check for active bans
+		//update channel maximum users
+		$usercount = 0;
+		for($user = $channel->getUsers(); $user != null; $user = $channel->getUsers($user)) {
+			$usercount++;
+		}
+		if($db_channel->getSetting("maxusers") < $usercount) {
+			$db_channel->setSetting("maxusers",$usercount);
+		}
+		//[END]update channel maximum users
+		//greeting
+		if($db_chanuser != null && $db_channel->getSetting("usergreeting") != "") {
+			$greeting = $db_channel->getSetting("usergreeting");
+		} else {
+			$greeting = $db_channel->getSetting("greeting");
+		}
+		$greeting = str_replace("\$A",($db_chanuser != null ? $db_chanuser->getAccess() : 0),$greeting);
+		$greeting = str_replace("\$B",$bot->getBotUser()->getNick(),$greeting);
+		$greeting = str_replace("\$D",strftime("d.%m.%Y"),$greeting);
+		$greeting = str_replace("\$N",$user->getNick(),$greeting);
+		$greeting = str_replace("\$H",$user->getIdent()."@".$user->getHost(),$greeting);
+		$greeting = str_replace("\$U",$user->getAuth(),$greeting);
+		$greeting = str_replace("\$T",strftime("%H:%M:%S"),$greeting);
+		$textbot->send("NOTICE",$user,"[".$channel->getName()."] ".$greeting);
+		//[END] greeting
+		//TODO: dynlimit
+		//op/voice
+		$access = ($db_chanuser != null ? $db_chanuser->getAccess() : 0);
+		if($access >= $db_channel->getSetting("getop")) {
+			$bot->send("MODE ".$channel->getName()." +o".(VOICEANDOP ? "v" : "")." ".$user->getNick().(VOICEANDOP ? " ".$user->getNick() : ""));
+		} elseif($access >= $db_channel->getSetting("getvoice")) {
+			$bot->send("MODE ".$channel->getName()." +v ".$user->getNick());
+		}
+		//[END] op/voice
+		//TODO: continue
 	}
 	
 }

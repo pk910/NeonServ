@@ -63,8 +63,16 @@ class IRC_User {
 		$this->user = $ident;
 	}
 	
+	public function getIdent() {
+		return $this->user;
+	}
+	
 	public function setHost($host) {
 		$this->host = $host;
+	}
+	
+	public function getHost() {
+		return $this->host;
 	}
 	
 	public function setAuth($auth,$force = false) {

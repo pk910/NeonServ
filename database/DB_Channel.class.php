@@ -2,15 +2,17 @@
 
 class DB_Channel {
 	public $nextchan;
-	private $id,$name,$settings,$lastuse,$trigger;
+	private $id,$name,$settings,$settings_updated,$lastuse,$trigger;
 	private $loaded,$save;
 	private $firstuser,$firstban;
 	const LOADED_CORE  = 0x0001;
 	const LOADED_USERS = 0x0002;
 	const LOADED_BANS  = 0x0004;
 	
+	const SAVE_SETTINGS = 0x0001;
 	
 	public function DB_Channel($data) {
+		$this->settings_updated = array();
 		if(is_array($data))
 			$this->pass_core_data($data);
 		else
@@ -180,6 +182,7 @@ class DB_Channel {
 	
 	public function saved() {
 		$this->save = 0;
+		$this->settings_updated = array();
 	}
 	
 	public function isUnsaved() {
@@ -210,6 +213,17 @@ class DB_Channel {
 		return $this->settings[$setting];
 	}
 	
+	public function setSetting($setting,$value) {
+		$this->check_core(); //we need the core data to see if there is a field for this setting existing
+		if(array_key_exists(strtolower($setting),$this->settings) {
+			$this->settings[strtolower($setting)] = $value;
+			$this->save |= self::SAVE_SETTINGS;
+			$this->settings_updated[strtolower($setting)] = true;
+		} else {
+			return false; //setting doesn't exist
+		}
+	}
+	
 	public function getProtectionMinAccess($access) {
 		$protect = $this->getSetting("protect");
 		switch ($protect) {
@@ -227,6 +241,11 @@ class DB_Channel {
 	
 	public function getUnsavedFields() {
 		$fields = array();
+		if(($this->save & self::SAVE_SETTINGS) > 0) {
+			foreach($this->settings_updated as $setting => $true) {
+				$fields["channel_".$setting] = $this->settings[$setting];
+			}
+		}
 		return $fields;
 	}
 }
