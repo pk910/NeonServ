@@ -6,6 +6,7 @@ class IRC_Channel {
 	private $firstuser;
 	private $modes;
 	private $topic;
+	private $cache;
 	
 	public function IRC_Channel($name) {
 		$this->name = $name;
@@ -91,6 +92,73 @@ class IRC_Channel {
 				return ($user->nextuser == null ? null : $user->nextuser->getUser());
 		}
 		return null;
+	}
+	
+	public function saveToCache($name,$object,$expire) {
+		if($this->cache == null) {
+			$this->cache = new CacheObject($name,$object);
+		} else {
+			for($lastobject = $this->cache; $lastobject != null; $lastobject = $lastobject->nextobject) {
+				if($lastobject->nextobject == null) {
+					$lastobject->nextobject = new CacheObject($name,$object,$expire);
+					break;
+				}
+			}
+		}
+	}
+	
+	public function getFromCache($name, $last = null) {
+		if($last == null) $last = $this->cache;
+		else $last = $last->nextobject;
+		for($lastobject = $last; $lastobject != null; $lastobject = $lastobject->nextobject) {
+			if($name == null || $lastobject->getName() == $name) {
+				return ($name == null ? $lastobject : $lastobject->getObject());
+			}
+		}
+		return null;
+	}
+	
+	public function updateCacheExpire($name, $expire) {
+		if($last == null) $last = $this->cache;
+		else $last = $last->nextobject;
+		for($lastobject = $last; $lastobject != null; $lastobject = $lastobject->nextobject) {
+			if($lastobject->getName() == $name) {
+				$lastobject->setExpire($expire);
+			}
+		}
+	}
+	
+	public function deleteFromCache($name) {
+		$prevobject = null;
+		for($lastobject = $this->cache; $lastobject != null; $lastobject = $lastobject->nextobject) {
+			if($lastobject->getName() == $name) {
+				if($prevobject == null) {
+					$this->cache = $lastobject->nextobject;
+				} else {
+					$prevobject->nextobject = $lastobject->nextobject;
+				}
+			} else {
+				$prevobject = $lastobject;
+			}
+		}
+	}
+	
+	public function checkCacheTimeout() {
+		$prevobject = null;
+		for($lastobject = $this->cache; $lastobject != null; $lastobject = $lastobject->nextobject) {
+			if($lastobject->isExpired()) {
+				if($prevobject == null) {
+					$this->cache = $lastobject->nextobject;
+				} else {
+					$prevobject->nextobject = $lastobject->nextobject;
+				}
+			} else {
+				$prevobject = $lastobject;
+			}
+		}
+		for($user = $this->firstuser; $user != null; $user = $user->nextuser) {
+			$user->checkCacheTimeout();
+		}
 	}
 	
 	public function setMode($modes) {

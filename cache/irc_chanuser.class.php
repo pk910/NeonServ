@@ -52,32 +52,59 @@ class IRC_ChanUser {
 		}
 	}
 	
-	public function saveToCache($name,$object) {
+	public function saveToCache($name,$object,$expire) {
 		if($this->cache == null) {
 			$this->cache = new CacheObject($name,$object);
 		} else {
 			for($lastobject = $this->cache; $lastobject != null; $lastobject = $lastobject->nextobject) {
 				if($lastobject->nextobject == null) {
-					$lastobject->nextobject = new CacheObject($name,$object);
+					$lastobject->nextobject = new CacheObject($name,$object,$expire);
 					break;
 				}
 			}
 		}
 	}
 	
-	public function getFromCache($name) {
-		for($lastobject = $this->cache; $lastobject != null; $lastobject = $lastobject->nextobject) {
-			if($lastobject->getName() == $name) {
-				return $lastobject->getObject();
+	public function getFromCache($name, $last = null) {
+		if($last == null) $last = $this->cache;
+		else $last = $last->nextobject;
+		for($lastobject = $last; $lastobject != null; $lastobject = $lastobject->nextobject) {
+			if($name == null || $lastobject->getName() == $name) {
+				return ($name == null ? $lastobject : $lastobject->getObject());
 			}
 		}
 		return null;
+	}
+	
+	public function updateCacheExpire($name, $expire) {
+		if($last == null) $last = $this->cache;
+		else $last = $last->nextobject;
+		for($lastobject = $last; $lastobject != null; $lastobject = $lastobject->nextobject) {
+			if($lastobject->getName() == $name) {
+				$lastobject->setExpire($expire);
+			}
+		}
 	}
 	
 	public function deleteFromCache($name) {
 		$prevobject = null;
 		for($lastobject = $this->cache; $lastobject != null; $lastobject = $lastobject->nextobject) {
 			if($lastobject->getName() == $name) {
+				if($prevobject == null) {
+					$this->cache = $lastobject->nextobject;
+				} else {
+					$prevobject->nextobject = $lastobject->nextobject;
+				}
+			} else {
+				$prevobject = $lastobject;
+			}
+		}
+	}
+	
+	public function checkCacheTimeout() {
+		$prevobject = null;
+		for($lastobject = $this->cache; $lastobject != null; $lastobject = $lastobject->nextobject) {
+			if($lastobject->isExpired()) {
 				if($prevobject == null) {
 					$this->cache = $lastobject->nextobject;
 				} else {

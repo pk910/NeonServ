@@ -10,12 +10,15 @@ class IRC_Cache {
 	private static $firstchannel;
 	const FLAG_CHECKBOTS = 0x0001;
 	private static $loopflags;
+	private static $checkcache;
 	
 	/* public static void loop(void)
 	* garbage collector for invisible channels and users
 	*/
 	public static function loop() {
 		$prevchan = null;
+		$checkCacheTimeout = (time() - self::$checkcache > 10);
+		if($checkCacheTimeout) self::$checkcache = time();
 		for($chan = self::$firstchannel; $chan != null; $chan = $chan->nextchannel) {
 			$keep = false;
 			if((self::$loopflags & self::FLAG_CHECKBOTS) > 0) {
@@ -32,8 +35,12 @@ class IRC_Cache {
 				for($user = $chan->getUsers(); $user != null; $user = $chan->getUsers($user)) {
 					$user->delChannel($chan);
 				}
-			} else
+			} else {
 				$prevchan = $chan;
+				if($checkCacheTimeout) {
+					$chan->checkCacheTimeout();
+				}
+			}
 		}
 		$prevuser = null;
 		for($user = self::$firstuser; $user != null; $user = $user->nextuser) {
