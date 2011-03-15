@@ -203,7 +203,7 @@ class TestBot {
 					}
 				}
 			}
-			$db_channel->setLastSeen();
+			$db_chanuser->setLastSeen();
 		
 		} else {
 			$db_channel->setSetting("lastvisit",time());

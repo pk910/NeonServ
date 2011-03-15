@@ -9,6 +9,7 @@ class CacheMultiplexer {
 	
 	public static function join($user, $chan, $botJoin) {
 		if(!IRC_Cache::join($user,$chan) && !$user->isRegistering()) return;
+		echo"JOINED\n";
 		if($user->isRegistering()) {
 			$user->clrRegistering();
 		}

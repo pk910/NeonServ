@@ -58,12 +58,19 @@ class WhoisHandler {
 			$whoisBot = null;
 			for($bot = BotHandler::getBot(); $bot != null; $bot = BotHandler::getBot($bot)) {
 				$botSettings = $bot->getBotSettings();
-				if($botSettings['whoisbot']) {
+				if($botSettings['whoisbot'] && $channel->userOnChan($bot->getBotUser())) {
 					$whoisBot = $bot;
 					break;
 				}
 			}
-			if($whoisBot == null) $whoisBot = BotHandler::getBot();
+			if($whoisBot == null) {
+				for($bot = BotHandler::getBot(); $bot != null; $bot = BotHandler::getBot($bot)) {
+					if($channel->userOnChan($bot->getBotUser())) {
+						$whoisBot = $bot;
+						break;
+					}
+				}
+			}
 			if($whoisBot == null) return;
 			$whoisBot->send("WHO ".$channel->getName().",".$id." d%tuhnaf,".$id);
 		}
