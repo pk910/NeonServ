@@ -6,7 +6,7 @@ class cmd_up {
 	public static $forcedflags = 0;
 	public static $min_params = 0;
 	public static $require_access = "0";
-	private $lang,$user,$bot,$textbot,$modestr,$modecount,$oppedusers,$noprocess;
+	private $lang,$user,$bot,$textbot;
 	
 	public static function init() {
 		self::$forcedflags = CMDFLAG_VALIDCHAN | CMDFLAG_DATABASECHAN | CMDFLAG_VALIDAUTH;

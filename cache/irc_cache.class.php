@@ -215,6 +215,14 @@ class IRC_Cache {
 		self::$loopflags |= self::FLAG_CHECKBOTS;
 	}
 	
+	public static function getBots($lastbot = null) {
+		if($lastbot == null) $lastbot = self::$firstuser;
+		else $lastbot = $lastbot->nextuser;
+		for($irc_user = $lastbot; $irc_user != null; $irc_user = $irc_user->nextuser) {
+			if($irc_user->isBot()) return $irc_user;
+		}
+	}
+	
 	/* private static IRC_Channel getChannel(String $name, boolean $create = false)
 	* returns an existing channel object (or creates a new one if $create is true) based on the channels name passed in $name
 	* channels with no users in it gets removed by the garbage collector
