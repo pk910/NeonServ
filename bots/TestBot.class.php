@@ -14,7 +14,7 @@ class TestBot {
 	}
 	
 	public function addBot($bot) {
-		$this->bots[$bot->getBotID()] = $bot;
+		$this->bots[] = $bot;
 		modcmd::bind($bot, BIND_JOIN, null, $this, "join");
 		$binds = Database::loadBotBinds($bot);
 		foreach($binds as $bind) {
@@ -57,9 +57,17 @@ class TestBot {
 		}
 		//TODO Check if the Bot is on the channel - if not select another bot!
 		if($chan != null) {
-			if(!$bot->getBotUser()->isOnChannel($chan)) {
+			echo"1\n";
+			if(!$chan->userOnChan($bot->getBotUser())) {
+				echo"2\n";
 				foreach($this->bots as $cbot) {
-					if($cbot->getBotUser() != null && $cbot->getBotUser()->isOnChannel($chan)) {
+					if($chan->userOnChan($cbot->getBotUser())) {
+						echo"3 ".$cbot->getBotUser()->getNick()."\n";
+						//we've replaced $bot
+						//we also have to replace $bot in the other param
+						for($i = $offset+1; $i<count($args); $i++) {
+							if($args[$i] == $bot) $args[$i] = $cbot; //TODO: dirty!!!
+						}
 						$bot = $cbot;
 						break;
 					}
