@@ -8,6 +8,7 @@ class IRC_ChanUser {
 	private $channel;
 	private $user;
 	private $mode;
+	private $cache;
 	
 	public function IRC_ChanUser($user, $channel) {
 		$this->user = $user;
@@ -48,6 +49,43 @@ class IRC_ChanUser {
 		for($i=0;$i<strlen($flags);$i++) {
 			if($flags[$i] == "@") $this->mode &= ~self::MODE_CHANOP;
 			if($flags[$i] == "+") $this->mode &= ~self::MODE_VOICED;
+		}
+	}
+	
+	public function saveToCache($name,$object) {
+		if($this->cache == null) {
+			$this->cache = new CacheObject($name,$object);
+		} else {
+			for($lastobject = $this->cache; $lastobject != null; $lastobject = $lastobject->nextobject) {
+				if($lastobject->nextobject == null) {
+					$lastobject->nextobject = new CacheObject($name,$object);
+					break;
+				}
+			}
+		}
+	}
+	
+	public function getFromCache($name) {
+		for($lastobject = $this->cache; $lastobject != null; $lastobject = $lastobject->nextobject) {
+			if($lastobject->getName() == $name) {
+				return $lastobject->getObject();
+			}
+		}
+		return null;
+	}
+	
+	public function deleteFromCache($name) {
+		$prevobject = null;
+		for($lastobject = $this->cache; $lastobject != null; $lastobject = $lastobject->nextobject) {
+			if($lastobject->getName() == $name) {
+				if($prevobject == null) {
+					$this->cache = $lastobject->nextobject;
+				} else {
+					$prevobject->nextobject = $lastobject->nextobject;
+				}
+			} else {
+				$prevobject = $lastobject;
+			}
 		}
 	}
 	

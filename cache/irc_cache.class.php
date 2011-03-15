@@ -2,6 +2,7 @@
 require_once("irc_channel.class.php");
 require_once("irc_user.class.php");
 require_once("irc_chanuser.class.php");
+require_once("CacheObject.class.php");
 
 
 class IRC_Cache {
