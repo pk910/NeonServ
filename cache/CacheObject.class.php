@@ -25,6 +25,10 @@ class CacheObject {
 	public function setExpire($expire) {
 		$this->expire = time() + $expire;
 	}
+	
+	public function isExpired() {
+		return ($this->expire - time() <= 0);
+	}
 }
 
 ?>
