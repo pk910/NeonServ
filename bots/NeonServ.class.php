@@ -1,10 +1,10 @@
 <?php
 
-class TestBot {
+class NeonServ {
 	private $textbot;
 	private $bots = array();
 	
-	public function TestBot($id) {
+	public function NeonServ($id) {
 		//constructor
 		//we can add other bots using this class here
 		$bots = Database::getBots($id);
