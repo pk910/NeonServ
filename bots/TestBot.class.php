@@ -57,12 +57,9 @@ class TestBot {
 		}
 		//TODO Check if the Bot is on the channel - if not select another bot!
 		if($chan != null) {
-			echo"1\n";
 			if(!$chan->userOnChan($bot->getBotUser())) {
-				echo"2\n";
 				foreach($this->bots as $cbot) {
 					if($chan->userOnChan($cbot->getBotUser())) {
-						echo"3 ".$cbot->getBotUser()->getNick()."\n";
 						//we've replaced $bot
 						//we also have to replace $bot in the other param
 						for($i = $offset+1; $i<count($args); $i++) {
