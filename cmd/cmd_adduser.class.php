@@ -20,6 +20,11 @@ class cmd_adduser {
 		if($this->textbot == null) $this->textbot = $bot;
 		$this->user = Database::getUser($from);
 		$this->lang = ($this->user == null ? DEFAULT_LANG : $this->user->getLang());
+		if(strtolower($access) == "peon" || strtolower($access) == "voice") $access = 100;
+		if(strtolower($access) == "op") $access = 200;
+		if(strtolower($access) == "master") $access = 300;
+		if(strtolower($access) == "coowner" || strtolower($access) == "co") $access = 400;
+		if(strtolower($access) == "owner") $access = 500;
 		if(!is_numeric($access) || $access < 1 || $access > 500) {
 			$this->textbot->send("NOTICE",$from,lang::output($this->lang,"ADDUSER_BAD_ACCESS",$access));
 			return;
