@@ -30,7 +30,7 @@ class CacheMultiplexer {
 	public function joinDone($user, $chan, $whois) {
 		$channel = IRC_Cache::getChannel($chan);
 		for($bot = BotHandler::getBot(); $bot != null; $bot = BotHandler::getBot($bot)) {
-			if($bot->getBotUser()->isOnChannel($channel) && method_exists($bot,"join")) 
+			if($bot->getBotUser() != null && $bot->getBotUser()->isOnChannel($channel) && method_exists($bot,"join")) 
 				$bot->join($user, $channel);
 		}
 	}

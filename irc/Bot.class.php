@@ -10,7 +10,7 @@ class Bot {
 	private $botUser;
 	private $botclass;
 	
-	public function __construct($settings,$useclass = false) {
+	public function init($settings,$useclass = false) {
 		$this->socket = new Client();
 		$this->lastConnect = 0;
 		$this->settings = $settings;
@@ -19,7 +19,7 @@ class Bot {
 			if(!class_exists($useclass)) {
 				require_once("bots/".$useclass.".class.php");
 			}
-			$useclass = new $useclass();
+			$useclass = new $useclass($settings['id']);
 		}
 		if(method_exists($useclass,"addBot"))
 			$useclass->addBot($this);
@@ -45,6 +45,14 @@ class Bot {
 	
 	public function getBotID() {
 		return $this->settings['id'];
+	}
+	
+	public function getBotBindID() {
+		if($this->settings['bindFrom']) {
+			return $this->settings['bindFrom'];
+		} else {
+			return $this->settings['id'];
+		}
 	}
 	
 	public function send() {

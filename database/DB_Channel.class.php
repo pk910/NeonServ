@@ -215,7 +215,7 @@ class DB_Channel {
 	
 	public function setSetting($setting,$value) {
 		$this->check_core(); //we need the core data to see if there is a field for this setting existing
-		if(array_key_exists(strtolower($setting),$this->settings) {
+		if(array_key_exists(strtolower($setting),$this->settings)) {
 			$this->settings[strtolower($setting)] = $value;
 			$this->save |= self::SAVE_SETTINGS;
 			$this->settings_updated[strtolower($setting)] = true;

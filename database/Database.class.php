@@ -8,6 +8,7 @@ require_once("DB_Ban.class.php");
 class Database {
 	private static $mysql;
 	private static $firstchan,$firstuser;
+	private static $channeltrigger = array();
 	
 	public static function init() {
 		if(defined("CONFIG_LOADED")) {
@@ -50,6 +51,7 @@ class Database {
 			foreach($fields as $name => $value) {
 				if($i > 0) $query.=", ";
 				$query .= "`".$name."` = '".mysql_real_escape_string($value)."'";
+				$i++;
 			}
 			$query .= " WHERE `".$idfield."` = '".$class->getID()."'";
 			self::query($query);
@@ -97,12 +99,12 @@ class Database {
 		
 	}
 	
-	/* public static array getBots()
+	/* public static array getBots(int $owner)
 	* returns an array containing a settings (sub)array for each Bot.
 	*/
-	public static function getBots() {
+	public static function getBots($owner) {
 		$bots=array();
-		$result = self::query("SELECT * FROM `bots` WHERE `active` = '1'");
+		$result = self::query("SELECT * FROM `bots` WHERE `active` = '1' AND `owner` = '".mysql_real_escape_string($owner)."'");
 		while($settings = mysql_fetch_array($result)) {
 			$settings['ssl'] = ($settings['ssl'] == "1");
 			$settings['whoisbot'] = ($settings['whoisbot'] == "1");
@@ -115,7 +117,7 @@ class Database {
 	*/
 	public static function loadBotBinds($bot) {
 		if(!is_a($bot,"Bot")) return;
-		$botid = $bot->getBotID();
+		$botid = $bot->getBotBindID();
 		$binds = array();
 		$result = self::query("SELECT * FROM `bot_binds` WHERE `botid` = '".$botid."'");
 		if(mysql_num_rows($result) == 0) return $binds;
@@ -146,10 +148,11 @@ class Database {
 		if(!is_a($bot,"Bot")) return;
 		$botid = $bot->getBotID();
 		$channels = array();
-		$result = self::query("SELECT `channels`.`channel_name` FROM `bot_channels` LEFT JOIN `channels` ON `bot_channels`.`chanid` = `channels`.`channel_id` WHERE `bot_channels`.`botid` = '".$botid."'");
-		if(mysql_num_rows($result) == 0) return $binds;
+		$result = self::query("SELECT `channels`.`channel_name`, `channels`.`channel_id`, `bot_channels`.`trigger` FROM `bot_channels` LEFT JOIN `channels` ON `bot_channels`.`chanid` = `channels`.`channel_id` WHERE `bot_channels`.`botid` = '".$botid."'");
+		if(mysql_num_rows($result) == 0) return array();
 		while($chan = mysql_fetch_row($result)) {
 			$channels[] = $chan[0];
+			self::$channeltrigger[$botid][$chan[1]] = $chan[2]; //TDOD: replace dirty hack to prevent requesting channel trigger each time
 		}
 		return $channels;
 	}
@@ -161,7 +164,12 @@ class Database {
 		if(!is_a($bot,"Bot") || !is_a($channel,"IRC_Channel")) return;
 		//bot id ($settings['id']) can be requested with $bot->getBotID();
 		$db_channel = self::getChannel($channel);
-		return ($db_channel == null ? "+" : $db_channel->getTrigger());
+		$botid = $bot->getBotID();
+		$trigger = "+";
+		if(array_key_exists($botid,self::$channeltrigger) && $db_channel != null && array_key_exists($db_channel->getID(),self::$channeltrigger[$botid])) {
+			$trigger = self::$channeltrigger[$botid][$db_channel->getID()];
+		}
+		return $trigger;
 	}
 	
 	/* public DB_Channel getChannel(IRC_Channel $channel)

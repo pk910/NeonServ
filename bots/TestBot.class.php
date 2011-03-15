@@ -2,8 +2,19 @@
 
 class TestBot {
 	private $textbot;
+	private $bots = array();
+	
+	public function TestBot($id) {
+		//constructor
+		//we can add other bots using this class here
+		$bots = Database::getBots($id);
+		foreach($bots as $settings) {
+			BotHandler::addBot($settings,$this);
+		}
+	}
 	
 	public function addBot($bot) {
+		$this->bots[$bot->getBotID()] = $bot;
 		modcmd::bind($bot, BIND_JOIN, null, $this, "join");
 		$binds = Database::loadBotBinds($bot);
 		foreach($binds as $bind) {
@@ -43,6 +54,17 @@ class TestBot {
 		if(($flags & CMDFLAG_DATABASECHAN) && $db_chan == null) {
 			$textbot->send("NOTICE",$from,lang::output($lang,"CMD_CHANNEL"));
 			return;
+		}
+		//TODO Check if the Bot is on the channel - if not select another bot!
+		if($chan != null) {
+			if(!$bot->getBotUser()->isOnChannel($chan)) {
+				foreach($this->bots as $cbot) {
+					if($cbot->getBotUser() != null && $cbot->getBotUser()->isOnChannel($chan)) {
+						$bot = $cbot;
+						break;
+					}
+				}
+			}
 		}
 		if(($flags & CMDFLAG_VALIDAUTH) && $from->getAuth() == null) {
 			$textbot->send("NOTICE",$from,lang::output($lang,"CMD_AUTH"));
@@ -100,7 +122,7 @@ class TestBot {
 		//[END] check for active bans
 		//update channel maximum users
 		$usercount = 0;
-		for($user = $channel->getUsers(); $user != null; $user = $channel->getUsers($user)) {
+		for($cuser = $channel->getUsers(); $cuser != null; $cuser = $channel->getUsers($cuser)) {
 			$usercount++;
 		}
 		if($db_channel->getSetting("maxusers") < $usercount) {
@@ -113,25 +135,80 @@ class TestBot {
 		} else {
 			$greeting = $db_channel->getSetting("greeting");
 		}
-		$greeting = str_replace("\$A",($db_chanuser != null ? $db_chanuser->getAccess() : 0),$greeting);
-		$greeting = str_replace("\$B",$bot->getBotUser()->getNick(),$greeting);
-		$greeting = str_replace("\$D",strftime("d.%m.%Y"),$greeting);
-		$greeting = str_replace("\$N",$user->getNick(),$greeting);
-		$greeting = str_replace("\$H",$user->getIdent()."@".$user->getHost(),$greeting);
-		$greeting = str_replace("\$U",$user->getAuth(),$greeting);
-		$greeting = str_replace("\$T",strftime("%H:%M:%S"),$greeting);
-		$textbot->send("NOTICE",$user,"[".$channel->getName()."] ".$greeting);
+		if($greeting != "") {
+			$greeting = str_replace("\$A",($db_chanuser != null ? $db_chanuser->getAccess() : 0),$greeting);
+			$greeting = str_replace("\$B",$bot->getBotUser()->getNick(),$greeting);
+			$greeting = str_replace("\$D",strftime("d.%m.%Y",time()),$greeting);
+			$greeting = str_replace("\$N",$user->getNick(),$greeting);
+			$greeting = str_replace("\$H",$user->getIdent()."@".$user->getHost(),$greeting);
+			$greeting = str_replace("\$U",$user->getAuth(),$greeting);
+			$greeting = str_replace("\$T",strftime("%H:%M:%S",time()),$greeting);
+			$textbot->send("NOTICE",$user,"[".$channel->getName()."] ".$greeting);
+		}
 		//[END] greeting
 		//TODO: dynlimit
 		//op/voice
-		$access = ($db_chanuser != null ? $db_chanuser->getAccess() : 0);
-		if($access >= $db_channel->getSetting("getop")) {
-			$bot->send("MODE ".$channel->getName()." +o".(VOICEANDOP ? "v" : "")." ".$user->getNick().(VOICEANDOP ? " ".$user->getNick() : ""));
-		} elseif($access >= $db_channel->getSetting("getvoice")) {
-			$bot->send("MODE ".$channel->getName()." +v ".$user->getNick());
+		if($db_chanuser == null || $db_chanuser->isNoAutoOp() == false) {
+			$access = ($db_chanuser != null ? $db_chanuser->getAccess() : 0);
+			if($access >= $db_channel->getSetting("getop")) {
+				$bot->send("MODE ".$channel->getName()." +o".(VOICEANDOP ? "v" : "")." ".$user->getNick().(VOICEANDOP ? " ".$user->getNick() : ""));
+			} elseif($access >= $db_channel->getSetting("getvoice")) {
+				$bot->send("MODE ".$channel->getName()." +v ".$user->getNick());
+			}
 		}
 		//[END] op/voice
-		//TODO: continue
+		//infoline & seen update & autoinvite
+		if($db_chanuser != null) {
+			if($access >= $db_channel->getSetting("userinfo") && $db_chanuser->getInfoLine() != "") {
+				$onchan = false;
+				//check if the user is already on the channel
+				for($cuser = $channel->getUsers(); $cuser != null; $cuser = $channel->getUsers($cuser)) {
+					if($cuser->getAuth() != null && strtolower($cuser->getAuth()) == strtolower($user->getAuth())) {
+						$onchan = true;
+						break;
+					}
+				}
+				if(time() - $db_chanuser->getLastSeen() > 10 && !$onchan) {
+					$infoline = $db_chanuser->getInfoLine();
+					$infoline = str_replace("\$A",$access,$infoline);
+					$infoline = str_replace("\$B",$bot->getBotUser()->getNick(),$infoline);
+					$infoline = str_replace("\$D",strftime("d.%m.%Y"),$infoline);
+					$infoline = str_replace("\$N",$user->getNick(),$infoline);
+					$infoline = str_replace("\$H",$user->getIdent()."@".$user->getHost(),$infoline);
+					$infoline = str_replace("\$U",$user->getAuth(),$infoline);
+					$infoline = str_replace("\$T",strftime("%H:%M:%S"),$infoline);
+					$textbot->send("PRIVMSG",$channel,$user->getNick().": ".$infoline);
+				}
+			}
+			$otherchan = false;
+			for($cchan = $user->getChannels(); $cchan != null; $cchan = $user->getChannels($cchan)) {
+				if($cchan != $channel) {
+					//TODO: Check if theres a bot using this class on the channel
+					$otherchan = true;
+					break;
+				}
+			}
+			if(!$otherchan) {
+				//invite the user to all channels the user has autoinvite enabled
+				for($cchanuser = $db_user->getChannels();$cchanuser != null;$cchanuser=$db_user->getChannels($cchanuser)) {
+					if($cchanuser != $db_chanuser && $cchanuser->isAutoInvite() && ($circ_chan=irc_cache::getChannel($cchanuser->getChannel()->getName())) != null) {
+						foreach($this->bots as $cbot) {
+							if($cbot->getBotUser()->isOnChannel($circ_chan)) {
+								//check if bot has op on the channel
+								if(($circ_chan->getUserFlags($cbot->getBotUser(),true) & irc_chanuser::MODE_CHANOP) == 0) continue; //check another bot
+								$cbot->send("INVITE ".$user->getNick()." ".$circ_chan->getName());
+								break;
+							}
+						}
+					}
+				}
+			}
+			$db_channel->setLastSeen();
+		
+		} else {
+			$db_channel->setSetting("lastvisit",time());
+		}
+		//[END] infoline & seen update & autoinvite
 	}
 	
 }

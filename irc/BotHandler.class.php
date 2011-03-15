@@ -5,7 +5,7 @@ class BotHandler {
 	private static $firstbot;
 	
 	public static function loadBots() {
-		$bots = Database::getBots();
+		$bots = Database::getBots(0);
 		foreach($bots as $settings) {
 			self::addBot($settings);
 		}
@@ -21,17 +21,19 @@ class BotHandler {
 		return !self::$firstbot->loop();
 	}
 	
-	public static function addBot($settings) {
+	public static function addBot($settings,$useclass = false) {
+		$newbot = new Bot();
 		if(self::$firstbot == null) {
-			self::$firstbot = new Bot($settings);
+			self::$firstbot = $newbot;
 		} else {
 			for($bot = self::$firstbot; $bot != null; $bot = $bot->nextbot) {
 				if($bot->nextbot == null) {
-					$bot->nextbot = new Bot($settings);
+					$bot->nextbot = $newbot;
 					break;
 				}
 			}
 		}
+		$newbot->init($settings,$useclass);
 	}
 	
 	public static function delBot($delbot) {

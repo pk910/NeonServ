@@ -12,6 +12,7 @@ class DB_ChanUser {
 	const SAVE_ACCESS = 0x0001;
 	const SAVE_FLAGS = 0x0002;
 	const SAVE_SEEN = 0x0004;
+	const SAVE_INFOLINE = 0x0008;
 	
 	public function DB_ChanUser($user,$chan,$data) {
 		$this->user = $user;
@@ -69,12 +70,31 @@ class DB_ChanUser {
 		return $this->infoline;
 	}
 	
+	public function setInfoLine($infoline) {
+		$this->infoline = $infoline;
+		$this->save |= self::SAVE_INFOLINE;
+	}
+	
 	public function getLastSeen() {
 		return $this->seen;
 	}
 	
+	public function setLastSeen($seen = 0) {
+		if($seen == 0) $seen = time();
+		$this->seen = $seen;
+		$this->save |= self::SAVE_SEEN;
+	}
+	
 	public function isSuspended() {
 		return ($this->flags & self::FLAG_SUSPENDED);
+	}
+	
+	public function isAutoInvite() {
+		return ($this->flags & self::FLAG_AUTOINVITE);
+	}
+	
+	public function isNoAutoOp() {
+		return ($this->flags & self::FLAG_NOAUTOOP);
 	}
 	
 	public function setAccess($access) {
@@ -88,6 +108,7 @@ class DB_ChanUser {
 		if(($this->save & self::SAVE_ACCESS) > 0) $fields['chanuser_access'] = $this->access;
 		if(($this->save & self::SAVE_FLAGS) > 0) $fields['chanuser_flags'] = $this->flags;
 		if(($this->save & self::SAVE_SEEN) > 0) $fields['chanuser_seen'] = $this->seen;
+		if(($this->save & self::SAVE_INFOLINE) > 0) $fields['chanuser_infoline'] = $this->infoline;
 		return $fields;
 	}
 }
