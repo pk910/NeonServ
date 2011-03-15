@@ -155,7 +155,7 @@ class TestBot {
 		//op/voice
 		if($db_chanuser == null || $db_chanuser->isNoAutoOp() == false) {
 			$access = ($db_chanuser != null ? $db_chanuser->getAccess() : 0);
-			if($access >= $db_channel->getSetting("getop")) {
+			if($access >= $db_channel->getSetting("getop") || $user->isBot()) {
 				$bot->send("MODE ".$channel->getName()." +o".(VOICEANDOP ? "v" : "")." ".$user->getNick().(VOICEANDOP ? " ".$user->getNick() : ""));
 			} elseif($access >= $db_channel->getSetting("getvoice")) {
 				$bot->send("MODE ".$channel->getName()." +v ".$user->getNick());
@@ -209,7 +209,6 @@ class TestBot {
 				}
 			}
 			$db_chanuser->setLastSeen();
-		
 		} else {
 			$db_channel->setSetting("lastvisit",time());
 		}
