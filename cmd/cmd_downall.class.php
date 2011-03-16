@@ -23,8 +23,9 @@ class cmd_downall {
 		$this->lang = ($user == null ? DEFAULT_LANG : $user->getLang());
 		if($user == null) return;
 		$pattern = irc_chanuser::MODE_CHANOP | irc_chanuser::MODE_VOICED;
-		for($chanuser = $user->getChannels(); $chanuser != null; $chanuser = $user->getChannels($chanuser)) {
-			$channel = $chanuser->getChannel();
+		for($chan = $from->getChannels(); $chan != null; $chan = $from->getChannels($chan)) {
+			$channel = Database::getChannel($chan);
+			if($channel == null) continue;
 			$uaccess = $user->getChannelAccess($channel);
 			$chan = irc_cache::getChannel($channel->getName());
 			if($chan == null) continue;			
