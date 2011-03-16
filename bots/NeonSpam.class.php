@@ -153,7 +153,6 @@ class NeonSpam {
 		$flood = 0;
 		for($floodnode = $irc_chanuser->getFromCache(__CLASS__ . "_floodnode"); $floodnode != null; $floodnode = $irc_chanuser->getFromCache(__CLASS__ . "_floodnode",$floodnode)) {
 			if($floodnode->time + $floodtime >= time()) $flood++;
-			if()
 		}
 		$flood++;
 		if($flood > $maxflood) {

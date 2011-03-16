@@ -151,6 +151,10 @@ class NeonServ {
 			$textbot->send("NOTICE",$user,"[".$channel->getName()."] ".$greeting);
 		}
 		//[END] greeting
+		if($db_channel->getSetting("dynlimit") > 0 && $channel->getFromCache(__CLASS__."_dynlimit") == null) {
+			$timer = Timer::newTimer(30,$this,"dynlimitTimer",array($bot,$channel));
+			$channel->saveToCache(__CLASS__."_dynlimit",$timer,30);
+		}
 		//TODO: dynlimit
 		//op/voice
 		if($db_chanuser == null || $db_chanuser->isNoAutoOp() == false) {
@@ -213,6 +217,27 @@ class NeonServ {
 			$db_channel->setSetting("lastvisit",time());
 		}
 		//[END] infoline & seen update & autoinvite
+	}
+	
+	public function dynlimitTimer($bot,$channel) {
+		$channel->deleteFromCache(__CLASS__."_dynlimit");
+		$db_channel = Database::getChannel($channel);
+		if($db_channel == null) return;
+		$dynlimit = $db_channel->getSetting("dynlimit");
+		if($dynlimit == 0) return;
+		$usercount = 0;
+		for($cuser = $channel->getUsers(); $cuser != null; $cuser = $channel->getUsers($cuser)) {
+			$usercount++;
+		}
+		$found = false;
+		if($chan->userOnChan($bot->getBotUser()) && ($chan->getUserFlags($bot->getBotUser(),true) & irc_chanuser::MODE_CHANOP) > 0) $found = true;
+		if($found == false) {
+			for($bot = BotHandler::getBot(); $bot != null; $bot = BotHandler::getBot($bot)) {
+				if($chan->userOnChan($bot->getBotUser()) && ($chan->getUserFlags($bot->getBotUser(),true) & irc_chanuser::MODE_CHANOP) > 0) break;
+			}
+		}
+		if($bot == null) return; //no oped bots on the channel - do nothing
+		$bot->send("MODE ".$channel->getName()." +l ".($usercount + $dynlimit));
 	}
 	
 }
