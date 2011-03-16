@@ -94,6 +94,14 @@ class IRC_Channel {
 		return null;
 	}
 	
+	public function getChanUser($user) {
+		if(!is_a($user,"IRC_User")) return;
+		for($cuser = $this->firstuser; $cuser != null; $cuser = $cuser->nextuser) {
+			if($cuser->getUser() == $user) return $cuser;
+		}
+		return null;
+	}
+	
 	public function saveToCache($name,$object,$expire) {
 		if($this->cache == null) {
 			$this->cache = new CacheObject($name,$object);

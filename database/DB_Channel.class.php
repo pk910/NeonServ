@@ -36,9 +36,6 @@ class DB_Channel {
 				if(substr($index,0,8) == "channel_") {
 					$index = substr($index,8);
 					switch(strtolower($index)) {
-						case "trigger":
-							$this->trigger = $value;
-							break;
 						default:
 							$this->settings[$index] = $value;
 						}
@@ -196,11 +193,6 @@ class DB_Channel {
 	
 	public function getName() {
 		return $this->name;
-	}
-	
-	public function getTrigger() {
-		$this->check_core();
-		return $this->trigger;
 	}
 	
 	public function isDisabled() {
