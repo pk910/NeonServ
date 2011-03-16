@@ -127,6 +127,24 @@ class Database {
 		return $binds;
 	}
 	
+	/* public static boolean isNoInvite(DB_User $user, DB_Channel $channel)
+	*/
+	public static function isNoInvite($user,$channel) {
+		if(!is_a($user,"DB_User") || !is_a($channel,"DB_Channel")) return;
+		$result = self::query("SELECT * FROM `noinvite` WHERE `uid` = '".$user->getID()."' AND `cid` = '".$channel->getID()."'");
+		return (mysql_num_rows($result) == 0);
+	}
+	
+	public static function setNoInvite($user,$channel,$noinvite) {
+		if(!is_a($user,"DB_User") || !is_a($channel,"DB_Channel")) return;
+		$result = self::query("SELECT * FROM `noinvite` WHERE `uid` = '".$user->getID()."' AND `cid` = '".$channel->getID()."'");
+		if(mysql_num_rows($result) == 0 && $noinvite) {
+			self::query("INSERT INTO `noinvite` (`cid`,`uid`) VALUES ('".$channel->getID()."','".$user->getID()."')");
+		} elseif(mysql_num_rows($result) > 0 && !$noinvite) {
+			self::query("DELETE FROM `noinvite` WHERE `cid` = '".$channel->getID()."' AND `uid` = '".$user->getID()."'");
+		}
+	}
+	
 	/* public static void changeAuth(String $oldauth, String $newauth)
 	* this function gets called if someone renamed his AuthServ account
 	*/
