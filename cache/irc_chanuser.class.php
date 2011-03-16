@@ -54,7 +54,7 @@ class IRC_ChanUser {
 	
 	public function saveToCache($name,$object,$expire) {
 		if($this->cache == null) {
-			$this->cache = new CacheObject($name,$object);
+			$this->cache = new CacheObject($name,$object,$expire);
 		} else {
 			for($lastobject = $this->cache; $lastobject != null; $lastobject = $lastobject->nextobject) {
 				if($lastobject->nextobject == null) {
