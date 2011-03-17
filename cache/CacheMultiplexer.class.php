@@ -9,7 +9,6 @@ class CacheMultiplexer {
 	
 	public static function join($user, $chan, $botJoin) {
 		if(!IRC_Cache::join($user,$chan) && !$user->isRegistering()) return;
-		echo"JOINED\n";
 		if($user->isRegistering()) {
 			$user->clrRegistering();
 		}
@@ -25,7 +24,7 @@ class CacheMultiplexer {
 				WhoisHandler::recheckAll($channel, self::$myclass, "joinDone", array($user, $chan),true);
 				for($bot = BotHandler::getBot(); $bot != null; $bot = BotHandler::getBot($bot)) {
 					if($bot->getBotUser() == $user) {
-						$bot->send("MODE ".$chan->getName()." +b"); //request ban list
+						$bot->send("MODE ".$chan." +b"); //request ban list
 					}
 				}
 				return;
