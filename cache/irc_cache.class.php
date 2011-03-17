@@ -328,5 +328,12 @@ class IRC_Cache {
 		return true;
 	}
 	
-	
+	/* public static void recv367(String $mask)
+	* adds the ban to the channel ban list
+	* should only be called by class Bot!
+	*/
+	public static function recv367($chan,$mask) {
+		$channel = self::getChannel($chan,true);
+		$channel->addBan($mask);
+	}
 }

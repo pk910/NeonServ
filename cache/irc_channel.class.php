@@ -3,7 +3,7 @@
 class IRC_Channel {
 	public $nextchannel;
 	private $name;
-	private $firstuser;
+	private $firstuser,$firstban;
 	private $modes;
 	private $topic;
 	private $cache;
@@ -192,6 +192,25 @@ class IRC_Channel {
 					}
 				}
 				break;
+			case "b":
+				$mask = $params[$param++];
+				if($add) {
+					$this->addBan($mask);
+				} else {
+					$prevban = null;
+					for($ban = $this->firstban; $ban != null; $ban = $ban->nextban) {
+						if(strtolower($ban->getMask()) == strtolower($mask)) {
+							if($prevban == null) {
+								$this->firstban = $ban->nextban;
+							} else {
+								$prevban->nextban = $ban->nextban;
+							}
+						} else {
+							$prevban = $ban;
+						}
+					}
+				}
+				break;
 			case "A":
 			case "a":
 			case "l":
@@ -211,6 +230,42 @@ class IRC_Channel {
 			}
 		}
 		return true;
+	}
+	
+	public function addBan($mask) {
+		if($this->firstban == null) {
+			$this->firstban = new irc_ban($mask);
+		} else {
+			for($ban = $this->firstban; $ban != null; $ban = $ban->nextban) {
+				if(strtolower($ban->getMask()) == strtolower($mask)) {
+					return;
+				}
+				if($ban->nextban == null) break;
+			}
+			$ban->nextban = new irc_ban($mask);
+		}
+	}
+	
+	public function getMatchingBan($mask, $lastBan = null) {
+		if($lastBan == null) $lastBan = $this->firstban;
+		else $lastBan = $lastban->nextban;
+		for($cban = $lastBan; $cban != null; $cban = $cban->nextban) {
+			if($cban->match($mask)) {
+				return $cban;
+			}
+		}
+		return null;
+	}
+	
+	public function getBansMatching($ban, $lastBan = null) {
+		if($lastBan == null) $lastBan = $this->firstban;
+		else $lastBan = $lastBan->nextban;
+		for($cban = $lastBan; $cban != null; $cban = $cban->nextban) {
+			if($ban->match($cban)) {
+				return $cban;
+			}
+		}
+		return null;
 	}
 	
 	public function setTopic($topic) {

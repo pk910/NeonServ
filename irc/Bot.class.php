@@ -221,6 +221,9 @@ class Bot {
 		case "433": //Nick in use
 			$this->socket->send("NICK ".$tokens[$offset+2]."_");
 			break;
+		case "367":
+			irc_cache::recv367($tokens[$offset+2],$tokens[$offset+3]);
+			break;
 		default:
 			modcmd::fire_raw($from,array_slice($tokens,$offset));
 		}
