@@ -52,6 +52,7 @@ function shutdown($signal = false) {
 	BotHandler::shutdown();
 	Database::shutdown();
 	IRC_Cache::shutdown();
+	exit;
 }
 
 ?>
