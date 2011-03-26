@@ -76,7 +76,7 @@ class IRC_ChanUser {
 		return null;
 	}
 	
-	public function updateCacheExpire($name, $expire) {
+	public function updateCacheExpire($name, $expire, $last = null) {
 		if($last == null) $last = $this->cache;
 		else $last = $last->nextobject;
 		for($lastobject = $last; $lastobject != null; $lastobject = $lastobject->nextobject) {

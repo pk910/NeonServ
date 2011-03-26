@@ -241,14 +241,21 @@ class modcmd {
 						$params[] = $mask[$i];
 						continue;
 					}
+					if($mask[$i][1] == "%") {
+						$params[] = substr($mask[$i],2);
+						continue;
+					}
+					if($mask[$i] == "%CMD")
+						$params[] = $command;
 					if($mask[$i] == "%B")
 						$params[] = $bot;
 					if($mask[$i] == "%U")
 						$params[] = $user;
 					if($mask[$i] == "%C")
 						$params[] = $channel;
-					if($mask[$i] == "%PC") 
+					if($mask[$i] == "%PC") {
 						$params[] = count($cutsplit)-1+$staticparams;
+					}
 					if($mask[$i] == "%DC") {
 						$params[] = ($channel == null ? null : (($db_channel = Database::getChannel($channel)) != null ? ($db_channel->isDisabled() ? null : $db_channel) : null));
 					}

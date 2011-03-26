@@ -27,7 +27,7 @@ class NeonServ {
 				} else {
 					$params = "";
 				}
-				modcmd::bind($bot, BIND_CMD, $bind['command'], $this, "loadcmd", $bind['function']." ".$bind['command']." %B %U %C ".$dc." %PC ".$bind['global_access']." ".$bind['flags']." ".CMDManager::getFunctionArgs($bind['function']).$params);
+				modcmd::bind($bot, BIND_CMD, $bind['command'], $this, "loadcmd", "%%".$bind['function']." %CMD %B %U %C ".$dc." %PC ".$bind['global_access']." ".$bind['flags']." ".CMDManager::getFunctionArgs($bind['function']).$params);
 			}
 		}
 	}
@@ -76,6 +76,7 @@ class NeonServ {
 			return;
 		}
 		$minparams = CMDManager::getFunctionMinArgs($args[0]);
+		echo$paramcount;
 		if($paramcount < $minparams) {
 			$textbot->send("NOTICE",$from,lang::output($lang,"LESS_PARAMCOUNT"));
 			return;

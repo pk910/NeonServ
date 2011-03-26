@@ -32,7 +32,7 @@ class cmd_addban {
 		$exp[0] = explode("!",$mask,2);
 		$exp[1] = explode("@",$mask,2);
 		if(count($exp[0]) == 1 && count($exp[1]) == 1) {
-			WhoisHandler::checkUser($target,$this,"checkedUser",array($bot, $from, $channel, $mask, $reason, $users));
+			WhoisHandler::checkUser($mask,$this,"checkedUser",array($bot, $from, $channel, $mask, $reason, $users));
 		} else {
 			$this->addban($bot,$from,$channel,$mask,$reason,$users);
 		}
