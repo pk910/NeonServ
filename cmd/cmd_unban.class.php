@@ -2,9 +2,9 @@
 
 class cmd_unban {
 	public static $forcedparams = "%B %U %C %DC";
-	public static $defaultparams = "";
+	public static $defaultparams = "%1";
 	public static $forcedflags = 0;
-	public static $min_params = 0;
+	public static $min_params = 1;
 	public static $require_access = "#canban";
 	private $lang,$user,$access,$textbot;
 	
@@ -16,7 +16,7 @@ class cmd_unban {
 		$this->textbot = $bot;
 	}
 	
-	public function run_unban($bot, $from, $chan, $channel) {
+	public function run_unban($bot, $from, $chan, $channel, $mask) {
 		if($this->textbot == null) $this->textbot = $bot;
 		$this->user = Database::getUser($from);
 		$this->lang = ($this->user == null ? DEFAULT_LANG : $this->user->getLang());

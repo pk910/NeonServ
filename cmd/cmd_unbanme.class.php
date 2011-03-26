@@ -16,7 +16,7 @@ class cmd_unbanme {
 		$this->textbot = $bot;
 	}
 	
-	public function run_unban($bot, $from, $chan, $channel) {
+	public function run_unbanme($bot, $from, $chan, $channel) {
 		if($this->textbot == null) $this->textbot = $bot;
 		$this->user = Database::getUser($from);
 		$this->lang = ($this->user == null ? DEFAULT_LANG : $this->user->getLang());
