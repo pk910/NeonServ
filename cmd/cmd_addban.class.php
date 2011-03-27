@@ -43,7 +43,7 @@ class cmd_addban {
 			$this->addban($bot,$from,$channel,$mask,$reason,$users);
 			return;
 		}
-		//generate $mask
+		$mask = Tools::generateUserBanmask($whois->getAuthUser);
 		$this->addban($bot,$from,$channel,$mask,$reason,$users);
 	}
 	

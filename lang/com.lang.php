@@ -312,4 +312,5 @@
   $lang[] = array("COMMANDS_MATCHINGS","%s commands matching %s.");
   $lang[] = array("COMMANDS_MATCHING","%s command matching %s.");
   $lang[] = array("NOPROCESS","%s could not process some of the nicks you provided.");
+  $lang[] = array("KICK_DONE","Kicked user from %s.");
 ?>

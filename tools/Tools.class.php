@@ -81,6 +81,13 @@ class Tools {
 		}
 	}
 	
+	public static function generateUserBanmask($user,$hostonly = false) {
+		//generate user banmask (unique)
+		$mask = "*!".$user->getIdent()."@".$user->getHost();
+		//TODO
+		return $mask;
+	}
+	
 	public static function debug_backtrace() {
 		$backtrace = debug_backtrace();
 		$output="";

@@ -15,9 +15,6 @@ cmd_search
 cmd_showinvis
 cmd_trace
 
-cmd_ban
-cmd_kick
-cmd_kickban
 cmd_mdeluser
 cmd_merge
 cmd_bind
@@ -41,9 +38,6 @@ cmd_suspend
 cmd_unsuspend
 cmd_timeban
 cmd_topic
-cmd_unban
-cmd_unbanall
-cmd_unbanme
 cmd_uset
 cmd_version
 cmd_wipeinfo

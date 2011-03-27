@@ -39,7 +39,7 @@ class cmd_unban {
 			$this->unban($bot,$from,$chan,$channel,$mask);
 			return;
 		}
-		//TODO: generate $mask
+		$mask = Tools::generateUserBanmask($whois->getAuthUser);
 		$this->unban($bot,$from,$chan,$channel,$mask);
 	}
 	

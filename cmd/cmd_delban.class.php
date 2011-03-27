@@ -39,7 +39,7 @@ class cmd_delban {
 			$this->addban($bot,$from,$channel,$mask);
 			return;
 		}
-		//generate $mask
+		$mask = Tools::generateUserBanmask($whois->getAuthUser,true);
 		$this->addban($bot,$from,$channel,$mask);
 	}
 	
