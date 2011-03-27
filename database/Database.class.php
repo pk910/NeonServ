@@ -87,7 +87,7 @@ class Database {
 			if(!self::$mysql['conn']) return null;
 			if(!mysql_select_db(self::$mysql['base'])) return null;
 		}
-		echo$query."\n";
+		if(DEBUG_MYSQL) echo$query."\n";
 		$result = mysql_query($query) or print(mysql_error());
 		if(preg_match("/^SELECT(.*)/i",$query)) {
 			self::$mysql['res'][] = $result;

@@ -41,7 +41,7 @@ class Client {
 			$line = @fgets($this->socket);
 			$line=trim($line);
 			if(!empty($line)) {
-				echo"[recv] ".$line."\n";
+				if(DEBUG_RAW) echo"[recv] ".$line."\n";
 				return $line;
 			}
 		}
@@ -50,7 +50,7 @@ class Client {
 	
 	public function send($line, $newline = "\r\n") {
 		if($this->socket == null) return;
-		echo"[send] ".$line."\n";
+		if(DEBUG_RAW) echo"[send] ".$line."\n";
 		fwrite($this->socket,$line.$newline);
 	}
 }

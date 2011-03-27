@@ -16,6 +16,8 @@ else define("USE_POSIX",false);
 //some definitions
 define("VERSION","0.0.1");
 define("PIDFILE","phpbot.pid");
+define("DEBUG_RAW",true);
+define("DEBUG_MYSQL",true);
 define("VOICEANDOP",true);
 
 //parse start parameters
