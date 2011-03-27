@@ -34,7 +34,7 @@ for($i=1;$i<count($argv);$i++) {
 			if($daemon) {
 				$foreground = true;
 			} else {
-				echo "WARNING: --foreground is ignored because --daemon is not set.");
+				echo "WARNING: --foreground is ignored because --daemon is not set.";
 			}
 			break;
 	}
