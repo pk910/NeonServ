@@ -83,6 +83,9 @@ if($daemon && USE_PCNTL && USE_POSIX) {
 	define("DAEMONIZE",false);
 }
 
+//start output buffer
+ob_start("output");
+
 // really start up the bot...
 //include required classes
 require_once("cache/irc_cache.class.php");
@@ -112,9 +115,6 @@ if(USE_PCNTL) {
 	pcntl_signal(SIGINT, 'shutdown');
 	pcntl_signal(SIGTERM, 'shutdown');
 }
-
-//start output buffer
-ob_start("output");
 
 //Main loooooooooop
 while(true) {
