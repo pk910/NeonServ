@@ -28,7 +28,7 @@ class cmd_delban {
 		$exp[0] = explode("!",$mask,2);
 		$exp[1] = explode("@",$mask,2);
 		if(count($exp[0]) == 1 && count($exp[1]) == 1) {
-			WhoisHandler::checkUser($mask,$this,"checkedUser",array($bot, $from, $channel, $mask));
+			WhoisHandler::getAuth($mask,$this,"checkedUser",array($bot, $from, $channel, $mask));
 		} else {
 			$this->delban($bot,$from,$channel,$mask);
 		}
@@ -39,7 +39,8 @@ class cmd_delban {
 			$this->addban($bot,$from,$channel,$mask);
 			return;
 		}
-		$mask = Tools::generateUserBanmask($whois->getAuthUser,true);
+		$genmask = Tools::generateUserBanmask($whois->getAuthUser,true);
+		if($genmask != null) $mask = $genmask;
 		$this->addban($bot,$from,$channel,$mask);
 	}
 	

@@ -28,7 +28,7 @@ class cmd_unban {
 		$exp[0] = explode("!",$mask,2);
 		$exp[1] = explode("@",$mask,2);
 		if(count($exp[0]) == 1 && count($exp[1]) == 1) {
-			WhoisHandler::checkUser($mask,$this,"checkedUser",array($bot, $from, $chan, $channel, $mask));
+			WhoisHandler::getAuth($mask,$this,"checkedUser",array($bot, $from, $chan, $channel, $mask));
 		} else {
 			$this->unban($bot,$from,$chan,$channel,$mask);
 		}
@@ -39,7 +39,8 @@ class cmd_unban {
 			$this->unban($bot,$from,$chan,$channel,$mask);
 			return;
 		}
-		$mask = Tools::generateUserBanmask($whois->getAuthUser);
+		$genmask = Tools::generateUserBanmask($whois->getAuthUser,true);
+		if($genmask != null) $mask = $genmask;
 		$this->unban($bot,$from,$chan,$channel,$mask);
 	}
 	

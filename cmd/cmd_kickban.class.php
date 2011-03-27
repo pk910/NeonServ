@@ -76,7 +76,10 @@ class cmd_kickban {
 				$this->textbot->send("NOTICE",$from,lang::output($this->lang,"USER_NOT_JOINED",$target,$chan->getName()));
 			} else {
 				//TODO: generate hostmask
-				$bot->send("MODE ".$chan->getName()." +b ".Tools::generateUserBanmask($cuser));
+				$mask = $cuser."!*@*";
+				$genmask = Tools::generateUserBanmask($cuser);
+				if($genmask != null) $mask = $genmask;
+				$bot->send("MODE ".$chan->getName()." +b ".$mask);
 				$bot->send("KICK ".$chan->getName()." ".$cuser->getNick()." :(".$from->getNick().") ".$reason);
 				$kickedusers = true;
 			}

@@ -82,6 +82,7 @@ class Tools {
 	}
 	
 	public static function generateUserBanmask($user,$hostonly = false) {
+		if(!is_a($user,"IRC_User")) return null;
 		//generate user banmask (unique)
 		$mask = "*!".$user->getIdent()."@".$user->getHost();
 		//TODO

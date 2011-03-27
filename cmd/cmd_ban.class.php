@@ -32,7 +32,7 @@ class cmd_ban {
 		$exp[0] = explode("!",$mask,2);
 		$exp[1] = explode("@",$mask,2);
 		if(count($exp[0]) == 1 && count($exp[1]) == 1) {
-			WhoisHandler::checkUser($mask,$this,"checkedUser",array($bot, $from, $chan, $channel, $mask, $users));
+			WhoisHandler::getAuth($mask,$this,"checkedUser",array($bot, $from, $chan, $channel, $mask, $users));
 		} else {
 			$this->ban($bot,$from,$chan,$channel,$mask,$users);
 		}
@@ -43,11 +43,14 @@ class cmd_ban {
 			$this->ban($bot,$from,$chan,$channel,$mask,$users);
 			return;
 		}
-		$mask = Tools::generateUserBanmask($whois->getAuthUser);
+		$genmask = Tools::generateUserBanmask($whois->getAuthUser);
+		if($genmask != null) $mask = $genmask;
 		$this->ban($bot,$from,$chan,$channel,$mask,$users);
 	}
 	
 	public function ban($bot, $from, $chan, $channel, $mask, $users) {
+		echo$mask."\n";
+		echo Tools::debug_backtrace();
 		$mask = Tools::generateBanmask($mask);
 		$ban = new irc_ban($mask);
 		if(($cban = $chan->getMatchingBan($mask)) != null) {
