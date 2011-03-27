@@ -39,7 +39,8 @@ for($i=1;$i<count($argv);$i++) {
 			break;
 	}
 }
-
+//show startup output
+echo"PHP BOT v".VERSION." by pk910\n\n";
 
 //daemonize if wanted
 if($daemon && USE_PCNTL && USE_POSIX) {
@@ -57,7 +58,7 @@ if($daemon && USE_PCNTL && USE_POSIX) {
 			die("Cannot unlink PID file.\n");
 		}
 	}
-	echo"forking into background...\n";
+	echo"moving into background...\n";
 	$child = pcntl_fork();
 	if($child) {
 		if($foreground) {
@@ -66,14 +67,14 @@ if($daemon && USE_PCNTL && USE_POSIX) {
 			//TODO: maybe add a imput possibility here
 			exit;
 		} else {
-			echo"killing parent... \n\n";
+			echo"daemon created - killing parent... \n\n";
 			exit; // kill parent
 		}
 	}
 	posix_setsid(); // become session leader
 	if($fp = fopen(PIDFILE,"w")) {
 		fwrite($fp,posix_getpid());
-		fclose();
+		fclose($fp);
 		define("IS_DAEMON", true);
 		//daemonized!
 	} else {
