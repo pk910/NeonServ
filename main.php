@@ -3,6 +3,71 @@ error_reporting(E_ALL);
 
 declare(ticks = 1);
 
+require_once("config.inc.php");
+
+//check for PCNTL
+if(extension_loaded('pcntl')) define("USE_PCNTL",true);
+else define("USE_PCNTL",false);
+
+//check for POSIX
+if(extension_loaded('pcntl')) define("USE_POSIX",true);
+else define("USE_POSIX",false);
+
+//some definitions
+define("VERSION","0.0.1");
+define("PIDFILE","phpbot.pid");
+define("VOICEANDOP",true);
+
+//parse start parameters
+$daemon = false;
+for($i=1;$i<count($argv);$i++) {
+	switch (strtolower($argv[$i])) {
+		case "--daemon":
+			if(USE_PCNTL && USE_PCNTL) {
+				$daemon = true;
+			} else {
+				die("ERROR: --daemon requires PHP Module pcntl and posix.");
+			}
+			break;
+	}
+}
+
+
+//daemonize if wanted
+if($daemon && USE_PCNTL && USE_POSIX) {
+	//PIDFILE
+	if(file_exists(PIDFILE)) {
+		$fp = fopen(PIDFILE,"r");
+		$pid = fgets($fp,1024);
+		fclose($fp);
+		if(posix_kill($pid,0)) {
+			die("Server already running with PID: ".$pid."\n");
+		}
+		echo "Removing PID file for defunct server process ".$pid."\n";
+		if(!unlink(PIDFILE)) {
+			die("Cannot unlink PID file.\n");
+		}
+	}
+	echo"forking into background...\n";
+	$child = pcntl_fork();
+	if($child) {
+		exit; // kill parent
+	}
+	posix_setsid(); // become session leader
+	if($fp = fopen(PIDFILE,"w")) {
+		fwrite($fp,posix_getpid());
+		fclose();
+		define("IS_DAEMON", true);
+		//daemonized!
+	} else {
+		die("Unable to open PID file ".PIDFILE." for writing...\n");
+	}
+} else {
+	define("IS_DAEMON", false);
+}
+
+// really start up the bot...
+//include required classes
 require_once("cache/irc_cache.class.php");
 require_once("cache/CacheMultiplexer.class.php");
 require_once("irc/BotHandler.class.php");
@@ -14,18 +79,10 @@ require_once("lang/lang.class.php");
 require_once("timer/Timer.class.php");
 require_once("tools/Tools.class.php");
 
-require_once("config.inc.php");
-
+//create some objects
 new CacheMultiplexer();
 new modcmd();
 new lang();
-
-//check for PCNTL
-if(extension_loaded('pcntl')) define("USE_PCNTL",true);
-else define("USE_PCNTL",false);
-
-//some definitions
-define("VOICEANDOP",true);
 
 //init Database
 if(!Database::init()) die("Unable to init Database");
@@ -47,11 +104,16 @@ while(true) {
 	if(Timer::loop()) $wait = false; 
 	if($wait) usleep(1000000/100);
 }
+//not reachable
+
 
 function shutdown($signal = false) {
 	BotHandler::shutdown();
 	Database::shutdown();
 	IRC_Cache::shutdown();
+	if(IS_DAEMON) {
+		unlink(PIDFILE);
+	}
 	exit;
 }
 
