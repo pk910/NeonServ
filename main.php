@@ -20,6 +20,7 @@ define("VOICEANDOP",true);
 
 //parse start parameters
 $daemon = false;
+$foreground = false;
 for($i=1;$i<count($argv);$i++) {
 	switch (strtolower($argv[$i])) {
 		case "--daemon":
@@ -29,6 +30,13 @@ for($i=1;$i<count($argv);$i++) {
 				die("ERROR: --daemon requires PHP Module pcntl and posix.");
 			}
 			break;
+		case "--foreground":
+			if($daemon) {
+				$foreground = true;
+			} else {
+				echo "WARNING: --foreground is ignored because --daemon is not set.");
+			}
+			break;
 	}
 }
 
@@ -36,6 +44,7 @@ for($i=1;$i<count($argv);$i++) {
 //daemonize if wanted
 if($daemon && USE_PCNTL && USE_POSIX) {
 	//PIDFILE
+	define("DAEMONIZE",true);
 	if(file_exists(PIDFILE)) {
 		$fp = fopen(PIDFILE,"r");
 		$pid = fgets($fp,1024);
@@ -51,7 +60,15 @@ if($daemon && USE_PCNTL && USE_POSIX) {
 	echo"forking into background...\n";
 	$child = pcntl_fork();
 	if($child) {
-		exit; // kill parent
+		if($foreground) {
+			//foreground process
+			define("IS_DAEMON", false);
+			//TODO: maybe add a imput possibility here
+			exit;
+		} else {
+			echo"killing parent... \n\n";
+			exit; // kill parent
+		}
 	}
 	posix_setsid(); // become session leader
 	if($fp = fopen(PIDFILE,"w")) {
@@ -63,7 +80,7 @@ if($daemon && USE_PCNTL && USE_POSIX) {
 		die("Unable to open PID file ".PIDFILE." for writing...\n");
 	}
 } else {
-	define("IS_DAEMON", false);
+	define("DAEMONIZE",false);
 }
 
 // really start up the bot...
@@ -96,6 +113,9 @@ if(USE_PCNTL) {
 	pcntl_signal(SIGTERM, 'shutdown');
 }
 
+//start output buffer
+ob_start("output");
+
 //Main loooooooooop
 while(true) {
 	$wait = BotHandler::loop(); //loop through all bots
@@ -103,9 +123,15 @@ while(true) {
 	if(USE_PCNTL) pcntl_signal_dispatch();
 	if(Timer::loop()) $wait = false; 
 	if($wait) usleep(1000000/100);
+	ob_flush();
 }
 //not reachable
 
+
+function output($buffer) {
+	if(DAEMONIZE) return; //TODO: Maybe write log files?
+	echo $buffer;
+}
 
 function shutdown($signal = false) {
 	BotHandler::shutdown();
@@ -114,6 +140,7 @@ function shutdown($signal = false) {
 	if(IS_DAEMON) {
 		unlink(PIDFILE);
 	}
+	ob_end_flush();
 	exit;
 }
 
