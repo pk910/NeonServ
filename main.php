@@ -16,6 +16,7 @@ else define("USE_POSIX",false);
 //some definitions
 define("VERSION","0.0.1");
 define("PIDFILE","phpbot.pid");
+define("LOOPS",10);
 define("DEBUG_RAW",true);
 define("DEBUG_MYSQL",true);
 define("VOICEANDOP",true);
@@ -120,12 +121,13 @@ if(USE_PCNTL) {
 }
 
 //Main loooooooooop
+$sleep = 1000000/LOOPS;
 while(true) {
 	$wait = BotHandler::loop(); //loop through all bots
 	Database::cleanup(); //clean up Database (free mysql querys, etc)
 	if(USE_PCNTL) pcntl_signal_dispatch();
 	if(Timer::loop()) $wait = false; 
-	if($wait) usleep(1000000/100);
+	if($wait) usleep($sleep);
 	ob_flush();
 }
 //not reachable
