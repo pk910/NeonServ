@@ -32,11 +32,14 @@ class DB_Channel {
 			$this->id = $data['channel_id'];
 			unset($data['channel_id']);
 			$this->settings = array();
+			$constants = get_defined_constants(true);
 			foreach($data as $index => $value) {
 				if(substr($index,0,8) == "channel_") {
 					$index = substr($index,8);
 					switch(strtolower($index)) {
 						default:
+							if(is_null($value) && $constants['user']['DEF_CHANNEL_'.strtoupper($index)])
+								$value = $constants['user']['DEF_CHANNEL_'.strtoupper($index)];
 							$this->settings[$index] = $value;
 						}
 				}
@@ -213,6 +216,20 @@ class DB_Channel {
 			$this->settings_updated[strtolower($setting)] = true;
 		} else {
 			return false; //setting doesn't exist
+		}
+	}
+	
+	public function setDefaults() {
+		$constants = get_defined_constants(true); // read out defaults from DEF_CHANNEL_*
+		foreach($constants['user'] as $constant => $value) {
+			if(substr($constant,0,12) == "DEF_CHANNEL_") {
+				$setting = strtolower(substr($constant,12));
+				if(array_key_exists(strtolower($setting),$this->settings) && $this->settings[strtolower($setting)] != $value) {
+					$this->settings[strtolower($setting)] = NULL;
+					$this->save |= self::SAVE_SETTINGS;
+					$this->settings_updated[strtolower($setting)] = true;
+				}
+			}
 		}
 	}
 	

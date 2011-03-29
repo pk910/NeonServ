@@ -50,7 +50,7 @@ class Database {
 			$i = 0;
 			foreach($fields as $name => $value) {
 				if($i > 0) $query.=", ";
-				$query .= "`".$name."` = '".mysql_real_escape_string($value)."'";
+				$query .= "`".$name."` = ".(is_null($value) ? "NULL" : "'".mysql_real_escape_string($value)."'");
 				$i++;
 			}
 			$query .= " WHERE `".$idfield."` = '".$class->getID()."'";

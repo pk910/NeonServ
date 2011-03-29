@@ -92,6 +92,7 @@ ob_start("output");
 
 // really start up the bot...
 //include required classes
+require_once("defaults.inc.php");
 require_once("cache/irc_cache.class.php");
 require_once("cache/CacheMultiplexer.class.php");
 require_once("irc/BotHandler.class.php");

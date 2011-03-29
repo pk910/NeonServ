@@ -32,7 +32,7 @@ class cmd_invite {
 				foreach($invite as $invited) {
 					if($invited == strtolower($from->getNick())) continue;
 				}
-				if($uaccess < $channel->getSetting("getop") && ($this->user == null || !$this->user->getGodMode())) {
+				if($uaccess < $channel->getSetting("getinvite") && ($this->user == null || !$this->user->getGodMode())) {
 					if(($this->error & self::ERROR_NOACCESS) == 0) {
 						$this->error |= self::ERROR_NOACCESS;
 						$this->textbot->send("NOTICE",$from,lang::output($this->lang,"ACCESS_DENIED",$channel->getName()));
