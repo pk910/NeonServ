@@ -88,7 +88,7 @@ if($daemon && USE_PCNTL && USE_POSIX) {
 }
 
 //start output buffer
-ob_start("output");
+if(DAEMONIZE) ob_start("output");
 
 // really start up the bot...
 //include required classes
@@ -129,24 +129,23 @@ while(true) {
 	if(USE_PCNTL) pcntl_signal_dispatch();
 	if(Timer::loop()) $wait = false; 
 	if($wait) usleep($sleep);
-	ob_flush();
+	if(DAEMONIZE) ob_flush();
 }
 //not reachable
 
 
 function output($buffer) {
 	if(DAEMONIZE) return; //TODO: Maybe write log files?
-	echo $buffer;
 }
 
 function shutdown($signal = false) {
 	BotHandler::shutdown();
 	Database::shutdown();
 	IRC_Cache::shutdown();
-	if(IS_DAEMON) {
+	if(DAEMONIZE) {
 		unlink(PIDFILE);
+		ob_end_flush();
 	}
-	ob_end_flush();
 	exit;
 }
 
