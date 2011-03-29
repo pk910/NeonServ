@@ -3,7 +3,7 @@
 
 //channel settings
 define("DEF_CHANNEL_USERINFO",		1		);
-define("DEF_CHANNEL_WIPEINFO",		300		); //TODO
+define("DEF_CHANNEL_WIPEINFO",		300		);
 define("DEF_CHANNEL_MODES",			"+tn"	); //TODO
 define("DEF_CHANNEL_GETINVITE",		1		);
 define("DEF_CHANNEL_GETVOICE",		100		);
@@ -13,17 +13,17 @@ define("DEF_CHANNEL_CANVOICE",		100		);
 define("DEF_CHANNEL_CANKICK",		200		);
 define("DEF_CHANNEL_CANBAN",		200		);
 define("DEF_CHANNEL_PUBCMD",		0		); 
-define("DEF_CHANNEL_ENFMODES",		200		); //TODO
-define("DEF_CHANNEL_ENFTOPIC",		501		); //TODO
-define("DEF_CHANNEL_TOPICSNARF",	400		); //TODO
-define("DEF_CHANNEL_CHANGETOPIC",	200		); //TODO
-define("DEF_CHANNEL_SETTERS",		400		); //TODO
+define("DEF_CHANNEL_ENFMODES",		200		);
+define("DEF_CHANNEL_ENFTOPIC",		501		);
+define("DEF_CHANNEL_TOPICSNARF",	400		);
+define("DEF_CHANNEL_CHANGETOPIC",	200		);
+define("DEF_CHANNEL_SETTERS",		400		);
 define("DEF_CHANNEL_CANADD",		300		);
 define("DEF_CHANNEL_CANDEL",		300		);
 define("DEF_CHANNEL_CANCLVL",		300		);
-define("DEF_CHANNEL_CANSTATICBAN",	250		);
-define("DEF_CHANNEL_CANRESYNC",		200		); //TODO
-define("DEF_CHANNEL_CANSUSPEND",	300		); //TODO
+define("DEF_CHANNEL_STATICBAN",		250		);
+define("DEF_CHANNEL_CANRESYNC",		200		);
+define("DEF_CHANNEL_CANSUSPEND",	300		);
 define("DEF_CHANNEL_CTCP",			1		); //TODO
 define("DEF_CHANNEL_CTCPREACTION",	1		); //TODO
 define("DEF_CHANNEL_PROTECT",		1		);
@@ -32,7 +32,7 @@ define("DEF_CHANNEL_DYNLIMIT",		0		);
 define("DEF_CHANNEL_NODELETE",		0		); //TODO
 define("DEF_CHANNEL_PROTECTOP",		null	); //TODO
 define("DEF_CHANNEL_PROTECTVOICE",	null	); //TODO
-define("DEF_CHANNEL_NOTICE",		1		); //TODO
+define("DEF_CHANNEL_NOTICE",		1		);
 define("DEF_CHANNEL_NOTICEREACTION",1		);
 define("DEF_CHANNEL_NOGACCESS",		0		);
 define("DEF_CHANNEL_MAXREPEAT",		5		);

@@ -38,7 +38,7 @@ class DB_Channel {
 					$index = substr($index,8);
 					switch(strtolower($index)) {
 						default:
-							if(is_null($value) && $constants['user']['DEF_CHANNEL_'.strtoupper($index)])
+							if(is_null($value) && array_key_exists('DEF_CHANNEL_'.strtoupper($index), $constants['user']))
 								$value = $constants['user']['DEF_CHANNEL_'.strtoupper($index)];
 							$this->settings[$index] = $value;
 						}

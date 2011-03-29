@@ -25,6 +25,10 @@ class lang {
 		return self::$lang->langoutput(func_get_args());
 	}
 	
+	public static function exists() {
+		return self::$lang->langexists(func_get_args());
+	}
+	
 	public function langoutput($args) {
 		$lang = $args[0];
 		$ident = $args[1];
@@ -36,6 +40,12 @@ class lang {
 		}
 		$text = vsprintf($text,$args);
 		return $text;
+	}
+	
+	public function langexists($args) {
+		$lang = $args[0];
+		$ident = $args[1];
+		return array_key_exists($lang,$this->langs) && array_key_exists($ident,$this->langs[$lang]);
 	}
 	
 	private function handleLang($lang) {
