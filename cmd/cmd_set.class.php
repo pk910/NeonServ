@@ -48,8 +48,92 @@ class cmd_set {
 		}
 	}
 	
-	public function setSetting($bot,$from,$chan,$channel,$setting,$value) {
-		
+	public function setSetting($bot,$from,$chan,$channel,$setting,$newvalue) {
+		//find setting
+		$settings = $this->getSettings();
+		foreach($settings as $csetting) {
+			if(strtolower($csetting['name']) == strtolower($setting)) {
+				$setting = $csetting;
+				break;
+			}
+		}
+		if(!is_array($setting)) {
+			//unknown setting!
+			$this->textbot->send("NOTICE",$from,lang::output($this->lang,"SET_UNKNOWN",$setting));
+			return;
+		}
+		//get the current value
+		if(($setting['valid'] & self::VALID_FUNCTION) > 0) {
+			$function = $setting['function'];
+			$value = call_user_func_array(array($this,$function),array($channel));
+		} else {
+			$value = $channel->getSetting($setting['field']);
+		}
+		if($newvalue != "") {
+			$oldvalue = $value;
+			//change value
+			if(($setting['valid'] & self::VALID_ACCESS) > 0) {
+				$maxaccess = ($this->access == 500 && ($setting['valid'] & self::VALID_NO501) == 0 ? 501 : $this->access);
+				if(!is_numeric($newvalue) || ($newvalue = round($newvalue,0)) > $maxaccess) {
+					$this->textbot->send("NOTICE",$from,lang::output($this->lang,"SET_HIGH_ACCESS"));
+					return;
+				}
+				if($oldvalue > $this->access && $this->access != 500 && ($this->user == null || !$this->user->getGodMode())) {
+					$this->textbot->send("NOTICE",$from,lang::output($this->lang,"SET_LOW_ACCESS"));
+					return;
+				}
+				if($newvalue < 0) $newvalue = 0;
+				if($newvalue > 501) $newvalue = 501; //prevent abusing of global access ;)
+			}
+			if(($setting['valid'] & self::VALID_BOOLEAN) > 0) {
+				if(strtolower($newvalue) == "on") $newvalue = "1";
+				if(strtolower($newvalue) == "off") $newvalue = "0";
+				if($newvalue != "1" && $newvalue != "0") {
+					$this->textbot->send("NOTICE",$from,lang::output($this->lang,"SET_BINARY",$newvalue));
+					return;
+				}
+			}
+			if(($setting['valid'] & self::VALID_NUMERIC) > 0) {
+				if(!is_numeric($newvalue)) {
+					$this->textbot->send("NOTICE",$from,lang::output($this->lang,"SET_INTEGER",$newvalue));
+					return;
+				}
+			}
+			if(($setting['valid'] & self::VALID_STRING) > 0) {
+				if($newvalue == "*") $newvalue = "";
+			}
+			if(($setting['valid'] & self::VALID_OPTIONS) > 0) {
+				$maxvalue = $setting['options'];
+				if(!is_numeric($newvalue) || ($newvalue = round($newvalue,0)) > $maxvalue-1) {
+					$this->textbot->send("NOTICE",$from,lang::output($this->lang,"SET_OPTIONS",$newvalue,$setting['name']));
+					for($i=0;$i<$maxvalue;$i++) {
+						if(lang::exists($this->lang,"SET_OPTION_".strtoupper($setting['name'])."_".$i)) {
+							$this->textbot->send("NOTICE",$from,"\002".$i."\002 - ".lang::output($this->lang,"SET_OPTION_".strtoupper($setting['name'])."_".$value));
+						}
+					}
+					return;
+				}
+			}
+			if(($setting['valid'] & self::VALID_FUNCTION) > 0) {
+				$function = $setting['function'];
+				$value = call_user_func_array(array($this,$function),array($channel,$from,$newvalue));
+			} else {
+				$channel->setSetting($setting['field'],$newvalue);
+				$value = $newvalue;
+			}
+		}
+		$description = null;
+		if(($setting['valid'] & (self::VALID_OPTIONS | self::VALID_BOOLEAN)) > 0) {
+			if(lang::exists($this->lang,"SET_OPTION_".strtoupper($setting['name'])."_".$value)) {
+					$description = lang::output($this->lang,"SET_OPTION_".strtoupper($setting['name'])."_".$value);
+			}
+		}
+		if($description == null) {
+			if(lang::exists($this->lang,"SET_HELP_".strtoupper($setting['name']))) {
+				$description = lang::output($this->lang,"SET_HELP_".strtoupper($setting['name']));
+			}
+		}
+		$this->textbot->send("NOTICE",$from,"\002".strtoupper($setting['name'])."\002  ".$value.($description == null ? "" : "   ".$description));
 	}
 	
 	public function listSettings($channel,$help = false) {
@@ -92,7 +176,7 @@ class cmd_set {
 		$i=1;
 		$settings[$i]['name'] = "trigger";
 		$settings[$i]['valid'] = self::VALID_FUNCTION;
-		$settings[$i]['function'] = "trigger"; //TODO
+		$settings[$i]['function'] = "trigger";
 		
 		$i++;
 		$settings[$i]['name']="defaulttopic";
@@ -128,7 +212,7 @@ class cmd_set {
 		$settings[$i]['name']="modes";
 		$settings[$i]['field']="modes";
 		$settings[$i]['valid']=self::VALID_FUNCTION;
-		$settings[$i]['function'] = "modes"; //TODO
+		$settings[$i]['function'] = "modes";
 		
 		$i++;
 		$settings[$i]['name']="inviteme";
@@ -271,40 +355,63 @@ class cmd_set {
 		$settings[$i]['name']="dynlimit";
 		$settings[$i]['field']="dynlimit";
 		$settings[$i]['valid']=self::VALID_NUMERIC | self::VALID_FUNCTION;
-		$settings[$i]['function'] = "dynlimit"; //TODO
+		$settings[$i]['function'] = "dynlimit";
 		
 		$i++;
 		$settings[$i]['name']="nodelete";
 		$settings[$i]['field']="nodelete";
 		$settings[$i]['valid']=self::VALID_BOOLEAN | self::VALID_FUNCTION;
-		$settings[$i]['function']="nodelete"; //TODO
+		$settings[$i]['function']="nodelete";
 		
 		$i++;
 		$settings[$i]['name']="nogaccess";
 		$settings[$i]['field']="nogaccess";
 		$settings[$i]['valid']=self::VALID_BOOLEAN | self::VALID_FUNCTION;
-		$settings[$i]['function']="nogaccess"; //TODO
+		$settings[$i]['function']="nogaccess";
 		
 		return $settings;
 	}
 	
 	private function dynlimit($channel,$from = null, $value = null) {
+		if($value) {
+			//TODO: we have to save the new value
+		}
 		return $channel->getSetting("dynlimit");
 	}
 	
 	private function nodelete($channel,$from = null, $value = null) {
+		if($value) {
+			if($this->user == null || $this->user->getAccess() < SET_NODELETE_ACCESS) {
+				$this->textbot->send("NOTICE",$from,lang::output($this->lang,"ACCESS_DENIED",$channel->getName()));
+			} else {
+				$channel->setSetting("nodelete",$value);
+			}
+		}
 		return $channel->getSetting("nodelete");
 	}
 	
 	private function nogaccess($channel,$from = null, $value = null) {
+		if($value) {
+			if($this->user == null || $this->user->getAccess() < SET_NOGACCESS_ACCESS) {
+				$this->textbot->send("NOTICE",$from,lang::output($this->lang,"ACCESS_DENIED",$channel->getName()));
+			} else {
+				$channel->setSetting("nogaccess",$value);
+			}
+		}
 		return $channel->getSetting("nogaccess");
 	}
 	
 	private function trigger($channel,$from = null, $value = null) {
+		if($value) {
+			//TODO: we have to save the new value
+		}
 		return "+";
 	}
 	
 	private function modes($channel,$from = null, $value = null) {
+		if($value) {
+			//TODO: we have to save the new value
+		}
 		return "-";
 	}
 	

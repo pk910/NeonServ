@@ -24,12 +24,12 @@ define("DEF_CHANNEL_CANCLVL",		300		);
 define("DEF_CHANNEL_STATICBAN",		250		);
 define("DEF_CHANNEL_CANRESYNC",		200		);
 define("DEF_CHANNEL_CANSUSPEND",	300		);
-define("DEF_CHANNEL_CTCP",			1		); //TODO
-define("DEF_CHANNEL_CTCPREACTION",	1		); //TODO
+define("DEF_CHANNEL_CTCP",			1		);
+define("DEF_CHANNEL_CTCPREACTION",	1		);
 define("DEF_CHANNEL_PROTECT",		1		);
-define("DEF_CHANNEL_TOYS",			2		); //TODO
+define("DEF_CHANNEL_TOYS",			2		);
 define("DEF_CHANNEL_DYNLIMIT",		0		);
-define("DEF_CHANNEL_NODELETE",		0		); //TODO
+define("DEF_CHANNEL_NODELETE",		0		);
 define("DEF_CHANNEL_PROTECTOP",		null	); //TODO
 define("DEF_CHANNEL_PROTECTVOICE",	null	); //TODO
 define("DEF_CHANNEL_NOTICE",		1		);

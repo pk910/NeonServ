@@ -21,6 +21,14 @@ define("DEBUG_RAW",true);
 define("DEBUG_MYSQL",true);
 define("VOICEANDOP",true);
 
+//check definitions from config file
+if(!defined("SET_NODELETE_ACCESS")) {
+	define("SET_NODELETE_ACCESS",600);
+}
+if(!defined("SET_NOGACCESS_ACCESS")) {
+	define("SET_NOGACCESS_ACCESS",200);
+}
+
 //parse start parameters
 $daemon = false;
 $foreground = false;
