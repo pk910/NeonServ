@@ -5,7 +5,7 @@ class cmd_set {
 	public static $defaultparams = "%1 %2-";
 	public static $forcedflags = 0;
 	public static $min_params = 0;
-	public static $require_access = "#staticban";
+	public static $require_access = "#setters";
 	private $lang,$user,$access,$textbot;
 	const VALID_FUNCTION = 0x0001;
 	const VALID_STRING = 0x0002;

@@ -32,7 +32,6 @@ cmd_register
 cmd_unregister
 cmd_resync
 cmd_seen
-cmd_set
 cmd_spamset_set
 cmd_suspend
 cmd_unsuspend

@@ -9,6 +9,7 @@ class cmd_a {
 	private $lang,$user,$textbot;
 	
 	public static function init() {
+		self::$forcedflags = CMDFLAG_VALIDCHAN | CMDFLAG_DATABASECHAN;
 	}
 	
 	public function settextbot($bot) {

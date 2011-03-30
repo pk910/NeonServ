@@ -117,33 +117,52 @@ new CacheMultiplexer();
 new modcmd();
 new lang();
 
-//init Database
-if(!Database::init()) die("Unable to init Database");
-
-//load Bots
-BotHandler::loadBots();
-
 //register signals
 if(USE_PCNTL) {
 	pcntl_signal(SIGINT, 'shutdown');
 	pcntl_signal(SIGTERM, 'shutdown');
 }
 
-//Main loooooooooop
-$sleep = 1000000/LOOPS;
-while(true) {
-	$wait = BotHandler::loop(); //loop through all bots
-	Database::cleanup(); //clean up Database (free mysql querys, etc)
-	if(USE_PCNTL) pcntl_signal_dispatch();
-	if(Timer::loop()) $wait = false; 
-	if($wait) usleep($sleep);
-	if(DAEMONIZE) ob_flush();
+while(!defined(HARD_CRASH)) {
+	//init Database
+	if(!Database::init()) {
+		controlled_crash("[CRASH] could not reconnect to mysql server...",mysql_error());
+		sleep(10);
+		continue;
+	}
+	//load Bots
+	BotHandler::loadBots();
+	main();
+	BotHandler::shutdown();
+	IRC_Cache::shutdown();
+	sleep(10);
 }
-//not reachable
 
+function main() {
+	global $running;
+	//Main loooooooooop
+	$sleep = 1000000/LOOPS;
+	$running = true;
+	while($running) {
+		$wait = BotHandler::loop(); //loop through all bots
+		Database::cleanup(); //clean up Database (free mysql querys, etc)
+		if(USE_PCNTL) pcntl_signal_dispatch();
+		if(Timer::loop()) $wait = false; 
+		if($wait) usleep($sleep);
+		if(DAEMONIZE) ob_flush();
+	}
+	//crashed...
+}
 
 function output($buffer) {
 	if(DAEMONIZE) return; //TODO: Maybe write log files?
+}
+
+function controlled_crash($errmsg,$errdesc) {
+	global $running;
+	//controlled crash -> close everything and restart after 10 seconds
+	echo$errmsg."\n  ".$errdesc."\n";
+	$running = false;
 }
 
 function shutdown($signal = false) {

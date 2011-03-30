@@ -84,8 +84,10 @@ class Database {
 	private static function query($query) {
 		if(!mysql_ping()) {
 			self::$mysql['conn'] = mysql_connect(self::$mysql['host'],self::$mysql['user'],self::$mysql['pass']);
-			if(!self::$mysql['conn']) return null;
-			if(!mysql_select_db(self::$mysql['base'])) return null;
+			if(!self::$mysql['conn'] || !mysql_select_db(self::$mysql['base'])) {
+				controlled_crash("[CRASH] could not reconnect to mysql server...",mysql_error());
+				return null;
+			}
 		}
 		if(DEBUG_MYSQL) echo$query."\n";
 		$result = mysql_query($query) or print(mysql_error());
