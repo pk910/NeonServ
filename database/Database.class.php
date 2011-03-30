@@ -16,7 +16,7 @@ class Database {
 			self::$mysql = $mysql;
 			self::$mysql['res'] = array();
 			$retn = true;
-			self::$mysql['conn'] = mysql_connect(self::$mysql['host'],self::$mysql['user'],self::$mysql['pass']) or $retn=false;
+			self::$mysql['conn'] = mysql_connect(self::$mysql['host'],self::$mysql['user'],self::$mysql['pass'],true) or $retn=false;
 			mysql_select_db(self::$mysql['base']) or $retn=false;
 			return $retn;
 		} else return false;
@@ -83,7 +83,7 @@ class Database {
 	
 	private static function query($query) {
 		if(!mysql_ping()) {
-			self::$mysql['conn'] = mysql_connect(self::$mysql['host'],self::$mysql['user'],self::$mysql['pass']);
+			self::$mysql['conn'] = mysql_connect(self::$mysql['host'],self::$mysql['user'],self::$mysql['pass'],true);
 			if(!self::$mysql['conn'] || !mysql_select_db(self::$mysql['base'])) {
 				controlled_crash("[CRASH] could not reconnect to mysql server...",mysql_error());
 				return null;

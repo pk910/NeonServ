@@ -123,7 +123,7 @@ if(USE_PCNTL) {
 	pcntl_signal(SIGTERM, 'shutdown');
 }
 
-while(!defined(HARD_CRASH)) {
+while(!defined("HARD_CRASH")) {
 	//init Database
 	if(!Database::init()) {
 		controlled_crash("[CRASH] could not reconnect to mysql server...",mysql_error());

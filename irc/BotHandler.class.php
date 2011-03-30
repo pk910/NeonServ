@@ -14,6 +14,7 @@ class BotHandler {
 	public static function shutdown() {
 		if(self::$firstbot == null) return;
 		self::$firstbot->shutdown();
+		self::$firstbot = null;
 	}
 	
 	public static function loop() {
