@@ -47,7 +47,7 @@ class NeonServ {
 		$flags = CMDManager::getFunctionFlags($args[0]);
 		$user = Database::getUser($from);
 		$lang = ($user == null ? DEFAULT_LANG : $user->getLang());
-		if(($flags & CMDFLAG_VALIDCHAN) && $chan == null) {
+		if(($flags & CMDFLAG_VALIDCHAN) && ($chan == null || $chan->getUsers() == null)) {
 			$textbot->send("NOTICE",$from,lang::output($lang,"CMD_CHANNEL"));
 			return;
 		}

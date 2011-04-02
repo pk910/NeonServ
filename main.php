@@ -10,11 +10,11 @@ if(extension_loaded('pcntl')) define("USE_PCNTL",true);
 else define("USE_PCNTL",false);
 
 //check for POSIX
-if(extension_loaded('pcntl')) define("USE_POSIX",true);
+if(extension_loaded('posix')) define("USE_POSIX",true);
 else define("USE_POSIX",false);
 
 //some definitions
-define("VERSION","0.0.1");
+define("VERSION","4.0.0-dev");
 define("PIDFILE","phpbot.pid");
 define("LOOPS",10);
 define("DEBUG_RAW",true);

@@ -199,13 +199,13 @@ class modcmd {
 		}
 		$foundchan = false;
 		if($cutsplit[0][0] == "#") {
-			$channel = IRC_Cache::getChannel($cutsplit[0]);
+			$channel = IRC_Cache::getChannel($cutsplit[0],true);
 			$foundchan = true;
 			$command = $cutsplit[1];
 			$offset = 1;
 		}
 		if(!$foundchan && count($cutsplit) > 1 && $cutsplit[1][0] == "#") {
-			$channel = IRC_Cache::getChannel($cutsplit[1]);
+			$channel = IRC_Cache::getChannel($cutsplit[1],true);
 			$foundchan = true;
 			$command = $cutsplit[0];
 			$offset = 1;
