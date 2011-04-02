@@ -1,7 +1,7 @@
 <?php
 class xChronoSx {
 	public static $forcedparams = "%B %U";
-	public static $defaultparams = "";
+	public static $defaultparams = "$1";
 	public static $forcedflags = 0;
 	public static $min_params = 0;
 	public static $require_access = "0";
@@ -15,12 +15,13 @@ class xChronoSx {
 		$this->textbot = $bot;
 	}
 	
-	public function run_xChronoSx($bot, $from) {
+	public function run_xChronoSx($bot, $from, $target) {
 		if($this->textbot == null) $this->textbot = $bot;
 		$this->bot = $bot;
-		$user = Database::getUser($from);
 		if($user == null) return;
-		$this->textbot->send("NOTICE","Hallo Welt");
+		if($bot->userOnChan($target)) {
+		$this->textbot->send("NOTICE",$from,$target." ist nicht da");
+		}
 	}
 }
 
