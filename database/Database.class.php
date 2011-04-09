@@ -9,6 +9,7 @@ class Database {
 	private static $mysql;
 	private static $firstchan,$firstuser;
 	private static $channeltrigger = array();
+	private static $lastcollect;
 	
 	public static function init() {
 		if(defined("CONFIG_LOADED")) {
@@ -18,6 +19,10 @@ class Database {
 			$retn = true;
 			self::$mysql['conn'] = mysql_connect(self::$mysql['host'],self::$mysql['user'],self::$mysql['pass'],true) or $retn=false;
 			mysql_select_db(self::$mysql['base']) or $retn=false;
+			if(USE_PCNTL) {
+				//setup autosave timer
+				Timer::newTimer(1800,"Database","autosave",array());
+			}
 			return $retn;
 		} else return false;
 	}
@@ -27,10 +32,55 @@ class Database {
 			mysql_free_result($result);
 			unset(self::$mysql['res'][$id]);
 		}
+		if(time() - self::$lastcollect >= 60) { //garbage collector ;)
+			self::$lastcollect = time();
+			self::garbage_collector();
+		}
 		if(!USE_PCNTL) {
 			//save all unsaved datas!
 			//this is very cpu inefficient (looping through each channel user chanuser ban every time)
 			self::save();
+		}
+	}
+	
+	private static function garbage_collector() {
+		//check all channels
+		$lastchan = null;
+		for($chan = self::$firstchan; $chan != null; $chan = $chan->nextchan) {
+			if(!$chan->isinuse()) {
+				//kick out of the memory
+				self::save_class($chan);
+				for($chanuser = $chan->getUsers(null,false); $chanuser != null; $chanuser = $chan->getUsers($chanuser,false)) {
+					self::save_class($chanuser);
+				}
+				for($ban = $chan->getBans(null,false); $ban != null; $ban = $chan->getBans($ban,false)) {
+					self::save_class($ban);
+				}
+				$chan->destroy();
+				if($lastchan == null) {
+					self::$firstchan = $chan->nextchan;
+				} else {
+					$lastchan->nextchan = $chan->nextchan;
+				}
+			} else {
+				$lastchan = $chan;
+			}
+		}
+		$lastuser = null;
+		for($user = self::$firstuser; $user != null; $user = $user->nextuser) {
+			if(!$user->isinuse()) {
+				self::save_class($user);
+				for($chanuser = $user->getChannels(null,false); $chanuser != null; $chanuser = $user->getChannels($chanuser,false)) {
+					self::save_class($chanuser);
+				}
+				if($lastuser == null) {
+					self::$firstuser = $user->nextuser;
+				} else {
+					$lastuser->nextuser = $user->nextuser;
+				}
+			} else {
+				$lastuser = $user;
+			}
 		}
 	}
 	
@@ -79,6 +129,11 @@ class Database {
 				self::save_class($chanuser);
 			}
 		}
+	}
+	
+	public static function autosave() {
+		self::save();
+		Timer::newTimer(1800,"Database","autosave",array());
 	}
 	
 	private static function query($query) {

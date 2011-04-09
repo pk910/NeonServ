@@ -12,7 +12,9 @@ class TimerEntry {
 	}
 	
 	public function execute() {
-		if(method_exists($this->method[0],$this->method[1])) {
+		if(is_string($this->method[0])) {
+			forward_static_call_array($this->method,$this->parameter);
+		} elseif(method_exists($this->method[0],$this->method[1])) {
 			call_user_func_array($this->method,$this->parameter);
 		}
 	}
@@ -26,7 +28,7 @@ class TimerEntry {
 	}
 	
 	public function getExpire() {
-		return $expire;
+		return $this->expire;
 	}
 	
 }

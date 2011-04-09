@@ -8,18 +8,22 @@ class Timer {
 		$mtime = time();
 		$ret = false;
 		$prevtimer = null;
+		$execute = array();
 		for($timer = self::$firsttimer; $timer != null; $timer = $timer->nexttimer) {
 			if($timer->getExpire() <= $mtime) {
-				$timer->execute();
 				$ret = true;
 				if($prevtimer == null) {
 					self::$firsttimer = $timer->nexttimer;
 				} else {
 					$prevtimer->nexttimer = $timer->nexttimer;
 				}
+				$execute[] = $timer;
 			} else {
 				$prevtimer = $timer;
 			}
+		}
+		foreach($execute as $timer) {
+			$timer->execute();
 		}
 		return $ret;
 	}
@@ -44,6 +48,7 @@ class Timer {
 			for($timer = self::$firsttimer; $timer != null; $timer = $timer->nexttimer) {
 				if($timer->nexttimer == null) {
 					$timer->nexttimer = $newtimer;
+					break;
 				}
 			}
 		}
