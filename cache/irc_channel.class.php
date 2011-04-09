@@ -226,10 +226,14 @@ class IRC_Channel {
 				if(!$add && !$this->modes[$modes[$i]]) return false;
 				if($add) $this->modes[$modes[$i]] = true;
 				else unset($this->modes[$modes[$i]]);
-				break;	
+				break;
 			}
 		}
 		return true;
+	}
+	
+	public function getModes() {
+		return $this->modes;
 	}
 	
 	public function addBan($mask) {

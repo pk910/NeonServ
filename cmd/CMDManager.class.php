@@ -3,7 +3,7 @@
 define("CMDFLAG_VALIDCHAN", 0x0001);
 define("CMDFLAG_DATABASECHAN", 0x0002);
 define("CMDFLAG_VALIDAUTH", 0x0004);
-
+define("CMDFLAG_BOTONCHAN", 0x0008);
 
 class CMDManager {
 	

@@ -55,6 +55,7 @@ class NeonServ {
 			$textbot->send("NOTICE",$from,lang::output($lang,"CMD_CHANNEL"));
 			return;
 		}
+		
 		//TODO Check if the Bot is on the channel - if not select another bot!
 		if($chan != null) {
 			if(!$chan->userOnChan($bot->getBotUser())) {
@@ -70,6 +71,10 @@ class NeonServ {
 					}
 				}
 			}
+		}
+		if(($flags & CMDFLAG_BOTONCHAN) && !$chan->userOnChan($bot->getBotUser())) {
+			$textbot->send("NOTICE",$from,lang::output($lang,"CMD_CHANNEL"));
+			return;
 		}
 		if(($flags & CMDFLAG_VALIDAUTH) && $from->getAuth() == null) {
 			$textbot->send("NOTICE",$from,lang::output($lang,"CMD_AUTH"));

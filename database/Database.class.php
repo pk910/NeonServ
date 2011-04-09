@@ -184,6 +184,28 @@ class Database {
 		return $binds;
 	}
 	
+	/* public static void addBotBind(Bot $bot, String $command, String $function, String $params)
+	*/
+	public static function addBotBind($bot,$command,$function,$params) {
+		if(!is_a($bot,"Bot")) return;
+		$botid = $bot->getBotBindID();
+		self::query("INSERT INTO `bot_binds` (`botid`,`command`,`function`,`parameters`) VALUES ('".$botid."','".mysql_real_escape_string($command)."','".mysql_real_escape_string($function)."','".mysql_real_escape_string($params)."')");
+	}
+	
+	/* public static void addBotBind(Bot $bot, String $command, String $function, String $params)
+	*/
+	public static function delBotBind($bot,$command = null) {
+		if(!is_a($bot,"Bot")) return self::_delBotBind($bot);
+		$botid = $bot->getBotBindID();
+		$result = self::query("SELECT * FROM `bot_binds` WHERE `botid` = '".$botid."' AND `command` = '".mysql_real_escape_string($command)."'");
+		if(mysql_num_rows($result) == 0) return;
+		$row = mysql_fetch_array($result);
+		self::_delBotBind($row['id']);
+	}
+	private static function _delBotBind($id) {
+		self::query("DELETE FROM `bot_binds` WHERE `id` = '".$id."'");
+	}
+	
 	/* public static boolean isNoInvite(DB_User $user, DB_Channel $channel)
 	*/
 	public static function isNoInvite($user,$channel) {

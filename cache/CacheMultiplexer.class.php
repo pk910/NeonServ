@@ -24,6 +24,7 @@ class CacheMultiplexer {
 				WhoisHandler::recheckAll($channel, self::$myclass, "joinDone", array($user, $chan),true);
 				for($bot = BotHandler::getBot(); $bot != null; $bot = BotHandler::getBot($bot)) {
 					if($bot->getBotUser() == $user) {
+						$bot->send("MODE ".$chan); //request mode list
 						$bot->send("MODE ".$chan." +b"); //request ban list
 					}
 				}

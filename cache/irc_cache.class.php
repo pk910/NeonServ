@@ -302,6 +302,14 @@ class IRC_Cache {
 			$channel = self::getChannel($chan,true);
 		return $channel->setMode($modes);
 	}
+	public static function mode324($chan, $modes) {
+		if(!(is_string($chan) || is_a($chan,"IRC_Channel"))) return;
+		if(is_a($chan,"IRC_Channel"))
+			$channel = $chan;
+		else
+			$channel = self::getChannel($chan,true);
+		return $channel->setMode($modes);
+	}
 	
 	/* public static boolean nick(IRC_User $user, String $newnick)
 	* renames the user

@@ -62,7 +62,7 @@ class modcmd {
 	public static function unbind($bot,$type,$typematch,$class,$function) {
 		$prevbind = null;
 		for($bind = self::$binds; $bind != null; $bind = $bind->nextbind) {
-			if($bind->match($bot,$type) && $bind->targetclass == $class && $bind->targetfunction == $function) {
+			if($bind->match($bot,$type,$typematch) && $bind->targetclass == $class && $bind->targetfunction == $function) {
 				if($prevbind == null)
 					self::$binds = $bind->nextbind;
 				else

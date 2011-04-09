@@ -39,6 +39,10 @@ class Bot {
 		return $this->botUser;
 	}
 	
+	public function getBotClass() {
+		return $this->botclass;
+	}
+	
 	public function getBotSettings() {
 		return $this->settings;
 	}
@@ -223,6 +227,10 @@ class Bot {
 			break;
 		case "367":
 			irc_cache::recv367($tokens[$offset+2],$tokens[$offset+3]);
+			break;
+		case "324":
+			$modes = array_slice($tokens,$offset+3);
+			irc_cache::mode324($tokens[$offset+2],implode(" ",$modes));
 			break;
 		default:
 			modcmd::fire_raw($from,array_slice($tokens,$offset));
