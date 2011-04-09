@@ -22,7 +22,7 @@ class cmd_resync {
 		$this->user = Database::getUser($from);
 		$this->lang = ($this->user == null ? DEFAULT_LANG : $this->user->getLang());
 		$uaccess = ($this->user == null ? 0 : $this->user->getChannelAccess($channel));
-		if($this->access < $channel->getSetting("staticban") && ($this->user == null || !$this->user->getGodMode())) {
+		if($uaccess < $channel->getSetting("staticban") && ($this->user == null || !$this->user->getGodMode())) {
 			$this->textbot->send("NOTICE",$from,lang::output($this->lang,"ACCESS_DENIED",$channel->getName()));
 			return;
 		}
@@ -50,7 +50,7 @@ class cmd_resync {
 				$rights |= irc_chanuser::MODE_VOICED;
 			}
 			$setflags = $rights & ~$flags;
-			$clrflags = $flags & ~$rights
+			$clrflags = $flags & ~$rights;
 			if(($setflags & irc_chanuser::MODE_CHANOP) > 0 && $op) {
 				$this->userMode($cuser->getNick(),$chan,"+o");
 			} elseif(($setflags & irc_chanuser::MODE_VOICED) > 0 && $voice) {

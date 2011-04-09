@@ -177,6 +177,26 @@ class Database {
 		return $channels;
 	}
 	
+	
+	public static function addBotChannel($bot,$channel) {
+		if(!is_a($bot,"Bot") || !is_a($channel,"DB_Channel")) return;
+		$botid = $bot->getBotID();
+		$channels = array();
+		$result = self::query("SELECT `bot_channels`.`id` FROM `bot_channels` WHERE `bot_channels`.`botid` = '".$botid."' AND `bot_channels`.`chanid` = '".$channel->getID()."'");
+		if(mysql_num_rows($result) > 0) return;
+		self::query("INSERT INTO `bot_channels` (`botid`, `chanid`) VALUES ('".$botid."','".$channel->getID()."')");
+	}
+	
+	public static function delBotChannel($bot,$channel) {
+		if(!is_a($bot,"Bot") || !is_a($channel,"DB_Channel")) return;
+		$botid = $bot->getBotID();
+		$channels = array();
+		$result = self::query("SELECT `bot_channels`.`id` FROM `bot_channels` WHERE `bot_channels`.`botid` = '".$botid."' AND `bot_channels`.`chanid` = '".$channel->getID()."'");
+		if(mysql_num_rows($result) == 0) return;
+		$row = mysql_fetch_array($result);
+		self::query("DELETE FROM `bot_channels` WHERE `id` = '".$row['id']."'");
+	}
+	
 	/* public String getChannelTrigger(Bot $bot, IRC_Channel $channel)
 	* returns the trigger the bot has on the channel (or the default trigger)
 	*/
@@ -219,6 +239,34 @@ class Database {
 			return $newchan;
 		}
 		return null;
+	}
+	
+	/* public DB_Channel newChannel(IRC_Channel $channel)
+	* returns a instance of DB_Channel for the channel
+	*/
+	public static function newChannel($channel) {
+		if(!is_a($channel,"IRC_Channel") && !is_string($channel)) return;
+		if(is_a($channel,"IRC_Channel"))
+			$channame = $channel->getName();
+		else
+			$channame = $channel;
+		$chan = self::getChannel($channel);
+		if($chan != null) return $chan;
+		self::query("INSERT INTO `channels` (`channel_name`) VALUES ('".mysql_real_escape_string($channame)."')");
+		$chanid = mysql_insert_id();
+		$result = self::query("SELECT * FROM `channels` WHERE `channel_id` = '".$chanid."'");
+		$newchan = new DB_Channel(mysql_fetch_array($result));
+		if(self::$firstchan == null) {
+			self::$firstchan = $newchan;
+		} else {
+			for($chan = self::$firstchan; $chan != null; $chan = $chan->nextchan) {
+				if($chan->nextchan == null) {
+					$chan->nextchan = $newchan;
+					break;
+				}
+			}
+		}
+		return $newchan;
 	}
 	
 	/* public String getUser(IRC_User $user)

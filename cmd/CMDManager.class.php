@@ -12,11 +12,12 @@ class CMDManager {
 			return true;
 		if(file_exists("cmd/cmd_".$name.".class.php")) {
 			include_once("cmd_".$name.".class.php");
-			if(class_exists("cmd_".$name))
+			if(class_exists("cmd_".$name)) {
 				$class = "cmd_".$name;
 				$class::init();
 				return true;
 			}
+		}
 		return false;
 	}
 	

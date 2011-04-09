@@ -20,7 +20,6 @@ cmd_merge
 cmd_bind
 cmd_unbind
 cmd_events
-cmd_giveowner
 cmd_god
 cmd_info
 cmd_mode
