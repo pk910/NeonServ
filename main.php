@@ -124,6 +124,14 @@ if(USE_PCNTL) {
 	pcntl_signal(SIGTERM, 'shutdown');
 }
 
+//turn off automatical garbage collecting (i think this is already "disabled" by ticks = 1 on line 1)
+if(function_exists("gc_disable")) {  // >= PHP 5.3.0
+	define("PHP_GARBAGE_COLLECTOR",true);
+	gc_disable();
+} else {
+	define("PHP_GARBAGE_COLLECTOR",false);
+}
+
 while(!defined("HARD_CRASH")) {
 	//init Database
 	if(!Database::init()) {
@@ -144,13 +152,16 @@ function main() {
 	//Main loooooooooop
 	$sleep = 1000000/LOOPS;
 	$running = true;
+	$tick = 0;
 	while($running) {
+		$tick++;
 		$wait = BotHandler::loop(); //loop through all bots
 		Database::cleanup(); //clean up Database (free mysql querys, etc)
 		if(USE_PCNTL) pcntl_signal_dispatch();
 		if(Timer::loop()) $wait = false; 
 		if($wait) usleep($sleep);
 		if(DAEMONIZE) ob_flush();
+		if(PHP_GARBAGE_COLLECTOR && ($tick % 100) == 0) gc_collect_cycles();
 	}
 	//crashed...
 }
