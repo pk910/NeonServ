@@ -51,6 +51,10 @@ class Bot {
 		return $this->settings['id'];
 	}
 	
+	public function getBotTraffic() {
+		return $this->socket->getTraffic();
+	}
+	
 	public function getBotBindID() {
 		if($this->settings['bindFrom']) {
 			return $this->settings['bindFrom'];

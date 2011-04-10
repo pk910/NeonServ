@@ -2,6 +2,7 @@
 
 class Client {
 	private $socket;
+	private $traffic = array("in" => 0, "out" => 0);
 	
 	public function connect($settings) {
 		if($settings['bind'])
@@ -42,6 +43,7 @@ class Client {
 			$line=trim($line);
 			if(!empty($line)) {
 				if(DEBUG_RAW) echo"[recv] ".$line."\n";
+				$this->traffic['in'] += strlen($line);
 				return $line;
 			}
 		}
@@ -51,7 +53,12 @@ class Client {
 	public function send($line, $newline = "\r\n") {
 		if($this->socket == null) return;
 		if(DEBUG_RAW) echo"[send] ".$line."\n";
+		$this->traffic['out'] += strlen($line);
 		fwrite($this->socket,$line.$newline);
+	}
+	
+	public function getTraffic() {
+		return $this->traffic;
 	}
 }
 
