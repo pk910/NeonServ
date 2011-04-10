@@ -70,7 +70,7 @@ class IRC_ChanUser {
 		else $last = $last->nextobject;
 		for($lastobject = $last; $lastobject != null; $lastobject = $lastobject->nextobject) {
 			if($name == null || $lastobject->getName() == $name) {
-				return ($name == null ? $lastobject : $lastobject->getObject());
+				return $lastobject;
 			}
 		}
 		return null;

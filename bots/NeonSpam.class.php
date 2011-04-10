@@ -127,12 +127,13 @@ class NeonSpam {
 		if($db_channel == null) return;
 		if(!$irc_chanuser) return;
 		//spam check
-		$spamnode = $irc_chanuser->getFromCache(__CLASS__ . "_spamnode");
-		if($spamnode == null) {
+		$spamobject = $irc_chanuser->getFromCache(__CLASS__ . "_spamnode");
+		if($spamobject == null) {
 			$spamnode = new NeonSpam_SpamNode();
 			$irc_chanuser->saveToCache(__CLASS__ . "_spamnode",$spamnode,3600);
 		} else {
 			$irc_chanuser->updateCacheExpire(__CLASS__ . "_spamnode",3600);
+			$spamnode = $spamobject->getObject();
 		}
 		$crc32 = crc32($text);
 		if($spamnode->spam_lastmessage == $crc32) {
@@ -140,6 +141,7 @@ class NeonSpam {
 			$maxrepeat = $db_channel->getSetting("maxrepeat");
 			if($spamnode->spam_repeated > $maxrepeat + 2) {
 				//SPAM!
+				$bot->send("NOTICE",$from,"SPAM!");
 			} else if($spamnode->spam_repeated == $maxrepeat + 2) {
 				//WARNING!
 			}
@@ -152,11 +154,13 @@ class NeonSpam {
 		$maxflood = $db_channel->getSetting("maxflood");
 		$flood = 0;
 		for($floodnode = $irc_chanuser->getFromCache(__CLASS__ . "_floodnode"); $floodnode != null; $floodnode = $irc_chanuser->getFromCache(__CLASS__ . "_floodnode",$floodnode)) {
-			if($floodnode->time + $floodtime >= time()) $flood++;
+			$floodobject = $floodnode->getObject();
+			if($floodobject->time + $floodtime >= time()) $flood++;
 		}
 		$flood++;
 		if($flood > $maxflood) {
 			//FLOOD!
+			$bot->send("NOTICE",$from,"FLOOD!");
 			return;
 		} else if($flood == $maxflood) {
 			//WARNING!
