@@ -17,20 +17,13 @@ cmd_trace
 
 cmd_mdeluser
 cmd_merge
-cmd_bind
-cmd_unbind
 cmd_events
 cmd_god
 cmd_info
 cmd_mode
 cmd_move
-cmd_myaccess
 cmd_open
-cmd_peek
-cmd_register
 cmd_unregister
-cmd_resync
-cmd_seen
 cmd_spamset_set
 cmd_suspend
 cmd_unsuspend
