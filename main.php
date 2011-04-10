@@ -15,6 +15,7 @@ else define("USE_POSIX",false);
 
 //some definitions
 define("VERSION","4.0.0-dev");
+define("STARTUP", time());
 define("PIDFILE","phpbot.pid");
 define("LOOPS",10);
 define("DEBUG_RAW",true);
