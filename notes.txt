@@ -4,5 +4,7 @@
  * currently this bug will occur in IRC_Cache and all other classes...
  */
 
-detected bug on saving extra objects in the cache
-(expected the last stored Object in $last but getting the last value)
+/*** should be fixed
+ * detected bug on saving extra objects in the cache
+ * (expected the last stored Object in $last but getting the last value)
+ */
