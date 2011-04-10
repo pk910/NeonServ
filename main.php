@@ -54,6 +54,11 @@ for($i=1;$i<count($argv);$i++) {
 //show startup output
 echo"PHP BOT v".VERSION." by pk910\n\n";
 
+//check if started as root
+if(USE_POSIX && function_exists("posix_getuid") && posix_getuid() == 0) {
+	die("you can't start this script with root privilegies!");
+}
+
 //daemonize if wanted
 if($daemon && USE_PCNTL && USE_POSIX) {
 	//PIDFILE
