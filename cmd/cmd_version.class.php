@@ -39,7 +39,10 @@ class cmd_version {
 		$this->textbot->send("NOTICE",$from," traffic in: ".Tools::readableByteUnit($stats['traffic_in'])." (".Tools::readableByteUnit($stats['traffic_in']/$uptime)."/s), traffic out: ".Tools::readableByteUnit($stats['traffic_out'])." (".Tools::readableByteUnit($stats['traffic_out']/$uptime)."/s)");
 		$this->textbot->send("NOTICE",$from," running with ".$stats['lines']." lines PHP code (total size: ".Tools::readableByteUnit($stats['size']).")");
 		$this->textbot->send("NOTICE",$from," memory usage: ".Tools::readableByteUnit(memory_get_usage())." (peek: ".Tools::readableByteUnit(memory_get_peak_usage()).")");
-		
+		if(USE_POSIX) {
+			$uname = posix_uname();
+			$this->textbot->send("NOTICE",$from," running on `".$uname['sysname']." ".$uname['nodename']." ".$uname['release']." (".$uname['machine'].")`");
+		}
 		$this->textbot->send("NOTICE",$from,"special thanks to:");
 		$this->textbot->send("NOTICE",$from," Patschi95, DerGrinch, Darkfly (testing and ideas)");
 		$this->textbot->send("NOTICE",$from," Buschman, Georg, richard (translating)");
