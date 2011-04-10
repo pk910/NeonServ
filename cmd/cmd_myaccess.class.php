@@ -60,7 +60,7 @@ class cmd_myaccess {
 		if($user != null) {
 			for($chanuser = $user->getChannels(); $chanuser != null; $chanuser = $user->getChannels($chanuser)) {
 				$chan = $chanuser->getChannel();
-				$access = $user->getChannelAccess($chan,false);
+				$access = $user->getChannelAccess($chan,false,true);
 				if($access == 500) $owners++;
 				$channels++;
 				$flags = "";

@@ -158,7 +158,7 @@ class DB_User {
 		return (($this->flags & self::FLAG_GOD) > 0);
 	}
 	
-	public function getChannelAccess($channel,$override = true) {
+	public function getChannelAccess($channel,$override = true,$override_suspend = false) {
 		if(($this->loaded & self::LOADED_CHANS) == 0) {
 			Database::loadChannels($this);
 			$this->loaded |= self::LOADED_CHANS;
@@ -166,7 +166,8 @@ class DB_User {
 		$chanaccess = 0;
 		for($chanuser = $this->firstchan; $chanuser != null; $chanuser = $chanuser->nextchan) {
 			if($chanuser->getChannel() == $channel) {
-				$chanaccess = $chanuser->getAccess();
+				if(!$chanuser->isSuspended() || $override_suspend)
+					$chanaccess = $chanuser->getAccess();
 				break;
 			}
 		}

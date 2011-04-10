@@ -74,9 +74,9 @@ class cmd_a {
 			$out .= lang::output($this->lang,"A_GLOBAL_ACCESS",$gaccess);
 		$this->textbot->send("NOTICE",$from,$out);
 		if($chanuser != null && $chanuser->isSuspended())
-			$this->textbot->send("NOTICE",$from,$this->output($this->lang,"A_SUSPENDED",($nick == null ? $auth : $nick),$channel->getName()));
+			$this->textbot->send("NOTICE",$from,lang::output($this->lang,"A_SUSPENDED",($nick == null ? $auth : $nick),$channel->getName()));
 		if($chanuser != null && ($infoline = $chanuser->getInfoLine()) != null)
-			$this->textbot->send("NOTICE",$from,$this->output($this->lang,"A_INFOLINE",$infoline));
+			$this->textbot->send("NOTICE",$from,lang::output($this->lang,"A_INFOLINE",$infoline));
 	}
 	
 	

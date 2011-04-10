@@ -89,6 +89,16 @@ class DB_ChanUser {
 		return ($this->flags & self::FLAG_SUSPENDED);
 	}
 	
+	public function setSuspended($enabled) {
+		if($this->isSuspended() == $enabled) return;
+		if($enabled) {
+			$this->flags |= self::FLAG_SUSPENDED;
+		} else {
+			$this->flags &= ~self::FLAG_SUSPENDED;
+		}
+		$this->save |= self::SAVE_FLAGS;
+	}
+	
 	public function isAutoInvite() {
 		return ($this->flags & self::FLAG_AUTOINVITE);
 	}

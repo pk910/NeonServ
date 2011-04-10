@@ -25,10 +25,7 @@ cmd_move
 cmd_open
 cmd_unregister
 cmd_spamset_set
-cmd_suspend
-cmd_unsuspend
 cmd_timeban
 cmd_topic
 cmd_uset
-cmd_version
 cmd_wipeinfo
