@@ -9,6 +9,7 @@ class Bot {
 	private $settings;
 	private $botUser;
 	private $botclass;
+	private $serverinfo;
 	
 	public function init($settings,$useclass = false) {
 		$this->socket = new Client();
@@ -53,6 +54,10 @@ class Bot {
 	
 	public function getBotTraffic() {
 		return $this->socket->getTraffic();
+	}
+	
+	public function getBotServerInfo() {
+		return $this->serverinfo;
 	}
 	
 	public function getBotBindID() {
@@ -174,6 +179,13 @@ class Bot {
 			}
 			if($joinstr != "") {
 				$this->socket->send("JOIN ".$joinstr);
+			}
+			$this->serverinfo = array("HOST" => $from->getHost());
+			break;
+		case "005":
+			for($i = $offset+2;$i<count($tokens)-1;$i++) {
+				$setting = explode("=",$tokens[$i],2);
+				$this->serverinfo[$setting[0]] = (count($setting)>1 ? $setting[1] : true);
 			}
 			break;
 		case "JOIN":

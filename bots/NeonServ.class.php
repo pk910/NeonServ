@@ -81,7 +81,6 @@ class NeonServ {
 			return;
 		}
 		$minparams = CMDManager::getFunctionMinArgs($args[0]);
-		echo$paramcount;
 		if($paramcount < $minparams) {
 			$textbot->send("NOTICE",$from,lang::output($lang,"LESS_PARAMCOUNT"));
 			return;
