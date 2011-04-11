@@ -89,6 +89,8 @@ class cmd_register {
 		}
 		Database::addBotChannel($bot,$channel);
 		$bot->send("JOIN ".$chan->getName());
+		$channel->setSetting("registered",time());
+		$channel->setSetting("registrator",$this->user->getID());
 		//registered
 		$this->textbot->send("NOTICE",$from,lang::output($this->lang,"REGISTER_DONE",$chan->getName(),$auth));
 	}

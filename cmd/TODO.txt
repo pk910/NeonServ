@@ -19,7 +19,6 @@ cmd_mdeluser
 cmd_merge
 cmd_events
 cmd_god
-cmd_info
 cmd_mode
 cmd_move
 cmd_open

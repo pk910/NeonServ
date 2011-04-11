@@ -376,6 +376,29 @@ class Database {
 		return null;
 	}
 	
+	/* public String getUserByID(int $id)
+	* returns a instance of DB_User for the user
+	*/
+	public static function getUserByID($id,$create = true) {
+		$lastuser = null;
+		for($user = self::$firstuser; $user != null; $user = $user->nextuser) {
+			$lastuser = $user;
+			if($user->getID() == $id) {
+				$user->triggered();
+				return $user;
+			}
+		}
+		if(!$create) return null;
+		$result = self::query("SELECT * FROM `users` WHERE `user_id` = '".$id."'");
+		if(mysql_num_rows($result) > 0) {
+			$newuser = new DB_User(mysql_fetch_array($result));
+			if($lastuser == null) self::$firstuser = $newuser;
+			else $lastuser->nextuser = $newuser;
+			return $newuser;
+		}
+		return null;
+	}
+	
 	/* public DB_User newUser(IRC_User $user)
 	* returns a new instance of DB_Channel for the channel
 	*/
@@ -542,6 +565,12 @@ class Database {
 			$stats['users']++;
 		}
 		return $stats;
+	}
+	
+	public static function getBanCount($id) {
+		$result = self::query("SELECT COUNT(*) FROM `bans` WHERE `ban_channel` = '".$id."'");
+		$row = mysql_fetch_row($result);
+		return $row[0];
 	}
 	
 }
