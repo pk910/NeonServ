@@ -345,4 +345,12 @@ class IRC_Cache {
 		$channel = self::getChannel($chan,true);
 		$channel->addBan($mask);
 	}
+	
+	public static function getUserCount() {
+		$count = 0;
+		for($irc_user = self::$firstuser; $irc_user != null; $irc_user = $irc_user->nextuser) {
+			$count++;
+		}
+		return $count;
+	}
 }

@@ -510,6 +510,40 @@ class Database {
 		return mysql_insert_id();
 	}
 	
+	public static function getTableStats() {
+		$stats = array();
+		$result = self::query("SELECT COUNT(*) FROM `channels` WHERE `channel_disabled` = '0'");
+		$row = mysql_fetch_row($result);
+		$stats['channels'] = $row[0];
+		$result = self::query("SELECT COUNT(*) FROM `users`");
+		$row = mysql_fetch_row($result);
+		$stats['users'] = $row[0];
+		$result = self::query("SELECT COUNT(*) FROM `chanusers`");
+		$row = mysql_fetch_row($result);
+		$stats['chanusers'] = $row[0];
+		$result = self::query("SELECT COUNT(*) FROM `bans`");
+		$row = mysql_fetch_row($result);
+		$stats['bans'] = $row[0];
+		return $stats;
+	}
+	
+	public static function getCacheStats() {
+		$stats = array("channels" => 0, "users" => 0, "chanusers" => 0, "bans" => 0);
+		for($chan = self::$firstchan; $chan != null; $chan = $chan->nextchan) {
+			$stats['channels']++;
+			for($chanuser = $chan->getUsers(null,false); $chanuser != null; $chanuser = $chan->getUsers($chanuser,false)) {
+				$stats['chanusers']++;
+			}
+			for($ban = $chan->getBans(null,false); $ban != null; $ban = $chan->getBans($ban,false)) {
+				$stats['bans']++;
+			}
+		}
+		for($cuser = self::$firstuser; $cuser != null; $cuser = $cuser->nextuser) {
+			$stats['users']++;
+		}
+		return $stats;
+	}
+	
 }
 
 ?>
