@@ -1,4 +1,5 @@
 <?php
+require_once("cmd.class.php");
 
 define("CMDFLAG_VALIDCHAN", 0x0001);
 define("CMDFLAG_DATABASECHAN", 0x0002);
