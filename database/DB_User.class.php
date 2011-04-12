@@ -10,6 +10,8 @@ class DB_User {
 	
 	const FLAG_GOD      = 0x0001;
 	
+	const SAVE_GOD	= 0x0001;
+	
 	public function DB_User($data) {
 		if(is_array($data))
 			$this->pass_core_data($data);
@@ -30,15 +32,6 @@ class DB_User {
 					switch(strtolower(substr($index,5))) {
 						case "god":
 							if($value == "1") $this->flags |= self::FLAG_GOD;
-							break;
-						case "botadmin":
-							if($value == "1") $this->flags |= self::FLAG_BOTADMIN;
-							break;
-						case "botoper":
-							if($value == "1") $this->flags |= self::FLAG_BOTOPER;
-							break;
-						case "botsupp":
-							if($value == "1") $this->flags |= self::FLAG_BOTSUPP;
 							break;
 						case "access":
 							$this->access = $value;
@@ -158,6 +151,17 @@ class DB_User {
 		return (($this->flags & self::FLAG_GOD) > 0);
 	}
 	
+	public function setGodMode($state) {
+		$this->check_core();
+		if($state == $this->getGodMode()) return;
+		if($state) {
+			$this->flags |= self::FLAG_GOD;
+		} else {
+			$this->flags &= ~self::FLAG_GOD;
+		}
+		$this->save |= self::SAVE_GOD;
+	}
+	
 	public function getChannelAccess($channel,$override = true,$override_suspend = false) {
 		if(($this->loaded & self::LOADED_CHANS) == 0) {
 			Database::loadChannels($this);
@@ -179,6 +183,7 @@ class DB_User {
 	
 	public function getUnsavedFields() {
 		$fields = array();
+		if(($this->save & self::SAVE_GOD) > 0) $fields['user_god'] = (($this->flags & self::FLAG_GOD) ? "1" : "0");
 		return $fields;
 	}
 }
