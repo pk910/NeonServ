@@ -26,7 +26,7 @@ class cmd_god {
 		} elseif($state == "off" || $state == "0") {
 			$newstate = false;
 		} else {
-			$newstate = ($this->user ? !$this->user->getGodMode());
+			$newstate = ($this->user ? !$this->user->getGodMode() : false);
 		}
 		$this->user->setGodMode($newstate);
 		$this->textbot->send("NOTICE",$from,lang::output($this->lang,($newstate ? "GOD_ON" : "GOD_OFF")));
