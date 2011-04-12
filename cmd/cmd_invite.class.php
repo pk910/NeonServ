@@ -48,6 +48,7 @@ class cmd_invite extends cmd {
 				}
 				$invite[]=strtolower($from->getNick());
 				$bot->send("INVITE ".$from->getNick()." ".$channel->getName());
+				$this->fireEvent(); //event entry
 			} else {
 				//invite others
 				foreach($invite as $invited) {
@@ -98,6 +99,7 @@ class cmd_invite extends cmd {
 		$userlang= ($user == null ? DEFAULT_LANG : $user->getLang());;
 		$this->textbot->send("NOTICE",$whois->getAuthUser,lang::output($userlang,"INVITE_INVITED_USER",$channel->getName(),$from->getNick(),$this->bot->getBotUser()->getNick(),$channel->getName(),$channel->getName()));
 		$this->textbot->send("NOTICE",$from,lang::output($this->lang,"INVITE_INVITED_FROM",$whois->getAuthUser->getNick(),$channel->getName()));
+		$this->fireEvent(); //event entry
 	}
 	
 }

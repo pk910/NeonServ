@@ -71,6 +71,7 @@ class cmd_unsuspend extends cmd {
 		}
 		$chanuser->setSuspended(FALSE);
 		$this->textbot->send("NOTICE",$from,lang::output($this->lang,"UNSUSPEND_DONE",$auth,$channel->getName()));
+		$this->fireEvent(); //event entry
 	}
 	
 }

@@ -121,6 +121,7 @@ class cmd_set extends cmd {
 				$channel->setSetting($setting['field'],$newvalue);
 				$value = $newvalue;
 			}
+			$this->fireEvent(); //event entry
 		}
 		$description = null;
 		if(($setting['valid'] & (self::VALID_OPTIONS | self::VALID_BOOLEAN)) > 0) {

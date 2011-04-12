@@ -60,6 +60,7 @@ class cmd_deluser extends cmd {
 		}
 		Database::delChanUser($chanuser);
 		$this->textbot->send("NOTICE",$from,lang::output($this->lang,"DELUSER_DELETED",$auth,$access,$channel->getName()));
+		$this->fireEvent(); //event entry
 	}
 	
 }

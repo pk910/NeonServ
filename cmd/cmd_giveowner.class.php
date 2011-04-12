@@ -64,6 +64,7 @@ class cmd_giveowner extends cmd {
 		$chanuser2 = $this->user->getChannel($channel);
 		$chanuser2->setAccess(499);
 		$this->textbot->send("NOTICE",$from,lang::output($this->lang,"GIVEOWNER_DONE",$channel->getName(),$auth,$from->getAuth()));
+		$this->fireEvent(); //event entry
 	}
 	
 }

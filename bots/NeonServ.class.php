@@ -115,7 +115,7 @@ class NeonServ {
 			$func->settextbot($textbot);
 		}
 		if(is_subclass_of($func,"cmd")) {
-			$func->setupEvent($from,$command." ".$allparams);
+			$func->setupEvent($from,$chan,$db_chan,$command." ".$allparams);
 		}
 		call_user_func_array(array($func,"run_".$args[0]),array_slice($args,$offset+1));
 	}

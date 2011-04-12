@@ -68,6 +68,7 @@ class cmd_resync extends cmd {
 			$this->modecount = 0;
 		}
 		$this->textbot->send("NOTICE",$from,lang::output($this->lang,"RESYNC_DONE",$channel->getName()));
+		$this->fireEvent(); //event entry
 	}
 	
 	private function userMode($user,$chan,$mode) {

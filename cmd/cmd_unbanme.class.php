@@ -28,6 +28,7 @@ class cmd_unbanme extends cmd {
 		$this->unbanme_dynamic($bot,$from,$chan,$channel,$from->getHostmask());
 		$this->unbanme_static($bot,$from,$chan,$channel,$from->getHostmask());
 		$this->textbot->send("NOTICE",$from,lang::output($this->lang,"UNBANME_DONE",$chan->getName()));
+		$this->fireEvent(); //event entry
 	}
 	
 	public function unbanme_dynamic($bot, $from, $chan, $channel, $mask) {

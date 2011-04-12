@@ -55,6 +55,7 @@ class cmd_delban extends cmd {
 		if($c > 0) {
 			$bot->send("MODE ".$channel->getName()." -b ".$mask);
 			$this->textbot->send("NOTICE",$from,lang::output($this->lang,"DELBAN_DONE",$mask));
+			$this->fireEvent(); //event entry
 		} else {
 			$this->textbot->send("NOTICE",$from,lang::output($this->lang,"DELBAN_NONE",$mask));
 		}

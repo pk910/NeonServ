@@ -80,6 +80,7 @@ class cmd_addban extends cmd {
 		}
 		$channel->addBan($ban);
 		$this->textbot->send("NOTICE",$from,lang::output($this->lang,"ADDBAN_ADDED",$mask,$channel->getName()));
+		$this->fireEvent(); //event entry
 	}
 	
 }

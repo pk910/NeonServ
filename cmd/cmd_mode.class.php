@@ -131,8 +131,10 @@ class cmd_mode extends cmd {
 			}
 			$i+=$paramcount;
 		}
-		$this->fireModes($bot,$chan);
-		
+		$modechanges = $this->fireModes($bot,$chan);
+		if($modechanges > 0) {
+			$this->fireEvent(); //event entry
+		}
 	}
 	
 	private function setMode($add,$modeflag,$param) {
@@ -151,6 +153,7 @@ class cmd_mode extends cmd {
 		$modestr = "";
 		$modearg = "";
 		$modecnt = 0;
+		$totalcnt = 0;
 		$serverinfo = $bot->getBotServerInfo();
 		$maxmodes = $serverinfo['MODES'];
 		if(!$maxmodes) $maxmodes = 6;
@@ -173,12 +176,15 @@ class cmd_mode extends cmd {
 				$bot->send("MODE ".$chan->getName()." ".$modestr.$modearg);
 				$modestr = "";
 				$modearg = "";
+				$totalcnt += $modecnt;
 				$modecnt = 0;
 			}
 		}
 		if($modecnt > 0) {
+			$totalcnt+=$modecnt;
 			$bot->send("MODE ".$chan->getName()." ".$modestr.$modearg);
 		}
+		return $totalcnt;
 	}
 	
 	private function handle_userflag($bot,$from,$chan,$channel,$add,$modeflag,$param) {

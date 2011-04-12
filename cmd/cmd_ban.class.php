@@ -79,6 +79,7 @@ class cmd_ban extends cmd {
 			$matchstr .= $user->getNick();
 		}
 		$this->textbot->send("NOTICE",$from,lang::output($this->lang,"BAN_MATCH",$matchstr));
+		$this->fireEvent(); //event entry
 	}
 	
 }

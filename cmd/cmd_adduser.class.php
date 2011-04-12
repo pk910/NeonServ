@@ -77,6 +77,7 @@ class cmd_adduser extends cmd {
 		//add the user
 		$chanuser = Database::newChanUser($channel,$user,$access);
 		$this->textbot->send("NOTICE",$from,lang::output($this->lang,"ADDUSER_ADDED",$auth,$channel->getName(),$access));
+		$this->fireEvent(); //event entry
 	}
 	
 }

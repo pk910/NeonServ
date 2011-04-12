@@ -30,6 +30,7 @@ class cmd_delme extends cmd {
 			if(strtolower($valid) == strtolower($code)) {
 				Database::delChanUser($chanuser);
 				$this->textbot->send("NOTICE",$from,lang::output($this->lang,"DELME_DONE",$access,$channel->getName()));
+				$this->fireEvent(); //event entry
 			} else {
 				$this->textbot->send("NOTICE",$from,lang::output($this->lang,"DELME_CODE",$code));
 			}

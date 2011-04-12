@@ -5,7 +5,7 @@
 class cmd {
 	private $from,$fullcmd;
 	
-	public function setupEvent($from, $fullcmd) {
+	public function setupEvent($from, $chan, $channel, $fullcmd) {
 		$this->from = $from;
 		$this->fullcmd = $fullcmd;
 	}

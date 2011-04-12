@@ -102,6 +102,7 @@ class cmd_voice extends cmd {
 		}
 		if($this->voicedusers) {
 			$this->textbot->send("NOTICE",$from,lang::output($this->lang,"VOICE_DONE",$chan->getName()));
+			$this->fireEvent(); //event entry
 		}
 	}
 }

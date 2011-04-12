@@ -36,6 +36,7 @@ class cmd_unbanall extends cmd {
 		}
 		$bot->send("MODE ".$chan->getName()." -b *!*@*");
 		$this->textbot->send("NOTICE",$from,lang::output($this->lang,"UNBANALL_DONE",$chan->getName()));
+		$this->fireEvent(); //event entry
 	}
 	
 }

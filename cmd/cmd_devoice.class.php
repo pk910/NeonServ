@@ -93,6 +93,7 @@ class cmd_devoice extends cmd {
 		}
 		if($devoicedusers) {
 			$this->textbot->send("NOTICE",$from,lang::output($this->lang,"DEVOICE_DONE",$chan->getName()));
+			$this->fireEvent(); //event entry
 		}
 	}
 	

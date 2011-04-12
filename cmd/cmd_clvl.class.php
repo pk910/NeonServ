@@ -75,6 +75,7 @@ class cmd_clvl extends cmd {
 		//change the access of the user
 		if($access != $uaccess)$chanuser->setAccess($access);
 		$this->textbot->send("NOTICE",$from,lang::output($this->lang,"CLVL_CHANGED",$auth,$access,$channel->getName()));
+		$this->fireEvent(); //event entry
 	}
 	
 }

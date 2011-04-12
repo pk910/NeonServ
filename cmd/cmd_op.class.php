@@ -102,6 +102,7 @@ class cmd_op extends cmd {
 		}
 		if($this->oppedusers) {
 			$this->textbot->send("NOTICE",$from,lang::output($this->lang,"OP_DONE",$chan->getName()));
+			$this->fireEvent(); //event entry
 		}
 	}
 }

@@ -93,6 +93,7 @@ class cmd_deop extends cmd {
 		}
 		if($deoppedusers) {
 			$this->textbot->send("NOTICE",$from,lang::output($this->lang,"DEOP_DONE",$chan->getName()));
+			$this->fireEvent(); //event entry
 		}
 	}
 	

@@ -67,6 +67,7 @@ class cmd_unban extends cmd {
 			$bot->send("MODE ".$chan->getName()." ".$modestr);
 		}
 		$this->textbot->send("NOTICE",$from,lang::output($this->lang,"UNBAN_DONE",$ban->getMask()));
+		$this->fireEvent(); //event entry
 	}
 	
 }

@@ -71,6 +71,7 @@ class cmd_suspend extends cmd {
 		}
 		$chanuser->setSuspended(true);
 		$this->textbot->send("NOTICE",$from,lang::output($this->lang,"SUSPEND_DONE",$auth,$channel->getName()));
+		$this->fireEvent(); //event entry
 	}
 	
 }

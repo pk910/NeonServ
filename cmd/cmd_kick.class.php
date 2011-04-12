@@ -79,6 +79,7 @@ class cmd_kick extends cmd {
 		}
 		if($kickedusers) {
 			$this->textbot->send("NOTICE",$from,lang::output($this->lang,"KICK_DONE",$chan->getName()));
+			$this->fireEvent(); //event entry
 		}
 	}
 	
