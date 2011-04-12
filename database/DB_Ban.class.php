@@ -14,7 +14,7 @@ class DB_Ban {
 			$this->timeout = $data['ban_timeout'];
 			$this->owner = $data['ban_owner'];
 			$this->reason = $data['ban_reason'];
-			$chan->addBan($this,true);
+			if(is_a($chan,"DB_Channel")) $chan->addBan($this,true);
 			if($this->timeout > 0) {
 				$seconds = $this->timeout - time();
 				if($seconds <= 0) {
@@ -97,7 +97,7 @@ class DB_Ban {
 	}
 	
 	public function freeChan() {
-		$this->chan = $chan->getName();
+		$this->chan = $this->chan->getName();
 	}
 	
 	public function match($object) {

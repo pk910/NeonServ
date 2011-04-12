@@ -78,15 +78,16 @@ class cmd_mode {
 					continue;
 				}
 				$modeflag = irc_cache::getModeFlag($modes[$i][$c]);
-				$flagtype = irc_cache::getModeType($modeflag);
+				$flagtype = irc_cache::getModeType($modes[$i][$c]);
 				if($modeflag == 0) {
 					$this->textbot->send("NOTICE",$from,lang::output($this->lang,"MODE_INVALID",($add ? "+" : "-").$modes[$i][$c]));
 					continue;
 				}
 				$param = null;
+				echo$flagtype;
 				if(($flagtype == 3 && $add) || $flagtype == 5 || $flagtype == 1) {
 					$paramcount++;
-					if($i + $paramcount <= count($modes)) {
+					if($i + $paramcount >= count($modes)) {
 						//ERR: less paramcount
 						$this->textbot->send("NOTICE",$from,lang::output($this->lang,"LESS_PARAMCOUNT"));
 						continue;
@@ -95,7 +96,7 @@ class cmd_mode {
 				}
 				if($flagtype == 2) {
 					$paramcount++;
-					if($i + $paramcount <= count($modes)) {
+					if($i + $paramcount >= count($modes)) {
 						if($add) {
 							//ERR: less paramcount
 							$this->textbot->send("NOTICE",$from,lang::output($this->lang,"LESS_PARAMCOUNT"));
@@ -107,7 +108,7 @@ class cmd_mode {
 				}
 				//check modeflag against modelock
 				$ml_check = ($add ? $modelock_clr : $modelock_set);
-				if(($mlcheck & $modeflag) > 0 && $this->uaccess < $channel->getSetting("enfmodes")) {
+				if(($ml_check & $modeflag) > 0 && $this->uaccess < $channel->getSetting("enfmodes")) {
 					//ERR: modelock
 					$this->textbot->send("NOTICE",$from,lang::output($this->lang,"MODELOCK_MATCH",$modelock[0],$chan->getName()));
 					continue;
@@ -153,6 +154,7 @@ class cmd_mode {
 		$serverinfo = $bot->getBotServerInfo();
 		$maxmodes = $serverinfo['MODES'];
 		if(!$maxmodes) $maxmodes = 6;
+		if(!is_array($this->modeparams)) return;
 		foreach($this->modeparams as $modeflag => $param) {
 			$added = false;
 			if(($this->modeset & $modeflag) > 0) {
@@ -199,7 +201,7 @@ class cmd_mode {
 		} else
 			return false; //other userflags (like +h HALFOP) are NOT supported, yet
 		
-		if($uaccess < $channel->getSetting($chansetting) && ($this->user == null || !$this->user->getGodMode())) {
+		if($this->uaccess < $channel->getSetting($chansetting) && ($this->user == null || !$this->user->getGodMode())) {
 			if(!is_array($this->replys)) $this->replys = array();
 			if(!array_key_exists($notallowed,$this->replys)) {
 				$this->replys[$notallowed] = true;
@@ -216,7 +218,7 @@ class cmd_mode {
 				$uaccess = 0;
 			}
 			if($this->uaccess < $channel->getProtectionMinAccess($uaccess)) {
-				$this->textbot->send("NOTICE",$from,lang::output($this->lang,"USER_NICK_PROTECTED",$target));
+				$this->textbot->send("NOTICE",$from,lang::output($this->lang,"USER_NICK_PROTECTED",$target->getNick()));
 				return false;
 			}
 		}
@@ -224,7 +226,7 @@ class cmd_mode {
 	}
 	
 	private function handle_ban($bot,$from,$chan,$channel,$add,$modeflag,$param) {
-		if($uaccess < $channel->getSetting("canban") && ($this->user == null || !$this->user->getGodMode())) {
+		if($this->uaccess < $channel->getSetting("canban") && ($this->user == null || !$this->user->getGodMode())) {
 			if(!is_array($this->replys)) $this->replys = array();
 			if(!array_key_exists("MODE_ACCESS_B",$this->replys)) {
 				$this->replys["MODE_ACCESS_B"] = true;

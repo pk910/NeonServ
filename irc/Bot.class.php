@@ -189,6 +189,9 @@ class Bot {
 					case "CHANMODES":
 						irc_cache::setValidChanModes($setting[1]);
 						break;
+					case "PREFIX":
+						irc_cache::setValidChanFlags($setting[1]);
+						break;
 				}
 				$this->serverinfo[$setting[0]] = (count($setting)>1 ? $setting[1] : true);
 			}
