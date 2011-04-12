@@ -49,8 +49,6 @@ class cmd_ban {
 	}
 	
 	public function ban($bot, $from, $chan, $channel, $mask, $users) {
-		echo$mask."\n";
-		echo Tools::debug_backtrace();
 		$mask = Tools::generateBanmask($mask);
 		$ban = new irc_ban($mask);
 		if(($cban = $chan->getMatchingBan($mask)) != null) {
