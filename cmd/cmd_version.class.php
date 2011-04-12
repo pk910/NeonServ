@@ -1,6 +1,6 @@
 <?php
 
-class cmd_version {
+class cmd_version extends cmd {
 	public static $forcedparams = "%B %U";
 	public static $defaultparams = "";
 	public static $forcedflags = 0;

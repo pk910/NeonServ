@@ -1,6 +1,6 @@
 <?php
 
-class cmd_set {
+class cmd_set extends cmd {
 	public static $forcedparams = "%B %U %C %DC";
 	public static $defaultparams = "%1 %2-";
 	public static $forcedflags = 0;

@@ -1,6 +1,6 @@
 <?php
 
-class cmd_downall {
+class cmd_downall extends cmd {
 	public static $forcedparams = "%B %U";
 	public static $defaultparams = "";
 	public static $forcedflags = 0;

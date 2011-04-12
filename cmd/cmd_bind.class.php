@@ -1,6 +1,6 @@
 <?php
 
-class cmd_bind {
+class cmd_bind extends cmd {
 	public static $forcedparams = "%B %U";
 	public static $defaultparams = "%1 %2 %3-";
 	public static $forcedflags = 0;

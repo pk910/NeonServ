@@ -1,6 +1,6 @@
 <?php
 
-class cmd_unbanme {
+class cmd_unbanme extends cmd {
 	public static $forcedparams = "%B %U %C %DC";
 	public static $defaultparams = "";
 	public static $forcedflags = 0;

@@ -1,6 +1,6 @@
 <?php
 
-class cmd_clvl {
+class cmd_clvl extends cmd {
 	public static $forcedparams = "%B %U %DC";
 	public static $defaultparams = "%1 %2";
 	public static $forcedflags = 0;

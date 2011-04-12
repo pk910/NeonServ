@@ -1,5 +1,5 @@
 <?php
-class cmd_xChronoSx {
+class cmd_xChronoSx extends cmd {
 	public static $forcedparams = "%B %U %C";
 	public static $defaultparams = "%1";
 	public static $forcedflags = 0;

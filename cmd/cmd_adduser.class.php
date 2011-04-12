@@ -1,6 +1,6 @@
 <?php
 
-class cmd_adduser {
+class cmd_adduser extends cmd {
 	public static $forcedparams = "%B %U %DC";
 	public static $defaultparams = "%1 %2";
 	public static $forcedflags = 0;

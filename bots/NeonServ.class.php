@@ -27,14 +27,14 @@ class NeonServ {
 				} else {
 					$params = "";
 				}
-				modcmd::bind($bot, BIND_CMD, $bind['command'], $this, "loadcmd", "%%".$bind['function']." %CMD %B %U %C ".$dc." %PC ".$bind['global_access']." ".$bind['flags']." ".CMDManager::getFunctionArgs($bind['function']).$params);
+				modcmd::bind($bot, BIND_CMD, $bind['command'], $this, "loadcmd", "%%".$bind['function']." %CMD %B %U %C ".$dc." %PC ".$bind['global_access']." ".$bind['flags']." %1- ".CMDManager::getFunctionArgs($bind['function']).$params);
 			}
 		}
 	}
 	
 	public function loadcmd() {
 		$args = func_get_args();
-		$offset = 8;
+		$offset = 9;
 		$command = $args[1];
 		$bot = $args[2];
 		$textbot = ($this->textbot ? $this->textbot : $bot);
@@ -44,6 +44,7 @@ class NeonServ {
 		$paramcount = $args[6];
 		$global_access = $args[7];
 		$bind_flags = $args[8];
+		$allparams = $args[9];
 		$flags = CMDManager::getFunctionFlags($args[0]);
 		$user = Database::getUser($from);
 		$lang = ($user == null ? DEFAULT_LANG : $user->getLang());
@@ -112,6 +113,9 @@ class NeonServ {
 		*/
 		if($bot != $textbot && method_exists($func,"settextbot")) {
 			$func->settextbot($textbot);
+		}
+		if(is_subclass_of($func,"cmd")) {
+			$func->setupEvent($from,$command." ".$allparams);
 		}
 		call_user_func_array(array($func,"run_".$args[0]),array_slice($args,$offset+1));
 	}

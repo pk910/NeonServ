@@ -1,6 +1,6 @@
 <?php
 
-class cmd_showban {
+class cmd_showban extends cmd {
 	public static $forcedparams = "%B %U %C %DC";
 	public static $defaultparams = "%1";
 	public static $forcedflags = 0;
