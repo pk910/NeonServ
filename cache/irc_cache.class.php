@@ -10,8 +10,12 @@ class IRC_Cache {
 	private static $firstuser;
 	private static $firstchannel;
 	const FLAG_CHECKBOTS = 0x0001;
+	const FLAG_GOT_CHANMODE = 0x0002;
+	const FLAG_GOT_CHANFLAGS = 0x0004;
 	private static $loopflags;
 	private static $checkcache;
+	private static $chanmodes,$chanflags;
+	private static $chanmodetype;
 	
 	/* public static void loop(void)
 	* garbage collector for invisible channels and users
@@ -353,4 +357,88 @@ class IRC_Cache {
 		}
 		return $count;
 	}
+	
+	public static function setValidChanModes($chanmodes) {
+		if((self::$loopflags & self::FLAG_GOT_CHANMODE) > 0) return;
+		self::$loopflags |= self::FLAG_GOT_CHANMODE;
+		if(!is_array(self::$chanmodes)) self::$chanmodes = array();
+		if(!is_array(self::$chanmodetype))self::$chanmodetype = array();
+		$flag = 0x0001 << count(self::$chanmodes);
+		$typeblocks = explode(",",$chanmodes);
+		//b,k,l,cCimMnpstrDdRz
+		for($block = 0; $block < 4; $block++) {
+			for($i = 0; $i < strlen($typeblocks[$block]); $i++) {
+				$mode = $typeblocks[$block][$i];
+				self::$chanmodes[$mode] = $flag;
+				self::$chanmodetype[$flag] = $block+1;
+				$flag = $flag << 1;
+			}
+		}
+	}
+	
+	public static function setValidChanFlags($chanflags) {
+		if((self::$loopflags & self::FLAG_GOT_CHANFLAGS) > 0) return;
+		self::$loopflags |= self::FLAG_GOT_CHANFLAGS;
+		if(!is_array(self::$chanflags)) self::$chanmodes = array();
+		if(!is_array(self::$chanmodes)) self::$chanmodes = array();
+		if(!is_array(self::$chanmodetype))self::$chanmodetype = array();
+		$flag = 0x0001 << count(self::$chanmodes);
+		$typeblocks = explode(")",$chanflags);
+		//(ov)@+
+		for($i = 1; $i < strlen($typeblocks[0]); $i++) {
+			$mode = $typeblocks[0][$i];
+			self::$chanmodes[$mode] = $flag;
+			self::$chanmodetype[$flag] = 5;
+			self::$chanflags[$typeblocks[1][$i-1]] = $flag;
+			$flag = $flag << 1;
+		}
+	}
+	
+	public static function getModeFlag($mode) {
+		if(array_key_exists($mode,self::$chanmodes)) {
+			return self::$chanmodes[$mode];
+		} else {
+			return 0;
+		}
+	}
+	
+	public static function getModeType($mode) {
+		if(array_key_exists($mode,self::$chanmodes)) {
+			return self::$chanmodetype[self::$chanmodes[$mode]];
+		} else {
+			return 0;
+		}
+	}
+	
+	public static function getUserModeFlag($umode) {
+		if(array_key_exists($umode,self::$chanflags)) {
+			return self::$chanflags[$umode];
+		} else {
+			return 0;
+		}
+	}
+	
+	public static function flagsToChanModes($flags) {
+		if(!is_array(self::$chanmodes)) return;
+		$modes = "";
+		$params = "";
+		foreach(self::$chanmodes as $mode => $flag) {
+			if(($flags & $flag) > 0) {
+				$modes.=$mode;
+			}
+		}
+		return $modes;
+	}
+	
+	public static function flagToChanMode($flags,$usermode = false) {
+		$array = ($usermode ? self::$chanflags : self::$chanmodes);
+		if(!is_array($array)) return;
+		foreach($array as $mode => $flag) {
+			if($flags == $flag) {
+				return $mode;
+			}
+		}
+		return null;
+	}
+	
 }

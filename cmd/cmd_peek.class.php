@@ -22,23 +22,8 @@ class cmd_peek {
 		$this->lang = ($this->user == null ? DEFAULT_LANG : $this->user->getLang());
 		$this->textbot->send("NOTICE",$from,lang::output($this->lang,"PEEK_TOP",$chan->getName()));
 		$this->textbot->send("NOTICE",$from,lang::output($this->lang,"PEEK_LINE1",$chan->getTopic()));
-		$modes = "+";
-		$modeargs = "";
-		$chanmodes = $chan->getModes();
-		ksort($chanmodes);
-		foreach($chanmodes as $mode => $is_set) {
-			if(!$is_set) continue;
-			$modes .= $mode;
-			if($mode == "l") {
-				$modeargs .= " ".$is_set;
-			} elseif($mode == "k") {
-				if($chan->userOnChan($from) && ($chan->getUserFlags($from,true) & irc_chanuser::MODE_CHANOP) > 0)
-					$modeargs .= " ".$is_set;
-				else
-					$modeargs .= " *";
-			}
-		}
-		$this->textbot->send("NOTICE",$from,lang::output($this->lang,"PEEK_LINE2",$modes.$modeargs));
+		$chanmodes = irc_cache::flagsToChanModes($chan->getModes());
+		$this->textbot->send("NOTICE",$from,lang::output($this->lang,"PEEK_LINE2","+".$chanmodes));
 		$usercount = array();
 		$usercount[0] = 0; //all users
 		$usercount[1] = 0; //ops

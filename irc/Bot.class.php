@@ -185,6 +185,11 @@ class Bot {
 		case "005":
 			for($i = $offset+2;$i<count($tokens)-1;$i++) {
 				$setting = explode("=",$tokens[$i],2);
+				switch($setting[0]) {
+					case "CHANMODES":
+						irc_cache::setValidChanModes($setting[1]);
+						break;
+				}
 				$this->serverinfo[$setting[0]] = (count($setting)>1 ? $setting[1] : true);
 			}
 			break;

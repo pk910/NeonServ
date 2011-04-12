@@ -4,12 +4,14 @@ class IRC_Channel {
 	public $nextchannel;
 	private $name;
 	private $firstuser,$firstban;
-	private $modes;
+	private $modes,$modevalues;
 	private $topic;
 	private $cache;
 	
 	public function IRC_Channel($name) {
 		$this->name = $name;
+		$this->modevalues = array();
+		$this->modes = 0;
 	}
 	
 	public function getName() {
@@ -182,8 +184,8 @@ class IRC_Channel {
 			case "-":
 				$add = false;
 				break;
-			case "o":
-			case "v":
+			case "o": //TODO fix static definition of +o
+			case "v": //TODO fix static definition of +v
 				$nick = $params[$param++];
 				for($user = $this->firstuser; $user != null; $user = $user->nextuser) {
 					if(strtolower($user->getUser()->getNick()) == strtolower($nick)) {
@@ -192,7 +194,7 @@ class IRC_Channel {
 					}
 				}
 				break;
-			case "b":
+			case "b": //TODO fix static definition of +b
 				$mask = $params[$param++];
 				if($add) {
 					$this->addBan($mask);
@@ -211,21 +213,17 @@ class IRC_Channel {
 					}
 				}
 				break;
-			case "A":
-			case "a":
-			case "l":
-			case "k":
-			case "U":
-				if($add && $this->modes[$modes[$i]]) return false;
-				if(!$add && !$this->modes[$modes[$i]]) return false;
-				if($add) $this->modes[$modes[$i]] = $params[$param++];
-				else unset($this->modes[$modes[$i]]);
-				break;
 			default:
-				if($add && $this->modes[$modes[$i]]) return false;
-				if(!$add && !$this->modes[$modes[$i]]) return false;
-				if($add) $this->modes[$modes[$i]] = true;
-				else unset($this->modes[$modes[$i]]);
+				$modeflag = irc_cache::getModeFlag($modes[$i]);
+				$flagtype = irc_cache::getModeType($modes[$i]);
+				if($flagtype == 2 || $flagtype = 3) { //TYPE B: Mode takes parameter   TYPE C: Mode takes parameter if set
+					$this->modevalues[$modeflag] = ($add ? $params[$param++] : null);
+				}
+				if($add) {
+					$this->modes |= $modeflag;
+				} else {
+					$this->modes &= ~$modeflag;
+				}
 				break;
 			}
 		}
@@ -234,6 +232,10 @@ class IRC_Channel {
 	
 	public function getModes() {
 		return $this->modes;
+	}
+	
+	public function getModeValues() {
+		return $this->modevalues;
 	}
 	
 	public function addBan($mask) {
