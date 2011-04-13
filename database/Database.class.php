@@ -573,6 +573,22 @@ class Database {
 		return $row[0];
 	}
 	
+	public static function storeEvent($channel,$nick,$auth,$command) {
+		if(!is_a($channel,"DB_Channel")) return;
+		self::query("INSERT INTO `events` (`cid`, `nick`, `auth`, `time`, `command`) VALUES ('".$channel->getID()."','".mysql_real_escape_string($nick)."','".mysql_real_escape_string($auth)."','".time()."','".mysql_real_escape_string($command)."')");
+	}
+	
+	public static function getEvents($channel,$time,$match = "*") {
+		if(!is_a($channel,"DB_Channel")) return;
+		$match = str_replace("*","%",$match);
+		$result = self::query("SELECT * FROM `events` WHERE `cid` = '".$channel->getID()."' AND `time` >= '".(time()-$time)."' AND `command` LIKE '".mysql_real_escape_string($match)."' ORDER BY `time` ASC");
+		$return = array();
+		while($event = mysql_fetch_array($result)) {
+			$return[] = $event;
+		}
+		return $return;
+	}
+	
 }
 
 ?>

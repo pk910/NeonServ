@@ -130,6 +130,80 @@ class Tools {
 		return @round($bytes/pow(1024,$i),2).' '.$unit[$i];
 	}
 	
+	function str2time($duration,$from = null) {
+		$str="";
+		$dur=0;
+		$mult=1;
+		$duration=str_replace(" ","",$duration);
+		$duration=preg_replace("#".strtolower(lang::output(DEFAULT_LANG,'TIME_YEARS'))."#i","y",$duration);
+		$duration=preg_replace("#".strtolower(lang::output(DEFAULT_LANG,'TIME_YEAR'))."#i","y",$duration);
+		$duration=preg_replace("#".strtolower(lang::output(DEFAULT_LANG,'TIME_MONTH'))."#i","M",$duration);
+		$duration=preg_replace("#".strtolower(lang::output(DEFAULT_LANG,'TIME_MONTHS'))."#i","M",$duration);
+		$duration=preg_replace("#".strtolower(lang::output(DEFAULT_LANG,'TIME_DAYS'))."#i","d",$duration);
+		$duration=preg_replace("#".strtolower(lang::output(DEFAULT_LANG,'TIME_DAY'))."#i","d",$duration);
+		$duration=preg_replace("#".strtolower(lang::output(DEFAULT_LANG,'TIME_HOURS'))."#i","h",$duration);
+		$duration=preg_replace("#".strtolower(lang::output(DEFAULT_LANG,'TIME_HOUR'))."#i","h",$duration);
+		$duration=preg_replace("#".strtolower(lang::output(DEFAULT_LANG,'TIME_MINUTES'))."#i","m",$duration);
+		$duration=preg_replace("#".strtolower(lang::output(DEFAULT_LANG,'TIME_MINUTE'))."#i","m",$duration);
+		$duration=preg_replace("#".strtolower(lang::output(DEFAULT_LANG,'TIME_SECONDS'))."#i","s",$duration);
+		$duration=preg_replace("#".strtolower(lang::output(DEFAULT_LANG,'TIME_SECOND'))."#i","s",$duration);
+		$user = Database::getUser($from);
+		$lang = ($user == null ? DEFAULT_LANG : $user->getLang());
+		if($lang != DEFAULT_LANG) {
+			$duration=preg_replace("#".strtolower(lang::output($lang,'TIME_YEARS'))."#i","y",$duration);
+			$duration=preg_replace("#".strtolower(lang::output($lang,'TIME_YEAR'))."#i","y",$duration);
+			$duration=preg_replace("#".strtolower(lang::output($lang,'TIME_MONTH'))."#i","M",$duration);
+			$duration=preg_replace("#".strtolower(lang::output($lang,'TIME_MONTHS'))."#i","M",$duration);
+			$duration=preg_replace("#".strtolower(lang::output($lang,'TIME_DAYS'))."#i","d",$duration);
+			$duration=preg_replace("#".strtolower(lang::output($lang,'TIME_DAY'))."#i","d",$duration);
+			$duration=preg_replace("#".strtolower(lang::output($lang,'TIME_HOURS'))."#i","h",$duration);
+			$duration=preg_replace("#".strtolower(lang::output($lang,'TIME_HOUR'))."#i","h",$duration);
+			$duration=preg_replace("#".strtolower(lang::output($lang,'TIME_MINUTES'))."#i","m",$duration);
+			$duration=preg_replace("#".strtolower(lang::output($lang,'TIME_MINUTE'))."#i","m",$duration);
+			$duration=preg_replace("#".strtolower(lang::output($lang,'TIME_SECONDS'))."#i","s",$duration);
+			$duration=preg_replace("#".strtolower(lang::output($lang,'TIME_SECOND'))."#i","s",$duration);
+		}
+		for($i=0;$i<strlen($duration);$i++) {
+			if(is_numeric($duration[$i])) {
+				$str.=$duration[$i];
+			} else if($duration[$i] != " ") {
+				switch ($duration[$i]) {
+					case "y":
+						$mult=365*24*60*60;
+						break;
+					case "M":
+						$mult=31*24*60*60;
+						break;
+					case "w":
+						$mult=7*24*60*60;
+						break;
+					case "d":
+						$mult=24*60*60;
+						break;
+					case "h":
+						$mult=60*60;
+						break;
+					case "m":
+						$mult=60;
+						break;
+					case "s":
+						$mult=1;
+						break;
+					case "*":
+						$mult=0;
+						break;
+					default:
+						return null;
+						break;
+				}
+				$dur=$dur+($str*$mult);
+				$str="";
+			}
+		}
+		$dur=$dur+$str;
+		return $dur;
+	}
+	
 }
 
 ?>
