@@ -2,7 +2,7 @@
 
 class DB_User {
 	public $nextuser;
-	private $id,$user,$settings,$lastuse,$flags,$access,$save;
+	private $id,$user,$settings,$lastuse,$flags,$access,$lang,$save;
 	private $loaded;
 	private $firstchan;
 	const LOADED_CORE  = 0x0001;
@@ -11,6 +11,7 @@ class DB_User {
 	const FLAG_GOD      = 0x0001;
 	
 	const SAVE_GOD	= 0x0001;
+	const SAVE_LANG	= 0x0002;
 	
 	public function DB_User($data) {
 		if(is_array($data))
@@ -32,6 +33,9 @@ class DB_User {
 					switch(strtolower(substr($index,5))) {
 						case "god":
 							if($value == "1") $this->flags |= self::FLAG_GOD;
+							break;
+						case "lang":
+							$this->lang = $value;
 							break;
 						case "access":
 							$this->access = $value;
@@ -143,7 +147,14 @@ class DB_User {
 	
 	public function getLang() {
 		$this->check_core();
-		return DEFAULT_LANG; //TODO
+		return ($this->lang != null ? $this->lang : DEFAULT_LANG);
+	}
+	
+	public function setLang($lang) {
+		$this->check_core();
+		if($lang == $this->getLang()) return;
+		$this->lang = $lang;
+		$this->save |= self::SAVE_LANG;
 	}
 	
 	public function getGodMode() {
@@ -184,6 +195,7 @@ class DB_User {
 	public function getUnsavedFields() {
 		$fields = array();
 		if(($this->save & self::SAVE_GOD) > 0) $fields['user_god'] = (($this->flags & self::FLAG_GOD) ? "1" : "0");
+		if(($this->save & self::SAVE_LANG) > 0) $fields['user_lang'] = $this->lang;
 		return $fields;
 	}
 }

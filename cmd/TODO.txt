@@ -8,7 +8,6 @@ cmd_csuspend
 cmd_cunsuspend
 cmd_emote
 cmd_say
-cmd_netinfo
 cmd_nick
 cmd_noregister
 cmd_search
@@ -23,5 +22,4 @@ cmd_unregister
 cmd_spamset_set
 cmd_timeban
 cmd_topic
-cmd_uset
 cmd_wipeinfo

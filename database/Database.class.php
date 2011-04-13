@@ -211,7 +211,7 @@ class Database {
 	public static function isNoInvite($user,$channel) {
 		if(!is_a($user,"DB_User") || !is_a($channel,"DB_Channel")) return;
 		$result = self::query("SELECT * FROM `noinvite` WHERE `uid` = '".$user->getID()."' AND `cid` = '".$channel->getID()."'");
-		return (mysql_num_rows($result) == 0);
+		return (mysql_num_rows($result) > 0);
 	}
 	
 	public static function setNoInvite($user,$channel,$noinvite) {

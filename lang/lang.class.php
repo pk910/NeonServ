@@ -34,7 +34,7 @@ class lang {
 		$ident = $args[1];
 		$args = array_slice($args,2,count($args));
 		$text = $this->langs[$lang][$ident];
-		if(!$text) $text = $this->langs[LANG_COM][$ident];
+		if(!$text) $text = $this->langs[DEFAULT_LANG][$ident];
 		for($i=0;$i<count($args);$i++) {
 			$text=str_replace("%s".($i+1),$args[$i],$text);
 		}
@@ -74,6 +74,18 @@ class lang {
 			if(strtolower($lang['name']) == strtolower($name)) return $llangid;
 			if(strtolower($lang['tag']) == strtolower($name)) return $llangid;
 		}
+	}
+	
+	public static function getLanguages() {
+		return self::$lang->_getLanguages();
+	}
+	
+	public function _getLanguages() {
+		$ids = array();
+		foreach($this->langs as $langid => $lang) {
+			$ids[] = $langid;
+		}
+		return $ids;
 	}
 	
 }

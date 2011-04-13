@@ -103,8 +103,28 @@ class DB_ChanUser {
 		return ($this->flags & self::FLAG_AUTOINVITE);
 	}
 	
+	public function setAutoInvite($enabled) {
+		if($this->isAutoInvite() == $enabled) return;
+		if($enabled) {
+			$this->flags |= self::FLAG_AUTOINVITE;
+		} else {
+			$this->flags &= ~self::FLAG_AUTOINVITE;
+		}
+		$this->save |= self::SAVE_FLAGS;
+	}
+	
 	public function isNoAutoOp() {
 		return ($this->flags & self::FLAG_NOAUTOOP);
+	}
+	
+	public function setNoAutoOp($enabled) {
+		if($this->isNoAutoOp() == $enabled) return;
+		if($enabled) {
+			$this->flags |= self::FLAG_NOAUTOOP;
+		} else {
+			$this->flags &= ~self::FLAG_NOAUTOOP;
+		}
+		$this->save |= self::SAVE_FLAGS;
 	}
 	
 	public function setAccess($access) {
