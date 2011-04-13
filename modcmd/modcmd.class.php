@@ -1,5 +1,6 @@
 <?php
 require_once("Bind.class.php");
+require_once("CMDHeader.class.php");
 
 //         TYPE                PARAMETERS
 define("BIND_JOIN",0x0001);  //Bot $bot, IRC_User $user, IRC_Channel $channel											a user joined a channel
@@ -19,6 +20,7 @@ define("BIND_RAW",0x000C);   //Bot $bot, IRC_User $user, String[] $tokens							
 //Special bind type for commands (channel trigger and combinations like +#channel or +command #channel gets parsed)
 //Note: $channel can be NULL if the command gets passed as an query without a channel name in the command
 //there also has to be passed a parameter mask:
+//%H = CMDHeader
 //%B = Bot $bot
 //%U = User $user
 //%C = Channel $channel
@@ -43,9 +45,9 @@ class modcmd {
 		self::$modcmd = $this;
 	}
 	
-	public static function bind($bot,$type,$typematch,$class,$function,$mask = null) {
+	public static function bind($bot,$type,$typematch,$class,$function,$mask = null,$header = null) {
 		if(!method_exists($class,$function)) return;
-		$newbind = new Bind($bot,$type,$typematch,$class,$function,$mask);
+		$newbind = new Bind($bot,$type,$typematch,$class,$function,$mask,0,$header);
 		if(self::$binds == null) {
 			self::$binds = $newbind;
 			return;
@@ -241,9 +243,17 @@ class modcmd {
 						$params[] = $mask[$i];
 						continue;
 					}
-					if($mask[$i][1] == "%") {
-						$params[] = substr($mask[$i],2);
-						continue;
+					if($mask[$i] == "%H") {
+						$header = $bind->header;
+						if($header == null) {
+							$header = new CMDHeader();
+						}
+						$header->bot = $bot;
+						$header->from = $user;
+						$header->chan = $channel;
+						$header->command = $command;
+						$header->allparams = implode(" ",array_slice($split,$offset + 1));
+						$params[] = $header;
 					}
 					if($mask[$i] == "%CMD")
 						$params[] = $command;

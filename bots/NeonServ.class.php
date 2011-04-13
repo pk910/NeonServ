@@ -19,7 +19,6 @@ class NeonServ {
 		$binds = Database::loadBotBinds($bot);
 		foreach($binds as $bind) {
 			if(CMDManager::functionExists($bind['function'])) {
-				if(CMDManager::getFunctionFlags($bind['function']) & CMDFLAG_DATABASECHAN) $dc = "%DC"; else $dc = "null";
 				if($bind['parameters'] != "") {
 					$params = " ".$bind['parameters'];
 				} elseif(CMDManager::getFunctionDefaultArgs($bind['function']) != "") {
@@ -27,34 +26,40 @@ class NeonServ {
 				} else {
 					$params = "";
 				}
-				modcmd::bind($bot, BIND_CMD, $bind['command'], $this, "loadcmd", "%%".$bind['function']." %CMD %B %U %C ".$dc." %PC ".$bind['global_access']." ".$bind['flags']." %1- ".CMDManager::getFunctionArgs($bind['function']).$params);
+				$header = new CMDHeader();
+				$header->extras = $bind;
+				modcmd::bind($bot, BIND_CMD, $bind['command'], $this, "loadcmd", "%H %PC ".CMDManager::getFunctionArgs($bind['function']).$params,$header);
 			}
 		}
 	}
 	
 	public function loadcmd() {
 		$args = func_get_args();
-		$offset = 9;
-		$command = $args[1];
-		$bot = $args[2];
+		$offset = 1;
+		$header = $args[0];
+		$paramcount = $args[1];
+		$command = $header->command;
+		$bot = $header->bot;
 		$textbot = ($this->textbot ? $this->textbot : $bot);
-		$from = $args[3];
-		$chan = $args[4];
-		$db_chan = $args[5];
-		$paramcount = $args[6];
-		$global_access = $args[7];
-		$bind_flags = $args[8];
-		$allparams = $args[9];
-		$flags = CMDManager::getFunctionFlags($args[0]);
+		$from = $header->from;
+		$chan = $header->chan;
+		$bind = $header->extras;
+		$global_access = $bind['global_access'];
+		$bind_flags = $bind['flags'];
+		$allparams = $header->allparams;
+		$flags = CMDManager::getFunctionFlags($bind['function']);
 		$user = Database::getUser($from);
 		$lang = ($user == null ? DEFAULT_LANG : $user->getLang());
 		if(($flags & CMDFLAG_VALIDCHAN) && ($chan == null || $chan->getUsers() == null)) {
 			$textbot->send("NOTICE",$from,lang::output($lang,"CMD_CHANNEL"));
 			return;
 		}
-		if(($flags & CMDFLAG_DATABASECHAN) && $db_chan == null) {
-			$textbot->send("NOTICE",$from,lang::output($lang,"CMD_CHANNEL"));
-			return;
+		$db_chan = null;
+		if(($flags & CMDFLAG_DATABASECHAN) > 0) {
+			if($chan == null || ($db_chan = Database::getChannel($chan)) == null) {
+				$textbot->send("NOTICE",$from,lang::output($lang,"CMD_CHANNEL"));
+				return;
+			}
 		}
 		
 		//TODO Check if the Bot is on the channel - if not select another bot!
@@ -81,7 +86,7 @@ class NeonServ {
 			$textbot->send("NOTICE",$from,lang::output($lang,"CMD_AUTH"));
 			return;
 		}
-		$minparams = CMDManager::getFunctionMinArgs($args[0]);
+		$minparams = CMDManager::getFunctionMinArgs($bind['function']);
 		if($paramcount < $minparams) {
 			$textbot->send("NOTICE",$from,lang::output($lang,"LESS_PARAMCOUNT"));
 			return;
@@ -102,7 +107,7 @@ class NeonServ {
 				return;
 			}
 		}
-		if(($func = CMDManager::getInstance($args[0])) == null) return;
+		if(($func = CMDManager::getInstance($bind['function'])) == null) return;
 		/* debugging only (shows the type of the passed variables)
 		foreach(array_slice($args,$offset+1) as $entry) {
 			if(is_object($entry))
@@ -117,7 +122,7 @@ class NeonServ {
 		if(is_subclass_of($func,"cmd")) {
 			$func->setupEvent($from,$chan,$db_chan,$command." ".$allparams);
 		}
-		call_user_func_array(array($func,"run_".$args[0]),array_slice($args,$offset+1));
+		call_user_func_array(array($func,"run_".$bind['function']),array_slice($args,$offset+1));
 	}
 	
 	public function join($bot,$user,$channel) {

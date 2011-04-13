@@ -33,8 +33,9 @@ class lang {
 		$lang = $args[0];
 		$ident = $args[1];
 		$args = array_slice($args,2,count($args));
-		$text = $this->langs[$lang][$ident];
-		if(!$text) $text = $this->langs[DEFAULT_LANG][$ident];
+		if(array_key_exists($lang,$this->langs) && array_key_exists($ident,$this->langs[$lang]))$text = $this->langs[$lang][$ident];
+		elseif(array_key_exists($ident,$this->langs[DEFAULT_LANG])) $text = $this->langs[DEFAULT_LANG][$ident];
+		else $text = "";
 		for($i=0;$i<count($args);$i++) {
 			$text=str_replace("%s".($i+1),$args[$i],$text);
 		}

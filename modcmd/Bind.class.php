@@ -2,9 +2,9 @@
 
 class Bind {
 	public $nextbind;
-	public $bot,$type,$typematch,$targetclass,$targetfunction,$count,$mask;
+	public $bot,$type,$typematch,$targetclass,$targetfunction,$count,$mask,$header;
 	
-	public function Bind($bot,$type,$typematch,$class,$function,$mask,$flags = 0) {
+	public function Bind($bot,$type,$typematch,$class,$function,$mask,$flags = 0,$header = null) {
 		$this->bot = $bot;
 		$this->type = $type;
 		$this->typematch = $typematch;
@@ -12,6 +12,7 @@ class Bind {
 		$this->targetfunction = $function;
 		$this->count = 0;
 		$this->mask = $mask;
+		$this->header = $header;
 	}
 	
 	public function match($bot,$type,$typematch = null) {
