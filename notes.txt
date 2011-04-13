@@ -8,3 +8,5 @@
  * detected bug on saving extra objects in the cache
  * (expected the last stored Object in $last but getting the last value)
  */
+ 
+ WARNING: table `events` is never cleared!
