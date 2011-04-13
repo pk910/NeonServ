@@ -14,13 +14,16 @@ class DB_Ban {
 			$this->timeout = $data['ban_timeout'];
 			$this->owner = $data['ban_owner'];
 			$this->reason = $data['ban_reason'];
-			if(is_a($chan,"DB_Channel")) $chan->addBan($this,true);
+			if(is_a($chan,"DB_Channel")) {
+				$this->chan = $chan;
+				$chan->addBan($this,true);
+			}
 			if($this->timeout > 0) {
 				$seconds = $this->timeout - time();
 				if($seconds <= 0) {
-					$this->timeout(); //timeout
+					$this->timerID = Timer::newTimer(2,$this,"timeout",array()); //Ban is timed out but we wait some seconds until everything is loaded
 				} else {
-					$this->timerID = Timer::addTimer($seconds,$this,"timeout",array());
+					$this->timerID = Timer::newTimer($seconds,$this,"timeout",array());
 				}
 			}
 		} elseif(is_string($data)) {
@@ -38,7 +41,31 @@ class DB_Ban {
 	
 	public function timeout() {
 		$this->timerID = 0;
+		if(is_string($this->chan)) { //channel is unloaded - we don't need to load it again
+			$chan = $this->chan;
+			Database::delBanByID($this->getID());
+		} else {
+			$chan = $this->chan->getName();
+			$this->chan->delBan($this);
+		}
+		if(($channel = irc_cache::getChannel($chan)) == null) return;
+		for($bot = BotHandler::getBot(); $bot != null; $bot = BotHandler::getBot($bot)) {
+			if(($user = $bot->getBotUser()) != null && $channel->userOnChan($user) && ($channel->getUserFlags($user,true) & irc_chanuser::MODE_CHANOP) > 0) {
+				$bot->send("MODE ".$chan." -b ".$this->getMask());
+			}
+		}
 		//timeout!
+	}
+	
+	public function banAdded() {
+		if($this->timeout > 0) {
+			$seconds = $this->timeout - time();
+			if($seconds <= 0) {
+				$this->timerID = Timer::newTimer(2,$this,"timeout",array()); //Ban is timed out but we wait some seconds until everything is loaded
+			} else {
+				$this->timerID = Timer::newTimer($seconds,$this,"timeout",array());
+			}
+		}
 	}
 	
 	public function saved() {
@@ -98,6 +125,10 @@ class DB_Ban {
 	
 	public function freeChan() {
 		$this->chan = $this->chan->getName();
+	}
+	
+	public function setChan($chan) {
+		$this->chan = $chan;
 	}
 	
 	public function match($object) {

@@ -32,7 +32,6 @@ class cmd_bind extends cmd {
 		$command = strtolower($command);
 		if(CMDManager::functionExists($function)) {
 			Database::addBotBind($bot,$command,$function,$params);
-			if(CMDManager::getFunctionFlags($bind['function']) & CMDFLAG_DATABASECHAN) $dc = "%DC"; else $dc = "null";
 			if($params != "") {
 				$parameters = " ".$params;
 			} elseif(CMDManager::getFunctionDefaultArgs($function) != "") {
@@ -40,7 +39,15 @@ class cmd_bind extends cmd {
 			} else {
 				$parameters = "";
 			}
-			modcmd::bind($bot, BIND_CMD, $command, $bot->getBotClass(), "loadcmd", "%%".$function." %CMD %B %U %C ".$dc." %PC 0 0 ".CMDManager::getFunctionArgs($function).$parameters);
+			$bind = array();
+			$bind['command'] = $command;
+			$bind['function'] = $function;
+			$bind['parameters'] = $params;
+			$bind['global_access'] = 0;
+			$bind['flags'] = 0;
+			$header = new CMDHeader();
+			$header->extras = $bind;
+			modcmd::bind($bot, BIND_CMD, $command, $bot->getBotClass(), "loadcmd", "%H %PC ".CMDManager::getFunctionArgs($function).$parameters,$header);
 			//command bound.
 			$this->textbot->send("NOTICE",$from,lang::output($this->lang,"BIND_DONE",$command,$function.($params == "" ? "" : " ".$params)));
 		} else {

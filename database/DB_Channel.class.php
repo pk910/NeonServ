@@ -131,6 +131,8 @@ class DB_Channel {
 		}
 		if(!$init) {
 			$ban->setID(Database::addBan($this,$ban));
+			$ban->setChan($this);
+			$ban->banAdded();
 		}
 	}
 	

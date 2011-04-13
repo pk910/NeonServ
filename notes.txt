@@ -10,3 +10,5 @@
  */
  
  WARNING: table `events` is never cleared!
+
+ WARNING: multiple creation of DB_Ban objects if the Ban has a timeout and channel reloades
