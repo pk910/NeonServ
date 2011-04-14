@@ -18,8 +18,6 @@ cmd_mdeluser
 cmd_merge
 cmd_move
 cmd_open
-cmd_unregister
 cmd_spamset_set
-cmd_timeban
 cmd_topic
 cmd_wipeinfo
