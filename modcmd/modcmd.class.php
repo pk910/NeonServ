@@ -7,8 +7,8 @@ define("BIND_JOIN",0x0001);  //Bot $bot, IRC_User $user, IRC_Channel $channel			
 define("BIND_PART",0x0002);  //Bot $bot, IRC_User $user, IRC_Channel $channel, String $reason							a user left a channel
 define("BIND_KICK",0x0003);  //Bot $bot, IRC_User $user, IRC_Channel $channel, IRC_User $target, String $reason			a user ($user) kicked another user ($target) from a channel
 define("BIND_QUIT",0x0004);  //Bot $bot, IRC_User $user, String $reason													a user disconnected from the network
-define("BIND_MODE",0x0005);  //Bot $bot, IRC_User $user, String $modes													a user set a channel mode
-define("BIND_TOPIC",0x0006); //Bot $bot, IRC_User $user, String $oldtopic, String $newtopic								a user changed the channel topic
+define("BIND_MODE",0x0005);  //Bot $bot, IRC_User $user, IRC_Channel $channel, String $modes							a user set a channel mode
+define("BIND_TOPIC",0x0006); //Bot $bot, IRC_User $user, IRC_Channel $channel, String $oldtopic, String $newtopic		a user changed the channel topic
 define("BIND_NICK",0x0007);  //Bot $bot, IRC_User $user, String $oldnick												a user changed it's nick
 define("BIND_PUB",0x0008);   //Bot $bot, IRC_User $user, IRC_Channel $channel, String $command, String[] $parameters	a user sent something to a channel beginning with $command ($typematch used)
 define("BIND_PUBM",0x0009);  //Bot $bot, IRC_User $user, IRC_Channel $channel, String $text								a user sent something to a channel (no other BIND_PUB or BIND_CMD matching)
@@ -113,8 +113,8 @@ class modcmd {
 		self::triggerBind($bot,BIND_QUIT,array($bot,$user,$reason));
 	}
 	
-	public static function fire_mode($bot,$user,$modes) {
-		self::triggerBind($bot,BIND_MODE,array($bot,$user,$modes));
+	public static function fire_mode($bot,$user,$channel,$modes) {
+		self::triggerBind($bot,BIND_MODE,array($bot,$user,$channel,$modes));
 	}
 	
 	public static function fire_topic($bot,$user,$channel,$oldtopic,$newtopic) {
