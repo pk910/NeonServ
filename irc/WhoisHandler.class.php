@@ -212,6 +212,7 @@ class WhoisHandler {
 		if($whois == null) return;
 		switch ($whois->type) {
 		case self::TYPE_GETAUTH:
+		case self::TYPE_GETAUTHS:
 		case self::TYPE_RECHECKALL:
 			self::callFunction($whois);
 			break;

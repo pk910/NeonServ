@@ -129,7 +129,7 @@ class NeonServ {
 	}
 	
 	public function join($bot,$user,$channel) {
-		WhoisHandler::getAuth($mask,$this,"join_auth",array($bot, $user, $channel));
+		WhoisHandler::getAuth($user,$this,"join_auth",array($bot, $user, $channel));
 	}
 	
 	public function join_auth($bot,$user,$channel,$whois) {
