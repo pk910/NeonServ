@@ -6,6 +6,7 @@ class WhoisHandler {
 	const TYPE_GETAUTH = 1;
 	const TYPE_RECHECKALL = 2;
 	const TYPE_CHECKUSER = 3;
+	const TYPE_GETAUTHS = 4;
 	private static $lastID = 0;
 	
 	//WhoisHandler::getAuth($user, self::$myclass, "joinDone", array($user, $chan));
@@ -36,6 +37,46 @@ class WhoisHandler {
 			if($whoisBot == null) $whoisBot = BotHandler::getBot();
 			if($whoisBot == null) return;
 			$whoisBot->send("WHO ".$user->getNick().",".$id." %tuhna,".$id);
+		}
+	}
+	
+	//WhoisHandler::getAuth(array($user1,$user2), self::$myclass, "joinDone", array($user, $chan));
+	public static function getAuths($users, $targetclass, $targetmethod, $params) {
+		if(!is_array($users)) return;
+		$whois = false;
+		$whoisstr = "";
+		foreach($users as $i => $user) {
+			if(is_string($user)) {
+				$users[$i] = irc_cache::getUserByNick($user);
+			}
+			if($user->getAuth() == null) $whois = true;
+			if($whoisstr != "") $whoisstr .= ",";
+			$whoisstr .= $user->getNick();
+		}
+		$newentry = new WhoisEntry();
+		$params[] = $newentry;
+		$newentry->type = self::TYPE_GETAUTHS;
+		$newentry->getAuthUser = $users;
+		$newentry->targetclass = $targetclass;
+		$newentry->targetmethod = $targetmethod;
+		$newentry->params = $params;
+		if(!$whois) {
+			$newentry->found = true;
+			self::callFunction($newentry);
+		} else {
+			$id = self::addEntry($newentry);
+			$whoisBot = null;
+			for($bot = BotHandler::getBot(); $bot != null; $bot = BotHandler::getBot($bot)) {
+				$botSettings = $bot->getBotSettings();
+				if($botSettings['whoisbot']) {
+					$whoisBot = $bot;
+					break;
+				}
+			}
+			if($whoisBot == null) $whoisBot = BotHandler::getBot();
+			if($whoisBot == null) return;
+			
+			$whoisBot->send("WHO ".$whoisstr.",".$id." %tuhna,".$id);
 		}
 	}
 	
@@ -128,6 +169,23 @@ class WhoisHandler {
 			$whois->getAuthUser->setHost($tokens[5]);
 			$whois->found = true;
 			break;
+		case self::TYPE_GETAUTHS:
+			//:OGN2.OnlineGamesNet.net 354 Skynet 1 pk910 2001:41d0:2:1d3b::babe Skynet pk910
+			//                                         {ident} {host}               {nick} {auth}
+			//:OGN2.OnlineGamesNet.net 315 Skynet Skynet,1 :End of /WHO list.
+			$authuser = null;
+			foreach($whois->getAuthUser as $user) {
+				if(strtolower($user->getNick()) == strtolower($tokens[6])) {
+					$authuser = $user;
+					break;
+				}
+			}
+			if($authuser == null) return;
+			$authuser->setAuth($tokens[7]);
+			$authuser->setIdent($tokens[4]);
+			$authuser->setHost($tokens[5]);
+			$whois->found = true;
+			break;
 		case self::TYPE_RECHECKALL:
 			//:OGN2.OnlineGamesNet.net 354 skynet 1 pk910 2001:41d0:2:1d3b::babe skynet H@ pk910
 			//:OGN2.OnlineGamesNet.net 315 skynet #pk910,1 :End of /WHO list.
@@ -143,7 +201,7 @@ class WhoisHandler {
 	
 	public static function recv315($tokens) {
 		$idsplit = explode(",",$tokens[3]);
-		$id = $idsplit[1];
+		$id = $idsplit[count($idsplit)-1];
 		$whois = null;
 		for($entry = self::$firstentry; $entry != null; $entry = $entry->nextentry) {
 			if($entry->id == $id) {
