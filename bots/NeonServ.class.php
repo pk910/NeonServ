@@ -16,6 +16,9 @@ class NeonServ {
 	public function addBot($bot) {
 		$this->bots[] = $bot;
 		modcmd::bind($bot, BIND_JOIN, null, $this, "join");
+		modcmd::bind($bot, BIND_PART, null, $this, "part");
+		modcmd::bind($bot, BIND_QUIT, null, $this, "quit");
+		modcmd::bind($bot, BIND_KICK, null, $this, "kick");
 		$binds = Database::loadBotBinds($bot);
 		foreach($binds as $bind) {
 			if(CMDManager::functionExists($bind['function'])) {
@@ -126,6 +129,10 @@ class NeonServ {
 	}
 	
 	public function join($bot,$user,$channel) {
+		WhoisHandler::getAuth($mask,$this,"join_auth",array($bot, $user, $channel));
+	}
+	
+	public function join_auth($bot,$user,$channel,$whois) {
 		$db_channel = Database::getChannel($channel);
 		if($db_channel == null) return;
 		$db_user = Database::getUser($user);
@@ -253,6 +260,58 @@ class NeonServ {
 		if($bot == null) return; //no oped bots on the channel - do nothing
 		$bot->send("MODE ".$channel->getName()." +l ".($usercount + $dynlimit));
 	}
+	
+	//Bot $bot, IRC_User $user, IRC_Channel $channel, String $reason
+	public function part($bot,$user,$channel,$reason) {
+		WhoisHandler::getAuth($mask,$this,"part_auth",array($bot, $user, $channel, $reason));
+	}
+	
+	public function part_auth($bot,$user,$channel,$reason) {
+		//just update seen
+		$db_channel = Database::getChannel($channel);
+		if($db_channel == null) return;
+		$db_user = Database::getUser($user);
+		$db_chanuser = ($db_user == null ? null : $db_user->getChannel($db_channel));
+		if($db_chanuser != null) $db_chanuser->setLastSeen();
+	}
+	
+	//Bot $bot, IRC_User $user, String $reason
+	public function quit($bot,$user,$reason) {
+		//just update seen
+		if(($db_user = Database::getUser($user)) != null) {
+			for($chanuser = $db_user->getChannels(); $chanuser != null; $chanuser = $db_user->getChannels($chanuser)) {
+				$chanuser->setLastSeen();
+			}
+		}
+	}
+	
+	//Bot $bot, IRC_User $user, IRC_Channel $channel, IRC_User $target, String $reason
+	public function kick($bot,$user,$channel,$target,$reason) {
+		WhoisHandler::getAuths(array($user,$target),$this,"kick_auth",array($bot,$user,$channel,$target,$reason));
+	}
+	
+	public function kick_auth($bot,$user,$channel,$target,$reason) {
+		//update seen of the target
+		$db_channel = Database::getChannel($channel);
+		if($db_channel == null) return;
+		$uaccess = 0;
+		if(($target_user = Database::getUser($target)) != null) {
+			$target_chanuser = $target_user->getChannel($db_channel);
+			if($target_chanuser != null) {
+				$target_chanuser->setLastSeen();
+				$uaccess = $target_chanuser->getAccess();
+			}
+		}
+		//check if target was protected
+		$user_user = Database::getUser($user);
+		$access = ($user_user == null ? 0 : $user_user->getChannelAccess($db_channel));
+		if($access < $db_channel->getProtectionMinAccess($uaccess)) {
+			//protected
+			$bot->send("KICK ".$channel->getName()." ".$user->getNick()." :".lang::output($this->lang,"USER_NICK_PROTECTED",$target->getNick()));
+		}
+	}
+	
+	
 	
 }
 
