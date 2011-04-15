@@ -130,8 +130,8 @@ class modcmd {
 		self::triggerBind($bot,BIND_INVITE,array($bot,$user,$channel));
 	}
 	
-	public static function fire_raw($bot,$tokens) {
-		self::triggerBind($bot,BIND_RAW,array($bot,$tokens),$tokens[0]);
+	public static function fire_raw($bot,$from,$tokens) {
+		self::triggerBind($bot,BIND_RAW,array($bot,$from,$tokens),$tokens[0]);
 	}
 	
 	public static function fire_privmsg($bot,$user,$channel,$text) {

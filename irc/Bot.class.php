@@ -204,7 +204,7 @@ class Bot {
 			break;
 		case "KICK":
 			$target = IRC_Cache::getUserByNick($tokens[$offset+2]);
-			CacheMultiplexer::kick($from,$tokens[$offset+1],$target,$tokens[$offset+3],($from == $this->botUser));
+			CacheMultiplexer::kick($from,$tokens[$offset+1],$target,$tokens[$offset+3],($target == $this->botUser));
 			break;
 		case "QUIT":
 			CacheMultiplexer::quit($from,$tokens[$offset+1],($from == $this->botUser));
@@ -261,7 +261,7 @@ class Bot {
 			irc_cache::mode324($tokens[$offset+2],implode(" ",$modes));
 			break;
 		default:
-			modcmd::fire_raw($from,array_slice($tokens,$offset));
+			modcmd::fire_raw($this,$from,array_slice($tokens,$offset));
 		}
 	}
 	

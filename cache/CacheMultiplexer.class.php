@@ -59,7 +59,7 @@ class CacheMultiplexer {
 	public function kickDone($user, $chan, $target, $reason, $whois) {
 		$channel = IRC_Cache::getChannel($chan);
 		for($bot = BotHandler::getBot(); $bot != null; $bot = BotHandler::getBot($bot)) {
-			if($bot->getBotUser() != null && $bot->getBotUser()->isOnChannel($channel) && method_exists($bot,"kick")) 
+			if($bot->getBotUser() != null && ($bot->getBotUser()->isOnChannel($channel) || $bot->getBotUser() == $target) && method_exists($bot,"kick")) 
 				$bot->kick($user, $channel, $target, $reason);
 		}
 	}
