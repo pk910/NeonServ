@@ -226,6 +226,10 @@ class Bot {
 				$channel = null;
 			modcmd::fire_privmsg($this,$from,$channel,$tokens[$offset+2]);
 			break;
+		case "INVITE":
+			$channel = IRC_Cache::getChannel($tokens[$offset+2]);
+			modcmd::fire_invite($this,$from,$channel);
+			break;
 		case "NOTICE":
 			if($from && strtolower($from->getNick()) == "authserv") {
 				WhoisHandler::recvAuthServNotice($tokens[$offset+2]);

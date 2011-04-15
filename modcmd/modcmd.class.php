@@ -15,6 +15,7 @@ define("BIND_PUBM",0x0009);  //Bot $bot, IRC_User $user, IRC_Channel $channel, S
 define("BIND_MSG",0x000A);   //Bot $bot, IRC_User $user, IRC_Channel $channel, String $command, String[] $parameters	a user sent something to the bot beginning with $command ($typematch used)  $channel is NULL!
 define("BIND_MSGM",0x000B);  //Bot $bot, IRC_User $user, IRC_Channel $channel, String $text								a user sent something to the bot (no other BIND_PUB or BIND_CMD matching)  $channel is NULL!
 define("BIND_RAW",0x000C);   //Bot $bot, IRC_User $user, String[] $tokens												simple raw bind ($typematch used)
+define("BIND_INVITE",0x000D);   //Bot $bot, IRC_User $user, IRC_Channel $channel										a user invited the bot to a channel
 
 
 //Special bind type for commands (channel trigger and combinations like +#channel or +command #channel gets parsed)
@@ -123,6 +124,10 @@ class modcmd {
 	
 	public static function fire_nick($bot,$user,$oldnick) {
 		self::triggerBind($bot,BIND_NICK,array($bot,$user,$oldnick));
+	}
+	
+	public static function fire_invite($bot,$user,$channel) {
+		self::triggerBind($bot,BIND_INVITE,array($bot,$user,$channel));
 	}
 	
 	public static function fire_raw($bot,$tokens) {
