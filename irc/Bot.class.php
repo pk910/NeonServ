@@ -241,6 +241,7 @@ class Bot {
 			if($from && strtolower($from->getNick()) == "authserv") {
 				WhoisHandler::recvAuthServNotice($tokens[$offset+2]);
 			} else {
+				$channel = IRC_Cache::getChannel($tokens[$offset+2]);
 				modcmd::fire_notice($this,$from,$channel,$tokens[$offset+2]);
 			}
 			break;

@@ -44,6 +44,7 @@ class NeonServ {
 		$args = func_get_args();
 		$offset = 1;
 		$header = $args[0];
+		if(!is_a("CMDHeader",$header)) return;
 		$paramcount = $args[1];
 		$command = $header->command;
 		$bot = $header->bot;
