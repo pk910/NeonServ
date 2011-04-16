@@ -81,6 +81,7 @@ class cmd_register extends cmd {
 					$ownerset = true;
 				}
 			}
+			$channel->setDisabled(false);
 		} else {
 			$channel = Database::newChannel($chan);
 		}
