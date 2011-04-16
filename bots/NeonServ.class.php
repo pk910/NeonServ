@@ -322,6 +322,7 @@ class NeonServ {
 	
 	//Bot $bot, IRC_User $user, IRC_Channel $channel, String $modes
 	public function mode($bot,$user,$channel,$modes) {
+		if($user->isBot()) return;
 		WhoisHandler::recheckAll($channel,$this,"mode_auth",array($bot, $user, $channel, $modes)); //we recheck all everytime
 	}
 	
