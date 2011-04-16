@@ -564,7 +564,7 @@ class NeonServ {
 	}
 	
 	//Bot $bot, IRC_User $user, IRC_Channel $channel, String $text
-	public function ctcp($bot,$user,$channel,$text) {
+	public function ctcp($bot,$from,$channel,$text) {
 		$text = explode(" ",$text,2);
 		$ctcp = $text[0];
 		$text = $text[1];
@@ -574,6 +574,7 @@ class NeonServ {
 					$bot->send("NOTICE",$from,"\001VERSION NeonServ v".VERSION." by pk910 (it's NOT a mIRC Bot - they SUCK!!!)\001");
 					break;
 				case "PING":
+					if(is_numeric($text)) $text -= 60*60*1337 + 42; //mIRC really shows  1337hrs 42secs  :D
 					$bot->send("NOTICE",$from,"\001PING ".$text."\001");
 					break;
 				case "FINGER":
