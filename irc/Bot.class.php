@@ -240,6 +240,8 @@ class Bot {
 		case "NOTICE":
 			if($from && strtolower($from->getNick()) == "authserv") {
 				WhoisHandler::recvAuthServNotice($tokens[$offset+2]);
+			} else {
+				modcmd::fire_notice($this,$from,$channel,$tokens[$offset+2]);
 			}
 			break;
 		case "401": //No such nick
