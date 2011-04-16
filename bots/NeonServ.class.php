@@ -483,14 +483,8 @@ class NeonServ {
 	
 	private function mode_handle_userflag($bot,$from,$chan,$channel,$add,$modeflag,$param,$access,$replys) {
 		$target = irc_cache::getUserByNick($param);
-		if(!$chan->userOnChan($target)) return false;
 		//check if user is already opped/voiced
-		$targetflags_str = $chan->getUserFlags($target);
-		$targetflags = 0;
-		for($i = 0; $i < strlen($targetflags_str); $i++) {
-			$targetflags |= irc_cache::getUserModeFlag($targetflags_str[$i]);
-		}
-		if(!($add xor ($targetflags & $modeflag) > 0)) return false;
+		if($target == $bot->getBotUser()) return true;
 		$modeflag_char = irc_cache::flagToChanMode($modeflag,true);
 		if($modeflag_char == "@") { //op
 			$chansetting = "canop";
