@@ -34,7 +34,7 @@ define("BIND_NOTICE",0x000F);   //Bot $bot, IRC_User $user, IRC_Channel $channel
 //%1- = all parameters from parameter 1 to end
 //%2- = all parameters from parameter 2 to end
 //...
-define("BIND_CMD",0x000D);   //$mask 	a user sent a command $command beginning with the bots channel trigger ($typematch used)
+define("BIND_CMD",0x0010);   //$mask 	a user sent a command $command beginning with the bots channel trigger ($typematch used)
 
 
 //bind Flags
