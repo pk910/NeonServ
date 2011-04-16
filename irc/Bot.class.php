@@ -224,7 +224,14 @@ class Bot {
 				$channel = IRC_Cache::getChannel($tokens[$offset+1]);
 			else
 				$channel = null;
-			modcmd::fire_privmsg($this,$from,$channel,$tokens[$offset+2]);
+			if($tokens[$offset+2][0] == "\001") {
+				//CTCP
+				if($tokens[$offset+2][strlen($tokens[$offset+2])-1] == "\001")
+					$tokens[$offset+2] = substr($tokens[$offset+2],1,-1);
+				modcmd::fire_ctcp($this,$from,$channel,$tokens[$offset+2]);
+			} else {
+				modcmd::fire_privmsg($this,$from,$channel,$tokens[$offset+2]);
+			}
 			break;
 		case "INVITE":
 			$channel = IRC_Cache::getChannel($tokens[$offset+2]);

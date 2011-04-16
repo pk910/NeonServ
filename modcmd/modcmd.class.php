@@ -16,6 +16,7 @@ define("BIND_MSG",0x000A);   //Bot $bot, IRC_User $user, IRC_Channel $channel, S
 define("BIND_MSGM",0x000B);  //Bot $bot, IRC_User $user, IRC_Channel $channel, String $text								a user sent something to the bot (no other BIND_PUB or BIND_CMD matching)  $channel is NULL!
 define("BIND_RAW",0x000C);   //Bot $bot, IRC_User $user, String[] $tokens												simple raw bind ($typematch used)
 define("BIND_INVITE",0x000D);   //Bot $bot, IRC_User $user, IRC_Channel $channel										a user invited the bot to a channel
+define("BIND_CTCP",0x000E);   //Bot $bot, IRC_User $user, IRC_Channel $channel, String $text							a user sent a ctcp to a channel or to the bot
 
 
 //Special bind type for commands (channel trigger and combinations like +#channel or +command #channel gets parsed)
@@ -132,6 +133,10 @@ class modcmd {
 	
 	public static function fire_raw($bot,$from,$tokens) {
 		self::triggerBind($bot,BIND_RAW,array($bot,$from,$tokens),$tokens[0]);
+	}
+	
+	public static function fire_ctcp($bot,$from,$channel,$text) {
+		self::triggerBind($bot,BIND_CTCP,array($bot,$from,$channel,$text));
 	}
 	
 	public static function fire_privmsg($bot,$user,$channel,$text) {
