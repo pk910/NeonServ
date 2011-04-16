@@ -268,7 +268,7 @@ class NeonServ {
 	
 	//Bot $bot, IRC_User $user, IRC_Channel $channel, String $reason
 	public function part($bot,$user,$channel,$reason) {
-		WhoisHandler::getAuth($mask,$this,"part_auth",array($bot, $user, $channel, $reason));
+		WhoisHandler::getAuth($user,$this,"part_auth",array($bot, $user, $channel, $reason));
 	}
 	
 	public function part_auth($bot,$user,$channel,$reason) {
