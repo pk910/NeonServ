@@ -64,7 +64,7 @@ class NeonServ {
 		}
 		$db_chan = null;
 		if(($flags & CMDFLAG_DATABASECHAN) > 0) {
-			if($chan == null || ($db_chan = Database::getChannel($chan)) == null || (($flags & CMDFLAG_DATABASECHAN_DISABLED) == 0 && $db_chan->isDisabled()) {
+			if($chan == null || ($db_chan = Database::getChannel($chan)) == null || (($flags & CMDFLAG_DATABASECHAN_DISABLED) == 0 && $db_chan->isDisabled())) {
 				$textbot->send("NOTICE",$from,lang::output($lang,"CMD_CHANNEL"));
 				return;
 			}
