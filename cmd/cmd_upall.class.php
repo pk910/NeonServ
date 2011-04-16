@@ -31,7 +31,7 @@ class cmd_upall extends cmd {
 			$chan = irc_cache::getChannel($channel->getName());
 			if($chan == null) continue;			
 			$flags = $chan->getUserFlags($from,true);
-			if($uaccess < $channel->getSetting("getop")) {
+			if($uaccess >= $channel->getSetting("getop")) {
 				if(($flags & $pattern) < $pattern) {
 					//op
 					$chanbot = $this->getChanbot($chan,$bot);
