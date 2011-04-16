@@ -22,6 +22,7 @@ class NeonServ {
 		modcmd::bind($bot, BIND_MODE, null, $this, "mode");
 		modcmd::bind($bot, BIND_INVITE, null, $this, "invite");
 		modcmd::bind($bot, BIND_CTCP, null, $this, "ctcp");
+		modcmd::bind($bot, BIND_NOTICE, null, $this, "notice");
 		$binds = Database::loadBotBinds($bot);
 		foreach($binds as $bind) {
 			if(CMDManager::functionExists($bind['function'])) {
@@ -586,6 +587,81 @@ class NeonServ {
 			}
 		} else {
 			//channel ctcp
+			$db_channel = Database::getChannel($channel);
+			if($db_channel == null) return;
+			$user = Database::getUser($from);
+			$access = ($user_user == null ? 0 : $user_user->getChannelAccess($db_channel));
+			if($access < $db_channel->getSetting("ctcp")) {
+				//unautorized channel ctcp
+				$reaction=$db_channel->getSetting('ctcpreaction');
+				switch ($reaction) {
+					case 0:
+						//kick only
+						break;
+					case 1:
+						$bot->send("MODE ".$channel->getName()." +b *!*@".Tools::generateUserBanmask($user));
+						break;
+					case 2:
+						$ban = new DB_Ban($db_channel,Tools::generateUserBanmask($user));
+						$ban->setReason("disallowed channel CTCP");
+						$ban->setOwner($bot->getBotUser()->getNick());
+						$ban->setTimeout(300);
+						$db_channel->addBan($ban);
+						$bot->send("MODE ".$channel->getName()." +b *!*@".Tools::generateUserBanmask($user));
+						break;
+					case 3:
+						$ban = new DB_Ban($db_channel,Tools::generateUserBanmask($user));
+						$ban->setReason("disallowed channel CTCP");
+						$ban->setOwner($bot->getBotUser()->getNick());
+						$ban->setTimeout(3600);
+						$db_channel->addBan($ban);
+						$bot->send("MODE ".$channel->getName()." +b *!*@".Tools::generateUserBanmask($user));
+						break;
+				}
+				$bot->send("KICK ".$channel->getName()." ".$from->getNick()." :disallowed channel CTCP");
+			}
+		}
+	}
+	
+	//Bot $bot, IRC_User $user, IRC_Channel $channel, String $text
+	public function notice($bot,$from,$channel,$text) {
+		if($channel == null) {
+			//private notice
+		} else {
+			//channel notice
+			$db_channel = Database::getChannel($channel);
+			if($db_channel == null) return;
+			$user = Database::getUser($from);
+			$access = ($user_user == null ? 0 : $user_user->getChannelAccess($db_channel));
+			if($access < $db_channel->getSetting("notice")) {
+				//unautorized channel ctcp
+				$reaction = $db_channel->getSetting('noticereaction');
+				switch ($reaction) {
+					case 0:
+						//kick only
+						break;
+					case 1:
+						$bot->send("MODE ".$channel->getName()." +b *!*@".Tools::generateUserBanmask($user));
+						break;
+					case 2:
+						$ban = new DB_Ban($db_channel,Tools::generateUserBanmask($user));
+						$ban->setReason("disallowed channel notice");
+						$ban->setOwner($bot->getBotUser()->getNick());
+						$ban->setTimeout(300);
+						$db_channel->addBan($ban);
+						$bot->send("MODE ".$channel->getName()." +b *!*@".Tools::generateUserBanmask($user));
+						break;
+					case 3:
+						$ban = new DB_Ban($db_channel,Tools::generateUserBanmask($user));
+						$ban->setReason("disallowed channel notice");
+						$ban->setOwner($bot->getBotUser()->getNick());
+						$ban->setTimeout(3600);
+						$db_channel->addBan($ban);
+						$bot->send("MODE ".$channel->getName()." +b *!*@".Tools::generateUserBanmask($user));
+						break;
+				}
+				$bot->send("KICK ".$channel->getName()." ".$from->getNick()." :disallowed channel notice");
+			}
 		}
 	}
 	
