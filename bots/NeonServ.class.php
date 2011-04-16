@@ -294,7 +294,7 @@ class NeonServ {
 	public function kick($bot,$user,$channel,$target,$reason) {
 		if($target == $bot->getBotUser()) {
 			$bot->send("JOIN ".$channel->getName());
-		} else {
+		} elseif(!$user->isBot()) {
 			WhoisHandler::getAuths(array($user,$target),$this,"kick_auth",array($bot,$user,$channel,$target,$reason));
 		}
 	}
@@ -562,6 +562,7 @@ class NeonServ {
 	
 	//Bot $bot, IRC_User $user, IRC_Channel $channel, String $text
 	public function ctcp($bot,$from,$channel,$text) {
+        if($from->isBot()) return;
 		$text = explode(" ",$text,2);
 		$ctcp = $text[0];
 		$text = $text[1];
@@ -583,6 +584,7 @@ class NeonServ {
 			}
 		} else {
 			//channel ctcp
+            if(strtoupper($ctcp) == "ACTION") return; //allow ACTIONS
 			$db_channel = Database::getChannel($channel);
 			if($db_channel == null) return;
 			$user = Database::getUser($from);
@@ -621,6 +623,7 @@ class NeonServ {
 	
 	//Bot $bot, IRC_User $user, IRC_Channel $channel, String $text
 	public function notice($bot,$from,$channel,$text) {
+        if($from->isBot()) return;
 		if($channel == null) {
 			//private notice
 		} else {
