@@ -19,6 +19,8 @@ class NeonServ {
 		modcmd::bind($bot, BIND_PART, null, $this, "part");
 		modcmd::bind($bot, BIND_QUIT, null, $this, "quit");
 		modcmd::bind($bot, BIND_KICK, null, $this, "kick");
+		modcmd::bind($bot, BIND_MODE, null, $this, "mode");
+		modcmd::bind($bot, BIND_INVITE, null, $this, "invite");
 		$binds = Database::loadBotBinds($bot);
 		foreach($binds as $bind) {
 			if(CMDManager::functionExists($bind['function'])) {
@@ -287,7 +289,11 @@ class NeonServ {
 	
 	//Bot $bot, IRC_User $user, IRC_Channel $channel, IRC_User $target, String $reason
 	public function kick($bot,$user,$channel,$target,$reason) {
-		WhoisHandler::getAuths(array($user,$target),$this,"kick_auth",array($bot,$user,$channel,$target,$reason));
+		if($target == $bot->getBotUser()) {
+			$bot->send("JOIN ".$channel->getName());
+		} else {
+			WhoisHandler::getAuths(array($user,$target),$this,"kick_auth",array($bot,$user,$channel,$target,$reason));
+		}
 	}
 	
 	public function kick_auth($bot,$user,$channel,$target,$reason) {
@@ -311,7 +317,250 @@ class NeonServ {
 		}
 	}
 	
+	//Bot $bot, IRC_User $user, IRC_Channel $channel, String $modes
+	public function mode($bot,$user,$channel,$modes) {
+		WhoisHandler::recheckAll($channel,$this,"mode_auth",array($bot, $user, $channel, $modes)); //we recheck all everytime
+	}
 	
+	public function mode_auth($bot, $from, $chan, $modes) {
+		$channel = Database::getChannel($chan);
+		if($channel == null) return;
+		$user = Database::getUser($from);
+		$access = ($user == null ? 0 : $user->getChannelAccess($channel));
+		$modes = explode(" ",$modes);
+		$newmode_set = 0;
+		$newmode_params = array();
+		$newmode_clr = 0;
+		$modelock_set = 0;
+		$modelock_params = array();
+		$modelock_clr = 0;
+		$modelock = explode(" ",$channel->getSetting("modes"));
+		$pc = 1;
+		$add = true;
+		$replys = array();
+		for($i=0;$i<strlen($modelock[0]);$i++) {
+			switch($modelock[0][$i]) {
+				case"+":
+					$add=true;
+					break;
+				case"-":
+					$add=false;
+					break;
+				default:
+					$modeflag = irc_cache::getModeFlag($modelock[0][$i]);
+					$flagtype = irc_cache::getModeType($modeflag);
+					if($modeflag == 0) break;
+					if($flagtype == 5) break; //ignore +-ov
+					if($add && ($flagtype == 2 || $flagtype == 3)) {
+						$modelock_params[$modeflag] = $modelock[$pc++];
+					}
+					if($add) {
+						$modelock_clr &= ~$modeflag;
+						$modelock_set |= $modeflag;
+					} else {
+						$modelock_clr |= $modeflag;
+						$modelock_set &= ~$modeflag;
+						unset($modelock_params[$modeflag]);
+					}
+			}
+		}
+		//parse modelock
+		$add = true;
+		$paramcount = 0;
+		for($c = 0; $c < strlen($modes[0]); $c++) {
+			if($modes[0][$c] == "+") {
+				$add = true;
+				continue;
+			}
+			if($modes[0][$c] == "-") {
+				$add = false;
+				continue;
+			}
+			$modeflag = irc_cache::getModeFlag($modes[0][$c]);
+			$flagtype = irc_cache::getModeType($modes[0][$c]);
+			if($modeflag == 0) {
+				continue;
+			}
+			$param = null;
+			echo$flagtype;
+			if(($flagtype == 3 && $add) || $flagtype == 5 || $flagtype == 1) {
+				$paramcount++;
+				$param = $modes[$paramcount];
+			}
+			if($flagtype == 2) {
+				$paramcount++;
+				if($paramcount >= count($modes)) {
+					$paramcount--;
+				} else 
+					$param = $modes[$paramcount];
+			}
+			//check modeflag against modelock
+			$ml_check = ($add ? $modelock_clr : $modelock_set);
+			if(($ml_check & $modeflag) > 0 && $access < $channel->getSetting("enfmodes")) {
+				//ERR: modelock
+				$bot->send("NOTICE",$from,lang::output($this->lang,"MODELOCK_MATCH",$modelock[0],$chan->getName()));
+				if($add) {
+					$newmode_clr |= $modeflag;
+					$newmode_set &= ~$modeflag;
+					$newmode_params[$modeflag] = $param;
+				} else {
+					$newmode_set |= $modeflag;
+					$newmode_clr &= ~$modeflag;
+					$newmode_params[$modeflag] = $param;
+				}
+				continue;
+			}
+			if($flagtype == 1) { //ban
+				if(!$this->mode_handle_ban($bot,$from,$chan,$channel,$add,$modeflag,$param,$access,&$replys)) {
+					if($add) {
+						$newmode_clr |= $modeflag;
+						$newmode_set &= ~$modeflag;
+						$newmode_params[$modeflag] = $param;
+					} else {
+						$newmode_set |= $modeflag;
+						$newmode_clr &= ~$modeflag;
+						$newmode_params[$modeflag] = $param;
+					}
+				}
+			} else if($flagtype == 5) { //op, voice
+				if(!$this->mode_handle_userflag($bot,$from,$chan,$channel,$add,$modeflag,$param,$access,&$replys)) {
+					if($add) {
+						$newmode_clr |= $modeflag;
+						$newmode_set &= ~$modeflag;
+						$newmode_params[$modeflag] = $param;
+					} else {
+						$newmode_set |= $modeflag;
+						$newmode_clr &= ~$modeflag;
+						$newmode_params[$modeflag] = $param;
+					}
+				}
+			} else if($flagtype == 4) { //normal modes (check if already set)
+				if(($add && ($chan->getModes() & $modeflag) == 0) || (!$add && ($chan->getModes() & $modeflag) > 0)) {
+					continue;
+				}
+			} else {
+				continue;
+			}
+		}
+		$modestr = "";
+		$modearg = "";
+		$modecnt = 0;
+		$totalcnt = 0;
+		$serverinfo = $bot->getBotServerInfo();
+		$maxmodes = $serverinfo['MODES'];
+		if(!$maxmodes) $maxmodes = 6;
+		if(!is_array($newmode_params)) return;
+		foreach($newmode_params as $modeflag => $param) {
+			$added = false;
+			if(($newmode_set & $modeflag) > 0) {
+				$modestr.="+".irc_cache::flagToChanMode($modeflag);
+				$added = true;
+				$modecnt++;
+			} elseif(($newmode_clr & $modeflag) > 0) {
+				$modestr.="-".irc_cache::flagToChanMode($modeflag);
+				$added = true;
+				$modecnt++;
+			}
+			if($added && $param != null) {
+				$modearg.=" ".$param;
+			}
+			if($modecnt >= $maxmodes) {
+				$bot->send("MODE ".$chan->getName()." ".$modestr.$modearg);
+				$modestr = "";
+				$modearg = "";
+				$totalcnt += $modecnt;
+				$modecnt = 0;
+			}
+		}
+		if($modecnt > 0) {
+			$totalcnt+=$modecnt;
+			$bot->send("MODE ".$chan->getName()." ".$modestr.$modearg);
+		}
+	}
+	
+	private function mode_handle_userflag($bot,$from,$chan,$channel,$add,$modeflag,$param,$access,$replys) {
+		$target = irc_cache::getUserByNick($param);
+		if(!$chan->userOnChan($target)) return false;
+		//check if user is already opped/voiced
+		$targetflags_str = $chan->getUserFlags($target);
+		$targetflags = 0;
+		for($i = 0; $i < strlen($targetflags_str); $i++) {
+			$targetflags |= irc_cache::getUserModeFlag($targetflags_str[$i]);
+		}
+		if(!($add xor ($targetflags & $modeflag) > 0)) return false;
+		$modeflag_char = irc_cache::flagToChanMode($modeflag,true);
+		if($modeflag_char == "@") { //op
+			$chansetting = "canop";
+			$notallowed = "MODE_ACCESS_O";
+		} else if($modeflag_char == "+") { //voice
+			$chansetting = "canvoice";
+			$notallowed = "MODE_ACCESS_V";
+		} else
+			return false; //other userflags (like +h HALFOP) are NOT supported, yet
+		
+		if($access < $channel->getSetting($chansetting) && ($this->user == null || !$this->user->getGodMode())) {
+			if(!array_key_exists($notallowed,$replys)) {
+				$replys[$notallowed] = true;
+				$bot->send("NOTICE",$from,lang::output($this->lang,$notallowed,$chan->getName()));
+			}
+			return false;
+		}
+		//check for protect
+		if(!$add) {
+			$user=Database::getUser($target);
+			if($user != null) {
+				$uaccess = $user->getChannelAccess($channel);
+			} else {
+				$uaccess = 0;
+			}
+			if($access < $channel->getProtectionMinAccess($uaccess)) {
+				$bot->send("NOTICE",$from,lang::output($this->lang,"USER_NICK_PROTECTED",$target->getNick()));
+				return false;
+			}
+		}
+		return true;
+	}
+	
+	private function mode_handle_ban($bot,$from,$chan,$channel,$add,$modeflag,$param,$access,$replys) {
+		if($access < $channel->getSetting("canban") && ($this->user == null || !$this->user->getGodMode())) {
+			if(!array_key_exists("MODE_ACCESS_B",$replys)) {
+				$replys["MODE_ACCESS_B"] = true;
+				$bot->send("NOTICE",$from,lang::output($this->lang,"MODE_ACCESS_B",$chan->getName()));
+			}
+			return false;
+		}
+		$ban = new irc_ban($mask);
+		if($add) {
+			if(($cban = $chan->getMatchingBan($mask)) != null) {
+				$this->textbot->send("NOTICE",$from,lang::output($this->lang,"BAN_ALREADY",$cban->getmask(),$channel->getName()));
+				return false;
+			}
+			for($cuser = $users->channel->getUsers(); $cuser != null; $cuser = $users->channel->getUsers($cuser)) {
+				if($ban->match($cuser)) {
+					if($cuser->getAuth() != null && $user = Database::getUser($cuser,false)) {
+						$uaccess = $user->getChannelAccess($channel,false);
+						$minaccess = $channel->getProtectionMinAccess($uaccess);
+						if($access < $minaccess) {
+							//PROTECTED!
+							$bot->send("NOTICE",$from,lang::output($this->lang,"BAN_PROTECTED",$cuser->getNick()));
+							return false;
+						}
+					}
+				}
+			}
+		}
+		return true;
+	}
+	
+	public function invite($bot,$user,$channel) {
+		if(($db_channel = Database::getChannel($channel)) != null) {
+			if($db_channel->isDisabled() == false) {
+				$bot->send("JOIN ".$channel->getName());
+			} else {
+				//maybe rejoin?
+			}
+		}
+	}
 	
 }
 
