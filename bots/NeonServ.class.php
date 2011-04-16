@@ -21,6 +21,7 @@ class NeonServ {
 		modcmd::bind($bot, BIND_KICK, null, $this, "kick");
 		modcmd::bind($bot, BIND_MODE, null, $this, "mode");
 		modcmd::bind($bot, BIND_INVITE, null, $this, "invite");
+		modcmd::bind($bot, BIND_CTCP, null, $this, "ctcp");
 		$binds = Database::loadBotBinds($bot);
 		foreach($binds as $bind) {
 			if(CMDManager::functionExists($bind['function'])) {
@@ -559,6 +560,31 @@ class NeonServ {
 			} else {
 				//maybe rejoin?
 			}
+		}
+	}
+	
+	//Bot $bot, IRC_User $user, IRC_Channel $channel, String $text
+	public function ctcp($bot,$user,$channel,$text) {
+		$text = explode(" ",$text,2);
+		$ctcp = $text[0];
+		$text = $text[1];
+		if($channel == null) {
+			switch(strtoupper($ctcp)) {
+				case "VERSION":
+					$bot->send("NOTICE",$from,"\001VERSION NeonServ v".VERSION." by pk910 (it's NOT a mIRC Bot - they SUCK!!!)\001");
+					break;
+				case "PING":
+					$bot->send("NOTICE",$from,"\001PING ".$text."\001");
+					break;
+				case "FINGER":
+					$bot->send("NOTICE",$from,"\001VERSION NeonServ v".VERSION." PHP based IRC Bot by pk910\001");
+					break;
+				case "TIME":
+					$bot->send("NOTICE",$from,"\001TIME ".date("r")."\001");
+					break;
+			}
+		} else {
+			//channel ctcp
 		}
 	}
 	
