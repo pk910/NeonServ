@@ -76,19 +76,14 @@ if($daemon && USE_PCNTL && USE_POSIX) {
 		}
 	}
 	echo"moving into background...\n";
-	$child = pcntl_fork();
-	if($child) {
-		if($foreground) {
-			//foreground process
-			define("IS_DAEMON", false);
-			//TODO: maybe add a imput possibility here
-			exit;
-		} else {
+	if(!$foreground) {
+		$child = pcntl_fork();
+		if($child) {
 			echo"daemon created - killing parent... \n\n";
 			exit; // kill parent
 		}
+		posix_setsid(); // become session leader
 	}
-	posix_setsid(); // become session leader
 	if($fp = fopen(PIDFILE,"w")) {
 		fwrite($fp,posix_getpid());
 		fclose($fp);
