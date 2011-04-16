@@ -623,7 +623,7 @@ class NeonServ {
 	
 	//Bot $bot, IRC_User $user, IRC_Channel $channel, String $text
 	public function notice($bot,$from,$channel,$text) {
-        if($from->isBot()) return;
+        if($from == null || $from->isBot()) return;
 		if($channel == null) {
 			//private notice
 		} else {
