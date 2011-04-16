@@ -69,6 +69,7 @@ class cmd_register extends cmd {
 			for($cuser = $channel->getUsers(); $cuser != null; $cuser = $channel->getUsers($cuser)) {
 				Database::delChanUser($cuser);
 			}
+			$channel->setDisabled(false);
 		} elseif($channel != null) {
 			for($cuser = $channel->getUsers(); $cuser != null; $cuser = $channel->getUsers($cuser)) {
 				if($cuser->getAccess() == 500) {
