@@ -12,6 +12,7 @@ class DB_User {
 	
 	const SAVE_GOD	= 0x0001;
 	const SAVE_LANG	= 0x0002;
+	const SAVE_ACCESS=0x0004;
 	
 	public function DB_User($data) {
 		if(is_array($data))
@@ -145,6 +146,13 @@ class DB_User {
 		return $this->access;
 	}
 	
+	public function setAccess($access) {
+		$this->check_core();
+		if($access == $this->getAccess()) return;
+		$this->access = $access;
+		$this->save |= self::SAVE_ACCESS;
+	}
+	
 	public function getLang() {
 		$this->check_core();
 		return ($this->lang != null ? $this->lang : DEFAULT_LANG);
@@ -196,6 +204,7 @@ class DB_User {
 		$fields = array();
 		if(($this->save & self::SAVE_GOD) > 0) $fields['user_god'] = (($this->flags & self::FLAG_GOD) ? "1" : "0");
 		if(($this->save & self::SAVE_LANG) > 0) $fields['user_lang'] = $this->lang;
+		if(($this->save & self::SAVE_ACCESS) > 0) $fields['user_access'] = $this->access;
 		return $fields;
 	}
 }
