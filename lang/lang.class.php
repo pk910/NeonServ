@@ -54,7 +54,7 @@ class lang {
 		foreach($lang as $entry) {
 			if($entry[0] == "id") {
 				$langid = $entry[1];
-				if($this->langs[$langid]) break;
+				if(array_key_exists($langid,$this->langs)) break;
 				$this->langs[$langid] = array();
 			}
 			if($langid == 0) continue;

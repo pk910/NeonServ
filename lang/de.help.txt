@@ -1,0 +1,402 @@
+"0" ("$b$C Help$b",
+        "$b$C$b ist ein Channel Service Bot, welcher primär feindliche Channel Übernahmen verhindern soll. Zusätzlich beinhaltet der Bot viele nützliche Funktionen, um die Channel Verwaltung einfacher zu gestalten.",
+        "$b$C$b command categories:",
+        "  USER            User management.",
+        "  CHANNEL         Channel management.",
+        "  BAN MANAGEMENT  Ban management.",
+        "  INFORMATION     Informations-Befehle.",
+        "  OPER            Helper/IRC Operator Befehle."
+);
+"USER" ("$bUser Management Commands:$b",
+        "  ACCESS      Zeigt den Access eines Users an.",
+        "  MYACCESS    Zeigt alle Channel in denen du Access hast.",
+        "  ADDCOOWNER  Gibt einem anderen User den Coownerstatus.",
+        "  ADDMASTER   Masterstatus in einem Channel.",
+        "  ADDOP       Operatorstatus in einem Channel.",
+        "  ADDPEON     Peonstatus in einem Channel.",
+        "  GIVEOWNERSHIP  Gibt den Ownerstatus an einen anderen User in dem Channel.",
+        "  CLVL        Ändert das Accesslevel eines Users in dem Channel.",
+        "  ADDUSER     Gibt einem anderen User Access in einem Channel.",
+        "  DELUSER     Entfernt einen User von der Userlist.",
+        "  DELETEME    Entfernt dich selbst von der Userlist.",
+        "  MDELCOOWNER Entfernt Coowner mit zutreffender Mask von der Userlist.",
+        "  MDELMASTER  Entfernt Master mit zutreffender Mask von der Userlist.",
+        "  MDELOP      Entfernt Operator mit zutreffender Mask von der Userlist.",
+        "  MDELPEON    Entfernt Peons mit zutreffender Mask von der Userlist.",
+        "  UP          Gibt dir Op/Voice in einem Channel in dem du genug Access hast.",
+        "  DOWN        Nimmt dir Op/Voice.",
+        "  UPALL       Gibt dir Op/Voice in allen Channeln in dem du genug Access hast.",
+        "  DOWNALL     Nimmt dir Op/Voice in allen Channeln.",
+        "  OP          Gibt einem bestimmten User Op.",
+        "  DEOP        Nimmt einem bestimmten User Op.",
+        "  VOICE       Gibt einem bestimmten User Voice.",
+        "  DEVOICE     Nimmt einem bestimmten User Voice.",
+        "  USET        Setzt die User-Einstellungen für einen Channel.",
+        "  SUSPEND     Suspendiert den Access einen Users.",
+        "  UNSUSPEND   Gibt einem suspendierten User den Access zurück.",
+        "  WIPEINFO    Entfernt die Infoline eines Users mit weniger Access als du."
+);
+"BAN MANAGEMENT" ("$bBan Management Befehle:$b",
+        "  KICK        Kickt einen User aus einem Channel.",
+        "  BAN         Bannt einen User aus einem Channel.",
+        "  KICKBAN     Kickt und bannt einen User aus einem Channel.",
+        "  BANS        Listet permanente Bans auf.",
+        "  ADDBAN      Bannt einen User permanent.",
+        "  ADDTIMEDBAN Der User wird für eine bestimmte Zeit gebannt.",
+        "  UNBAN       Entfernt einen bestimmten Ban.",
+        "  DELBAN      Löscht einen temporären Ban.",
+        "  UNBANME     Enfernt Bans die auf deine Hostmask zutreffen.",
+        "  UNBANALL    Entfernt alle Bans aus einem Channel."
+);
+"CHANNEL" ("$bChannel Management Befehle:$b",
+        "  OPEN        Entfernt die Channelmodes +ilk und alle Bans aus dem Channel.",
+        "  USERS       Zeigt eine Liste mit allen Usern im Channel.",
+        "  CLIST       Zeigt alle Coowner eines Channels.",
+        "  MLIST       Zeigt alle Master eines Channels.",
+        "  OLIST       Zeigt alle Operator eines Channels.",
+        "  PLIST       Zeigt alle Peons eines Channels.",
+        "  BANS        Zeigt alle Bans eines Channels.",
+        "  TOPIC       Setzt ein Topic oder setzt das Defaulttopic.",
+        "  MODE        Ändet die Channelmodes.",
+        "  INVITE      Invitet einen User in einen Channel.",
+        "  INFO        Zeigt Informationen über den Channel an.",
+        "  SET         Zeigt verschiede Channeleinstellungen.",
+        "  EVENTS      Zeigt eine Liste von vergangenen Ereignissen .",
+        "  NOTE        Setzt eine Channelnote.",
+        "  DELNOTE     Entfernt die Note aus einem Channel.",
+        "  RESYNC      Syncronisiert die Ops und die Voices mit der Channel Userliste."
+);
+"INFORMATION" ("$bInformative Befehle:$b",
+        "  VERSION     Zeigt die aktuell laufende Version von $C.",
+        "  NETINFO     Zeigt Informationen über das Netzwerk an.",
+        "  STAFF       Zeigt eine Liste des Staffs.",
+        "  PEEK        Gibt Informationen über das Topic, die Channel Modi und Ops in dem Channel.",
+        "  SEEN        Zeigt wann ein User das letzte Mal in einem Channel war.",
+        "  COMMAND     Zeigt einige Informationen über einen Befehl."
+);
+"OPER" ("$bHelper/IRC Operator Befehle:$b",
+        "  SAY         Lässt $C eine Botschaft in einen Channel schreiben.",
+        "  EMOTE       Ähnlich wie SAY, lässt $C einen /me in einen Channel schreiben.",
+        "  GOD         Schaltet security override an/aus.",
+        "  EXPIRE      Entfernt automatisch alte Channel.",
+        "  CSUSPEND    Entfernt $C aus einem Channel (bewahrt die Userdaten).",
+        "  CUNSUSPEND  Bringt $C zurück in einen Channel.",
+        "  UNVISITED   Gibt alle Channel an die in der angegebenen Zeit nicht besucht wurden.",
+        "  MERGE       Kopiert einen Channel mitsamt Userliste, Bans und anderen Daten in einen Anderen.",
+        "  MOVE        Zieht Chanserv in einen neuen Channel um.",
+        "  OPCHAN      Lässt $C versuchen Op zu bekommen.",
+        "  REGISTER    Registriert einen neuen Channel mit $C.",
+        "  NOREGISTER  Fügt einen Channel der Blacklist hinzu.",
+        "  ALLOWREGISTER Entfernt einen Channel von der Blacklist.",
+        "  DNRSEARCH   Durchsucht die Blacklist.",
+        "  UNREGISTER  Entfernt $C aus einem registrierten Channel.",
+        "  SEARCH      Findet Channel mit passenden Kriterien.",
+        "  ADDOWNER    Setzt einen neuen Owner für einen Channel.",
+        "  DELOWNER    Entfernt einen Owner von der Userlist.",
+        "  MDELOWNER   Löscht Owner deren Accounts auf die Mask zutreffen.",
+        "  CREATENOTE  Erstellt einen neuen Notetyp.",
+        "  REMOVENOTE  Entfernt einen bestehenden Notetyp."
+);
+"MYACCESS" ("/msg $S MYACCESS [<nick|*account>]",
+        "Listet alle Channel auf, in denen du Access hast und zeigt die Infoline an, falls du eine in diesem Channel gesetzt hast.",
+        "Netzwerk Staff kann einen Nicknamen oder *Account angeben, um den Channel Access von anderen Usern zu betrachten.",
+        "Deinem Access wird moeglicherweise ein Komma und einer dieser Buchstaben folgen:",
+        "  s     Dein Access in dem Channel wurde suspendiert.",
+        "  o     AutoOp ist aktiv.",
+        "  v     AutoVoice ist aktiv.",
+        "  i     AutoInvite ist aktiv..",
+        "$uSiehe auch:$u access, users");
+"ACCESS" ("/msg $S ACCESS <#channel> [<nick|*account>]",
+        "Zeigt eine Vielzahl von Informationen eines Users an, wie zum Beispiel den Channel Access, den Netzwerk Access und die Infoline. Wenn kein Nick oder Account angegeben wird, dann zeigt dir ChanServ deine eigenen Informationen.",
+        "$uSiehe auch:$u myaccess, users");
+"ADDBAN" ("/msg $C ADDBAN <#channel> <mask|nick> [Reason]",
+        "Fügt der Channel Ban Liste einen permaneten Ban hinzu, welcher solange bestehen bleibt, bis dieser mit dem DELBAN Befehl gelöscht wird. Wenn schon ein solcher Ban in der Ban Liste ist, wird der Grund des Bans entsprechend verändert. Wenn der bestehende Ban zeitlich begrenzt war, wird er permanent gesetzt.",
+        "$uSiehe auch:$u bans, delban, mdelban");
+"ADDUSER" ("/msg $C ADDUSER <#channel> <nick|*account> <level>",
+        "Dieser Befehl fügt der Channel Userliste einen User mit dem angegebenen Access Level hinzu. (Du kannst Usern nur weniger Access geben als du hast.)",
+        "Der Access Level kann entweder Peon, Op, Master, Coowner, Owner oder eine Zahl zwischen 1 und 500 sein.  Nur der Netzwerk Staff darf Usern Access Level 500 (Owner) geben.",
+        "$uSiehe auch:$u deluser, users");
+"ADDTIMEDBAN" ("/msg $C ADDTIMEDBAN <#channel> <mask|nick> <Duration> [Reason]",
+        "Fügt der Channel Ban Liste einen Ban hinzu, welcher nach der angegebenen Zeit erlischt. Der Befehl funktioniert ähnlich wie der ADDBAN Befehl, mit der Ausnahme, dass die Bans automatisch nach der angegebenen Zeit gelöscht werden. Wenn schon ein solcher Ban in der Ban Liste ist, wird der Grund des Bans entsprechend verändert. Falls der alte Ban ein zeitlich begrenzter Ban war, so wird dieser nun verlängert. Zeitliche begrenzte Bans müsse mit dem DELBAN Befehl gelöscht werden, genauso wie ADDBANs.",
+        "$uSiehe auch:$u addban, bans, delban, durations");
+"ALLOWREGISTER" ("/msg $C ALLOWREGISTER <#channel|*Account>",
+        "Löscht einen Channel (oder eine Channel Mask) von der do-not-register Liste.",
+        "$uSiehe auch:$u register, noregister, dnrsearch, unregister");
+"BAN" ("/msg $C BAN <#channel> <mask|nick>",
+        "Dieser Befehl wird dem Channel einen temporären Ban mit den angegebenen Parametern hinzufügen. Masks werden in dem Format <Nick>!<Ident>@<Host> angegeben und können Wildcards enthalten. Wenn ein Nickname angegeben wird, wird die Mask automatisch generiert. Dieser Ban kann entweder mit einem normalen IRC Client oder via UNBAN oder UNBANALL Befehl gelöscht werden. Wenn du durch solch einen Ban gebannt wurdest, kannst du den UNBANME Befehl verwenden.",
+        "$uBei Fragen, betrete #Krypton$u",
+        "Beispiel: *!*serv@*.user.OnlineGamesNet würde jeden mit der Ident 'serv' und dem .user.OnlineGamesNet Host bannen.",
+        "$uSiehe auch:$u unban, unbanall, unbanme");
+"BANS" ("/msg $C BANS <#channel> [mask|nick]",
+        "Dieser Befehl listet alle permanenten und zeitlich begrenzten Bans auf.",
+        "Wenn ein Nickname angegeben wurde, listet der Befehl alle Bans auf die auf den User zutreffen",
+        "Wenn ein Mask ohne Wildcards angegeben wurde, listet der Befehl alle Bans auf die auf die Mask zutreffen",
+        "Wenn ein Mask mit Wildcards angegeben wurde, listet der Befehl alle Bans auf die die Mask einschließt",
+        "$uSiehe auch:$u addban, delban, mdelban");
+"CLIST" ("/msg $C CLIST <#channel> [mask]",
+        "Dieser Befehl listet alle Coowner des Channels auf. Wenn eine Such-Maske angegeben wird, werden nur Coowner aufgelistet, deren Accounts auf die Such-Maske passen.",
+        "$uSiehe auch:$u addcoowner, delcoowner, mdelcoowner, users");
+"CLVL" ("/msg $C CLVL <#channel> <nick|*account> <level>",
+        "Dieser Befehl ändert den Access Level eines Users. Du kannst diesem nicht genauso viel oder mehr Access geben, als du selber hast.",
+	"Du kannst *Account statt Nick verwenden. Das * Zeichen bedeutet, dass $C direkt den Account benutzt (nützlich, falls der User nicht online ist).",
+        "$uSiehe auch:$u access, users, giveownership");
+"CREATENOTE" ("/msg $S CREATENOTE <typename> <set-access> [access-arg] <view-access> <max-length>",
+        "Definiert einen neuen Note Typ.  $bTyp-Name$b ist der Name der Note.  $bSet-Access$b kann folgendes sein::",
+        "  $bPRIVILEGED$b Setzt den minimum OpServ Access, der von $baccess-arg$b bestimmt wird",
+        "  $bCHANNEL   $b Setzt den minimum Channel Access, der von $baccess-arg$b bestimmt wird",
+        "  $bSETTER    $b (ohne access-arg) wird jedem erlaubt, die Note zu verändern, wenn dieser auch !set benutzen kann",
+        "$bview-access$b ist entweder $bPRIVILEGED$b, $bCHANNEL_USERS$b, oder $bALL$b. Dieser Wert bestimmt, wer die Note sehen kann.",
+        "$bmax-length$b ist die maximale Länge der Note.",
+        "Falls ein Note Typ schon existiert, wird er mit den neuen Einstellungen geupdated.",
+        "$uSiehe auch:$u removenote");
+"GIVEOWNERSHIP" ("/msg $C GIVEOWNERSHIP <#channel> <nick|*account>",
+        "Übergibt die Owner Rechte des Channels an einen anderen User, der auf der Userliste sein muss.  Dein Access wird auf Coowner geändert, der andere User bekommt den Channel Access Owner.",
+	"Du kannst *Account statt Nick verwenden. Das * Zeichen bedeutet, dass ChanServ direkt den Account benutzt (nützlich, falls der User nicht online ist).",
+        "$uSiehe auch:$u clvl, access, users");
+"CSUSPEND" ("/msg $C CSUSPEND <#channel> [!]<Dauer> <Grund>",
+        "Dieser Befehl entfernt $b$C$b temporär aus dem Channel.",
+        "Die Dauer kann \"0\" betragen, damit ChanServ den niemals wieder betritt, ansonsten wird ChanServ nach der angegebenen $uDauer$u den Channel wieder betreten.",
+        "Wenn du eine bereits existierende Suspendierung verändern möchtest, benutze ein ! vor der Dauer.",
+        "$uSiehe auch:$u unregister, cunsuspend, durations");
+"CUNSUSPEND" ("/msg $C CUNSUSPEND <#channel>",
+        "Stellt eine Registrierung mit $b$C$b wieder her.",
+        "$uSiehe auch:$u csuspend, unregister");
+"DELBAN" ("/msg $C DELBAN <#channel> <mask|nick>",
+        "Löscht einen Ban aus der Ban Liste. Mit diesem Befehl kann man sowohl permanente Bans löschen als auch Bans, die nach einer Zeit ablaufen.",
+        "$uSiehe auch:$u addban, addtimedban, bans");
+"DELNOTE" ("/msg $C DELNOTE <#channel> <note-name>",
+        "Löscht eine Note.  Um dieses zu tun, musst du Access haben, die Note zu verändern.",
+        "$uSiehe auch:$u note, note types");
+"DELUSER" ("/msg $C DELUSER <#channel> <nick|*account>",
+        "Löscht einen User von der Channel Userliste",
+        "Du kannst *Account statt Nick verwenden. Das * Zeichen bedeutet, dass ChanServ direkt den Account benutzt (nützlich, falls der User nicht online ist).",
+        "$uSiehe auch:$u adduser, deleteme, users");
+"DELETEME" ("/msg $C DELETEME <#channel> [<secret>]",
+        "Du kannst mit diesem Befehl deinen Access aus einem Channel löschen, solange du keinen Owner Access hast.  $bIf Falls du dich ausversehen löscht, musst du jemanden finden, der mehr Access hat als du, der dir wieder Access gibt.$b",
+        "Der Bestätigungscode ist von Channel User zu Channel User verschieden.  Wenn du keinen Code angibst, wird dir $C sagen, wie der Code lauten muss.",
+        "$uSiehe auch:$u adduser, deluser, giveownership, users");
+"DEOP" ("/msg $C DEOP <#channel> <nick> [nick]...",
+        "Deopt den/die User.",
+        "$uSiehe auch:$u down, op");
+"DEVOICE" ("/msg $C DEVOICE <#channel> <nick> [nick]...",
+        "Devoicet den/die User.",
+        "$uSiehe auch:$u addpeon, delpeon, deop, voice");
+"DNRSEARCH" ("/msg $C DNRSEARCH <action> <criteria> <value> [<criteria> <value> ...]",
+        "Sucht durch die momentane do-not-register Liste welche den Kriterien entsprcht und nimmt die definierte Aktion vor. Eine liste der Aktionen kann unter $bhelp dnrsearch action$b gefunden werden und eine Liste der Kriterien unter $bhelp dnrsearch criteria$b.",
+        "$uSiehe auch:$u allowregister, dnrsearch action, dnrsearch criteria, noregister");
+"DNRSEARCH ACTION" ("$bDNRSEARCH ACTION$b",
+	"Optionen fuer die Aktion in $bdnrsearch$b sind:",
+        "$bPRINT: $b      Zeigt die do-not-register Eintraege.",
+        "$bREMOVE:$b      Loescht den do-not-register Eintrag.",
+        "$bCOUNT: $b      Zaehlt die Eintraege der zutreffenden do-not-register Einträge.",
+        "$uSiehe auch:$u dnrsearch, dnrsearch criteria");
+"DNRSEARCH CRITERIA" ("$bDNRSEARCH CRITERIA$b",
+        "Optionen fuer die Kriterien in $bdnrsearch$b sind:",
+        "$bCHANNEL:$b     Channel name, channel mask, oder \*account (Beachte den Backslash).",
+        "$bSETTER: $b     Staffmitglied das das do-not-register definiert hat.",
+        "$bREASON: $b     Maske fuer die do-not-register Gruende oder Anmerkungen.",
+        "$bLIMIT:  $b     Maximum der Eintraege die angezeigt werden (Standard: 50).",
+        "$bSET:    $b     Altersgrenze fuer die Eintraege.(Standard: zum minimalen Alter).",
+        "$bEXPIRES:$b     Ablaufsgrenze fuer die Eintraege. (Standard: zum minimalen Alter).",
+        "Anmerkung: Wenn du $blimit$b nutzt wird die Anzahl der passenden do-not-register Eintraegen am Ende der $bdnrsearch$b Ausgabe gezeigt, aber nur die ersten $blimit$b Eintraege werden von dem Befehl angezeigt.",
+        "$uSiehe auch:$u dnrsearch, dnrsearch action");
+"DOWN" ("/msg $C DOWN <#channel>",
+        "Diser Befehl nimmt dir Op/Voice im ausgewählten Channel.",
+        "$uSiehe auch:$u downall, up, upall");
+"DOWNALL" ("/msg $C DOWNALL",
+        "Führt den $bdown$b Befehl für jeden Channel aus, in dem du Access hast.",
+        "$uSiehe auch:$u down, up, upall");
+"DURATIONS" ("[<n>y][<n>M][<n>w][<n>d][<n>h][<n>m][<n>[s]]",
+        "Es gibt eine Syntax, mit der du eine Zeitangabe ganz einfach definieren kannst.  Eine Zeitangabe besteht aus einem oder mehreren Teilen, welche aus Zahlen bestehen und durch Buchstaben getrennt werden.",
+        "Die gültigen Buchstaben sind $by$b (für 1 Jahr - 365 Tage), $bM$b (für Monat - 31 Tage), $bw$b (für Woche - 7 Tage), $bd$b (für Tag - 24 Stunden), $bh$b (für Stunde - 60 Minuten), $bm$b (für Minuten - 60 Sekunden) und $bs$b (für Sekunde).  Wir wissen, dass nicht alle Jahre 365 Tage haben und nicht alle Monate 31 Tage, aber auf solch kleine Unterschiede kommt es nicht an.",
+        "Wenn der letzte Teil der Zeitangabe keinen Buchstaben enthält, gilt dieser Teil als Sekundenangabe.",
+        "$uBeispiele$u: 1y1M bedeutet 365 Tage und 31 Tage; 1y1m bedeutet 365 Tage und 1 Minute; 1h30m45 bedeutet 90 Minuten und 45 Sekunden.");
+"EMOTE" ("/msg $C EMOTE <#channel|nick|*account> <text>",
+        "Durch diesen Befehl sendet $b$C$b eine CTCP ACTION Nachricht an den angegebenen Channel.",
+        "$uSiehe auch:$u say");
+"EVENTS" ("/msg $C EVENTS <#channel> [Limit [Such-Mask]]",
+        "Erlaubt Coownern, sich eine Liste der ausgeführten Befehle im Channel anzusehen. Falls eine Such-Mask angegeben wird, werden nur Befehle angezeigt, die auf die Such-Mask passen.",
+	"$bAnmerkung:$b Du musst ein Limit angeben, wenn du eine Such-Mask benutzt.",
+        "$uSiehe auch:$u last");
+"EXPIRE" ("/msg $C EXPIRE",
+        "Löscht alle Channel, die für eine eingestellte Zeit nicht besucht worden sind. ChanServ löscht automatisch verlassene Channel, daher braucht man diesen Befehl nur verwenden, wenn die eingestellte Zeit verändert wurde.",
+        "$uSiehe auch:$u unvisited");
+"INFO" ("/msg $C INFO <#channel>",
+        "Dieser Befehl zeigt viele Informationen über einen Channel an, wie zum Beispiel maximale Besucher, Anzahl der Bans und User.");
+"INVITE" ("/msg $C INVITE <#channel> [nick [Grund]]",
+        "Invitet einen User in einen Channel, falls ein Grund angegeben wurde, wird dieser dem User gesendet. Wenn du weniger als $bmaster$b Access hast, kannst du dich nur selbst mit dem Befehl inviten. Wenn kein Nick angegeben wird, wird der User der den Befehl ausführt invitet");
+"INVITEME" ("/msg $S INVITEME <#channel>",
+        "Lädt dich in den angegebenen Channel ein.");
+"KICK" ("/msg $C KICK <#channel> <mask|nick> [Grund]",
+        "Kickt einen User aus dem Channel. Wenn kein Grund angegeben wird, wird ein Standardgrund verwendet.",
+        "$uSiehe auch:$u kickban");
+"KICKBAN" ("/msg $C KICKBAN <#channel> <mask|nick> [reason]",
+        "Kickt und bannt einen User aus dem Channel. Wenn kein Grund angegeben wird, wird der Standardgrund verwendet.",
+        "$uSiehe auch:$u addban, kick");
+"MDELCOOWNER" ("/msg $C MDELCOOWNER <#channel> <Such-Mask>",
+        "Löscht alle Coowner aus der Channel Userliste, deren Accounts auf die angegebene Such-Mask passen.",
+        "$uSiehe auch:$u clist, delcoowner");
+"MDELMASTER" ("/msg $C MDELMASTER <#channel> <Such-Mask>",
+        "Löscht alle Master aus der Channel Userliste, deren Accounts auf die angegebene Such-Mask passen.",
+        "$uSiehe auch:$u mdelban, mdelcoowner, mdelop, mdelowner, mdelpeon");
+"MDELOP" ("/msg $C MDELOP <#channel> <Such-Mask>",
+        "Löscht alle Ops aus der Channel Userliste, deren Accounts auf die angegebene Such-Mask passen.");
+"MDELOWNER" ("/msg $C MDELOWNER <#channel> <Such-Mask>",
+        "Löscht alle Owner aus der Channel Userliste, deren Accounts auf die angegebene Such-Mask passen.",
+        "$uSiehe auch:$u addowner, mdelcoowner, mdelmaster, mdelop, mdelpeon");
+"MDELPEON" ("/msg $C MDELPEON <#channel> <Such-Mask>",
+        "Löscht alle Peons aus der Channel Userliste, deren Accounts auf die angegebene Such-Mask passen.",
+        "$uSiehe auch:$u addpeon, mdelcoowner, mdelmaster, mdelop");
+"MERGE" ("/msg $C MERGE <#channel> <Ziel>",
+        "Kopiert alle Daten wie User und Bans von dem alten Channel in den neuen Channel. User, die ihm Ziel Channel mehr Access haben als im Alten, behalten den höheren Access.",
+        "$uSiehe auch:$u register, move, unregister");
+"MLIST" ("/msg $C MLIST <#channel> [mask]",
+        "Dieser Befehl listet alle $bMaster$b des Channels auf. Wenn eine Such-Maske angegeben wird, werden nur Master aufgelistet, deren Accounts auf die Such-Maske passen.",
+        "$uSiehe auch:$u addmaster, delmaster, mdelmaster, users");
+"MODE" ("/msg $C MODE <#channel>",
+        "Setzt Channel Modi oder ändert sie auf die Modi, die bei SET MODES angegeben sind.",
+        "$uSiehe auch:$u open, set");
+"MOVE" ("/msg $C MOVE <#channel> <Ziel>",
+        "Verschiebt den Channel zu einem anderen Channel, eingeschlossen den Einstellungen und der User/Ban Listen. Alle Einschränkungen, die für $bregister$b gelten, gelten auch für $bmove$b.",
+        "$uSiehe auch:$u register, merge, unregister");
+"NETINFO" ("/msg $C NETINFO",
+        "Zeigt Informationen über $b$C$b und das Netzwerk.",
+        "$uSiehe auch:$u info, staff");
+"NOREGISTER" ("/msg $C NOREGISTER <#channel|*Account> <Dauer> <Grund>",
+        "Ohne Parameter werden alle Einträge der do-not-register Liste aufgelistet.",
+        "Mit Parametern wird der angegebene Channel (oder Account) für eine bestimmte Dauer der Liste hinzugefügt. Die Wildcards * und ? können für Channelnamen verwendet werden.",
+        "Eine Dauer von \"0\" steht für einen permanenten Eintrag.",
+        "$uSiehe auch:$u allowregister, dnrsearch, register, unregister");
+"NOTE" ("/msg $C NOTE <#channel> [<Typ> [NeuerText]]",
+        "Ohne Parameter werden die Notes des Channels angezeigt (wenn vorhanden).",
+        "Mit einem Parameter wird der angegebene Note Typ und die dazugehörige Note angezeigt.",
+        "Mit mehr als einem Parameter wird die Note geändert.",
+        "$uSiehe auch:$u delnote, note types");
+"NOTE TYPES" ("$bNOTE TYPES$b",
+        "${notes}",
+        "$uSiehe auch:$u note, delnote");
+"OLIST" ("/msg $C OLIST <#channel> [mask]",
+        "Dieser Befehl listet alle $bOps$b des Channels auf. Wenn eine Such-Maske angegeben wird, werden nur Ops aufgelistet, deren Accounts auf die Such-Maske passen.",
+        "$uSiehe auch:$u addop, delop, mdelop, users");
+"OP" ("/msg $C OP <#channel> <nick> [nick]...",
+        "Mit diesem Befehl kannst du durch $C anderen Usern Op geben.",
+        "$uSiehe auch:$u addop, delop, deop");
+"OPCHAN" ("/msg $C OPCHAN <#channel>",
+        "Durch diesen Befehl versucht $C in dem Channel Op zu erlangen.");
+"OPEN" ("/msg $C OPEN <#channel>",
+        " Durch diesen Befehl entfernt $C alle Channel Modi, die einen User daran hindern könnten, den Channel zu betreten und löscht alle Bans, die mit der Hostmask des Users übereinstimmen.",
+        "$uSiehe auch:$u unbanme");
+"PEEK" ("/msg $C PEEK <#channel>",
+        "Zeigt das aktuelle Topic, die Channel Modi und Ops in dem Channel. Anders als $binfo$b, zeigt $bpeek$b Channel Information, die nicht mit $b$C$b zusammen hängen.",
+        "$uSiehe auch:$u info");
+"PLIST" ("/msg $C PLIST <#channel>",
+        "Dieser Befehl listet alle $bPeons$b des Channels auf. Wenn eine Such-Maske angegeben wird, werden nur Peons aufgelistet, deren Accounts auf die Such-Maske passen.",
+        "$uSiehe auch:$u addpeon, delpeon, mdelpeon, users");
+"REGISTER" ("/msg $C REGISTER <#channel> [user|*account] [force]",
+        "Registriert einen Channel mit $b$C$b und gibt dem angegebenen User Owner Rechte. Wenn kein User angegeben wird, gibt $b$C$b die Owner Rechte an den User, der den Befehl benutzt hat.",
+        "Wenn der Registrar Netzwerk Staff ist und $bForce$b angibt, ist es möglich, einen Channel an einen User zu registrieren, auch wenn der Channel und/oder der User auf der do-not-register Liste sind.",
+        "Zusätzlich muss man $bForce$b benutzen, wenn jemand mehr Channel besitzt, als in den Einstellungen angegeben und noch einen weiteren Channel benötigt.",
+        "$uSiehe auch:$u addowner, noregister, unregister");
+"REMOVENOTE" ("/msg $S REMOVENOTE <Typenname> [FORCE]",
+        "Löscht einen Note Typ.  Ohne das Wort $bFORCE$b, wird nur ein Typ gelöscht, der in keinem Channel verwendet wird.",
+        "$uSiehe auch:$u createnote");
+"RESYNC" ("/msg $S RESYNC <#channel>",
+        "Synchronisiert die User des Channels mit der Channel Userliste. Das bedeutet, wenn ein User normal beim Betreten des Channels Op bekommt, stellt $C sicher, dass der User Op hat.  Wenn ein User normal Voice bekommt, stellt $C sicher, dass der User Voice hat aber kein Op.  Wenn User keinen Access im Channel haben, stellt $C sicher, dass diese weder Op noch Voice haben.");
+"SAY" ("/msg $C SAY <#channel|nick|*account> <text>",
+        "Durch diesen Befehl kann man $b$C$b in einem Channel sprechen lassen.",
+        "$uSiehe auch:$u emote");
+"SEARCH CRITERIA" ("$bSEARCH CRITERIA$b",
+        "Die folgenden Kriterien können benutzt werden:",
+        "  NAME        Channel, deren Namen auf die angebenene Such-Maske passen",
+        "  REGISTRAR   REGISTRAR   Channel, dessen Registrar auf die angebenene Such-Maske passt",
+        "  UNVISITED   Channel, die in der angegebenen Zeit nicht besucht wurden",
+        "  REGISTERED  Channel, die kürzer als der angegebene Zeitraum registriert sind",
+        "  FLAGS       Channel, die die angegebenen Flags nicht haben",
+        "  LIMIT       Limitiert die Ausgabe der Suche",
+        "Flags können sein: nodelete und suspended.",
+        "$uSiehe auch:$u search, search actions");
+"SEARCH ACTIONS" ("$bSEARCH ACTIONS$b",
+	"Die folgenden Aktionen sind gültig:",
+	"  PRINT       Zeigt die Channel, die den Kriterien entsprechen",
+	"  COUNT       Zählt die Channel, die den Kriterien entsprechen",
+	"$uSiehe auch:$u search, search criteria");
+"SEARCH" ("/msg $C SEARCH <Aktion> <Kriterium> <Wert> [<Kriterium> <Wert>]...",
+        "Sucht nach Channeln, die mit den angegebenen Kriterien übereinstimmen und führt dann die Aktion aus.",
+        "$uSiehe auch:$u search actions, search criteria");
+"SEEN" ("/msg $C SEEN <#channel> <account>",
+        "Dieser Befehl zeigt an, wann ein User letztmalig im Channel war.",
+        "$uSiehe auch:$u access, users");
+"SET" ("/msg $C SET <#channel> [<Einstellung> [Wert]]",
+        "Mit diesem Befehl ist es möglich, zahlreiche Channel Einstellungen zu verändern.  Ohne Parameter zeigt ChanServ alle aktuellen Einstellungen.",
+        "Für eine Beschreibung was die Settings tun, mache $b/msg $C SET <#channel> help$b");
+"STAFF" ("/msg $C STAFF",
+        "Zeigt alle Helper und IRC Operatoren an, die zur Zeit online sind. Wenn ein Helper oder IRCOp /away ist, wird der Nickname in Klammern gesetzt.",
+        "$uSiehe auch:$u helpers, ircops, netinfo");
+"SUSPEND" ("/msg $C SUSPEND <#channel> <nick|*account>",
+        "Durch diesen Befehl kannst du den Access eines Users in einem Channel suspendieren.  Den Access kannst du später mit dem $bunsuspend$b Befehl wiederherstellen.",
+        "$uSiehe auch:$u unsuspend, deluser");
+"TOPIC" ("/msg $C TOPIC <#channel> [topic]",
+        "Setzt das Topic im angegebenen Channel.  Wenn kein Topic angegeben wird, wird das Default Topic als Channel Topic gesetzt.");
+"UNBAN" ("/msg $C UNBAN <#channel> <mask|nick>",
+        "Löscht einen temporären Ban, der für den angegeben User oder die Mask gilt. Wenn ein Nick angegeben wird, sucht sich $b$C$b die Bans, die gelöscht werden müssen.",
+        "$uSiehe auch:$u ban, kick, kickban");
+"UNBANALL" ("/msg $C UNBANALL <#channel>",
+        "Löscht alle temporären Channel Bans.",
+        "$uSiehe auch:$u ban, unban, unbanme");
+"UNBANME" ("/msg $C UNBANME <#channel>",
+        "Löscht alle Bans, die für deine Hostmask gelten. Damit kannst du Bans löschen, falls dich jemand von einem Channel gebannt hat.",
+        "$uSiehe auch:$u ban, unban");
+"UNREGISTER" ("/msg $C UNREGISTER <#channel> [<Bestätigungscode>]",
+        "Löscht einen Channel, der mit $b$C$b registriert ist. $bWICHTIG$b: Wenn der Channel einmal gelöscht wurde, kann die Userliste $bNICHT$b wiederhergestellt werden.",
+        "Wenn du kein Staff Mitglied bist, musst du einen Bestätigungscode angeben, um den Channel zu löschen.  Wenn du keinen Code angibst, wird dir ChanServ sagen, wie der Code lauten muss.",
+        "$uSiehe auch:$u register");
+"UNSUSPEND" ("/msg $C UNSUSPEND <#channel> <nick|*account>",
+        "Stellt den Access eines Users wieder her, wenn dieser suspendiert wurde.",
+        "$uSiehe auch:$u suspend, deluser");
+"UNVISITED" ("/msg $C UNVISITED [Zeitangabe] [Limit]",
+        "Zeigt Channel bis zu einem Limit an, welche in der angegebenen Zeit nicht besucht wurden. Wenn keine Zeitangabe angegeben wird, wird ein Defaultwert benutzt.",
+        "$uSiehe auch:$u expire, search, durations");
+"UP" ("/msg $C UP <#channel>",
+        "Dieser Befehl wird dir im angegebenen Channel Op/Voice geben, wenn du genügend Access hast.  Wenn dein Access geringer ist als bei GiveVoice angegeben, passiert nichts. Wenn dein Access geringer ist als bei GiveOps angegeben, dann wird dir $bChanServ$b Voice geben und wenn du mehr Access hast, gibt dir $bChanServ$b Op.");
+"UPALL" ("/msg $C UPALL",
+        "Führt den $bup$b Befehl für jeden Channel aus, in dem du Access hast.",
+        "$uSiehe auch:$u up, down, downall");
+"USET"  ("/msg $C USET <#channel> [<Einstellung> [<Wert>]]",
+         "Der $buset$b Befehl erlaubt dir einige Channel-User Einstellungen zu verändern. Ohne Parameter zeigt der Befehl die aktuellen Einstellungen an.",
+         "$bOptionen:$b",
+         "INFO:       Setzt deine Infoline, die $C an den Channel sendet, wenn du diesen joinst.",
+         "NOAUTOOP:   Wenn aktiviert, gibt dir $C kein Op, wenn du den Channel betrittst.",
+	 "AUTOINVITE: Wenn aktiviert, wird dich $C in den Channel einladen, wenn du dich bei AuthServ einloggst und der Channel entweder +i oder +k ist.",
+         "Anmerkung: Die NoAutoOp Einstellung ist dem alten !togop Befehl sehr ähnlich.",
+         "$uSiehe auch:$u set");
+"USET INFO" ("/msg $C USET <#channel> INFO <info>",
+        "Mit diesem Befehl kannst du einen Text angeben, der an den Channel gesendet wird, wenn du diesen betrittst. Um den Text zu löschen, benutze '*' als Text.",
+        "$uSiehe auch:$u access");
+"USERS" ("/msg $C USERS <#channel> [mask]",
+        "Zeigt die Userliste des angegebenen Channels an. Wenn eine Such-Maske angegeben wird, werden nur die User angezeigt, deren Accounts auf die Such-Maske passen.",
+        "$uSiehe auch:$u clist, mlist, olist, plist, wlist");
+"VOICE" ("/msg $C VOICE <#channel> <nick> [nick]...",
+        "Mit diesem Befehl kannst du durch ChanServ anderen Usern Voice geben.",
+        "$uSiehe auch:$u devoice");
+"WIPEINFO" ("/msg $C WIPEINFO <#channel> <nick|*account>",
+        "Mit diesem Befehl kannst du die Infoline eines anderen Users löschen, wenn dieser weniger Access im Channel hat als du.");
+"WLIST" ("/msg $C WLIST <#channel> [mask]",
+        "Dieser Befehl listet alle $bOwner$b des Channels auf. Wenn eine Such-Maske angegeben wird, werden nur Owner aufgelistet, deren Accounts auf die Such-Maske passen.",
+        "$uSiehe auch:$u addcoowner, delcoowner, mdelcoowner, users");
+
+"I'VE FALLEN AND I CAN'T GET UP" ("$bHelp, I've fallen and I can't get up$b!",
+        "If you drank your milk, you might not feel so vulnerable right now.",
+        "So next time you're sitting in front of a tall frosty glass of milk, just think how much it will help build up your bone structure.");
+"ME"	"Help you? You're beyond help.";
+"Zoot"	"Crash it again, please?";
+"Entrope" "C Code.  C Code Run.  Run, Code, Run!!    (please?)";
+"emacs" ("A novice of the temple once approached the Chief Priest with a question.",
+        "The novice asked, \"Master, does Emacs have the Buddha nature?\"",
+        "The Chief Priest had been in the temple for many years and could be relied upon to know these things.  He thought for several minutes before replying.",
+        "\"I don't see why not.  It's got bloody well everything else.\"",
+        "With that, the Chief Priest went to lunch.  The novice suddenly achieved enlightenment, several years later.");
+"thanks" ("The srvx developers would like to thank the following people for their help in making srvx as polished as it is today:",
+        "$bGameSurge IRC Network$b - All the users and staff there bear with our shortcomings and bugs and let us know what needs to be fixed.",
+        "$bIC5 Networks$b (and JohnM in particular) - Never afraid to critique things, even if we are the 800 pound gorilla.",
+        "$bMeeko, eraser, hock(ey), KilledInAction, MadEwokHerd, Milon and Shoat$b - Hardcore beta testing and bug finding on the testnet.",
+        "$bCrips and feigling$b - Reading through all the boring messages and finding ways to make them clearer.");
