@@ -44,7 +44,7 @@ class cmd_kick extends cmd {
 			}
 			if($this->access < $channel->getProtectionMinAccess($uaccess)) {
 				$this->textbot->send("NOTICE",$from,lang::output($this->lang,"USER_NICK_PROTECTED",$target));
-				continue;
+				return;
 			}
 			$processed = false;
 			for($cuser = $chan->getUsers(); $cuser != null; $cuser = $chan->getUsers($cuser)) {
@@ -67,7 +67,7 @@ class cmd_kick extends cmd {
 			}
 			if($this->access < $channel->getProtectionMinAccess($uaccess)) {
 				$this->textbot->send("NOTICE",$from,lang::output($this->lang,"USER_NICK_PROTECTED",$target));
-				continue;
+				return;
 			}
 			if(!$chan->userOnChan($targetuser)) {
 				//USER_NOT_JOINED

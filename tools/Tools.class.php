@@ -84,8 +84,26 @@ class Tools {
 	public static function generateUserBanmask($user,$hostonly = false) {
 		if(!is_a($user,"IRC_User")) return null;
 		//generate user banmask (unique)
-		$mask = "*!".$user->getIdent()."@".$user->getHost();
-		//TODO
+		$hostexp = explode(".",$user->getHost());
+		if(strlen($hostexp[count($hostexp)-1]) > 5) { // >5 chars => it's NOT a TLD
+			$mask = "*!*@".$user->getHost();
+		} else {
+			//check how many users are connected with this host
+			$matchcount = 0;
+			for($cuser = irc_cache::getUsers(); $cuser != null; $cuser = irc_cache::getUsers($cuser)) {
+				if(strtolower($cuser->getHost()) == strtolower($user->getHost())) {
+					$matchcount++;
+					if($matchcount >= 5) { //trusted host
+						break;
+					}
+				}
+			}
+			if($matchcount >= 5) {
+				$mask = "*!".$user->getIdent()."@".$user->getHost();
+			} else {
+				$mask = "*!*@".$user->getHost();
+			}
+		}
 		return $mask;
 	}
 	

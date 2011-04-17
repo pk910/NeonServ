@@ -198,6 +198,17 @@ class IRC_Cache {
 		return null;
 	}
 	
+	/* public static IRC_User getUsers(IRC_User $lastuser)
+	* returns all User Objects
+	*/
+	public static function getUsers($lastuser = null) {
+		if($lastuser == null) {
+			return self::$firstuser;
+		} else {
+			return $last_user->nextuser;
+		}
+	}
+	
 	/* public static IRC_User newUser(String $nick, String $ident, String $host)
 	* creates a new user object
 	* should only be used to create new bot users on raw 001

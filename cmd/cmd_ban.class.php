@@ -58,7 +58,7 @@ class cmd_ban extends cmd {
 		$matching = array();
 		for($cuser = $users->channel->getUsers(); $cuser != null; $cuser = $users->channel->getUsers($cuser)) {
 			if($ban->match($cuser)) {
-				if($cuser->getAuth() != null && $user = Database::getUser($cuser,false)) {
+				if($cuser->getAuth() != null && $user = Database::getUser($cuser)) {
 					$uaccess = $user->getChannelAccess($channel,false);
 					$minaccess = $channel->getProtectionMinAccess($uaccess);
 					if($this->access < $minaccess) {
