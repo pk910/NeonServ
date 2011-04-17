@@ -122,6 +122,7 @@ class NeonSpam {
 	}
 	
 	public function message($bot,$user,$channel,$text) {
+		if($user->isBot()) return;
 		$irc_chanuser = $channel->getChanUser($user);
 		$db_channel = Database::getChannel($channel);
 		if($db_channel == null) return;
@@ -141,7 +142,7 @@ class NeonSpam {
 			$maxrepeat = $db_channel->getSetting("maxrepeat");
 			if($spamnode->spam_repeated > $maxrepeat + 2) {
 				//SPAM!
-				$bot->send("NOTICE",$from,"SPAM!");
+				$bot->send("NOTICE",$user,"SPAM!");
 			} else if($spamnode->spam_repeated == $maxrepeat + 2) {
 				//WARNING!
 			}
@@ -160,7 +161,7 @@ class NeonSpam {
 		$flood++;
 		if($flood > $maxflood) {
 			//FLOOD!
-			$bot->send("NOTICE",$from,"FLOOD!");
+			$bot->send("NOTICE",$user,"FLOOD!");
 			return;
 		} else if($flood == $maxflood) {
 			//WARNING!
