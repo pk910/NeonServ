@@ -77,7 +77,7 @@ class cmd_uset extends cmd {
 			if($user == null) {
 				//create an user
 				if($from->getAuth() == null) return; //shouldn't happen ever (assert)
-				Database::newUser($from->getAuth());
+				$user = Database::newUser($from->getAuth());
 			}
 			$user->setLang($lang);
 		}
