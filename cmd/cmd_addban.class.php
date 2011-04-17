@@ -31,7 +31,7 @@ class cmd_addban extends cmd {
 	public function recheckedAll($bot, $from, $channel, $mask, $reason, $users) {
 		$exp[0] = explode("!",$mask,2);
 		$exp[1] = explode("@",$mask,2);
-		if(count($exp[0]) == 1 && count($exp[1]) == 1 && !preg_metch("#(\*|\.)#i",$mask)) {
+		if(count($exp[0]) == 1 && count($exp[1]) == 1 && !preg_match("#(\*|\.)#i",$mask)) {
 			WhoisHandler::getAuth($mask,$this,"checkedUser",array($bot, $from, $channel, $mask, $reason, $users));
 		} else {
 			$this->addban($bot,$from,$channel,$mask,$reason,$users);
