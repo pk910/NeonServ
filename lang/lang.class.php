@@ -72,8 +72,8 @@ class lang {
 	
 	public function _getLangID($name) {
 		foreach($this->langs as $langid => $lang) {
-			if(strtolower($lang['name']) == strtolower($name)) return $llangid;
-			if(strtolower($lang['tag']) == strtolower($name)) return $llangid;
+			if(strtolower($lang['name']) == strtolower($name)) return $langid;
+			if(strtolower($lang['tag']) == strtolower($name)) return $langid;
 		}
 	}
 	
