@@ -36,9 +36,13 @@ class lang {
 		if(array_key_exists($lang,$this->langs) && array_key_exists($ident,$this->langs[$lang]))$text = $this->langs[$lang][$ident];
 		elseif(array_key_exists($ident,$this->langs[DEFAULT_LANG])) $text = $this->langs[DEFAULT_LANG][$ident];
 		else $text = "";
+		$search = array();
+		$replace = array();
 		for($i=0;$i<count($args);$i++) {
-			$text=str_replace("%s".($i+1),$args[$i],$text);
+			$search[] = "%s".($i+1);
+			$replace[] = $args[$i];
 		}
+		$text=str_replace($search,$replace,$text);
 		$text = vsprintf($text,$args);
 		return $text;
 	}
