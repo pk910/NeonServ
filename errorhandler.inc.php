@@ -3,7 +3,6 @@ define("ERRCHAN","#neonserv");
 set_error_handler("errorhandler");
 
 function errorhandler($errno, $errstr, $errfile, $errline, $errcontext) {
-	Warning: vsprintf(): Too few arguments in /home/ogn/neonserv/lang/lang.class.php on line 42
 	switch ($errno) {
 		case E_NOTICE:
 		case E_USER_NOTICE:
