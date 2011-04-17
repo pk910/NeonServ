@@ -75,6 +75,8 @@ class Tools {
 		} else if(preg_match("#^~(.*)#i",$input)) {
 			//y
 			return "*!".$input."@*";
+		} else if(preg_match("#\.#i",$input)) {
+			return "*!*@".$input;
 		} else {
 			//x
 			return $input."!*@*";
@@ -85,7 +87,7 @@ class Tools {
 		if(!is_a($user,"IRC_User")) return null;
 		//generate user banmask (unique)
 		$hostexp = explode(".",$user->getHost());
-		if(strlen($hostexp[count($hostexp)-1]) > 5) { // >5 chars => it's NOT a TLD
+		if(strlen($hostexp[count($hostexp)-1]) > 5 || $hostonly) { // >5 chars => it's NOT a TLD
 			$mask = "*!*@".$user->getHost();
 		} else {
 			//check how many users are connected with this host

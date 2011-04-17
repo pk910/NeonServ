@@ -27,7 +27,7 @@ class cmd_unban extends cmd {
 		}
 		$exp[0] = explode("!",$mask,2);
 		$exp[1] = explode("@",$mask,2);
-		if(count($exp[0]) == 1 && count($exp[1]) == 1) {
+		if(count($exp[0]) == 1 && count($exp[1]) == 1 && !preg_metch("#(\*|\.)#i",$mask)) {
 			WhoisHandler::getAuth($mask,$this,"checkedUser",array($bot, $from, $chan, $channel, $mask));
 		} else {
 			$this->unban($bot,$from,$chan,$channel,$mask);
