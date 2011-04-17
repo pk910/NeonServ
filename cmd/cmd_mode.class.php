@@ -47,7 +47,7 @@ class cmd_mode extends cmd {
 					$add=false;
 					break;
 				default:
-					$modeflag = irc_cache::getModeFlag($modes[$i][$c]);
+					$modeflag = irc_cache::getModeFlag($modelock[0][$i]);
 					$flagtype = irc_cache::getModeType($modeflag);
 					if($modeflag == 0) break;
 					if($flagtype == 5) break; //ignore +-ov

@@ -29,7 +29,6 @@ class cmd_kick extends cmd {
 	}
 	
 	public function recheckedAll($bot, $from, $chan, $channel, $target, $reason, $users) {
-		$targets=explode(" ",$targets);
 		$this->modestr = "";
 		$this->modecount = 0;
 		$kickedusers = false;
@@ -74,7 +73,7 @@ class cmd_kick extends cmd {
 				$this->textbot->send("NOTICE",$from,lang::output($this->lang,"USER_NOT_JOINED",$target,$chan->getName()));
 			} else {
 				$kickedusers = true;
-				$bot->send("KICK ".$chan->getName()." ".$cuser->getNick()." :(".$from->getNick().") ".$reason);
+				$bot->send("KICK ".$chan->getName()." ".$targetuser->getNick()." :(".$from->getNick().") ".$reason);
 			}
 		}
 		if($kickedusers) {

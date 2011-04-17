@@ -316,7 +316,7 @@ class NeonServ {
 		$access = ($user_user == null ? 0 : $user_user->getChannelAccess($db_channel));
 		if($access < $db_channel->getProtectionMinAccess($uaccess)) {
 			//protected
-			$bot->send("KICK ".$channel->getName()." ".$user->getNick()." :".lang::output($this->lang,"USER_NICK_PROTECTED",$target->getNick()));
+			$bot->send("KICK ".$channel->getName()." ".$user->getNick()." :".lang::output(DEFAULT_LANG,"USER_NICK_PROTECTED",$target->getNick()));
 		}
 	}
 	

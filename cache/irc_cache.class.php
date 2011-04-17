@@ -205,7 +205,7 @@ class IRC_Cache {
 		if($lastuser == null) {
 			return self::$firstuser;
 		} else {
-			return $last_user->nextuser;
+			return $lastuser->nextuser;
 		}
 	}
 	
