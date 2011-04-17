@@ -112,6 +112,7 @@ require_once("cmd/CMDManager.class.php");
 require_once("lang/lang.class.php");
 require_once("timer/Timer.class.php");
 require_once("tools/Tools.class.php");
+include_once("errorhandler.inc.php");
 
 //create some objects
 new CacheMultiplexer();
