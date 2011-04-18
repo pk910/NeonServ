@@ -36,8 +36,8 @@ class lang {
 		if(array_key_exists($lang,$this->langs) && array_key_exists($ident,$this->langs[$lang]))$text = $this->langs[$lang][$ident];
 		elseif(array_key_exists($ident,$this->langs[DEFAULT_LANG])) $text = $this->langs[DEFAULT_LANG][$ident];
 		else $text = "";
-		$search = array();
-		$replace = array();
+		$search = array("\$b");
+		$replace = array("\002");
 		for($i=0;$i<count($args);$i++) {
 			$search[] = "%s".($i+1);
 			$replace[] = $args[$i];

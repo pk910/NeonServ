@@ -29,7 +29,6 @@ class cmd_kickban extends cmd {
 	}
 	
 	public function recheckedAll($bot, $from, $chan, $channel, $target, $reason, $users) {
-		$targets=explode(" ",$targets);
 		$this->modestr = "";
 		$this->modecount = 0;
 		$kickedusers = false;
