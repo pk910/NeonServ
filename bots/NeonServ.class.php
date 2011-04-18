@@ -533,9 +533,9 @@ class NeonServ {
 				$this->textbot->send("NOTICE",$from,lang::output($this->lang,"BAN_ALREADY",$cban->getmask(),$channel->getName()));
 				return false;
 			}
-			for($cuser = $users->channel->getUsers(); $cuser != null; $cuser = $users->channel->getUsers($cuser)) {
+			for($cuser = $chan->getUsers(); $cuser != null; $cuser = $chan->getUsers($cuser)) {
 				if($ban->match($cuser)) {
-					if($cuser->getAuth() != null && $user = Database::getUser($cuser,false)) {
+					if($cuser->getAuth() != null && $user = Database::getUser($cuser)) {
 						$uaccess = $user->getChannelAccess($channel,false);
 						$minaccess = $channel->getProtectionMinAccess($uaccess);
 						if($access < $minaccess) {
