@@ -10,34 +10,34 @@ class Tools {
 		if($time>(60*60*24*365) && $anz > 0) {
 			$anz--;
 			$years=floor($time/(60*60*24*365));
-			$str.=$years.lang::output($lang,"TIME_YEAR".($years != 1 ? "S" : ""),array());
+			$str.=$years.lang::output($lang,"TIME_YEAR".($years != 1 ? "S" : ""));
 			$time=$time-((60*60*24*365)*$years);
 		}
 		if($time>(60*60*24) && $anz > 0) {
 			$anz--;
 			$days=floor($time/(60*60*24));
 			if($str != "") $str.=" ";
-			$str.=$days.lang::output($lang,"TIME_DAY".($days != 1 ? "S" : ""),array());
+			$str.=$days.lang::output($lang,"TIME_DAY".($days != 1 ? "S" : ""));
 			$time=$time-((60*60*24)*$days);
 		}
 		if($time>(60*60) && $anz > 0) {
 			$anz--;
 			$stunden=floor($time/(60*60));
 			if($str != "") $str.=" ";
-			$str.=$stunden.lang::output($lang,"TIME_HOUR".($stunden != 1 ? "S" : ""),array());
+			$str.=$stunden.lang::output($lang,"TIME_HOUR".($stunden != 1 ? "S" : ""));
 			$time=$time-((60*60)*$stunden);
 		}
 		if($time>(60) && $anz > 0) {
 			$anz--;
 			$min=floor($time/(60));
 			if($str != "") $str.=" ";
-			$str.=$min.lang::output($lang,"TIME_MINUTE".($min != 1 ? "S" : ""),array());
+			$str.=$min.lang::output($lang,"TIME_MINUTE".($min != 1 ? "S" : ""));
 			$time=$time-((60)*$min);
 		}
 		if(($time>1 || $str == "") && $anz > 0){
 			$anz--;
 			if($str != "") $str.=" ";
-			$str.=$time.lang::output($lang,"TIME_SECOND".($time != 1 ? "S" : ""),array());
+			$str.=$time.lang::output($lang,"TIME_SECOND".($time != 1 ? "S" : ""));
 		}
 		return $str;
 	}

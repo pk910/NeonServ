@@ -25,6 +25,7 @@ class cmd_events extends cmd {
 		$duration = Tools::str2time($period,$from);
 		if($duration === null) {
 			$this->textbot->send("NOTICE",$from,lang::output($lang,"TIMEBAN_DURATION",$period));
+            return;
 		}
 		$events = Database::getEvents($channel,$duration,$match);
 		$this->textbot->send("NOTICE",$from,lang::output($lang,"EVENTS_TOP",Tools::time2str($duration,2,$lang)));
