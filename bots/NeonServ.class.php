@@ -330,6 +330,7 @@ class NeonServ {
 		$channel = Database::getChannel($chan);
 		if($channel == null) return;
 		$user = Database::getUser($from);
+		$lang = ($user == null ? DEFAULT_LANG : $user->getLang());
 		$access = ($user == null ? 0 : $user->getChannelAccess($channel));
 		$modes = explode(" ",$modes);
 		$newmode_set = 0;
@@ -402,7 +403,7 @@ class NeonServ {
 			$ml_check = ($add ? $modelock_clr : $modelock_set);
 			if(($ml_check & $modeflag) > 0 && $access < $channel->getSetting("enfmodes")) {
 				//ERR: modelock
-				$bot->send("NOTICE",$from,lang::output($this->lang,"MODELOCK_MATCH",$modelock[0],$chan->getName()));
+				$bot->send("NOTICE",$from,lang::output($lang,"MODELOCK_MATCH",$modelock[0],$chan->getName()));
 				if($add) {
 					$newmode_clr |= $modeflag;
 					$newmode_set &= ~$modeflag;
@@ -484,6 +485,8 @@ class NeonServ {
 	
 	private function mode_handle_userflag($bot,$from,$chan,$channel,$add,$modeflag,$param,$access,$replys) {
 		$target = irc_cache::getUserByNick($param);
+		$user=Database::getUser($from);
+		$lang = ($user == null ? DEFAULT_LANG : $user->getLang());
 		//check if user is already opped/voiced
 		if($target == $bot->getBotUser()) return true;
 		$modeflag_char = irc_cache::flagToChanMode($modeflag,true);
@@ -496,23 +499,23 @@ class NeonServ {
 		} else
 			return false; //other userflags (like +h HALFOP) are NOT supported, yet
 		
-		if($access < $channel->getSetting($chansetting) && ($this->user == null || !$this->user->getGodMode())) {
+		if($access < $channel->getSetting($chansetting) && ($user == null || !$user->getGodMode())) {
 			if(!array_key_exists($notallowed,$replys)) {
 				$replys[$notallowed] = true;
-				$bot->send("NOTICE",$from,lang::output($this->lang,$notallowed,$chan->getName()));
+				$bot->send("NOTICE",$from,lang::output($lang,$notallowed,$chan->getName()));
 			}
 			return false;
 		}
 		//check for protect
 		if(!$add) {
-			$user=Database::getUser($target);
-			if($user != null) {
-				$uaccess = $user->getChannelAccess($channel);
+			$uuser=Database::getUser($from);
+			if($uuser != null) {
+				$uaccess = $uuser->getChannelAccess($channel);
 			} else {
 				$uaccess = 0;
 			}
 			if($access < $channel->getProtectionMinAccess($uaccess)) {
-				$bot->send("NOTICE",$from,lang::output($this->lang,"USER_NICK_PROTECTED",$target->getNick()));
+				$bot->send("NOTICE",$from,lang::output($lang,"USER_NICK_PROTECTED",$target->getNick()));
 				return false;
 			}
 		}
@@ -520,17 +523,19 @@ class NeonServ {
 	}
 	
 	private function mode_handle_ban($bot,$from,$chan,$channel,$add,$modeflag,$param,$access,$replys) {
+		$user=Database::getUser($from);
+		$lang = ($user == null ? DEFAULT_LANG : $user->getLang());
 		if($access < $channel->getSetting("canban") && ($this->user == null || !$this->user->getGodMode())) {
 			if(!array_key_exists("MODE_ACCESS_B",$replys)) {
 				$replys["MODE_ACCESS_B"] = true;
-				$bot->send("NOTICE",$from,lang::output($this->lang,"MODE_ACCESS_B",$chan->getName()));
+				$bot->send("NOTICE",$from,lang::output($lang,"MODE_ACCESS_B",$chan->getName()));
 			}
 			return false;
 		}
 		$ban = new irc_ban($mask);
 		if($add) {
 			if(($cban = $chan->getMatchingBan($mask)) != null) {
-				$this->textbot->send("NOTICE",$from,lang::output($this->lang,"BAN_ALREADY",$cban->getmask(),$channel->getName()));
+				$this->textbot->send("NOTICE",$from,lang::output($lang,"BAN_ALREADY",$cban->getmask(),$channel->getName()));
 				return false;
 			}
 			for($cuser = $chan->getUsers(); $cuser != null; $cuser = $chan->getUsers($cuser)) {
@@ -540,7 +545,7 @@ class NeonServ {
 						$minaccess = $channel->getProtectionMinAccess($uaccess);
 						if($access < $minaccess) {
 							//PROTECTED!
-							$bot->send("NOTICE",$from,lang::output($this->lang,"BAN_PROTECTED",$cuser->getNick()));
+							$bot->send("NOTICE",$from,lang::output($lang,"BAN_PROTECTED",$cuser->getNick()));
 							return false;
 						}
 					}
