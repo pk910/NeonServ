@@ -85,7 +85,7 @@ class DB_Channel {
 		for($user = $this->firstuser; $user != null; $user = $user->nextuser) {
 			if($user->getUser() == $cuser) {
 				if($prevuser == null)
-					$this->firstuser = $chan->nextuser;
+					$this->firstuser = $user->nextuser;
 				else
 					$prevuser->nextuser = $user->nextuser;
 			} else {
@@ -210,7 +210,7 @@ class DB_Channel {
 	
 	public function setDisabled($disable) {
 		$this->check_core();
-		if($this->disable == $disable) return;
+		if($this->disabled == $disable) return;
 		$this->disabled = $disable;
 		$this->save |= self::SAVE_DISABLED;
 	}
