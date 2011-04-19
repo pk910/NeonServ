@@ -280,13 +280,32 @@ class Database {
 	public static function getChannelTrigger($bot,$channel) {
 		if(!is_a($bot,"Bot") || !is_a($channel,"IRC_Channel")) return;
 		//bot id ($settings['id']) can be requested with $bot->getBotID();
-		$db_channel = self::getChannel($channel);
 		$botid = $bot->getBotID();
 		$trigger = "+";
-		if(array_key_exists($botid,self::$channeltrigger) && $db_channel != null && array_key_exists($db_channel->getID(),self::$channeltrigger[$botid])) {
-			$trigger = self::$channeltrigger[$botid][$db_channel->getID()];
+		if(array_key_exists($botid,self::$channeltrigger) && $db_channel != null && array_key_exists(strtolower($channel->getName()),self::$channeltrigger[$botid])) {
+			$trigger = self::$channeltrigger[$botid][strtolower($channel->getName())];
+		} else {
+			$db_channel = Database::getChannel($channel);
+			$result = self::query("SELECT `trigger` FROM `bot_channels` WHERE `botid` = '".$botid."' AND `chanid` = '".$db_channel->getID()."'");
+			if(mysql_num_rows($result) > 0) {
+				$row = mysql_fetch_array($result);
+				$trigger = $row['trigger'];
+			}
+			self::$channeltrigger[$botid][strtolower($channel->getName())] = $trigger;
 		}
 		return $trigger;
+	}
+	
+	/* public String getChannelTrigger(Bot $bot, IRC_Channel $channel)
+	* returns the trigger the bot has on the channel (or the default trigger)
+	*/
+	public static function setChannelTrigger($bot,$channel,$trigger) {
+		if(!is_a($bot,"Bot") || !is_a($channel,"IRC_Channel")) return;
+		//bot id ($settings['id']) can be requested with $bot->getBotID();
+		$botid = $bot->getBotID();
+		self::$channeltrigger[$botid][strtolower($channel->getName())] = $trigger;
+		$db_channel = Database::getChannel($channel);
+		self::query("UPDATE `bot_channels` SET `trigger` = '".mysql_real_escape_string($trigger)."' WHERE `botid` = '".$botid."' AND `chanid` = '".$db_channel->getID()."'");
 	}
 	
 	/* public DB_Channel getChannel(IRC_Channel $channel)

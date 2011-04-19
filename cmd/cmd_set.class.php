@@ -6,7 +6,7 @@ class cmd_set extends cmd {
 	public static $forcedflags = 0;
 	public static $min_params = 0;
 	public static $require_access = "#setters";
-	private $lang,$user,$access,$textbot;
+	private $lang,$user,$access,$textbot,$bot;
 	const VALID_FUNCTION = 0x0001;
 	const VALID_STRING = 0x0002;
 	const VALID_ACCESS = 0x0004;
@@ -25,6 +25,7 @@ class cmd_set extends cmd {
 	
 	public function run_set($bot, $from, $chan, $channel, $setting, $value) {
 		if($this->textbot == null) $this->textbot = $bot;
+		$this->bot = $bot;
 		$this->user = Database::getUser($from);
 		$this->lang = ($this->user == null ? DEFAULT_LANG : $this->user->getLang());
 		$this->access =($this->user == null ? 0 : $this->user->getChannelAccess($channel));
@@ -403,10 +404,12 @@ class cmd_set extends cmd {
 	}
 	
 	private function trigger($channel,$from = null, $value = null) {
+		$irc_channel = irc_cache::getChannel($channel->getName());
+		if($irc_channel == null) $irc_channel = new IRC_Channel($channel->getName());
 		if($value) {
-			//TODO: we have to save the new value
+			Database::setChannelTrigger($this->bot,$irc_channel,$value)
 		}
-		return "+";
+		return Database::getChannelTrigger($this->bot,$irc_channel);
 	}
 	
 	private function modes($channel,$from = null, $value = null) {
