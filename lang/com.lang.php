@@ -316,4 +316,5 @@
   
   $lang[] = array("TRIM_USERS_DONE","Trimmed $b%s users$b with access from %s to %s from the %s user list who were inactive for at least %s.");
   $lang[] = array("TRIM_BANS_DONE","Trimmed $b%s bans$b from the %s ban list that were inactive for at least %s.");
+  $lang[] = array("UNREGISTER_CODE","To really unregister this channel, you must use 'unregister %s'.");
 ?>
