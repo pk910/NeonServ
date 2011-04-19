@@ -89,7 +89,7 @@ class cmd_mode extends cmd {
 					$paramcount++;
 					if($i + $paramcount >= count($modes)) {
 						//ERR: less paramcount
-						$this->textbot->send("NOTICE",$from,lang::output($this->lang,"LESS_PARAMCOUNT"));
+						$this->textbot->send("NOTICE",$from,lang::output($this->lang,"LESS_PARAMCOUNT",($add ? "+" : "-").$modes[$i][$c]));
 						continue;
 					}
 					$param = $modes[$i+$paramcount];
@@ -99,7 +99,7 @@ class cmd_mode extends cmd {
 					if($i + $paramcount >= count($modes)) {
 						if($add) {
 							//ERR: less paramcount
-							$this->textbot->send("NOTICE",$from,lang::output($this->lang,"LESS_PARAMCOUNT"));
+							$this->textbot->send("NOTICE",$from,lang::output($this->lang,"LESS_PARAMCOUNT",($add ? "+" : "-").$modes[$i][$c]));
 							continue;
 						} else
 							$paramcount--;
