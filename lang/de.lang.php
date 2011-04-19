@@ -135,11 +135,11 @@
   $lang[] = array("MYACCESS_GACCESS_GOD","global access: %s (security override enabled)");
   $lang[] = array("MYACCESS_END","Du hast Access in %s Channels. Du bist der Owner von %s Channels");
   $lang[] = array("OP_ALREADY","User $b%s$b hat bereits Op in %s.");
-  $lang[] = array("OP_DONE","$b%s$b wurde op gegeben.");
+  $lang[] = array("OP_DONE","User in $b%s$b wurde op gegeben.");
   $lang[] = array("DEOP_ALREADY","User $b%s$b hat kein Op in %s.");
   $lang[] = array("DEOP_DONE","User(n) in $b%s$b wurde Op weggenommen.");
   $lang[] = array("VOICE_ALREADY","User $b%s$b hat bereits Voice in %s.");
-  $lang[] = array("VOICE_DONE","$b%s$b wurde op gegeben.");
+  $lang[] = array("VOICE_DONE","User in $b%s$b wurde voice gegeben.");
   $lang[] = array("DEVOICE_ALREADY","User $b%s$b hat kein Voice in %s.");
   $lang[] = array("DEVOICE_DONE","User(n) in $b%s$b wurde Voice weggenommen.");
   $lang[] = array("MDEL_ACCESS","Du hast nicht genügend Access um diesen Befehl zu machen.");
