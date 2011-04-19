@@ -38,23 +38,14 @@ class cmd_a extends cmd {
 	}
 	
 	public function checkedUser($bot, $from, $channel, $whois) {
-		if(!$whois->found) {
-			$this->textbot->send("NOTICE",$from,lang::output($this->lang,"USER_NOT_EXIST",$whois->getAuthUser->getNick()));
-			return;
-		}
 		$this->showAccess($bot,$from,$channel,$whois->getAuthUser->getAuth(),$whois->getAuthUser->getNick());
 	}
 	
 	public function showAccess($bot,$from,$channel,$auth,$nick = null) {
-		if($auth == null && $nick != null) {
-			$this->textbot->send("NOTICE",$from,lang::output($this->lang,"USER_NOT_AUTHED",$nick));
-			return;
-		}
-		$user = Database::getUser($auth);
-		if($user == null) {
+		if(($auth == null && $nick != null) || ($user = Database::getUser($auth)) == null) {
 			//dummy output -> 0 access
-			if($nick == null)  
-				$out = lang::output($this->lang,"A_KNOWN_AUTH",$auth,0,$channel->getName());
+			if($nick == null || $auth == null)  
+				$out = lang::output($this->lang,"A_KNOWN_AUTH",($nick == null ? $auth : $nick),0,$channel->getName());
 			else
 				$out = lang::output($this->lang,"A_KNOWN_NICK",$nick,$auth,0,$channel->getName());
 			$this->textbot->send("NOTICE",$from,$out);
