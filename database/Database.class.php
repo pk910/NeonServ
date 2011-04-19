@@ -282,7 +282,7 @@ class Database {
 		//bot id ($settings['id']) can be requested with $bot->getBotID();
 		$botid = $bot->getBotID();
 		$trigger = "+";
-		if(array_key_exists($botid,self::$channeltrigger) && $db_channel != null && array_key_exists(strtolower($channel->getName()),self::$channeltrigger[$botid])) {
+		if(array_key_exists($botid,self::$channeltrigger) && array_key_exists(strtolower($channel->getName()),self::$channeltrigger[$botid])) {
 			$trigger = self::$channeltrigger[$botid][strtolower($channel->getName())];
 		} else {
 			$db_channel = Database::getChannel($channel);
