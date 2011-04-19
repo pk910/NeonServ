@@ -407,7 +407,7 @@ class cmd_set extends cmd {
 		$irc_channel = irc_cache::getChannel($channel->getName());
 		if($irc_channel == null) $irc_channel = new IRC_Channel($channel->getName());
 		if($value) {
-			Database::setChannelTrigger($this->bot,$irc_channel,$value)
+			Database::setChannelTrigger($this->bot,$irc_channel,$value);
 		}
 		return Database::getChannelTrigger($this->bot,$irc_channel);
 	}
