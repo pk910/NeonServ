@@ -161,6 +161,7 @@ class WhoisHandler {
 		if($whois == null) return;
 		switch ($whois->type) {
 		case self::TYPE_GETAUTH:
+            if(count($tokens) < 8) return;
 			//:OGN2.OnlineGamesNet.net 354 Skynet 1 pk910 2001:41d0:2:1d3b::babe Skynet pk910
 			//                                         {ident} {host}               {nick} {auth}
 			//:OGN2.OnlineGamesNet.net 315 Skynet Skynet,1 :End of /WHO list.
@@ -170,6 +171,7 @@ class WhoisHandler {
 			$whois->found = true;
 			break;
 		case self::TYPE_GETAUTHS:
+            if(count($tokens) < 8) return;
 			//:OGN2.OnlineGamesNet.net 354 Skynet 1 pk910 2001:41d0:2:1d3b::babe Skynet pk910
 			//                                         {ident} {host}               {nick} {auth}
 			//:OGN2.OnlineGamesNet.net 315 Skynet Skynet,1 :End of /WHO list.
@@ -187,6 +189,7 @@ class WhoisHandler {
 			$whois->found = true;
 			break;
 		case self::TYPE_RECHECKALL:
+            if(count($tokens) < 9) return;
 			//:OGN2.OnlineGamesNet.net 354 skynet 1 pk910 2001:41d0:2:1d3b::babe skynet H@ pk910
 			//:OGN2.OnlineGamesNet.net 315 skynet #pk910,1 :End of /WHO list.
 			$user = IRC_Cache::getUserByNick($tokens[6]);

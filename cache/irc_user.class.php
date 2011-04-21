@@ -48,11 +48,11 @@ class IRC_User {
 	
 	public function register($host) {
 		$exp1 = explode(".",$this->host);
-		if(strlen($exp[count($exp1)-1]) > 4) {
-			$oldauth = $exp[0];
+		if(strlen($exp1[count($exp1)-1]) > 4) {
+			$oldauth = $exp1[0];
 			$exp2 = explode(".",$host);
-			if(strlen($exp[count($exp2)-1]) > 4) {
-				$newauth = $exp[1];
+			if(strlen($exp2[count($exp2)-1]) > 4) {
+				$newauth = $exp2[0];
 				Database::changeAuth($oldauth,$newauth);
 			}
 		}
