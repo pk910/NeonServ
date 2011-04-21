@@ -14,10 +14,8 @@ cmd_search
 cmd_showinvis
 cmd_trace
 
-cmd_mdeluser
 cmd_merge
 cmd_move
 cmd_open
 cmd_spamset_set
 cmd_topic
-cmd_wipeinfo
