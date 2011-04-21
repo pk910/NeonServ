@@ -2,9 +2,9 @@
 
 class cmd_wipeinfo extends cmd {
 	public static $forcedparams = "%B %U %DC";
-	public static $defaultparams = "%1 %2";
+	public static $defaultparams = "%1";
 	public static $forcedflags = 0;
-	public static $min_params = 2;
+	public static $min_params = 1;
 	public static $require_access = "#wipeinfo";
 	private $lang,$user,$textbot;
 	
