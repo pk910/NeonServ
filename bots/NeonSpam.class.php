@@ -150,7 +150,7 @@ class NeonSpam {
 		$access =($user == null ? 0 : $user->getChannelAccess($db_channel,false));
 		if($access >= $db_channel->getSetting("scanexcept")) return;
 		if(($scanstate & SPAMSERV_SCAN_SPAM) > 0) {
-			$alert = $this->spamscan($bot,$user,$channel,$db_channel,$irc_chanuser);
+			$alert = $this->spamscan($bot,$user,$channel,$db_channel,$irc_chanuser,$text);
 			if($alert) return;
 		}
 		if(($scanstate & SPAMSERV_SCAN_FLOOD) > 0) {
@@ -159,7 +159,7 @@ class NeonSpam {
 		}
 	}
 	
-	private function spamscan($bot,$user,$channel,$db_channel,$irc_chanuser) {
+	private function spamscan($bot,$user,$channel,$db_channel,$irc_chanuser,$text) {
 		//spam check
 		$spamobject = $irc_chanuser->getFromCache(__CLASS__ . "_spamnode");
 		if($spamobject == null) {
