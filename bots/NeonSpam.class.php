@@ -128,6 +128,7 @@ class NeonSpam {
 	}
 	
 	public function join($bot,$user,$channel) {
+		if($user->isBot()) return;
 		$db_channel = Database::getChannel($channel);
 		$irc_chanuser = $channel->getChanUser($user);
 		if($db_channel == null) return;
