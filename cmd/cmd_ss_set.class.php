@@ -221,6 +221,11 @@ class cmd_ss_set extends cmd {
 		$settings[$i]['function'] = "joinscan";
 		
 		$i++;
+		$settings[$i]['name']="BotnetScan";
+		$settings[$i]['valid']=self::VALID_BOOLEAN | self::VALID_FUNCTION;
+		$settings[$i]['function'] = "botnetscan";
+		
+		$i++;
 		$settings[$i]['name']="ScanChanOps";
 		$settings[$i]['valid']=self::VALID_BOOLEAN | self::VALID_FUNCTION;
 		$settings[$i]['function'] = "scanops";
@@ -279,6 +284,10 @@ class cmd_ss_set extends cmd {
 	
 	private function joinscan($channel, $from = null, $value = null) {
 		return $this->scanner($channel, SPAMSERV_SCAN_JOIN, $from, $value);
+	}
+	
+	private function botnetscan($channel, $from = null, $value = null) {
+		return $this->scanner($channel, SPAMSERV_SCAN_BOTNET, $from, $value);
 	}
 	
 	private function scanops($channel, $from = null, $value = null) {

@@ -161,6 +161,10 @@ class NeonSpam {
 		$db_user = Database::getUser($user);
 		$access =($db_user == null ? 0 : $db_user->getChannelAccess($db_channel,false));
 		if($access >= $db_channel->getSetting("scanexcept")) return;
+		if(($scanstate & SPAMSERV_SCAN_BOTNET) > 0) {
+			$alert = $this->botnetscan($bot,$user,$channel,$db_channel,$irc_chanuser,$text);
+			if($alert) return;
+		}
 		if(($scanstate & SPAMSERV_SCAN_SPAM) > 0) {
 			$alert = $this->spamscan($bot,$user,$channel,$db_channel,$irc_chanuser,$text);
 			if($alert) return;
@@ -253,6 +257,57 @@ class NeonSpam {
 		return false;
 	}
 	
+	private function botnetscan($bot,$user,$channel,$db_channel,$irc_chanuser,$text) {
+		$botnetnode = $channel->getFromCache(__CLASS__ . "_botnetnode");
+		$crc32 = crc32($text);
+		if($botnetnode != null) {
+			$botnetobject = $botnetnode->getObject();
+			if($crc32 == $botnetobject->message && (time() - $botnetobject->time <= 2 || ($botnetobject->activated && time() - $botnetobject->time <= 10))) {
+				$found = false;
+				foreach($botnetobject->users as $cuser) {
+					if($cuser == $user) $found = true;
+				}
+				if(!$found) $botnetobject->users[] = $user;
+				$botnetobject->message_count++;
+				if($botnetobject->message_count > 5 && count($botnetobject->users) > 2) {
+					if(!$botnetobject->activated) {
+						foreach($botnetobject->users as $cuser) {
+							//kickban old users
+							$mask = Tools::generateUserBanmask($cuser);
+							$bot->send("MODE ".$channel->getName()." +b ".$mask);
+							$bot->send("KICK ".$channel->getName()." ".$user->getNick()." :Botnet detected.");
+						}
+						$botnetobject->activated = true;
+					} else {
+						//just kickban the new user
+						$mask = Tools::generateUserBanmask($cuser);
+						$bot->send("MODE ".$channel->getName()." +b ".$mask);
+						$bot->send("KICK ".$channel->getName()." ".$user->getNick()." :Botnet detected.");
+					}
+					// update time
+					$botnetobject->time = time();
+					$channel->updateCacheExpire(__CLASS__ . "_botnetnode",60); //60 seconds to prevent massive add/deletes
+					return true;
+				}
+			} else {
+				$botnetobject->message = $crc32;
+				$botnetobject->message_count = 1;
+				$botnetobject->time = time();
+				$botnetobject->users = array($user);
+				$botnetobject->activated = false;
+				$channel->updateCacheExpire(__CLASS__ . "_botnetnode",60); //60 seconds to prevent massive add/deletes
+			}
+		} else {
+			$botnetnode = new NeonSpam_BotnetNode();
+			$botnetnode->time = time();
+			$botnetnode->message = $crc32;
+			$botnetnode->message_count = 1;
+			$botnetobject->users = array($user);
+			$channel->saveToCache(__CLASS__ . "_botnetnode",$botnetnode,60); //60 seconds to prevent massive add/deletes
+		}
+		return false;
+	}
+	
 	private function react($bot,$user,$channel,$reaction,$message) {
 		if($reaction > 0) {
 			$mask = Tools::generateUserBanmask($user);
@@ -294,6 +349,12 @@ class NeonSpam_FloodNode {
 
 class NeonSpam_JoinNode {
 	public $hostmask;
+	public $time;
+}
+
+class NeonSpam_BotnetNode {
+	public $message, $message_count, $users = array();
+	public $activated = false;
 	public $time;
 }
 
