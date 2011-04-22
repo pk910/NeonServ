@@ -168,7 +168,7 @@ class cmd_uset extends cmd {
 		}
 		if($value != null) {
 			if($value == "*") {
-				$value = "*";
+				$value = "";
 			}
 			$chanuser->setInfoLine($value);
 		}

@@ -4,7 +4,7 @@
 //channel settings
 define("DEF_CHANNEL_USERINFO",		1		);
 define("DEF_CHANNEL_WIPEINFO",		300		);
-define("DEF_CHANNEL_MODES",			"+tn"	); //TODO
+define("DEF_CHANNEL_MODES",			"+tn"	);
 define("DEF_CHANNEL_GETINVITE",		1		);
 define("DEF_CHANNEL_GETVOICE",		100		);
 define("DEF_CHANNEL_GETOP",			200		);
@@ -36,7 +36,13 @@ define("DEF_CHANNEL_NOTICE",		1		);
 define("DEF_CHANNEL_NOTICEREACTION",1		);
 define("DEF_CHANNEL_NOGACCESS",		0		);
 define("DEF_CHANNEL_MAXREPEAT",		5		);
+define("DEF_CHANNEL_REPEATREACTION",0		);
 define("DEF_CHANNEL_MAXFLOOD",		5		);
 define("DEF_CHANNEL_FLOODTIME",		2		);
+define("DEF_CHANNEL_FLOODREACTION",	0		);
+define("DEF_CHANNEL_MAXJOIN",		5		);
+define("DEF_CHANNEL_JOINTIME",		20		);
+define("DEF_CHANNEL_JOINREACTION",	0		);
+define("DEF_CHANNEL_SCANSTATE",		0		);
 
 ?>

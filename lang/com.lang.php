@@ -225,7 +225,6 @@
   $lang[] = array("SEARCH_FOUND","The following channels were found:");
   $lang[] = array("SEARCH_NONE","Nothing matched the criteria of your search.");
   $lang[] = array("SEARCH_COUNT","Found §b%s§b matches.");
-  $lang[] = array("SET_PERSEC","§b%s§b is an invalid `* times per seconds` value.");
   $lang[] = array("SSET_OPTION_FLOODSENSIBILITY_*","(times:seconds  (how many times per seconds))");
   $lang[] = array("SSET_OPTION_JOINSENSIBILITY_*","(times:seconds  (how many times per seconds))");
   $lang[] = array("SSET_OPTION_SPAMLIMIT_0","Users may send the same message §b2§b times.");
@@ -317,4 +316,8 @@
   $lang[] = array("TRIM_USERS_DONE","Trimmed §b%s users§b with access from %s to %s from the %s user list who were inactive for at least %s.");
   $lang[] = array("TRIM_BANS_DONE","Trimmed §b%s bans§b from the %s ban list that were inactive for at least %s.");
   $lang[] = array("UNREGISTER_CODE","To really unregister this channel, you must use 'unregister %s'.");
+  $lang[] = array("SS_SET_SENSIBILITY","§b%s§b is an invalid value for this Setting. Please enter a value in this formate: §b<number>:<number>§b  (first number is the quantity, second the time in seconds)");
+  $lang[] = array("SS_SET_HIGH","§b%s§b is high for this Setting. (Maximum: %s)");
+  $lang[] = array("BIND_UNKNOWN_BOT","§b%s§b is an unknown bot.");
+
 ?>

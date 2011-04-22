@@ -1,0 +1,12 @@
+<?php
+
+//SpamServ
+define("SPAMSERV_SCAN_CHANOPS",0x0001);
+define("SPAMSERV_SCAN_VOICED",0x0002);
+
+define("SPAMSERV_SCAN_SPAM",0x0010);
+define("SPAMSERV_SCAN_FLOOD",0x0020);
+define("SPAMSERV_SCAN_JOIN",0x0040);
+//END SpamServ
+
+?>

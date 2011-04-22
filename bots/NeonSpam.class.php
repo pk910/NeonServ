@@ -127,6 +127,22 @@ class NeonSpam {
 		$db_channel = Database::getChannel($channel);
 		if($db_channel == null) return;
 		if(!$irc_chanuser) return;
+		$scanstate = $db_channel->getSetting("scanstate");
+		$userstate = $channel->getUserFlags($user,true);
+		if(($scanstate & SPAMSERV_SCAN_CHANOPS) == 0 && ($userstate & irc_chanuser::MODE_CHANOP) > 0) return;
+		if(($scanstate & SPAMSERV_SCAN_VOICED) == 0 && ($userstate & irc_chanuser::MODE_VOICED) > 0) return;
+		if($irc_chanuser->getAccess() >= $channel->getSetting("scanexcept")) return;
+		if(($scanstate & SPAMSERV_SCAN_SPAM) > 0) {
+			$alert = $this->spamscan($bot,$user,$channel,$db_channel,$irc_chanuser);
+			if($alert) return;
+		}
+		if(($scanstate & SPAMSERV_SCAN_FLOOD) > 0) {
+			$alert = $this->floodscan($bot,$user,$channel,$db_channel,$irc_chanuser);
+			if($alert) return;
+		}
+	}
+	
+	private function spamscan($bot,$user,$channel,$db_channel,$irc_chanuser) {
 		//spam check
 		$spamobject = $irc_chanuser->getFromCache(__CLASS__ . "_spamnode");
 		if($spamobject == null) {
@@ -143,6 +159,7 @@ class NeonSpam {
 			if($spamnode->spam_repeated > $maxrepeat + 2) {
 				//SPAM!
 				$bot->send("NOTICE",$user,"SPAM!");
+				return true;
 			} else if($spamnode->spam_repeated == $maxrepeat + 2) {
 				//WARNING!
 			}
@@ -150,6 +167,10 @@ class NeonSpam {
 			$spamnode->spam_lastmessage = $crc32;
 			$spamnode->spam_repeated = 1;
 		}
+		return false;
+	}
+	
+	private function floodscan($bot,$user,$channel,$db_channel,$irc_chanuser) {
 		//flood check
 		$floodtime = $db_channel->getSetting("floodtime");
 		$maxflood = $db_channel->getSetting("maxflood");
@@ -162,6 +183,7 @@ class NeonSpam {
 		if($flood > $maxflood) {
 			//FLOOD!
 			$bot->send("NOTICE",$user,"FLOOD!");
+			return true;
 			return;
 		} else if($flood == $maxflood) {
 			//WARNING!
@@ -169,6 +191,7 @@ class NeonSpam {
 		$floodnode = new NeonSpam_FloodNode();
 		$floodnote->time = time();
 		$irc_chanuser->saveToCache(__CLASS__ . "_floodnode",$floodnode,$floodtime);
+		return false;
 	}
 	
 }
