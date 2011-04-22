@@ -72,7 +72,7 @@ class DB_Channel {
 			return;
 		}
 		for($user = $this->firstuser; $user != null; $user = $user->nextuser) {
-			if($user->getUser() == $chanuser->getUser()) break;
+			if($user->getUser()->getID() == $chanuser->getUser()->getID()) break;
 			if($user->nextuser == null) {
 				$user->nextuser = $chanuser;
 				return;

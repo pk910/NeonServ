@@ -71,7 +71,7 @@ class DB_User {
 			return;
 		}
 		for($chan = $this->firstchan; $chan != null; $chan = $chan->nextchan) {
-			if($chan->getChannel() == $chanuser->getChannel()) break;
+			if($chan->getChannel()->getID() == $chanuser->getChannel()->getID()) break;
 			if($chan->nextchan == null) {
 				$chan->nextchan = $chanuser;
 				return;
