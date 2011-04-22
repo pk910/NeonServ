@@ -29,6 +29,9 @@ if(!defined("SET_NODELETE_ACCESS")) {
 if(!defined("SET_NOGACCESS_ACCESS")) {
 	define("SET_NOGACCESS_ACCESS",200);
 }
+if(!defined("SPAMSERV_LIMIT_TIME")) {
+	define("SPAMSERV_LIMIT_TIME",120);
+}
 
 //parse start parameters
 $daemon = false;
