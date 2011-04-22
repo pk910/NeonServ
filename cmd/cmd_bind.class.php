@@ -2,9 +2,9 @@
 
 class cmd_bind extends cmd {
 	public static $forcedparams = "%B %U";
-	public static $defaultparams = "%1 %2 %3-";
+	public static $defaultparams = "%1 %2 %3 %4-";
 	public static $forcedflags = 0;
-	public static $min_params = 2;
+	public static $min_params = 3;
 	public static $require_access = 0;
 	private $lang,$user,$textbot;
 	
@@ -15,11 +15,23 @@ class cmd_bind extends cmd {
 		$this->textbot = $bot;
 	}
 	
-	public function run_bind($bot, $from, $command, $function, $params) {
+	public function run_bind($bot, $from, $botnick, $command, $function, $params) {
 		if($this->textbot == null) $this->textbot = $bot;
 		$this->user = Database::getUser($from);
 		$this->lang = ($this->user == null ? DEFAULT_LANG : $this->user->getLang());
         //access to this command is controlled by the database.
+		//find a bot with this nick
+		$foundbot = false;
+		for($cbot = BotHandler::getBot(); $cbot != null; $cbot = BotHandler::getBot($cbot)) {
+			if(($user = $cbot->getBotUser()) != null && strtolower($user->getNick()) == strtolower($botnick)) {
+				$foundbot = true;
+				$bot = $cbot;
+			}
+		}
+		if(!$foundbot) {
+			$this->textbot->send("NOTICE",$from,lang::output($this->lang,"BIND_UNKNOWN_BOT",$botnick));
+			return;
+		}
 		$binds = Database::loadBotBinds($bot);
 		foreach($binds as $bind) {
 			if(strtolower($bind['command']) == strtolower($command)) {
