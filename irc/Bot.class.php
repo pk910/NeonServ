@@ -148,6 +148,21 @@ class Bot {
 		return $tokens;
 	}
 	
+	private function firstBotOnChannel($chan) {
+		//only handle this event if we're the first bot on this channel
+		if(($channel = IRC_Cache::getChannel($chan)) != null) {
+			$handle = true;
+			for($bot = BotHandler::getBot(); $bot != null; $bot = BotHandler::getBot($bot)) {
+				if($bot->getBotUser() != null && $bot->getBotUser()->isOnChannel($channel)) {
+					if($bot != $this) $handle = false;
+					break;
+				}
+			}
+			if(!$handle) return false;
+		}
+		return true;
+	}
+	
 	private function parseLine($line) {
 		$tokens = $this->getTokens($line);
 		if($tokens[0] == null) return;
@@ -197,12 +212,15 @@ class Bot {
 			}
 			break;
 		case "JOIN":
+			if(!$this->firstBotOnChannel($tokens[$offset+1])) break;
 			CacheMultiplexer::join($from,$tokens[$offset+1],($from == $this->botUser));
 			break;
 		case "PART":
+			if(!$this->firstBotOnChannel($tokens[$offset+1])) break;
 			CacheMultiplexer::part($from,$tokens[$offset+1],$tokens[count($tokens)-1],($from == $this->botUser));
 			break;
 		case "KICK":
+			if(!$this->firstBotOnChannel($tokens[$offset+1])) break;
 			$target = IRC_Cache::getUserByNick($tokens[$offset+2]);
 			CacheMultiplexer::kick($from,$tokens[$offset+1],$target,$tokens[$offset+3],($target == $this->botUser));
 			break;
@@ -210,6 +228,7 @@ class Bot {
 			CacheMultiplexer::quit($from,$tokens[$offset+1],($from == $this->botUser));
 			break;
 		case "MODE":
+			if(!$this->firstBotOnChannel($tokens[$offset+1])) break;
 			if($tokens[$offset+1][0] == "#")
 				CacheMultiplexer::mode($from,$tokens[$offset+1],implode(" ",array_slice($tokens,3)));
 			break;
@@ -217,6 +236,7 @@ class Bot {
 			CacheMultiplexer::nick($from,$tokens[$offset+1]);
 			break;
 		case "TOPIC":
+			if(!$this->firstBotOnChannel($tokens[$offset+1])) break;
 			CacheMultiplexer::topic($from,$tokens[$offset+1],$tokens[$offset+2]);
 			break;
 		case "PRIVMSG":
