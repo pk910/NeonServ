@@ -147,7 +147,7 @@ class NeonSpam {
 		if(($scanstate & SPAMSERV_SCAN_CHANOPS) == 0 && ($userstate & irc_chanuser::MODE_CHANOP) > 0) return;
 		if(($scanstate & SPAMSERV_SCAN_VOICED) == 0 && ($userstate & irc_chanuser::MODE_VOICED) > 0) return;
 		$user = Database::getUser($user);
-		$access =($user == null ? 0 : $user->getChannelAccess($db_channel,true));
+		$access =($user == null ? 0 : $user->getChannelAccess($db_channel,false));
 		if($access >= $db_channel->getSetting("scanexcept")) return;
 		if(($scanstate & SPAMSERV_SCAN_SPAM) > 0) {
 			$alert = $this->spamscan($bot,$user,$channel,$db_channel,$irc_chanuser);
