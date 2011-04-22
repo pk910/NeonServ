@@ -226,13 +226,14 @@ class NeonSpam {
 	}
 	
 	private function joinscan($bot,$user,$channel,$db_channel,$irc_chanuser) {
-		//flood check
+		//joinflood check
 		$floodtime = $db_channel->getSetting("jointime");
 		$maxflood = $db_channel->getSetting("maxjoin");
 		$flood = 0;
-		for($floodnode = $irc_chanuser->getFromCache(__CLASS__ . "_joinnode"); $floodnode != null; $floodnode = $irc_chanuser->getFromCache(__CLASS__ . "_joinnode",$floodnode)) {
-			$floodobject = $floodnode->getObject();
-			if(time() - $floodobject->time < $floodtime) $flood++;
+		for($joinnode = $channel->getFromCache(__CLASS__ . "_joinnode"); $joinnode != null; $joinnode = $channel->getFromCache(__CLASS__ . "_joinnode",$joinnode)) {
+			$joinobject = $joinnode->getObject();
+			if(strtolower($joinobject->hostmask) != strtolower($user->getHostmask(false))) continue;
+			if(time() - $joinobject->time < $floodtime) $flood++;
 		}
 		$flood++;
 		$message = "Join flooding the channel is against the network rules. Read the network rules at ".SPAMSERV_NETWORKRULES;
@@ -244,9 +245,10 @@ class NeonSpam {
 			//WARNING!
 			$bot->send("NOTICE",$user,$message);
 		}
-		$floodnode = new NeonSpam_FloodNode();
-		$floodnode->time = time();
-		$irc_chanuser->saveToCache(__CLASS__ . "_joinnode",$floodnode,$floodtime);
+		$joinnode = new NeonSpam_JoinNode();
+		$joinnode->time = time();
+		$joinnode->hostmask = $user->getHostmask(false);
+		$channel->saveToCache(__CLASS__ . "_joinnode",$joinnode,$floodtime);
 		return false;
 	}
 	
@@ -286,6 +288,11 @@ class NeonSpam_SpamNode {
 }
 
 class NeonSpam_FloodNode {
+	public $time;
+}
+
+class NeonSpam_JoinNode {
+	public $hostmask;
 	public $time;
 }
 
