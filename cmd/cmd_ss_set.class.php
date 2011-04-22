@@ -286,7 +286,7 @@ class cmd_ss_set extends cmd {
 	private function sensibility($channel, $countfield, $timefield, $from = null, $value = null) {
 		if($value != null) {
 			$valexp = explode(":", $value);
-			if(count($value) != 2 || !is_numeric($valexp[0]) || !is_numeric($valexp[1])) {
+			if(count($valexp) != 2 || !is_numeric($valexp[0]) || !is_numeric($valexp[1])) {
 				$this->textbot->send("NOTICE",$from,lang::output($this->lang,"SS_SET_SENSIBILITY",$value));
 			} else if($valexp[1] > SPAMSERV_LIMIT_TIME) {
 				$this->textbot->send("NOTICE",$from,lang::output($this->lang,"SS_SET_HIGH",$value,"SPAMSERV_LIMIT_TIME"));
