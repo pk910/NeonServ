@@ -129,11 +129,22 @@ class NeonSpam {
 	
 	public function join($bot,$user,$channel) {
 		$db_channel = Database::getChannel($channel);
+		$irc_chanuser = $channel->getChanUser($user);
 		if($db_channel == null) return;
+		if(!$irc_chanuser) return;
 		$db_user = Database::getUser($user);
-		$db_chanuser = ($db_user == null ? null : $db_user->getChannel($db_channel));
 		$textbot = ($this->textbot ? $this->textbot : $bot);
+		$scanstate = $db_channel->getSetting("scanstate");
+		$access =($db_user == null ? 0 : $db_user->getChannelAccess($db_channel,false));
+		if(($scanstate & SPAMSERV_SCAN_CHANOPS) == 0 && ($access >= $db_channel->getSetting("getop"))) return;
+		if(($scanstate & SPAMSERV_SCAN_VOICED) == 0 && ($access >= $db_channel->getSetting("getvoice"))) return;
+		if($access >= $db_channel->getSetting("scanexcept")) return;
+		if(($scanstate & SPAMSERV_SCAN_JOIN) > 0) {
+			$alert = $this->joinscan($bot,$user,$channel,$db_channel,$irc_chanuser);
+			if($alert) return;
+		}
 		//joinflood check
+		
 	}
 	
 	public function message($bot,$user,$channel,$text) {
@@ -146,8 +157,8 @@ class NeonSpam {
 		$userstate = $channel->getUserFlags($user,true);
 		if(($scanstate & SPAMSERV_SCAN_CHANOPS) == 0 && ($userstate & irc_chanuser::MODE_CHANOP) > 0) return;
 		if(($scanstate & SPAMSERV_SCAN_VOICED) == 0 && ($userstate & irc_chanuser::MODE_VOICED) > 0) return;
-		$user = Database::getUser($user);
-		$access =($user == null ? 0 : $user->getChannelAccess($db_channel,false));
+		$db_user = Database::getUser($user);
+		$access =($db_user == null ? 0 : $db_user->getChannelAccess($db_channel,false));
 		if($access >= $db_channel->getSetting("scanexcept")) return;
 		if(($scanstate & SPAMSERV_SCAN_SPAM) > 0) {
 			$alert = $this->spamscan($bot,$user,$channel,$db_channel,$irc_chanuser,$text);
@@ -173,12 +184,14 @@ class NeonSpam {
 		if($spamnode->spam_lastmessage == $crc32) {
 			$spamnode->spam_repeated++;
 			$maxrepeat = $db_channel->getSetting("maxrepeat");
+			$message = "Spamming is against the network rules. Read the network rules at ".SPAMSERV_NETWORKRULES;
 			if($spamnode->spam_repeated > $maxrepeat + 2) {
 				//SPAM!
-				$bot->send("NOTICE",$user,"SPAM!");
+				$this->react($bot,$user,$db_channel,$db_channel->getSetting("repeatreaction"),$message);
 				return true;
 			} else if($spamnode->spam_repeated == $maxrepeat + 2) {
 				//WARNING!
+				$bot->send("NOTICE",$user,$message);
 			}
 		} else {
 			$spamnode->spam_lastmessage = $crc32;
@@ -194,21 +207,76 @@ class NeonSpam {
 		$flood = 0;
 		for($floodnode = $irc_chanuser->getFromCache(__CLASS__ . "_floodnode"); $floodnode != null; $floodnode = $irc_chanuser->getFromCache(__CLASS__ . "_floodnode",$floodnode)) {
 			$floodobject = $floodnode->getObject();
-			if($floodobject->time + $floodtime >= time()) $flood++;
+			if(time() - $floodobject->time < $floodtime) $flood++;
 		}
 		$flood++;
+		$message = "Flooding the channel is against the network rules. Read the network rules at ".SPAMSERV_NETWORKRULES;
 		if($flood > $maxflood) {
 			//FLOOD!
-			$bot->send("NOTICE",$user,"FLOOD!");
+			$this->react($bot,$user,$db_channel,$db_channel->getSetting("floodreaction"),$message);
 			return true;
-			return;
 		} else if($flood == $maxflood) {
 			//WARNING!
+			$bot->send("NOTICE",$user,$message);
 		}
 		$floodnode = new NeonSpam_FloodNode();
-		$floodnote->time = time();
+		$floodnode->time = time();
 		$irc_chanuser->saveToCache(__CLASS__ . "_floodnode",$floodnode,$floodtime);
 		return false;
+	}
+	
+	private function joinscan($bot,$user,$channel,$db_channel,$irc_chanuser) {
+		//flood check
+		$floodtime = $db_channel->getSetting("jointime");
+		$maxflood = $db_channel->getSetting("maxjoin");
+		$flood = 0;
+		for($floodnode = $irc_chanuser->getFromCache(__CLASS__ . "_joinnode"); $floodnode != null; $floodnode = $irc_chanuser->getFromCache(__CLASS__ . "_joinnode",$floodnode)) {
+			$floodobject = $floodnode->getObject();
+			if(time() - $floodobject->time < $floodtime) $flood++;
+		}
+		$flood++;
+		$message = "Join flooding the channel is against the network rules. Read the network rules at ".SPAMSERV_NETWORKRULES;
+		if($flood > $maxflood) {
+			//FLOOD!
+			$this->react($bot,$user,$db_channel,$db_channel->getSetting("joinreaction"),$message);
+			return true;
+		} else if($flood == $maxflood) {
+			//WARNING!
+			$bot->send("NOTICE",$user,$message);
+		}
+		$floodnode = new NeonSpam_FloodNode();
+		$floodnode->time = time();
+		$irc_chanuser->saveToCache(__CLASS__ . "_joinnode",$floodnode,$floodtime);
+		return false;
+	}
+	
+	private function react($bot,$user,$channel,$reaction,$message) {
+		if($reaction > 0) {
+			$mask = Tools::generateUserBanmask($user);
+			$ban = new DB_Ban($channel,$mask);
+			$ban->setReason($message);
+			$ban->setOwner($bot->getBotUser()->getNick());
+		}
+		switch ($reaction) {
+			case "0":
+				break;
+			case "1":
+				$ban->setTimeout(60*2);
+				break;
+			case "2":
+				$ban->setTimeout(60*15);
+				break;
+			case "3":
+				$ban->setTimeout(60*60*2);
+				break;
+			case "4":
+				break;
+		}
+		if($reaction > 0) {
+			$channel->addBan($ban);
+			$bot->send("MODE ".$channel->getName()." +b ".$mask);
+		}
+		$bot->send("KICK ".$channel->getName()." ".$user->getNick()." :".$message);
 	}
 	
 }

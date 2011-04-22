@@ -200,6 +200,12 @@ class cmd_ss_set extends cmd {
 		$settings[$i]['options']=5; //0,1,2,3,4
 		
 		$i++;
+		$settings[$i]['name']="JoinFloodReaction";
+		$settings[$i]['field']="joinreaction";
+		$settings[$i]['valid']=self::VALID_OPTIONS;
+		$settings[$i]['options']=5; //0,1,2,3,4
+		
+		$i++;
 		$settings[$i]['name']="SpamScan";
 		$settings[$i]['valid']=self::VALID_BOOLEAN | self::VALID_FUNCTION;
 		$settings[$i]['function'] = "spamscan";

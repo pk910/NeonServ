@@ -22,17 +22,6 @@ define("DEBUG_RAW",true);
 define("DEBUG_MYSQL",true);
 define("VOICEANDOP",true);
 
-//check definitions from config file
-if(!defined("SET_NODELETE_ACCESS")) {
-	define("SET_NODELETE_ACCESS",600);
-}
-if(!defined("SET_NOGACCESS_ACCESS")) {
-	define("SET_NOGACCESS_ACCESS",200);
-}
-if(!defined("SPAMSERV_LIMIT_TIME")) {
-	define("SPAMSERV_LIMIT_TIME",120);
-}
-
 //parse start parameters
 $daemon = false;
 $foreground = false;

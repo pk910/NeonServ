@@ -45,4 +45,20 @@ define("DEF_CHANNEL_JOINTIME",		20		);
 define("DEF_CHANNEL_JOINREACTION",	0		);
 define("DEF_CHANNEL_SCANSTATE",		0		);
 
+
+//check definitions from config file
+if(!defined("SET_NODELETE_ACCESS")) {
+	define("SET_NODELETE_ACCESS",600);
+}
+if(!defined("SET_NOGACCESS_ACCESS")) {
+	define("SET_NOGACCESS_ACCESS",200);
+}
+if(!defined("SPAMSERV_LIMIT_TIME")) {
+	define("SPAMSERV_LIMIT_TIME",120);
+}
+if(!defined("SPAMSERV_NETWORKRULES")) {
+	define("SPAMSERV_NETWORKRULES","<not set>");
+}
+
+
 ?>
