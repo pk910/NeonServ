@@ -24,7 +24,7 @@ class cmd_ss_set extends cmd {
 		$this->textbot = $bot;
 	}
 	
-	public function run_set($bot, $from, $chan, $channel, $setting, $value) {
+	public function run_ss_set($bot, $from, $chan, $channel, $setting, $value) {
 		if($this->textbot == null) $this->textbot = $bot;
 		$this->bot = $bot;
 		$this->user = Database::getUser($from);
@@ -109,8 +109,8 @@ class cmd_ss_set extends cmd {
 				if(!is_numeric($newvalue) || ($newvalue = round($newvalue,0)) > $maxvalue-1) {
 					$this->textbot->send("NOTICE",$from,lang::output($this->lang,"SET_OPTIONS",$newvalue,$setting['name']));
 					for($i=0;$i<$maxvalue;$i++) {
-						if(lang::exists($this->lang,"SET_OPTION_".strtoupper($setting['name'])."_".$i)) {
-							$this->textbot->send("NOTICE",$from,"\002".$i."\002 - ".lang::output($this->lang,"SET_OPTION_".strtoupper($setting['name'])."_".$value));
+						if(lang::exists($this->lang,"SSET_OPTION_".strtoupper($setting['name'])."_".$i)) {
+							$this->textbot->send("NOTICE",$from,"\002".$i."\002 - ".lang::output($this->lang,"SSET_OPTION_".strtoupper($setting['name'])."_".$value));
 						}
 					}
 					return;
@@ -127,13 +127,13 @@ class cmd_ss_set extends cmd {
 		}
 		$description = null;
 		if(($setting['valid'] & (self::VALID_OPTIONS | self::VALID_BOOLEAN)) > 0) {
-			if(lang::exists($this->lang,"SET_OPTION_".strtoupper($setting['name'])."_".$value)) {
-					$description = lang::output($this->lang,"SET_OPTION_".strtoupper($setting['name'])."_".$value);
+			if(lang::exists($this->lang,"SSET_OPTION_".strtoupper($setting['name'])."_".$value)) {
+					$description = lang::output($this->lang,"SSET_OPTION_".strtoupper($setting['name'])."_".$value);
 			}
 		}
 		if($description == null) {
-			if(lang::exists($this->lang,"SET_HELP_".strtoupper($setting['name']))) {
-				$description = lang::output($this->lang,"SET_HELP_".strtoupper($setting['name']));
+			if(lang::exists($this->lang,"SSET_HELP_".strtoupper($setting['name']))) {
+				$description = lang::output($this->lang,"SSET_HELP_".strtoupper($setting['name']));
 			}
 		}
 		$this->textbot->send("NOTICE",$from,"\002".strtoupper($setting['name'])."\002  ".$value.($description == null ? "" : "   ".$description));
@@ -153,16 +153,16 @@ class cmd_ss_set extends cmd {
 			$helpmsg = null;
 			$description = "";
 			if(($setting['valid'] & (self::VALID_OPTIONS | self::VALID_BOOLEAN)) > 0) {
-				if(lang::exists($this->lang,"SET_OPTION_".strtoupper($setting['name'])."_".$value)) {
-					$description = lang::output($this->lang,"SET_OPTION_".strtoupper($setting['name'])."_".$value);
+				if(lang::exists($this->lang,"SSET_OPTION_".strtoupper($setting['name'])."_".$value)) {
+					$description = lang::output($this->lang,"SSET_OPTION_".strtoupper($setting['name'])."_".$value);
 				}
 			}
 			if($help) {
 				if($description) {
 					$helpmsg = $description;
 					$description = "";
-				} else if(lang::exists($this->lang,"SET_HELP_".strtoupper($setting['name']))) {
-					$helpmsg = lang::output($this->lang,"SET_HELP_".strtoupper($setting['name']));
+				} else if(lang::exists($this->lang,"SSET_HELP_".strtoupper($setting['name']))) {
+					$helpmsg = lang::output($this->lang,"SSET_HELP_".strtoupper($setting['name']));
 				} else
 					$helpmsg = "";
 			}
