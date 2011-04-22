@@ -197,7 +197,7 @@ class DB_User {
 		if(($channel->getSetting("nogaccess") == "1" && !$this->isBotAdmin()) || !$this->getGodMode()) {
 			return $chanaccess;
 		}
-		return ($this->getAccess() > $chanaccess ? $this->getAccess() : $chanaccess);
+		return ($this->getAccess() > $chanaccess && $override ? $this->getAccess() : $chanaccess);
 	}
 	
 	public function getUnsavedFields() {

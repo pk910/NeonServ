@@ -148,7 +148,6 @@ class NeonSpam {
 		if(($scanstate & SPAMSERV_SCAN_VOICED) == 0 && ($userstate & irc_chanuser::MODE_VOICED) > 0) return;
 		$user = Database::getUser($user);
 		$access =($user == null ? 0 : $user->getChannelAccess($db_channel,false));
-		echo $access." >= ".$db_channel->getSetting("scanexcept")."\n";
 		if($access >= $db_channel->getSetting("scanexcept")) return;
 		if(($scanstate & SPAMSERV_SCAN_SPAM) > 0) {
 			$alert = $this->spamscan($bot,$user,$channel,$db_channel,$irc_chanuser);
@@ -164,16 +163,13 @@ class NeonSpam {
 		//spam check
 		$spamobject = $irc_chanuser->getFromCache(__CLASS__ . "_spamnode");
 		if($spamobject == null) {
-			echo"null\n";
 			$spamnode = new NeonSpam_SpamNode();
 			$irc_chanuser->saveToCache(__CLASS__ . "_spamnode",$spamnode,3600);
 		} else {
-			echo"not null\n";
 			$irc_chanuser->updateCacheExpire(__CLASS__ . "_spamnode",3600);
 			$spamnode = $spamobject->getObject();
 		}
 		$crc32 = crc32($text);
-		echo$crc32."\n";
 		if($spamnode->spam_lastmessage == $crc32) {
 			$spamnode->spam_repeated++;
 			$maxrepeat = $db_channel->getSetting("maxrepeat");
