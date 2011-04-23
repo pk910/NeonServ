@@ -158,11 +158,11 @@ class modcmd {
 			$trigger = Database::getChannelTrigger($bot,$channel);
 			if(strtolower(substr($text,0,strlen($trigger))) == strtolower($trigger)) {
 				$checkcmd = true;
-				$newtext = substr($text,strlen($trigger));
-				$split = explode(" ",$newtext);
+				$text = substr($text,strlen($trigger));
+				$split = explode(" ",$text);
 			}
 		}
-		if($checkcmd) {
+		if($checkcmd && $text != null) {
 			$cutsplit = array();
 			for($i=0;$i<count($split);$i++) {
 				if($split[$i] != "") $cutsplit[] = $split[$i];
