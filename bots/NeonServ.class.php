@@ -48,7 +48,22 @@ class NeonServ {
 		$paramcount = $args[1];
 		$command = $header->command;
 		$bot = $header->bot;
-		$textbot = ($this->textbot ? $this->textbot : $bot);
+		$settings = $bot->getBotSettings()
+		if($settings['textbot'] == "0") {
+			$textbot = null;
+			foreach($this->bots as $abot) {
+				$settings = $abot->getBotSettings()
+				if($settings['textbot'] == "1") {
+					$textbot = $abot;
+					break;
+				}
+			}
+			if($textbot == null) {
+				$textbot = $bot;
+			}
+		} else {
+			$textbot = $bot;
+		}
 		$from = $header->from;
 		$chan = $header->chan;
 		$bind = $header->extras;
