@@ -107,7 +107,8 @@ class Bot {
 				$this->lastConnect = time();
 				$this->socket->connect($this->settings);
 				if($this->socket->connected()) {
-					$this->socket->send("PASS ".$this->settings['pass']);
+					if($this->settings['pass'] != "")
+						$this->socket->send("PASS ".$this->settings['pass']);
 					$this->socket->send("USER ".$this->settings['ident']." \"\" \"\" :".$this->settings['realname']);
 					$this->socket->send("NICK ".$this->settings['nick']);
 				}
