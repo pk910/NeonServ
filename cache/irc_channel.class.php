@@ -129,9 +129,7 @@ class IRC_Channel {
 	}
 	
 	public function updateCacheExpire($name, $expire) {
-		if($last == null) $last = $this->cache;
-		else $last = $last->nextobject;
-		for($lastobject = $last; $lastobject != null; $lastobject = $lastobject->nextobject) {
+		for($lastobject = $this->cache; $lastobject != null; $lastobject = $lastobject->nextobject) {
 			if($lastobject->getName() == $name) {
 				$lastobject->setExpire($expire);
 			}
