@@ -285,6 +285,20 @@ class NeonServ {
 	//Bot $bot, IRC_User $user, IRC_Channel $channel, String $reason
 	public function part($bot,$user,$channel,$reason) {
 		WhoisHandler::getAuth($user,$this,"part_auth",array($bot, $user, $channel, $reason));
+		//check if there are 0 users in the channel
+		$bots = array();
+		$users = false;
+		for($cuser = $channel->getUsers(); $cuser != null; $cuser = $channel->getUsers($cuser)) {
+			if($cuser->isBot()) {
+				$bots[] = $cuser;
+			} else {
+				$users = true;
+				break;
+			}
+		}
+		if(!$users) {
+			//TODO: REJOIN
+		}
 	}
 	
 	public function part_auth($bot,$user,$channel,$reason) {
@@ -338,6 +352,7 @@ class NeonServ {
 	
 	//Bot $bot, IRC_User $user, IRC_Channel $channel, String $modes
 	public function mode($bot,$user,$channel,$modes) {
+		if($this->checkBotwar($bot,$user,$channel,"mode")) return;
 		if($user->isBot()) return;
 		WhoisHandler::recheckAll($channel,$this,"mode_auth",array($bot, $user, $channel, $modes)); //we recheck all everytime
 	}
@@ -687,7 +702,7 @@ class NeonServ {
 	
 	//Bot $bot, IRC_User $user, IRC_Channel $channel, String $oldtopic, String $newtopic
 	public function topic($bot,$user,$channel,$oldtopic,$newtopic) {
-		if($this->checkTopicBotwar($bot,$user,$channel)) return;
+		if($this->checkBotwar($bot,$user,$channel,"topic")) return;
 		if(!$user->isBot()) {
 			WhoisHandler::getAuth($user,$this,"topic_auth",array($bot,$user,$channel,$oldtopic,$newtopic));
 		}
@@ -708,8 +723,8 @@ class NeonServ {
 		}
 	}
 	
-	private function checkTopicBotwar($bot,$user,$channel) {
-		$botwarnode = $channel->getFromCache(__CLASS__ . "_topicwarnode");
+	private function checkBotwar($bot,$user,$channel,$type) {
+		$botwarnode = $channel->getFromCache(__CLASS__ . "_".$type."warnode");
 		if($botwarnode != null) {
 			$botwarobject = $botwarnode->getObject();
 			if(time() - $botwarobject->time <= 2) {
@@ -728,7 +743,7 @@ class NeonServ {
 						}
 						$bot->send("NOTICE @".$channel->getName()." :4BOTWAR DETECTED! Please check the channel configuration! ".(defined("ALERT_CHANNEL") ? "a supporter has been informed to help you preventing botwars in the future." : ""));
 						if(defined("ALERT_CHANNEL")) {
-							$bot->send("PRIVMSG ".ALERT_CHANNEL." :4BOTWAR ALERT: topic change botwar in ".$channel->getName()." detected. (opponents: ".$opponents.") Please join and help them preventing Botwars.");
+							$bot->send("PRIVMSG ".ALERT_CHANNEL." :4BOTWAR ALERT: ".$type." change botwar in ".$channel->getName()." detected. (opponents: ".$opponents.") Please join and help them preventing Botwars.");
 						}
 						$botnetobject->noticed = true;
 					}
@@ -740,22 +755,23 @@ class NeonServ {
 				$botwarobject->noticed = false;
 				$botwarobject->count = 1;
 				$botwarobject->users = array($user);
-				$channel->updateCacheExpire(__CLASS__ . "_topicwarnode",60); //60 seconds to prevent massive add/deletes
+				$channel->updateCacheExpire(__CLASS__ . "_".$type."warnode",60); //60 seconds to prevent massive add/deletes
 			}
 		} else {
-			$botwarnode = new NeonServ_TopicBotwarNode();
+			$botwarnode = new NeonServ_BotwarNode();
 			$botwarnode->time = time();
-			$botwarnode->message = $crc32;
-			$botwarnode->message_count = 1;
+			$botwarnode->botreaction = $user->isBot();
+			$botwarnode->noticed = false;
+			$botwarnode->count = 1;
 			$botwarnode->users = array($user);
-			$channel->saveToCache(__CLASS__ . "_topicwarnode",$botwarnode,60); //60 seconds to prevent massive add/deletes
+			$channel->saveToCache(__CLASS__ . "_".$type."warnode",$botwarnode,60); //60 seconds to prevent massive add/deletes
 		}
 		return false;
 	}
 	
 }
 
-class NeonServ_TopicBotwarNode {
+class NeonServ_BotwarNode {
 	public $time;
 	public $count = 1, $botreaction = false, $noticed = false, $users = array();
 	
