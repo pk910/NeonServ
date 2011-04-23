@@ -23,6 +23,7 @@ class NeonServ {
 		modcmd::bind($bot, BIND_INVITE, null, $this, "invite");
 		modcmd::bind($bot, BIND_CTCP, null, $this, "ctcp");
 		modcmd::bind($bot, BIND_NOTICE, null, $this, "notice");
+		modcmd::bind($bot, BIND_TOPIC, null, $this, "topic");
 		$binds = Database::loadBotBinds($bot);
 		foreach($binds as $bind) {
 			if(CMDManager::functionExists($bind['function'])) {
@@ -681,6 +682,28 @@ class NeonServ {
 				}
 				$bot->send("KICK ".$channel->getName()." ".$from->getNick()." :disallowed channel notice");
 			}
+		}
+	}
+	
+	//Bot $bot, IRC_User $user, IRC_Channel $channel, String $oldtopic, String $newtopic
+	public function kick($bot,$user,$channel,$oldtopic,$newtopic) {
+		if(!$user->isBot()) {
+			WhoisHandler::getAuth($user,$this,"topic_auth",array($bot,$user,$channel,$oldtopic,$newtopic));
+		}
+	}
+	
+	public function topic_auth($bot,$user,$channel,$oldtopic,$newtopic) {
+		$db_channel = Database::getChannel($channel);
+		if($db_channel == null) return;
+		$user_user = Database::getUser($user);
+		$lang = ($user_user == null ? DEFAULT_LANG : $user_user->getLang());
+		$access = ($user_user == null ? 0 : $user_user->getChannelAccess($db_channel));
+		if($access < $db_channel->getSetting("changetopic")) {
+			//no access to change the topic
+			$bot->send("TOPIC ".$channel->getName()." :".$oldtopic);
+			$bot->send("NOTICE",$from,lang::output($lang,"IRC_TOPIC_ACCESS",$channel->getName()));
+		} elseif($access >= $db_channel->getSetting("topicsnarf")) {
+			$db_channel->setSetting("defaulttopic",$newtopic);
 		}
 	}
 	
