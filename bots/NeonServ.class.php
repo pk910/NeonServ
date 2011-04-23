@@ -686,7 +686,8 @@ class NeonServ {
 	}
 	
 	//Bot $bot, IRC_User $user, IRC_Channel $channel, String $oldtopic, String $newtopic
-	public function kick($bot,$user,$channel,$oldtopic,$newtopic) {
+	public function topic($bot,$user,$channel,$oldtopic,$newtopic) {
+		if($this->checkTopicBotwar($bot,$user,$channel)) return;
 		if(!$user->isBot()) {
 			WhoisHandler::getAuth($user,$this,"topic_auth",array($bot,$user,$channel,$oldtopic,$newtopic));
 		}
@@ -706,6 +707,57 @@ class NeonServ {
 			$db_channel->setSetting("defaulttopic",$newtopic);
 		}
 	}
+	
+	private function checkTopicBotwar($bot,$user,$channel) {
+		$botwarnode = $channel->getFromCache(__CLASS__ . "_topicwarnode");
+		if($botwarnode != null) {
+			$botwarobject = $botwarnode->getObject();
+			if(time() - $botwarobject->time <= 2) {
+				$found = false;
+				foreach($botwarobject->users as $cuser) {
+					if($cuser == $user) $found = true;
+				}
+				if(!$found) $botwarobject->users[] = $user;
+				$botnetobject->count++;
+				if($botwarobject->count > 5 && count($botwarobject->users) > 1) {
+					if(!$botwarobject->noticed) {
+						$opponents = array();
+						foreach($botnetobject->users as $cuser) {
+							//kickban old users
+							if($cuser != $bot->getBotuser()) $opponents[] = $cuser;
+						}
+						$bot->send("NOTICE @".$channel->getName()." :4BOTWAR DETECTED! Please check the channel configuration! ".(defined("ALERT_CHANNEL") ? "a supporter has been informed to help you preventing botwars in the future." : ""));
+						if(defined("ALERT_CHANNEL")) {
+							$bot->send("PRIVMSG ".ALERT_CHANNEL." :4BOTWAR ALERT: topic change botwar in ".$channel->getName()." detected. (opponents: ".$opponents.") Please join and help them preventing Botwars.");
+						}
+						$botnetobject->noticed = true;
+					}
+					return true;
+				}
+			} else {
+				$botwarobject->time = time();
+				$botwarobject->botreaction = $user->isBot();
+				$botwarobject->noticed = false;
+				$botwarobject->count = 1;
+				$botwarobject->users = array($user);
+				$channel->updateCacheExpire(__CLASS__ . "_topicwarnode",60); //60 seconds to prevent massive add/deletes
+			}
+		} else {
+			$botwarnode = new NeonServ_TopicBotwarNode();
+			$botwarnode->time = time();
+			$botwarnode->message = $crc32;
+			$botwarnode->message_count = 1;
+			$botwarnode->users = array($user);
+			$channel->saveToCache(__CLASS__ . "_topicwarnode",$botwarnode,60); //60 seconds to prevent massive add/deletes
+		}
+		return false;
+	}
+	
+}
+
+class NeonServ_TopicBotwarNode {
+	public $time;
+	public $count = 1, $botreaction = false, $noticed = false, $users = array();
 	
 }
 

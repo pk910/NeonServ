@@ -302,7 +302,7 @@ class NeonSpam {
 			$botnetnode->time = time();
 			$botnetnode->message = $crc32;
 			$botnetnode->message_count = 1;
-			$botnetobject->users = array($user);
+			$botnetnode->users = array($user);
 			$channel->saveToCache(__CLASS__ . "_botnetnode",$botnetnode,60); //60 seconds to prevent massive add/deletes
 		}
 		return false;
