@@ -6,7 +6,7 @@ class Client {
 	
 	public function connect($settings) {
 		if($settings['bind'])
-			$options = array('socket' => array('bindto' => $this->settings['bind'].":0"));
+			$options = array('socket' => array('bindto' => $settings['bind'].":0"));
 		else
 			$options = array();
 		$context = stream_context_create($options);
