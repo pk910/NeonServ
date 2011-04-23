@@ -184,11 +184,13 @@ class modcmd {
 				$offset = 0;
 				$command = $cutsplit[0];
 			}
-			for($bind = self::$binds; $bind != null; $bind = $bind->nextbind) {
-				if($bind->match($bot,BIND_CMD,$command)) {
-					$foundbind = true;
-					WhoisHandler::getAuth($user,self::$modcmd,"fire_privmsg_auth",array($bot,$user,$channel,$split));
-					break;
+			if($command != null) {
+				for($bind = self::$binds; $bind != null; $bind = $bind->nextbind) {
+					if($bind->match($bot,BIND_CMD,$command)) {
+						$foundbind = true;
+						WhoisHandler::getAuth($user,self::$modcmd,"fire_privmsg_auth",array($bot,$user,$channel,$split));
+						break;
+					}
 				}
 			}
 		}
