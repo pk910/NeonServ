@@ -215,7 +215,7 @@ class IRC_Channel {
 				$modeflag = irc_cache::getModeFlag($modes[$i]);
 				$flagtype = irc_cache::getModeType($modes[$i]);
 				if($flagtype == 2 || $flagtype = 3) { //TYPE B: Mode takes parameter   TYPE C: Mode takes parameter if set
-					$this->modevalues[$modeflag] = ($add && $params[$param] ? $params[$param++] : null); //DIRTY FIX!
+					$this->modevalues[$modeflag] = ($add && count($params) > $param ? $params[$param++] : null); //DIRTY FIX!
 				}
 				if($add) {
 					$this->modes |= $modeflag;
