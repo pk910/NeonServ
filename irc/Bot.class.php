@@ -18,7 +18,7 @@ class Bot {
 		if(!$useclass) {
 			$useclass = $settings['botclass'];
 			if(!class_exists($useclass)) {
-				require_once("bots/".$useclass.".class.php");
+				return; //HipHop build
 			}
 			$useclass = new $useclass($settings['id']);
 		}
