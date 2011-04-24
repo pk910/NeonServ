@@ -15,10 +15,7 @@ else define("USE_POSIX",false);
 if(preg_match("#hiphop#i",phpversion())) define("HIPHOP_BUILD",true);
 else define("HIPHOP_BUILD",false);
 
-if(HIPHOP_BUILD) {
-	$phpcode = file_get_contents("config.inc.php");
-	eval($phpcode);
-} else require_once("config.inc.php");
+require_once("config.inc.php");
 
 //some definitions
 define("VERSION","4.0.0-dev");
