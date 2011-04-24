@@ -29,9 +29,9 @@ class Database {
 	
 	public static function cleanup() {
 		foreach(self::$mysql['res'] as $id => $result) {
-			mysql_free_result($result);
-			unset(self::$mysql['res'][$id]);
+			@mysql_free_result($result);
 		}
+		self::$mysql['res'] = array();
 		if(time() - self::$lastcollect >= 60) { //garbage collector ;)
 			self::$lastcollect = time();
 			self::garbage_collector();

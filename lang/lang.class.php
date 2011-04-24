@@ -14,7 +14,10 @@ class lang {
 		while (($file = readdir($dh)) !== false) {
 			if(preg_match("/([a-zA-Z]+).lang.php/", $file)) {
 				$lang = array();
-				include($file);
+				if(HIPHOP_BUILD) {
+					$phpcode = file_get_contents($file);
+					eval($phpcode);
+				} else include($file);
 				$this->handleLang($lang);
 			}
 		}

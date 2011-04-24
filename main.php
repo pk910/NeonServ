@@ -3,8 +3,6 @@ error_reporting(E_ALL);
 
 declare(ticks = 1);
 
-require_once("config.inc.php");
-
 //check for PCNTL
 if(extension_loaded('pcntl')) define("USE_PCNTL",true);
 else define("USE_PCNTL",false);
@@ -12,6 +10,15 @@ else define("USE_PCNTL",false);
 //check for POSIX
 if(extension_loaded('posix')) define("USE_POSIX",true);
 else define("USE_POSIX",false);
+
+//check for HipHop
+if(preg_match("#hiphop#i",phpversion())) define("HIPHOP_BUILD",true);
+else define("HIPHOP_BUILD",false);
+
+if(HIPHOP_BUILD) {
+	$phpcode = file_get_contents("config.inc.php");
+	eval($phpcode);
+} else require_once("config.inc.php");
 
 //some definitions
 define("VERSION","4.0.0-dev");
@@ -45,6 +52,8 @@ for($i=1;$i<count($argv);$i++) {
 }
 //show startup output
 echo"PHP BOT v".VERSION." by pk910\n\n";
+if(HIPHOP_BUILD)
+	echo"running in HipHop build mode.\n";
 
 //check if started as root
 if(USE_POSIX && function_exists("posix_getuid") && posix_getuid() == 0) {

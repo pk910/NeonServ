@@ -35,14 +35,13 @@ class DB_Channel {
 			$this->disabled = $data['channel_disabled'];
 			unset($data['channel_disabled']);
 			$this->settings = array();
-			$constants = get_defined_constants(true);
 			foreach($data as $index => $value) {
 				if(substr($index,0,8) == "channel_") {
 					$index = substr($index,8);
 					switch(strtolower($index)) {
 						default:
-							if(is_null($value) && array_key_exists('DEF_CHANNEL_'.strtoupper($index), $constants['user']))
-								$value = $constants['user']['DEF_CHANNEL_'.strtoupper($index)];
+							if(is_null($value) && defined('DEF_CHANNEL_'.strtoupper($index)))
+								$value = constant('DEF_CHANNEL_'.strtoupper($index));
 							$this->settings[$index] = $value;
 						}
 				}
