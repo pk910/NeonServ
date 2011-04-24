@@ -39,13 +39,16 @@ class Client {
 			$this->socket = false;
 			return null;
 		} elseif($n > 0) {
-			$line = @fgets($this->socket);
-			$line=trim($line);
-			if(!empty($line)) {
-				if(DEBUG_RAW) echo"[recv] ".$line."\n";
-				$this->traffic['in'] += strlen($line);
-				return $line;
+			$lines = array();
+			while(($line = @fgets($this->socket)) != null) {
+				$line=trim($line);
+				if(!empty($line)) {
+					if(DEBUG_RAW) echo"[recv] ".$line."\n";
+					$this->traffic['in'] += strlen($line);
+					$lines[] = $line;
+				}
 			}
+			return implode("\n",$lines);
 		}
 		return null;
 	}

@@ -91,7 +91,9 @@ class Bot {
 			$recv = $this->socket->recv();
 			if($recv != null) {
 				$this->lastRecv = time();
-				$this->parseLine($recv);
+				foreach(explode("\n",$recv) as $line) {
+					$this->parseLine($line);
+				}
 				$noWait = true;
 			}
 			if(time() - $this->lastRecv > 90 && time() - $this->lastConnect > 60) {
