@@ -2,3 +2,5 @@
 /.buildpath
 run.bat
 /config.inc.php
+/compiled
+compile.sh
