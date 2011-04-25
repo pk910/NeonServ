@@ -6,7 +6,7 @@ class CMDHeader {
 	public $chan;
 	public $extras;
 	public $command;
-	public $allparams;
+	public $allparams,$allcutparams;
 }
 
 ?>

@@ -2,22 +2,23 @@
 require_once("Bind.class.php");
 require_once("CMDHeader.class.php");
 
+$bindid = 1;
 //         TYPE                PARAMETERS
-define("BIND_JOIN",0x0001);  //Bot $bot, IRC_User $user, IRC_Channel $channel											a user joined a channel
-define("BIND_PART",0x0002);  //Bot $bot, IRC_User $user, IRC_Channel $channel, String $reason							a user left a channel
-define("BIND_KICK",0x0003);  //Bot $bot, IRC_User $user, IRC_Channel $channel, IRC_User $target, String $reason			a user ($user) kicked another user ($target) from a channel
-define("BIND_QUIT",0x0004);  //Bot $bot, IRC_User $user, String $reason													a user disconnected from the network
-define("BIND_MODE",0x0005);  //Bot $bot, IRC_User $user, IRC_Channel $channel, String $modes							a user set a channel mode
-define("BIND_TOPIC",0x0006); //Bot $bot, IRC_User $user, IRC_Channel $channel, String $oldtopic, String $newtopic		a user changed the channel topic
-define("BIND_NICK",0x0007);  //Bot $bot, IRC_User $user, String $oldnick												a user changed it's nick
-define("BIND_PUB",0x0008);   //Bot $bot, IRC_User $user, IRC_Channel $channel, String $command, String[] $parameters	a user sent something to a channel beginning with $command ($typematch used)
-define("BIND_PUBM",0x0009);  //Bot $bot, IRC_User $user, IRC_Channel $channel, String $text								a user sent something to a channel (no other BIND_PUB or BIND_CMD matching)
-define("BIND_MSG",0x000A);   //Bot $bot, IRC_User $user, IRC_Channel $channel, String $command, String[] $parameters	a user sent something to the bot beginning with $command ($typematch used)  $channel is NULL!
-define("BIND_MSGM",0x000B);  //Bot $bot, IRC_User $user, IRC_Channel $channel, String $text								a user sent something to the bot (no other BIND_PUB or BIND_CMD matching)  $channel is NULL!
-define("BIND_RAW",0x000C);   //Bot $bot, IRC_User $user, String[] $tokens												simple raw bind ($typematch used)
-define("BIND_INVITE",0x000D);   //Bot $bot, IRC_User $user, IRC_Channel $channel										a user invited the bot to a channel
-define("BIND_CTCP",0x000E);   //Bot $bot, IRC_User $user, IRC_Channel $channel, String $text							a user sent a ctcp to a channel or to the bot
-define("BIND_NOTICE",0x000F);   //Bot $bot, IRC_User $user, IRC_Channel $channel, String $text							a user sent a notice to a channel or to the bot
+define("BIND_JOIN",$bindid++);  //Bot $bot, IRC_User $user, IRC_Channel $channel											a user joined a channel
+define("BIND_PART",$bindid++);  //Bot $bot, IRC_User $user, IRC_Channel $channel, String $reason							a user left a channel
+define("BIND_KICK",$bindid++);  //Bot $bot, IRC_User $user, IRC_Channel $channel, IRC_User $target, String $reason			a user ($user) kicked another user ($target) from a channel
+define("BIND_QUIT",$bindid++);  //Bot $bot, IRC_User $user, String $reason													a user disconnected from the network
+define("BIND_MODE",$bindid++);  //Bot $bot, IRC_User $user, IRC_Channel $channel, String $modes							a user set a channel mode
+define("BIND_TOPIC",$bindid++); //Bot $bot, IRC_User $user, IRC_Channel $channel, String $oldtopic, String $newtopic		a user changed the channel topic
+define("BIND_NICK",$bindid++);  //Bot $bot, IRC_User $user, String $oldnick												a user changed it's nick
+define("BIND_PUB",$bindid++);   //Bot $bot, IRC_User $user, IRC_Channel $channel, String $command, String[] $parameters	a user sent something to a channel beginning with $command ($typematch used)
+define("BIND_PUBM",$bindid++);  //Bot $bot, IRC_User $user, IRC_Channel $channel, String $text								a user sent something to a channel (no other BIND_PUB or BIND_CMD matching)
+define("BIND_MSG",$bindid++);   //Bot $bot, IRC_User $user, IRC_Channel $channel, String $command, String[] $parameters	a user sent something to the bot beginning with $command ($typematch used)  $channel is NULL!
+define("BIND_MSGM",$bindid++);  //Bot $bot, IRC_User $user, IRC_Channel $channel, String $text								a user sent something to the bot (no other BIND_PUB or BIND_CMD matching)  $channel is NULL!
+define("BIND_RAW",$bindid++);   //Bot $bot, IRC_User $user, String[] $tokens												simple raw bind ($typematch used)
+define("BIND_INVITE",$bindid++);   //Bot $bot, IRC_User $user, IRC_Channel $channel										a user invited the bot to a channel
+define("BIND_CTCP",$bindid++);   //Bot $bot, IRC_User $user, IRC_Channel $channel, String $text							a user sent a ctcp to a channel or to the bot
+define("BIND_NOTICE",$bindid++);   //Bot $bot, IRC_User $user, IRC_Channel $channel, String $text							a user sent a notice to a channel or to the bot
 
 
 //Special bind type for commands (channel trigger and combinations like +#channel or +command #channel gets parsed)
@@ -34,7 +35,8 @@ define("BIND_NOTICE",0x000F);   //Bot $bot, IRC_User $user, IRC_Channel $channel
 //%1- = all parameters from parameter 1 to end
 //%2- = all parameters from parameter 2 to end
 //...
-define("BIND_CMD",0x0010);   //$mask 	a user sent a command $command beginning with the bots channel trigger ($typematch used)
+define("BIND_CMD",$bindid++);   //$mask 	a user sent a command $command beginning with the bots channel trigger ($typematch used)
+define("BIND_NOCMD",$bindid++);   //$mask  a user sent a command $command beginning with the bots channel trigger ($typematch NOT used)
 
 
 //bind Flags
@@ -188,8 +190,17 @@ class modcmd {
 				for($bind = self::$binds; $bind != null; $bind = $bind->nextbind) {
 					if($bind->match($bot,BIND_CMD,$command)) {
 						$foundbind = true;
-						WhoisHandler::getAuth($user,self::$modcmd,"fire_privmsg_auth",array($bot,$user,$channel,$split));
+						WhoisHandler::getAuth($user,self::$modcmd,"fire_privmsg_auth",array($bot,$user,$channel,$split,false));
 						break;
+					}
+				}
+				if(!$foundbind) {
+					for($bind = self::$binds; $bind != null; $bind = $bind->nextbind) {
+						if($bind->match($bot,BIND_NOCMD,null)) {
+							$foundbind = true;
+							$this->fire_privmsg_auth($bot,$user,$channel,$split,true,null);
+							break;
+						}
 					}
 				}
 			}
@@ -199,7 +210,7 @@ class modcmd {
 		}
 	}
 	
-	public function fire_privmsg_auth($bot,$user,$channel,$split,$whois) {
+	public function fire_privmsg_auth($bot,$user,$channel,$split,$nocmd,$whois) {
 		$cutsplit = array();
 		for($i=0;$i<count($split);$i++) {
 			if($split[$i] != "") $cutsplit[] = $split[$i];
@@ -250,7 +261,7 @@ class modcmd {
 			}
 		}
 		for($bind = self::$binds; $bind != null; $bind = $bind->nextbind) {
-			if($bind->match($bot,BIND_CMD,$command)) {
+			if($bind->match($bot,($nocmd ? BIND_NOCMD : BIND_CMD),($nocmd ? null : $command))) {
 				$params = array();
 				$staticparams = 0;
 				$mask = explode(" ",$bind->mask);
@@ -270,6 +281,7 @@ class modcmd {
 						$header->chan = $channel;
 						$header->command = $command;
 						$header->allparams = implode(" ",array_slice($split,$offset + 1));
+						$header->allcutparams = implode(" ",array_slice($cutsplit,$offset + 1));
 						$params[] = $header;
 					}
 					if($mask[$i] == "%CMD")

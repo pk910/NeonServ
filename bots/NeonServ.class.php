@@ -1,11 +1,14 @@
 <?php
+require_once("ext/FunCommands.class.php");
 
 class NeonServ {
 	private $textbot;
 	private $bots = array();
+	private $funcmds;
 	
 	public function NeonServ($id) {
 		//constructor
+		$this->funcmds = new FunCommands();
 		//we can add other bots using this class here
 		$bots = Database::getBots($id);
 		foreach($bots as $settings) {
@@ -24,6 +27,7 @@ class NeonServ {
 		modcmd::bind($bot, BIND_CTCP, null, $this, "ctcp");
 		modcmd::bind($bot, BIND_NOTICE, null, $this, "notice");
 		modcmd::bind($bot, BIND_TOPIC, null, $this, "topic");
+		modcmd::bind($bot, BIND_NOCMD, null, $this->funcmds, "fireCommand","%H");
 		$binds = Database::loadBotBinds($bot);
 		foreach($binds as $bind) {
 			if(CMDManager::functionExists($bind['function'])) {
