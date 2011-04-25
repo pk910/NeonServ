@@ -601,7 +601,7 @@ class NeonServ {
 		if($from->isBot()) return;
 		$text = explode(" ",$text,2);
 		$ctcp = $text[0];
-		$text = $text[1];
+		$text = (count($text) > 1 ? $text[1] : null);
 		if($channel == null) {
 			switch(strtoupper($ctcp)) {
 				case "VERSION":
