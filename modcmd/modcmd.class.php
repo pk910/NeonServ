@@ -263,11 +263,11 @@ class modcmd {
 		for($bind = self::$binds; $bind != null; $bind = $bind->nextbind) {
 			if($bind->match($bot,($nocmd ? BIND_NOCMD : BIND_CMD),($nocmd ? null : $command))) {
 				$params = array();
-				$staticparams = 0;
+				$paramcount = count($cutsplit)-$offset-1;
 				$mask = explode(" ",$bind->mask);
 				for($i=0;$i<count($mask);$i++) {
 					if($mask[$i][0] != "%") {
-						$staticparams++;
+						$paramcount++;
 						$params[] = $mask[$i];
 						continue;
 					}
@@ -293,7 +293,7 @@ class modcmd {
 					if($mask[$i] == "%C")
 						$params[] = $channel;
 					if($mask[$i] == "%PC") {
-						$params[] = count($cutsplit)-$offset-1+$staticparams;
+						$params[] = &$paramcount;
 					}
 					if($mask[$i] == "%DC") {
 						$params[] = ($channel == null ? null : (($db_channel = Database::getChannel($channel)) != null ? ($db_channel->isDisabled() ? null : $db_channel) : null));
@@ -311,6 +311,7 @@ class modcmd {
 						$params[] = (count($split) > $splitpos ? implode(" ",array_slice($split,$splitpos)) : null);
 					}
 				}
+				unset($paramcount);
 				call_user_func_array(array($bind->targetclass,$bind->targetfunction),$params);
 			}
 		}
