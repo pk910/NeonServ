@@ -17,5 +17,4 @@ cmd_trace
 cmd_merge
 cmd_move
 cmd_open
-cmd_spamset_set
 cmd_topic

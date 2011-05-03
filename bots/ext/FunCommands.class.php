@@ -56,7 +56,7 @@ class FunCommands {
 			}
 			$exp[]=$t;
 			$args=array_slice($exp,1);
-			return $this->call_funcmd($exp[0],$args,$header)
+			return $this->call_funcmd($exp[0],$args,$header);
 		} else {
 			return $this->replace_parameters($out,$header);
 		}

@@ -17,13 +17,13 @@ class cmd_register extends cmd {
 	
 	public function run_register($bot, $from, $chan, $target, $noreset) {
 		if($this->textbot == null) $this->textbot = $bot;
-        if($chan == null) {
-            $this->textbot->send("NOTICE",$from,lang::output($lang,"LESS_PARAMCOUNT"));
-            return;
-        }
+		if($chan == null) {
+			$this->textbot->send("NOTICE",$from,lang::output($lang,"LESS_PARAMCOUNT"));
+			return;
+		}
 		$this->user = Database::getUser($from);
 		$this->lang = ($this->user == null ? DEFAULT_LANG : $this->user->getLang());
-        //access to this command is controlled by the database.
+		//access to this command is controlled by the database.
 		if($target == "" || strtolower($target) == strtolower($from->getNick())) {
 			$this->register($bot,$from,$chan,$from->getAuth(),$from->getNick(),$noreset);
 		} else if($target[0] == "*") {

@@ -198,7 +198,7 @@ class modcmd {
 					for($bind = self::$binds; $bind != null; $bind = $bind->nextbind) {
 						if($bind->match($bot,BIND_NOCMD,null)) {
 							$foundbind = true;
-							$this->fire_privmsg_auth($bot,$user,$channel,$split,true,null);
+							self::$modcmd->fire_privmsg_auth($bot,$user,$channel,$split,true,null);
 							break;
 						}
 					}
@@ -293,7 +293,7 @@ class modcmd {
 					if($mask[$i] == "%C")
 						$params[] = $channel;
 					if($mask[$i] == "%PC") {
-						$params[] = count($cutsplit)+$staticparams;
+						$params[] = count($cutsplit)-$offset-1+$staticparams;
 					}
 					if($mask[$i] == "%DC") {
 						$params[] = ($channel == null ? null : (($db_channel = Database::getChannel($channel)) != null ? ($db_channel->isDisabled() ? null : $db_channel) : null));

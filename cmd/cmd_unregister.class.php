@@ -18,14 +18,14 @@ class cmd_unregister extends cmd {
 	
 	public function run_unregister($bot, $from, $chan, $channel, $code) {
 		if($this->textbot == null) $this->textbot = $bot;
-        if($chan == null) {
-            $this->textbot->send("NOTICE",$from,lang::output($lang,"LESS_PARAMCOUNT"));
-            return;
-        }
+		if($chan == null) {
+			$this->textbot->send("NOTICE",$from,lang::output($lang,"LESS_PARAMCOUNT"));
+			return;
+		}
 		$this->user = Database::getUser($from);
 		$this->lang = ($this->user == null ? DEFAULT_LANG : $this->user->getLang());
 		$access = ($this->user == null ? 0 : $this->user->getAccess());
-        if($access != 500 && ($this->user == null || !$this->user->getGodMode())) {
+		if($access != 500 && ($this->user == null || !$this->user->getGodMode())) {
 			$this->textbot->send("NOTICE",$from,lang::output($this->lang,"ACCESS_DENIED",$channel->getName()));
 			return;
 		}
