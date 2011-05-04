@@ -371,6 +371,11 @@ class cmd_set extends cmd {
 		$settings[$i]['valid']=self::VALID_BOOLEAN | self::VALID_FUNCTION;
 		$settings[$i]['function']="nogaccess";
 		
+		$i++;
+		$settings[$i]['name']="spamserv";
+		$settings[$i]['valid']=self::VALID_BOOLEAN | self::VALID_FUNCTION;
+		$settings[$i]['function']="spamserv";
+		
 		return $settings;
 	}
 	
@@ -417,6 +422,13 @@ class cmd_set extends cmd {
 			//TODO: we have to save the new value
 		}
 		return "-";
+	}
+	
+	private function spamserv($channel,$from = null, $value = null) {
+		if($value) {
+			//TODO: we have to save the new value
+		}
+		return "0 - Off";
 	}
 	
 }

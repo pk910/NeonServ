@@ -18,3 +18,4 @@ cmd_merge
 cmd_move
 cmd_open
 cmd_topic
+finish cmd_set
