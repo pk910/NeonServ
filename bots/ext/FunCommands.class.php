@@ -18,6 +18,9 @@ class FunCommands {
 		//send the output thrown by parse_funcmd
 		$channel = Database::getChannel($chan);
 		if($channel == null) return;
+		if($channel->getSetting("toys") == 0) {
+			return;
+		}
 		$db_user = Database::getUser($from);
 		$lang = ($db_user == null ? DEFAULT_LANG : $db_user->getLang());
 		$result = $this->query("SELECT `text` FROM `funcmd` WHERE `cmd` = '".mysql_real_escape_string($command)."' AND (`lang` = '".$lang."'".($lang != DEFAULT_LANG ? " OR `lang` = '".DEFAULT_LANG."'" : "").") ORDER BY `lang` DESC");
