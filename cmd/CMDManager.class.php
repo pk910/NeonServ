@@ -12,7 +12,16 @@ class CMDManager {
 	public static function functionExists($name) {
 		if(class_exists("cmd_".$name))
 			return true;
-		//HipHop build
+		if(!HIPHOP_BUILD) {
+			if(file_exists("cmd/cmd_".$name.".class.php")) {
+				include_once("cmd_".$name.".class.php");
+				if(class_exists("cmd_".$name)) {
+					$class = "cmd_".$name;
+					$class::init();
+					return true;
+				}
+			}
+		}
 		return false;
 	}
 	
