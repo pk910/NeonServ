@@ -56,7 +56,7 @@ class cmd_showban extends cmd {
 			return $out;
 		}
 		foreach($bans as $ban) {
-			$table->add($ban->getMask(), $ban->getOwner(), Tools::time2str(time() - $ban->getTriggered(),2,$lang), ($ban->getTimeout() == 0 ? lang::output($lang,"TIME_NEVER") : Tools::time2str(time() - $ban->getTimeout(),2,$lang)), $ban->getReason());
+			$table->add($ban->getMask(), $ban->getOwner(), Tools::time2str(time() - $ban->getTriggered(),2,$lang), ($ban->getTimeout() == 0 ? lang::output($lang,"TIME_NEVER") : Tools::time2str($ban->getTimeout() - time(),2,$lang)), $ban->getReason());
 		}
 		return $table->end();
 	}
