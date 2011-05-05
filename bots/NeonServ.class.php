@@ -737,11 +737,11 @@ class NeonServ {
 					if($cuser == $user) $found = true;
 				}
 				if(!$found) $botwarobject->users[] = $user;
-				$botnetobject->count++;
+				$botwarobject->count++;
 				if($botwarobject->count > 5 && count($botwarobject->users) > 1) {
 					if(!$botwarobject->noticed) {
 						$opponents = array();
-						foreach($botnetobject->users as $cuser) {
+						foreach($botwarobject->users as $cuser) {
 							//kickban old users
 							if($cuser != $bot->getBotuser()) $opponents[] = $cuser;
 						}
@@ -749,7 +749,7 @@ class NeonServ {
 						if(defined("ALERT_CHANNEL")) {
 							$bot->send("PRIVMSG ".ALERT_CHANNEL." :4BOTWAR ALERT: ".$type." change botwar in ".$channel->getName()." detected. (opponents: ".$opponents.") Please join and help them preventing Botwars.");
 						}
-						$botnetobject->noticed = true;
+						$botwarobject->noticed = true;
 					}
 					return true;
 				}

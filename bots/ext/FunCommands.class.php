@@ -70,6 +70,8 @@ class FunCommands {
 	}
 	
 	private function parse_funcmd($cmd,$header,$is_function = false) {
+		$open = 0;
+		$out = "";
 		for($i=0;$i<strlen($cmd);$i++) {
 			if($cmd[$i] == "{") {
 				$open++;

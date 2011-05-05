@@ -281,7 +281,7 @@ class modcmd {
 						$header->chan = $channel;
 						$header->command = $command;
 						$header->allparams = implode(" ",array_slice($split,$offset + 1));
-						$header->allcutparams = implode(" ",array_slice($cutsplit,$offset + 1));
+						$header->allcutparams = array_slice($cutsplit,$offset + 1);
 						$params[] = $header;
 					}
 					if($mask[$i] == "%CMD")
