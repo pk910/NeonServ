@@ -152,9 +152,10 @@ class FunCommands {
 		$args = $header->allcutparams;
 		for($i=1;$i<=6;$i++) {
 			$all=implode(" ",array_slice($args,($i-1)));
-			$cmd=str_replace("%".$i."|n",($args[($i - 1)] ? $args[($i - 1)] : $header->from->getNick()),$cmd);
+			$arg = (array_key_exists($i-1,$args) ? $args[$i-1] : null);
+			$cmd=str_replace("%".$i."|n",($arg ? $arg : $header->from->getNick()),$cmd);
 			$cmd=str_replace("%".$i."-",$all,$cmd);
-			$cmd=str_replace("%".$i,$args[($i - 1)],$cmd);
+			$cmd=str_replace("%".$i,$arg,$cmd);
 		}
 		return $cmd;
 	}

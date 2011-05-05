@@ -339,12 +339,10 @@ class cmd_set extends cmd {
 		$settings[$i]['valid']=self::VALID_OPTIONS;
 		$settings[$i]['options']=4; //0,1,2,3
 		
-		/* // excluded right now
 		$i++;
 		$settings[$i]['name']="toys";
 		$settings[$i]['field']="toys";
 		$settings[$i]['valid']="0|1|2";
-		*/
 		
 		/* // excluded right now
 		$i++;
