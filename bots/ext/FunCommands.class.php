@@ -42,7 +42,7 @@ class FunCommands {
 				} else {
 					$out=implode(" ",$exp);
 				}
-				$bot->send("PRIVMSG",$chan,$out);
+				$bot->send($chan,$out);
 			}
 		}
 	}
@@ -72,6 +72,7 @@ class FunCommands {
 	private function parse_funcmd($cmd,$header,$is_function = false) {
 		$open = 0;
 		$out = "";
+		$special = "";
 		for($i=0;$i<strlen($cmd);$i++) {
 			if($cmd[$i] == "{") {
 				$open++;
@@ -130,7 +131,7 @@ class FunCommands {
 			case "random_int_save":
 			case "hash":
 			case "random_str_hash":
-				$args = replace_parameters($args,$header);
+				$args = $this->replace_parameters($args,$header);
 				call_user_func_array(array($this, "funcmd_".strtolower($cmd)),$args);
 				break;
 			default:
