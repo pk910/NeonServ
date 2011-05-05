@@ -136,7 +136,12 @@ class Database {
 		Timer::newTimer(1800,"Database","autosave",array());
 	}
 	
-	private static function query($query) {
+	/*
+		PRIVATE!
+		external riggered by
+			- FunCommands->query
+	*/
+	public static function query($query) {
 		if(!mysql_ping()) {
 			self::$mysql['conn'] = mysql_connect(self::$mysql['host'],self::$mysql['user'],self::$mysql['pass'],true);
 			if(!self::$mysql['conn'] || !mysql_select_db(self::$mysql['base'])) {
