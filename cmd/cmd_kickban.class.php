@@ -45,6 +45,7 @@ class cmd_kickban extends cmd {
 				$this->textbot->send("NOTICE",$from,lang::output($this->lang,"USER_NICK_PROTECTED",$target));
 				return;
 			}
+			//TODO: isProtected
 			$processed = false;
 			for($cuser = $chan->getUsers(); $cuser != null; $cuser = $chan->getUsers($cuser)) {
 				if($cuser->getAuth() != null && strtolower($cuser->getAuth()) == strtolower($auth)) {
@@ -70,6 +71,7 @@ class cmd_kickban extends cmd {
 				$this->textbot->send("NOTICE",$from,lang::output($this->lang,"USER_NICK_PROTECTED",$target));
 				return;
 			}
+			//TODO: isProtected
 			if(!$chan->userOnChan($targetuser)) {
 				//USER_NOT_JOINED
 				$this->textbot->send("NOTICE",$from,lang::output($this->lang,"USER_NOT_JOINED",$target,$chan->getName()));

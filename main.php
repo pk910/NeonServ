@@ -112,7 +112,7 @@ require_once("lang/lang.class.php");
 require_once("timer/Timer.class.php");
 require_once("tools/Tools.class.php");
 include_once("errorhandler.inc.php");
-require_once("hiphop.inc.php"); //HipHop build
+if(HIPHOP_BUILD) require_once("hiphop.inc.php"); //HipHop build
 
 //create some objects
 new CacheMultiplexer();

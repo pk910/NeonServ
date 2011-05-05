@@ -59,6 +59,9 @@ if(!defined("SPAMSERV_LIMIT_TIME")) {
 if(!defined("SPAMSERV_NETWORKRULES")) {
 	define("SPAMSERV_NETWORKRULES","<not set>");
 }
+if(!defined("PROTECTED_USERS")) {
+	define("SPAMSERV_NETWORKRULES","ChanServ OpServ");
+}
 
 
 ?>

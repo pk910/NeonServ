@@ -5,6 +5,7 @@ class IRC_User {
 	private $nick,$user,$host,$auth;
 	const FLAG_BOT = 0x0001;
 	const FLAG_REGISTERING = 0x0002;
+	const FLAG_PROTECTED = 0x0004;
 	private $flags;
 	private $firstchan;
 	
@@ -12,6 +13,8 @@ class IRC_User {
 		$this->nick = $nick;
 		$this->user = $user;
 		$this->host = $host;
+		if(in_array($nick,explode(" ",PROTECTED_USERS)))
+			$this->setProtected();
 	}
 	
 	public function getNick() {
@@ -32,6 +35,14 @@ class IRC_User {
 	
 	public function isBot() {
 		return (($this->flags & self::FLAG_BOT) > 0);
+	}
+	
+	public function isProtected() {
+		return (($this->flags & self::FLAG_PROTECTED) > 0);
+	}
+	
+	private function setProtected() {
+		$this->flags |= self::FLAG_PROTECTED;
 	}
 	
 	public function setRegistering() {
@@ -79,6 +90,8 @@ class IRC_User {
 		if($auth == "*" || $auth == "0") return;
 		if($this->auth != null && !$force) return; //don't allow to change Auth if it is already set! (maybe we want to fake the authname of a user  e.g. when someone changed it's auth)
 		$this->auth = $auth;
+		if(in_array("*".$auth,explode(" ",PROTECTED_USERS)))
+			$this->setProtected();
 	}
 	
 	public function getAuth() {

@@ -328,7 +328,7 @@ class NeonServ {
 	public function kick($bot,$user,$channel,$target,$reason) {
 		if($target == $bot->getBotUser()) {
 			$bot->send("JOIN ".$channel->getName());
-		} elseif(!$user->isBot()) {
+		} elseif(!$user->isBot() && !$user->isProtected()) {
 			WhoisHandler::getAuths(array($user,$target),$this,"kick_auth",array($bot,$user,$channel,$target,$reason));
 		}
 	}
@@ -357,7 +357,7 @@ class NeonServ {
 	//Bot $bot, IRC_User $user, IRC_Channel $channel, String $modes
 	public function mode($bot,$user,$channel,$modes) {
 		if($this->checkBotwar($bot,$user,$channel,"mode")) return;
-		if($user->isBot()) return;
+		if($user->isBot() || $user->isProtected()) return;
 		WhoisHandler::recheckAll($channel,$this,"mode_auth",array($bot, $user, $channel, $modes)); //we recheck all everytime
 	}
 	
@@ -602,7 +602,7 @@ class NeonServ {
 	
 	//Bot $bot, IRC_User $user, IRC_Channel $channel, String $text
 	public function ctcp($bot,$from,$channel,$text) {
-		if($from->isBot()) return;
+		if($from->isBot() || $from->isProtected()) return;
 		$text = explode(" ",$text,2);
 		$ctcp = $text[0];
 		$text = (count($text) > 1 ? $text[1] : null);
@@ -663,7 +663,7 @@ class NeonServ {
 	
 	//Bot $bot, IRC_User $user, IRC_Channel $channel, String $text
 	public function notice($bot,$from,$channel,$text) {
-		if($from == null || $from->isBot()) return;
+		if($from == null || $from->isBot() || $from->isProtected()) return;
 		if($channel == null) {
 			//private notice
 		} else {
@@ -707,7 +707,7 @@ class NeonServ {
 	//Bot $bot, IRC_User $user, IRC_Channel $channel, String $oldtopic, String $newtopic
 	public function topic($bot,$user,$channel,$oldtopic,$newtopic) {
 		if($this->checkBotwar($bot,$user,$channel,"topic")) return;
-		if(!$user->isBot()) {
+		if(!$user->isBot() && !$user->isProtected()) {
 			WhoisHandler::getAuth($user,$this,"topic_auth",array($bot,$user,$channel,$oldtopic,$newtopic));
 		}
 	}

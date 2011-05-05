@@ -10,6 +10,6 @@ define("SET_NOGACCESS_ACCESS",600); //global access you need to set nogaccess
 define("SET_NODELETE_ACCESS",200); //global access you need to set nodelete
 define("SPAMSERV_LIMIT_TIME",120); //limit of SpamServ time setting (ram)
 define("SPAMSERV_NETWORKRULES","http://.../..."); //link to the network rules
-
+define("PROTECTED_USERS","ChanServ OpServ *chip"); //protected users (deop kick etc)  nick or *auth
 
 ?>

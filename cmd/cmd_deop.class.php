@@ -71,6 +71,7 @@ class cmd_deop extends cmd {
 					$this->textbot->send("NOTICE",$from,lang::output($this->lang,"USER_NICK_PROTECTED",$target));
 					continue;
 				}
+				//TODO: isProtected
 				if(!$chan->userOnChan($targetuser)) {
 					//user not on chan
 					$noprocess = true;

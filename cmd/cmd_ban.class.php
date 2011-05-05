@@ -68,7 +68,7 @@ class cmd_ban extends cmd {
 					}
 				}
 				//TODO: check if user is protected (+k - Network Service)
-				
+				//isProtected
 				$matching[] = $cuser;
 			}
 		}
