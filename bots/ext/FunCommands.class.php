@@ -132,7 +132,7 @@ class FunCommands {
 			case "hash":
 			case "random_str_hash":
 				$args = $this->replace_parameters($args,$header);
-				call_user_func_array(array($this, "funcmd_".strtolower($cmd)),$args);
+				$return = call_user_func_array(array($this, "funcmd_".strtolower($cmd)),$args);
 				break;
 			default:
 				$return = "?";
@@ -238,12 +238,7 @@ class FunCommands {
 	function funcmd_random_str_hash() {
 		$all = func_get_args();
 		$args=array_slice($all,1);
-		if(($value = $this->funcmd_get(null,null,strtolower('hash_'.$all[0]))) != null) {
-			$rnd = $value;
-		} else {
-			$rnd=rand(0,(count($args)-1));
-			$this->funcmd_save(null,null,strtolower('hash_'.$all[0]),$rnd);
-		}
+		$rnd=hexdec($all[0][1].$all[0][1]) % count($args);
 		return $args[$rnd];
 	}
 	
