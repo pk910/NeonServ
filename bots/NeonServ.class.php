@@ -276,10 +276,10 @@ class NeonServ {
 			$usercount++;
 		}
 		$found = false;
-		if($chan->userOnChan($bot->getBotUser()) && ($chan->getUserFlags($bot->getBotUser(),true) & irc_chanuser::MODE_CHANOP) > 0) $found = true;
+		if($channel->userOnChan($bot->getBotUser()) && ($channel->getUserFlags($bot->getBotUser(),true) & irc_chanuser::MODE_CHANOP) > 0) $found = true;
 		if($found == false) {
 			for($bot = BotHandler::getBot(); $bot != null; $bot = BotHandler::getBot($bot)) {
-				if($chan->userOnChan($bot->getBotUser()) && ($chan->getUserFlags($bot->getBotUser(),true) & irc_chanuser::MODE_CHANOP) > 0) break;
+				if($channel->userOnChan($bot->getBotUser()) && ($channel->getUserFlags($bot->getBotUser(),true) & irc_chanuser::MODE_CHANOP) > 0) break;
 			}
 		}
 		if($bot == null) return; //no oped bots on the channel - do nothing
