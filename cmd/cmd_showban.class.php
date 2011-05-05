@@ -47,16 +47,16 @@ class cmd_showban extends cmd {
 	}
 	
 	private function generateBanlist($user,$bans) {
-		$table = new Table(4);
+		$table = new Table(5);
 		$lang = ($user == null ? DEFAULT_LANG : $user->getLang());
-		$table->add(lang::output($lang,"SHOWBAN_TOP_MASK"), lang::output($lang,"SHOWBAN_TOP_BY"), lang::output($lang,"SHOWBAN_TOP_WHEN"), lang::output($lang,"SHOWBAN_TOP_REASON"));
+		$table->add(lang::output($lang,"SHOWBAN_TOP_MASK"), lang::output($lang,"SHOWBAN_TOP_BY"), lang::output($lang,"SHOWBAN_TOP_WHEN"), lang::output($lang,"SHOWGLINE_TOP_EXPIRE"), lang::output($lang,"SHOWBAN_TOP_REASON"));
 		if(count($bans) == 0) {
 			$out = $table->end();
 			$out[] = lang::output($lang,"LIST_NONE");
 			return $out;
 		}
 		foreach($bans as $ban) {
-			$table->add($ban->getMask(), $ban->getOwner(), Tools::time2str(time() - $ban->getTriggered(),2,$lang), $ban->getReason());
+			$table->add($ban->getMask(), $ban->getOwner(), Tools::time2str(time() - $ban->getTriggered(),2,$lang), ($ban->getTimeout() == 0 ? lang::output($lang,"TIME_NEVER") : Tools::time2str(time() - $ban->getTimeout(),2,$lang)), $ban->getReason());
 		}
 		return $table->end();
 	}
