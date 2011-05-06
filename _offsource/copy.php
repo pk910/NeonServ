@@ -167,4 +167,8 @@ while($channel = mysql_fetch_array($channels)) {
 	
 }
 
+//fix missing triggers
+mysql_query("UPDATE `bot_channels` SET `trigger` = '+' WHERE `trigger` = '' AND `botid` = '".MAINBOT_ID."'",$mysql2['conn']);
+mysql_query("UPDATE `bot_channels` SET `trigger` = '§' WHERE `trigger` = '' AND `botid` = '".SPAMBOT_ID."'",$mysql2['conn']);
+
 ?>
