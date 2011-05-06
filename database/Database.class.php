@@ -612,7 +612,7 @@ class Database {
 	
 	public static function getTableStats() {
 		$stats = array();
-		$result = self::query("SELECT COUNT(*) FROM `channels` WHERE `channel_disabled` = '0'");
+		$result = self::query("SELECT COUNT(*) FROM `channels`");
 		$row = mysql_fetch_row($result);
 		$stats['channels'] = $row[0];
 		$result = self::query("SELECT COUNT(*) FROM `users`");
