@@ -296,7 +296,7 @@ class modcmd {
 						$params[] = &$paramcount;
 					}
 					if($mask[$i] == "%DC") {
-						$params[] = ($channel == null ? null : (($db_channel = Database::getChannel($channel)) != null ? ($db_channel->isDisabled() ? null : $db_channel) : null));
+						$params[] = ($channel == null ? null : (($db_channel = Database::getChannel($channel)) != null ? (Database::isBotOnChannel($bot,$db_channel,true) ? $db_channel : null) : null));
 					}
 					if(is_numeric(substr($mask[$i],1)))
 						$params[] = (($offset + substr($mask[$i],1)) <= count($cutsplit)-1 ? $cutsplit[$offset + substr($mask[$i],1)] : null);
