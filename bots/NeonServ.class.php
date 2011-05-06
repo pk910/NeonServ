@@ -593,7 +593,7 @@ class NeonServ {
 	
 	public function invite($bot,$user,$channel) {
 		if(($db_channel = Database::getChannel($channel)) != null) {
-			if($db_channel->isDisabled() == false) {
+			if(Database::isBotOnChannel($bot,$db_channel)) {
 				$bot->send("JOIN ".$channel->getName());
 			} else {
 				//maybe rejoin?
