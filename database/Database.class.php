@@ -260,9 +260,13 @@ class Database {
 	}
 	
 	
-	public static function addBotChannel($bot,$channel,$trigger = "+") {
+	public static function addBotChannel($bot,$channel,$trigger = null) {
 		if(!is_a($bot,"Bot") || !is_a($channel,"DB_Channel")) return;
 		$botid = $bot->getBotID();
+		if($trigger == null) {
+			$settings = $bot->getBotSettings();
+			$trigger = $settings['defaulttrigger'];
+		}
 		$result = self::query("SELECT `bot_channels`.`id` FROM `bot_channels` WHERE `bot_channels`.`botid` = '".$botid."' AND `bot_channels`.`chanid` = '".$channel->getID()."'");
 		if(mysql_num_rows($result) > 0) return;
 		self::query("INSERT INTO `bot_channels` (`botid`, `chanid`, `trigger`) VALUES ('".$botid."','".$channel->getID()."','".mysql_real_escape_string($trigger)."')");
