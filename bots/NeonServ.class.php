@@ -154,6 +154,7 @@ class NeonServ {
 	}
 	
 	public function join($bot,$user,$channel) {
+		if($from->isBot()) return;
 		WhoisHandler::getAuth($user,$this,"join_auth",array($bot, $user, $channel));
 	}
 	
