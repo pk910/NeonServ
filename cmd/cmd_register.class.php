@@ -101,7 +101,7 @@ class cmd_register extends cmd {
 		}
 		Database::addBotChannel($bot,$channel);
 		$bot->send("JOIN ".$chan->getName());
-		if(is_a($bot->getBotClass,"NeonServ")) { //HACK HACK HACK! TODO: find a better solution
+		if(is_a($bot->getBotClass(),"NeonServ")) { //HACK HACK HACK! TODO: find a better solution
 			$channel->setSetting("registered",time());
 			$channel->setSetting("registrator",$this->user->getID());
 		}
