@@ -157,6 +157,7 @@ function main() {
 	while($running) {
 		$tick++;
 		$wait = BotHandler::loop(); //loop through all bots
+		irc_cache::loop();
 		Database::cleanup(); //clean up Database (free mysql querys, etc)
 		if(USE_PCNTL) pcntl_signal_dispatch();
 		if(Timer::loop()) $wait = false; 
