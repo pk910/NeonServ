@@ -186,12 +186,14 @@ class Bot {
 			$this->socket->send("PONG ".$tokens[$offset+1]);
 			break;
 		case "001":
-			$this->connected = true;
 			if($this->settings['automodes'] != "") {
 				$this->socket->send("MODE ".$tokens[$offset+1]." ".$this->settings['automodes']);
 			}
-			$this->botUser = IRC_Cache::newUser($tokens[$offset+1], $this->settings['ident'], null);
-			IRC_Cache::addBot($this->botUser);
+			if(!$this->connected) {
+				$this->botUser = IRC_Cache::newUser($tokens[$offset+1], $this->settings['ident'], null);
+				IRC_Cache::addBot($this->botUser);
+				$this->connected = true;
+			}
 			$channels = Database::getBotChannels($this);
 			$joinstr = "";
 			foreach($channels as $channel) {
@@ -243,7 +245,13 @@ class Bot {
 				CacheMultiplexer::mode($from,$tokens[$offset+1],implode(" ",array_slice($tokens,3)));
 			break;
 		case "NICK":
-			if(!$this->connected) break;
+			if(!$this->connected){
+				$from->setNick($tokens[$offset+1]);
+				$this->botUser = $from;
+				IRC_Cache::addBot($this->botUser);
+				$this->connected = true;
+				break;
+			}
 			CacheMultiplexer::nick($from,$tokens[$offset+1]);
 			break;
 		case "TOPIC":
