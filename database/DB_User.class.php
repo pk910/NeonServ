@@ -79,7 +79,7 @@ class DB_User {
 		}
 	}
 	
-	public function delChan($cchan) {
+	public function delChan($cchan,$removeLoadedFlag = false) {
 		$prevchan = null;
 		for($chan = $this->firstchan; $chan != null; $chan = $chan->nextchan) {
 			if($chan->getChannel() == $cchan) {
@@ -90,6 +90,9 @@ class DB_User {
 			} else {
 				$prevchan = $chan;
 			}
+		}
+		if($removeLoadedFlag) {
+			$this->loaded &= ~self::LOADED_CHANS;
 		}
 	}
 	

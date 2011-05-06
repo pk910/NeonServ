@@ -76,7 +76,7 @@ class DB_Channel {
 		}
 	}
 	
-	public function delUser($cuser) {
+	public function delUser($cuser,$removeLoadedFlag = false) {
 		$prevuser = null;
 		for($user = $this->firstuser; $user != null; $user = $user->nextuser) {
 			if($user->getUser() == $cuser) {
@@ -87,6 +87,9 @@ class DB_Channel {
 			} else {
 				$prevuser = $user;
 			}
+		}
+		if($removeLoadedFlag) {
+			$this->loaded &= ~self::LOADED_USERS;
 		}
 	}
 	

@@ -42,6 +42,11 @@ class DB_ChanUser {
 		$chan->addUser($this);
 	}
 	
+	public function destroy() {
+		$user->delChan($this,true);
+		$chan->delUser($this,true);
+	}
+	
 	public function saved() {
 		$this->save = 0;
 	}

@@ -52,6 +52,7 @@ class Database {
 				self::save_class($chan);
 				for($chanuser = $chan->getUsers(null,false); $chanuser != null; $chanuser = $chan->getUsers($chanuser,false)) {
 					self::save_class($chanuser);
+					$chanuser->destroy(); //a chanuser can't exist without its channel AND user object
 				}
 				for($ban = $chan->getBans(null,false); $ban != null; $ban = $chan->getBans($ban,false)) {
 					self::save_class($ban);
@@ -72,6 +73,7 @@ class Database {
 				self::save_class($user);
 				for($chanuser = $user->getChannels(null,false); $chanuser != null; $chanuser = $user->getChannels($chanuser,false)) {
 					self::save_class($chanuser);
+					$chanuser->destroy(); //a chanuser can't exist without its channel AND user object
 				}
 				if($lastuser == null) {
 					self::$firstuser = $user->nextuser;
