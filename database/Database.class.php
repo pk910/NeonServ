@@ -260,23 +260,61 @@ class Database {
 	}
 	
 	
-	public static function addBotChannel($bot,$channel) {
+	public static function addBotChannel($bot,$channel,$trigger = "+") {
 		if(!is_a($bot,"Bot") || !is_a($channel,"DB_Channel")) return;
 		$botid = $bot->getBotID();
-		$channels = array();
 		$result = self::query("SELECT `bot_channels`.`id` FROM `bot_channels` WHERE `bot_channels`.`botid` = '".$botid."' AND `bot_channels`.`chanid` = '".$channel->getID()."'");
 		if(mysql_num_rows($result) > 0) return;
-		self::query("INSERT INTO `bot_channels` (`botid`, `chanid`) VALUES ('".$botid."','".$channel->getID()."')");
+		self::query("INSERT INTO `bot_channels` (`botid`, `chanid`, `trigger`) VALUES ('".$botid."','".$channel->getID()."','".mysql_real_escape_string($trigger)."')");
+		self::$channeltrigger[$botid][$channel->getID()] = $trigger;
 	}
 	
 	public static function delBotChannel($bot,$channel) {
 		if(!is_a($bot,"Bot") || !is_a($channel,"DB_Channel")) return;
 		$botid = $bot->getBotID();
-		$channels = array();
 		$result = self::query("SELECT `bot_channels`.`id` FROM `bot_channels` WHERE `bot_channels`.`botid` = '".$botid."' AND `bot_channels`.`chanid` = '".$channel->getID()."'");
 		if(mysql_num_rows($result) == 0) return;
 		$row = mysql_fetch_array($result);
+		unset(self::$channeltrigger[$botid][$row['id']]);
 		self::query("DELETE FROM `bot_channels` WHERE `id` = '".$row['id']."'");
+	}
+	
+	private static function _isBotOnChannel_recrusiv_getTopBotID($lastID) {
+		for($bot = BotHandler::getBot(); $bot != null; $bot = BotHandler::getBot($bot)) {
+			if($bot->getBotID() == $lastID) {
+				$row = $bot->getBotSettings();
+			}
+		}
+		if($row['owner'] != 0) {
+			return $this->_isBotOnChannel_recrusiv_getTopBotID($row['owner']);
+		} else {
+			return $row['id'];
+		}
+	}
+	
+	private static function _isBotOnChannel_recrusiv_isOnChannel($lastID,$channel) {
+		$return = array_key_exists($channel->getID(),self::$channeltrigger[$lastID]);
+		if(!$return) {
+			for($bot = BotHandler::getBot(); $bot != null; $bot = BotHandler::getBot($bot)) {
+				$settings = $bot->getBotSettings();
+				if($settings['owner'] == $lastID) {
+					if(($return = $this->_isBotOnChannel_recrusiv_isOnChannel($settings['id'],$channel))) break;
+				}
+			}
+		}
+		return $return;
+	}
+	
+	public static function isBotOnChannel($bot,$channel,$anyBot = false) {
+		if(!is_a($bot,"Bot") || !is_a($channel,"DB_Channel")) return;
+		$botid = $bot->getBotID();
+		$channels = array();
+		$return = array_key_exists($channel->getID(),self::$channeltrigger[$botid]);
+		if(!$return && $anyBot) {
+			$topid = _isBotOnChannel_recrusiv_getTopBotID($botid);
+			$return = _isBotOnChannel_recrusiv_isOnChannel($botid,$channel);
+		}
+		return $return;
 	}
 	
 	/* public String getChannelTrigger(Bot $bot, IRC_Channel $channel)

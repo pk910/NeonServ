@@ -48,7 +48,6 @@ class cmd_unregister extends cmd {
 		}
 		Database::delBotChannel($bot,$channel);
 		$bot->send("PART ".$chan->getName()." :unregistered");
-		$channel->setDisabled(true);
 		$this->textbot->send("NOTICE",$from,lang::output($this->lang,"UNREGISTER_DONE"));
 	}
 	

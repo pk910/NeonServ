@@ -50,7 +50,6 @@ while($channel = mysql_fetch_array($channels)) {
 	$query = "INSERT INTO `channels` VALUES (";
 	$query .= "NULL, "; //channel_id
 	$query .= "'".escape($channel['name'])."', "; //channel_name
-	$query .= "'".$channel['disabled']."', "; //channel_disabled
 	$query .= "'".$channel['maxusers']."', "; //channel_maxusers
 	$query .= "'".$channel['lastvisit']."', "; //channel_lastvisit
 	$query .= "'".$channel['pubcmd']."', "; //channel_pubcmd

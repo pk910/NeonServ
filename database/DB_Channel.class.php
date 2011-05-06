@@ -2,7 +2,7 @@
 
 class DB_Channel {
 	public $nextchan;
-	private $id,$name,$settings,$settings_updated,$lastuse,$disabled;
+	private $id,$name,$settings,$settings_updated,$lastuse;
 	private $loaded,$save;
 	private $firstuser,$firstban;
 	const LOADED_CORE  = 0x0001;
@@ -10,7 +10,6 @@ class DB_Channel {
 	const LOADED_BANS  = 0x0004;
 	
 	const SAVE_SETTINGS = 0x0001;
-	const SAVE_DISABLED = 0x0002;
 	
 	public function DB_Channel($data) {
 		$this->settings_updated = array();
@@ -32,8 +31,6 @@ class DB_Channel {
 			unset($data['channel_name']);
 			$this->id = $data['channel_id'];
 			unset($data['channel_id']);
-			$this->disabled = $data['channel_disabled'];
-			unset($data['channel_disabled']);
 			$this->settings = array();
 			foreach($data as $index => $value) {
 				if(substr($index,0,8) == "channel_") {
@@ -202,18 +199,6 @@ class DB_Channel {
 		return $this->name;
 	}
 	
-	public function isDisabled() {
-		$this->check_core();
-		return $this->disabled;
-	}
-	
-	public function setDisabled($disable) {
-		$this->check_core();
-		if($this->disabled == $disable) return;
-		$this->disabled = $disable;
-		$this->save |= self::SAVE_DISABLED;
-	}
-	
 	public function getSetting($setting) {
 		$this->check_core();
 		return $this->settings[$setting];
@@ -265,8 +250,6 @@ class DB_Channel {
 			foreach($this->settings_updated as $setting => $true) {
 				$fields["channel_".$setting] = $this->settings[$setting];
 			}
-		} elseif(($this->save & self::SAVE_DISABLED) > 0) {
-			$fields['channel_disabled'] = ($this->disabled ? 1 : 0);
 		}
 		return $fields;
 	}

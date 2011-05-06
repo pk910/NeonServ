@@ -55,7 +55,7 @@ class cmd_register extends cmd {
 			return;
 		}
 		$channel = Database::getChannel($chan->getName());
-		if($channel != null && !$channel->isDisabled()) {
+		if($channel != null && Database::isBotOnChannel($bot,$channel,true)) {
 			//already registered
 			$this->textbot->send("NOTICE",$from,lang::output($this->lang,"REGISTER_ALREADY",$chan->getName()));
 			return;
@@ -69,7 +69,6 @@ class cmd_register extends cmd {
 			for($cuser = $channel->getUsers(); $cuser != null; $cuser = $channel->getUsers($cuser)) {
 				Database::delChanUser($cuser);
 			}
-			$channel->setDisabled(false);
 		} elseif($channel != null) {
 			for($cuser = $channel->getUsers(); $cuser != null; $cuser = $channel->getUsers($cuser)) {
 				if($cuser->getAccess() == 500) {
@@ -82,7 +81,6 @@ class cmd_register extends cmd {
 					$ownerset = true;
 				}
 			}
-			$channel->setDisabled(false);
 		} else {
 			$channel = Database::newChannel($chan);
 		}
@@ -91,8 +89,10 @@ class cmd_register extends cmd {
 		}
 		Database::addBotChannel($bot,$channel);
 		$bot->send("JOIN ".$chan->getName());
-		$channel->setSetting("registered",time());
-		$channel->setSetting("registrator",$this->user->getID());
+		if(is_a($bot->getBotClass,"NeonServ")) { //HACK HACK HACK! TODO: find a better solution
+			$channel->setSetting("registered",time());
+			$channel->setSetting("registrator",$this->user->getID());
+		}
 		//registered
 		$this->textbot->send("NOTICE",$from,lang::output($this->lang,"REGISTER_DONE",$chan->getName(),$auth));
 	}
