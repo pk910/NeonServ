@@ -197,7 +197,7 @@ class DB_User {
 				break;
 			}
 		}
-		if(($channel->getSetting("nogaccess") == "1" && !$this->isBotAdmin()) || !$this->getGodMode()) {
+		if(($channel->getSetting("nogaccess") == "1" && $this->getAccess() < SET_NOGACCESS_ACCESS) || !$this->getGodMode()) {
 			return $chanaccess;
 		}
 		return ($this->getAccess() > $chanaccess && $override ? $this->getAccess() : $chanaccess);
