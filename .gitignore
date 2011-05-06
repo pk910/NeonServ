@@ -4,3 +4,4 @@ run.bat
 /config.inc.php
 /compiled
 compile.sh
+/_offsource/copy_settings.inc.php

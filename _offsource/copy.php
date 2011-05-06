@@ -1,15 +1,9 @@
 <?php
 //copy tool:  neonserv v3 => v4
 
-$mysql1['host']="localhost";
-$mysql1['user']="neonserv";
-$mysql1['pass']="A6HxDwBZw8bfJa8b";
-$mysql1['base']="neonserv_prod";
-
-$mysql2['host']="localhost";
-$mysql2['user']="neonserv_v4";
-$mysql2['pass']="FPnMMS728d5qxsae";
-$mysql2['base']="neonserv_v4";
+//yea i've commited the password :D
+//hum   already changed in the mysql server :P
+require_once("copy_settings.inc.php");
 
 define("MAINBOT_ID",1);
 define("SPAMBOT_ID",2);
