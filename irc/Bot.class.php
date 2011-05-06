@@ -10,6 +10,7 @@ class Bot {
 	private $botUser;
 	private $botclass;
 	private $serverinfo;
+	private $connected;
 	
 	public function init($settings,$useclass = false) {
 		$this->socket = new Client();
@@ -117,6 +118,7 @@ class Bot {
 						$this->socket->send("PASS ".$this->settings['pass']);
 					$this->socket->send("USER ".$this->settings['ident']." \"\" \"\" :".$this->settings['realname']);
 					$this->socket->send("NICK ".$this->settings['nick']);
+					$this->connected = false;
 				}
 			}
 		}
@@ -184,6 +186,7 @@ class Bot {
 			$this->socket->send("PONG ".$tokens[$offset+1]);
 			break;
 		case "001":
+			$this->connected = true;
 			if($this->settings['automodes'] != "") {
 				$this->socket->send("MODE ".$tokens[$offset+1]." ".$this->settings['automodes']);
 			}
@@ -240,6 +243,7 @@ class Bot {
 				CacheMultiplexer::mode($from,$tokens[$offset+1],implode(" ",array_slice($tokens,3)));
 			break;
 		case "NICK":
+			if(!$this->connected) break;
 			CacheMultiplexer::nick($from,$tokens[$offset+1]);
 			break;
 		case "TOPIC":
