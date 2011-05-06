@@ -14,6 +14,7 @@ class CacheMultiplexer {
 		}
 		if($botJoin) {
 			$channel = IRC_Cache::getChannel($chan);
+			/*
 			$anotherBot = false;
 			for($irc_user = $channel->getUsers(); $irc_user != null; $irc_user = $channel->getUsers($irc_user)) {
 				if($irc_user->isBot() && $irc_user != $user) {
@@ -21,15 +22,16 @@ class CacheMultiplexer {
 				}
 			}
 			if(!$anotherBot) {
-				WhoisHandler::recheckAll($channel, self::$myclass, "joinDone", array($user, $chan),true);
-				for($bot = BotHandler::getBot(); $bot != null; $bot = BotHandler::getBot($bot)) {
-					if($bot->getBotUser() == $user) {
-						$bot->send("MODE ".$chan); //request mode list
-						$bot->send("MODE ".$chan." +b"); //request ban list
-					}
+			*/
+			WhoisHandler::recheckAll($channel, self::$myclass, "joinDone", array($user, $chan),true);
+			for($bot = BotHandler::getBot(); $bot != null; $bot = BotHandler::getBot($bot)) {
+				if($bot->getBotUser() == $user) {
+					$bot->send("MODE ".$chan); //request mode list
+					$bot->send("MODE ".$chan." +b"); //request ban list
 				}
-				return;
 			}
+			return;
+			//}
 		}
 		WhoisHandler::getAuth($user, self::$myclass, "joinDone", array($user, $chan));
 	}
