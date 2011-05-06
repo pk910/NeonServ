@@ -3,12 +3,12 @@
 
 $mysql1['host']="localhost";
 $mysql1['user']="neonserv";
-$mysql1['pass']="";
+$mysql1['pass']="A6HxDwBZw8bfJa8b";
 $mysql1['base']="neonserv_prod";
 
 $mysql2['host']="localhost";
 $mysql2['user']="neonserv_v4";
-$mysql2['pass']="";
+$mysql2['pass']="FPnMMS728d5qxsae";
 $mysql2['base']="neonserv_v4";
 
 define("MAINBOT_ID",1);
@@ -39,7 +39,7 @@ function escape($str) {
 }
 
 //users
-$users = mysql_query("SELECT * FROM `user`");
+$users = mysql_query("SELECT * FROM `user`",$mysql1['conn']);
 while($user = mysql_fetch_array($users)) {
 	$query = "INSERT INTO `users` VALUES (";
 	$query .= "NULL, "; //user_id
@@ -48,7 +48,7 @@ while($user = mysql_fetch_array($users)) {
 	$query .= "'".$user['god']."', "; //user_god
 	$query .= "'".$user['lang']."');"; //user_lang
 	
-	mysql_query($query,$mysql2['conn']);
+	mysql_query($query,$mysql2['conn']) or die(mysql_error());
 }
 
 $channels = mysql_query("SELECT * FROM `channel`",$mysql1['conn']);
@@ -117,10 +117,11 @@ while($channel = mysql_fetch_array($channels)) {
 	$row = mysql_fetch_array($res);
 	$res = mysql_query("SELECT `user_id` FROM `users` WHERE `user_user` = '".escape($row['user'])."'",$mysql2['conn']);
 	$row = mysql_fetch_array($res);
-	$query .= "'".$row['user_id']."'"; //channel_registrator
+	$query .= "'".$row['user_id']."',"; //channel_registrator
+	$query .= "'".$channel['toys']."'"; //channel_toys
 	$query.=" );";
 	
-	mysql_query($query,$mysql2['conn']);
+	mysql_query($query,$mysql2['conn']) or die(mysql_error());
 	$cid = mysql_insert_id();
 	
 	//chanuser

@@ -369,17 +369,29 @@ class cmd_set extends cmd {
 		$settings[$i]['valid']=self::VALID_BOOLEAN | self::VALID_FUNCTION;
 		$settings[$i]['function']="nogaccess";
 		
+		/*
 		$i++;
 		$settings[$i]['name']="spamserv";
 		$settings[$i]['valid']=self::VALID_BOOLEAN | self::VALID_FUNCTION;
 		$settings[$i]['function']="spamserv";
+		*/
 		
 		return $settings;
 	}
 	
 	private function dynlimit($channel,$from = null, $value = null) {
 		if($value) {
-			//TODO: we have to save the new value
+			if($value > 0) {
+				$irc_channel = irc_cache::getChannel($channel->getName());
+				$count = 0;
+				for($cuser = $irc_channel->getUsers(); $cuser != null; $cuser = $irc_channel->getUsers($cuser)) {
+					$count++;
+				}
+				$this->bot->send("MODE ".$channel->getName()." +l ".($count+$value));
+			} else {
+				$this->bot->send("MODE ".$channel->getName()." -l");
+			}
+			$channel->setSetting("dynlimit",$value);
 		}
 		return $channel->getSetting("dynlimit");
 	}
@@ -417,16 +429,10 @@ class cmd_set extends cmd {
 	
 	private function modes($channel,$from = null, $value = null) {
 		if($value) {
-			//TODO: we have to save the new value
+			//TODO: mode check
+			$channel->setSetting("modes",$value);
 		}
-		return "-";
-	}
-	
-	private function spamserv($channel,$from = null, $value = null) {
-		if($value) {
-			//TODO: we have to save the new value
-		}
-		return "0 - Off";
+		return $channel->getSetting("modes");;
 	}
 	
 }
