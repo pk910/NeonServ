@@ -4,7 +4,7 @@ class cmd_register extends cmd {
 	public static $forcedparams = "%B %U %C";
 	public static $defaultparams = "%1 %2";
 	public static $forcedflags = 0;
-	public static $min_params = 1;
+	public static $min_params = 0;
 	public static $require_access = 0;
 	private $lang,$user,$textbot;
 	
@@ -24,7 +24,14 @@ class cmd_register extends cmd {
 		$this->user = Database::getUser($from);
 		$this->lang = ($this->user == null ? DEFAULT_LANG : $this->user->getLang());
 		//access to this command is controlled by the database.
-		if($target == "" || strtolower($target) == strtolower($from->getNick())) {
+		if($target == "") {
+			$channel = Database::getChannel($chan->getName());
+			if(!Database::isAnyBotOnChannel($channel)) {
+				$this->textbot->send("NOTICE",$from,lang::output($lang,"LESS_PARAMCOUNT"));
+				return;
+			}
+			$this->register($bot,$from,$chan,"2","<old owner>",null);
+		} else if(strtolower($target) == strtolower($from->getNick())) {
 			$this->register($bot,$from,$chan,$from->getAuth(),$from->getNick(),$noreset);
 		} else if($target[0] == "*") {
 			WhoisHandler::checkUser(substr($target,1),$this,"checkedAuth",array($bot, $from, $chan, $noreset));
@@ -50,7 +57,7 @@ class cmd_register extends cmd {
 	}
 	
 	public function register($bot,$from,$chan,$noreset,$auth,$nick = null) {
-		if($auth == null && $nick != null) {
+		if($auth == null && $nick != null && $noreset != "2") {
 			$this->textbot->send("NOTICE",$from,lang::output($this->lang,"USER_NOT_AUTHED",$nick));
 			return;
 		}
@@ -60,16 +67,18 @@ class cmd_register extends cmd {
 			$this->textbot->send("NOTICE",$from,lang::output($this->lang,"REGISTER_ALREADY",$chan->getName()));
 			return;
 		}
-		$user = Database::getUser($auth);
-		if($user == null) {
-			$user = Database::newUser($auth);
+		if($noreset != "2") {
+			$user = Database::getUser($auth);
+			if($user == null) {
+				$user = Database::newUser($auth);
+			}
 		}
 		$ownerset = false;
-		if($channel != null && $noreset != "1") {
+		if($channel != null && $noreset != "1" && $noreset != "2") {
 			for($cuser = $channel->getUsers(); $cuser != null; $cuser = $channel->getUsers($cuser)) {
 				Database::delChanUser($cuser);
 			}
-		} elseif($channel != null) {
+		} elseif($channel != null && $noreset != "2") {
 			for($cuser = $channel->getUsers(); $cuser != null; $cuser = $channel->getUsers($cuser)) {
 				if($cuser->getAccess() == 500) {
 					if($cuser->getUser() == $user) 
@@ -81,10 +90,13 @@ class cmd_register extends cmd {
 					$ownerset = true;
 				}
 			}
+		} else if($channel != null) {
+			$this->textbot->send("NOTICE",$from,"This channel is NOT in the database, yet. so you can't pass the \0022\002 (do not touch userlist) argument");
+			return;
 		} else {
 			$channel = Database::newChannel($chan);
 		}
-		if(!$ownerset) {
+		if(!$ownerset && $noreset != "2") {
 			$chanuser = Database::newChanUser($channel,$user,500);
 		}
 		Database::addBotChannel($bot,$channel);

@@ -286,7 +286,7 @@ class Database {
 			}
 		}
 		if($row['owner'] != 0) {
-			return $this->_isBotOnChannel_recrusiv_getTopBotID($row['owner']);
+			return self::_isBotOnChannel_recrusiv_getTopBotID($row['owner']);
 		} else {
 			return $row['id'];
 		}
@@ -298,7 +298,7 @@ class Database {
 			for($bot = BotHandler::getBot(); $bot != null; $bot = BotHandler::getBot($bot)) {
 				$settings = $bot->getBotSettings();
 				if($settings['owner'] == $lastID) {
-					if(($return = $this->_isBotOnChannel_recrusiv_isOnChannel($settings['id'],$channel))) break;
+					if(($return = self::_isBotOnChannel_recrusiv_isOnChannel($settings['id'],$channel))) break;
 				}
 			}
 		}
@@ -306,15 +306,24 @@ class Database {
 	}
 	
 	public static function isBotOnChannel($bot,$channel,$anyBot = false) {
+		if($bot == null && is_a($channel,"DB_Channel")) return self::isAnyBotOnChannel($channel);
 		if(!is_a($bot,"Bot") || !is_a($channel,"DB_Channel")) return;
 		$botid = $bot->getBotID();
 		$channels = array();
 		$return = array_key_exists($channel->getID(),self::$channeltrigger[$botid]);
 		if(!$return && $anyBot) {
-			$topid = _isBotOnChannel_recrusiv_getTopBotID($botid);
-			$return = _isBotOnChannel_recrusiv_isOnChannel($botid,$channel);
+			$topid = self::_isBotOnChannel_recrusiv_getTopBotID($botid);
+			$return = self::_isBotOnChannel_recrusiv_isOnChannel($botid,$channel);
 		}
 		return $return;
+	}
+	
+	public static function isAnyBotOnChannel($channel) {
+		if(!is_a($channel,"DB_Channel")) return;
+		for($bot = BotHandler::getBot(); $bot != null; $bot = BotHandler::getBot($bot)) {
+			if(array_key_exists($channel->getID(),self::$channeltrigger[$bot->getBotID()])) return true;
+		}
+		return false;
 	}
 	
 	/* public String getChannelTrigger(Bot $bot, IRC_Channel $channel)
