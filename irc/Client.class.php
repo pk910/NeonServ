@@ -46,6 +46,7 @@ class Client {
 					if(DEBUG_RAW) echo"[recv] ".$line."\n";
 					$this->traffic['in'] += strlen($line);
 					$lines[] = $line;
+					if(count($lines) >= 20) break;
 				}
 			}
 			return implode("\n",$lines);
