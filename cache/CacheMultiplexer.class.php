@@ -16,7 +16,7 @@ class CacheMultiplexer {
 			$channel = IRC_Cache::getChannel($chan);
 			
 			$anotherBot = false;
-			for($irc_user = $channel->getUsers(); $irc_user != null; $irc_user = $channel->getUsers($irc_user)) {
+			for(list($irc_user,$index) = $channel->getUsers(); $irc_user != null; list($irc_user,$index) = $channel->getUsers($index)) {
 				if($irc_user->isBot() && $irc_user != $user) {
 					$anotherBot = true;
 				}

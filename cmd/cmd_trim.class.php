@@ -55,7 +55,7 @@ class cmd_trim extends cmd {
 	
 	public function trim_users($bot, $from, $channel, $lower_access, $higher_access, $duration, $whois) {
 		$onchan = array();
-		for($cuser = $whois->channel->getUsers(); $cuser != null; $cuser = $whois->channel->getUsers($cuser)) {
+		for(list($cuser,$index) = $whois->channel->getUsers(); $cuser != null; list($cuser,$index) = $whois->channel->getUsers($index)) {
 			if($cuser->getAuth() != null) {
 				$onchan[strtolower($cuser->getAuth())] = true;
 			}

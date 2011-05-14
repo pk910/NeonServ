@@ -74,7 +74,7 @@ class cmd_op extends cmd {
 		$user = Database::getUser($from);
 		$lang = ($user == null ? DEFAULT_LANG : $user->getLang());
 		$processedauth = array();
-		for($cuser = $whois->channel->getUsers(); $cuser != null; $cuser = $whois->channel->getUsers($cuser)) {
+		for(list($cuser,$index) = $whois->channel->getUsers(); $cuser != null; list($cuser,$index) = $whois->channel->getUsers($index)) {
 			if($cuser->getAuth() != null && in_array(strtolower($cuser->getAuth()),$opauth)) {
 				$processedauth[strtolower($cuser->getAuth())] = true;
 				$this->oppedusers = true;

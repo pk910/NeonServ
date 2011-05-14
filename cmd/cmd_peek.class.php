@@ -32,7 +32,7 @@ class cmd_peek extends cmd {
 		$ops = array();
 		$ops[0] = "";
 		$opsline = 0;
-		for($user = $chan->getUsers(); $user != null; $user = $chan->getUsers($user)) {
+		for(list($user,$index) = $chan->getUsers(); $user != null; list($user,$index) = $chan->getUsers($index)) {
 			$flags = $chan->getUserFlags($user,true);
 			$usercount[0]++;
 			if(($flags & irc_chanuser::MODE_CHANOP) > 0) {

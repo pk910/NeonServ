@@ -2,7 +2,7 @@
 
 class IRC_Channel {
 	private $name;
-	private $firstuser,$firstban;
+	private $users,$firstban;
 	private $modes,$modevalues;
 	private $topic;
 	private $cache;
@@ -19,86 +19,82 @@ class IRC_Channel {
 	
 	public function addUser($user) {
 		if(!is_a($user,"IRC_ChanUser")) return;
-		if($this->firstuser == null) {
-			$this->firstuser = $user;
-			return;
-		}
-		for($cuser = $this->firstuser; $cuser != null; $cuser = $cuser->nextuser) {
-			if($cuser->nextuser == null) {
-				$cuser->nextuser = $user;
-				break;
-			}
+		$this->users[strtolower($user->getUser()->getNick())] = $user;
+	}
+	
+	public function changeUserNick($oldnick,$newnick) {
+		if(array_key_exists(strtolower($oldnick),$this->users)) {
+			$this->users[strtolower($newnick)] = $this->users[strtolower($oldnick)];
+			unset($this->users[strtolower($oldnick)]);
 		}
 	}
 	
 	public function delUser($user) {
 		if(!is_a($user,"IRC_User")) return;
-		$prevuser = null;
-		for($cuser = $this->firstuser; $cuser != null; $cuser = $cuser->nextuser) {
-			if($cuser->getUser() == $user) {
-				if($prevuser == null) {
-					$this->firstuser = $cuser->nextuser;
-				} else {
-					$prevuser->nextuser = $cuser->nextuser;
-				}
-				break;
-			} else
-				$prevuser = $cuser;
+		if(array_key_exists(strtolower($user->getNick()),$this->users)) {
+			unset($this->users[strtolower($user->getNick())]);
 		}
 	}
 	
 	public function userOnChan($user) {
 		if(!is_a($user,"IRC_User")) return;
-		for($cuser = $this->firstuser; $cuser != null; $cuser = $cuser->nextuser) {
-			if($cuser->getUser() == $user) 
-				return true;
-		}
-		return false;
+		return array_key_exists(strtolower($user->getNick()),$this->users);
 	}
 	
 	public function getUserFlags($user,$intvalue = false) {
 		if(!is_a($user,"IRC_User")) return;
-		for($cuser = $this->firstuser; $cuser != null; $cuser = $cuser->nextuser) {
-			if($cuser->getUser() == $user) 
-				return $cuser->getFlags($intvalue);
+		if(array_key_exists(strtolower($user->getNick()),$this->users)) {
+			$cuser = $this->users[strtolower($user->getNick())];
+			return $cuser->getFlags($intvalue);
 		}
 		return null;
 	}
 	
 	public function addUserFlags($user,$flags) {
 		if(!is_a($user,"IRC_User")) return;
-		for($cuser = $this->firstuser; $cuser != null; $cuser = $cuser->nextuser) {
-			if($cuser->getUser() == $user) 
-				return $cuser->setFlags($flags);
+		if(array_key_exists(strtolower($user->getNick()),$this->users)) {
+			$cuser = $this->users[strtolower($user->getNick())];
+			return $cuser->setFlags($flags);
 		}
 		return null;
 	}
 	
 	public function delUserFlags($user,$flags) {
 		if(!is_a($user,"IRC_User")) return;
-		for($cuser = $this->firstuser; $cuser != null; $cuser = $cuser->nextuser) {
-			if($cuser->getUser() == $user) 
-				return $cuser->clrFlags($flags);
+		if(array_key_exists(strtolower($user->getNick()),$this->users)) {
+			$cuser = $this->users[strtolower($user->getNick())];
+			return $cuser->clrFlags($flags);
 		}
 		return null;
 	}
 	
-	public function getUsers($lastUser = null) {
-		if($lastUser == null) {
-			return ($this->firstuser == null ? null : $this->firstuser->getUser());
+	public function getUsers($lastindex = null) {
+		$f = false;
+		$nextindex = null;
+		$currentindex = null;
+		foreach($this->users as $index => $chanuser) {
+			if($f == true) {
+				$nextindex = $index;
+				break;
+			}
+			if($lastindex == null) $f = true;
+			elseif($index == $lastindex) $f = true;
+			if($f) {
+				$currentindex = $index;
+			}
 		}
-		if(!is_a($lastUser,"IRC_User")) return;
-		for($user = $this->firstuser; $user != null; $user = $user->nextuser) {
-			if($user->getUser() == $lastUser) 
-				return ($user->nextuser == null ? null : $user->nextuser->getUser());
-		}
-		return null;
+		return array(($currentindex == null ? null : $this->users[$currentindex]->getUser()) ,$nextindex);
+	}
+	
+	public function getUserCount() {
+		return count($this->users);
 	}
 	
 	public function getChanUser($user) {
 		if(!is_a($user,"IRC_User")) return;
-		for($cuser = $this->firstuser; $cuser != null; $cuser = $cuser->nextuser) {
-			if($cuser->getUser() == $user) return $cuser;
+		if(array_key_exists(strtolower($user->getNick()),$this->users)) {
+			$cuser = $this->users[strtolower($user->getNick())];
+			return $cuser;
 		}
 		return null;
 	}

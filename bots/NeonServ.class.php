@@ -78,7 +78,8 @@ class NeonServ {
 		$flags = CMDManager::getFunctionFlags($bind['function']);
 		$user = Database::getUser($from);
 		$lang = ($user == null ? DEFAULT_LANG : $user->getLang());
-		if(($flags & CMDFLAG_VALIDCHAN) && ($chan == null || $chan->getUsers() == null)) {
+		$chanuser = ($chan == null ? array(null) : $chan->getUsers());
+		if(($flags & CMDFLAG_VALIDCHAN) > 0 && $chanuser[0] == null) {
 			$textbot->send("NOTICE",$from,lang::output($lang,"CMD_CHANNEL"));
 			return;
 		}
@@ -173,10 +174,7 @@ class NeonServ {
 		}
 		//[END] check for active bans
 		//update channel maximum users
-		$usercount = 0;
-		for($cuser = $channel->getUsers(); $cuser != null; $cuser = $channel->getUsers($cuser)) {
-			$usercount++;
-		}
+		$usercount = $channel->getUserCount();
 		if($db_channel->getSetting("maxusers") < $usercount) {
 			$db_channel->setSetting("maxusers",$usercount);
 		}
@@ -218,7 +216,7 @@ class NeonServ {
 			if($access >= $db_channel->getSetting("userinfo") && $db_chanuser->getInfoLine() != "") {
 				$onchan = false;
 				//check if the user is already on the channel
-				for($cuser = $channel->getUsers(); $cuser != null; $cuser = $channel->getUsers($cuser)) {
+				for(list($cuser,$index) = $channel->getUsers(); $cuser != null; list($cuser,$index) = $channel->getUsers($index)) {
 					if($cuser->getAuth() != null && strtolower($cuser->getAuth()) == strtolower($user->getAuth())) {
 						$onchan = true;
 						break;
@@ -272,10 +270,7 @@ class NeonServ {
 		if($db_channel == null) return;
 		$dynlimit = $db_channel->getSetting("dynlimit");
 		if($dynlimit == 0) return;
-		$usercount = 0;
-		for($cuser = $channel->getUsers(); $cuser != null; $cuser = $channel->getUsers($cuser)) {
-			$usercount++;
-		}
+		$usercount = $channel->getUserCount();
 		$found = false;
 		if($channel->userOnChan($bot->getBotUser()) && ($channel->getUserFlags($bot->getBotUser(),true) & irc_chanuser::MODE_CHANOP) > 0) $found = true;
 		if($found == false) {
@@ -293,7 +288,7 @@ class NeonServ {
 		//check if there are 0 users in the channel
 		$bots = array();
 		$users = false;
-		for($cuser = $channel->getUsers(); $cuser != null; $cuser = $channel->getUsers($cuser)) {
+		for(list($cuser,$index) = $channel->getUsers(); $cuser != null; list($cuser,$index) = $channel->getUsers($index)) {
 			if($cuser->isBot()) {
 				$bots[] = $cuser;
 			} else {
@@ -574,7 +569,7 @@ class NeonServ {
 				$this->textbot->send("NOTICE",$from,lang::output($lang,"BAN_ALREADY",$cban->getmask(),$channel->getName()));
 				return false;
 			}
-			for($cuser = $chan->getUsers(); $cuser != null; $cuser = $chan->getUsers($cuser)) {
+			for(list($cuser,$index) = $chan->getUsers(); $cuser != null; list($cuser,$index) = $chan->getUsers($index)) {
 				if($ban->match($cuser)) {
 					if($cuser->getAuth() != null && $user = Database::getUser($cuser)) {
 						$uaccess = $user->getChannelAccess($channel,false);

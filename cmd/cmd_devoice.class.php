@@ -49,7 +49,7 @@ class cmd_devoice extends cmd {
 					continue;
 				}
 				$processed = false;
-				for($cuser = $chan->getUsers(); $cuser != null; $cuser = $chan->getUsers($cuser)) {
+				for(list($cuser,$index) = $chan->getUsers(); $cuser != null; list($cuser,$index) = $chan->getUsers($index)) {
 					if($cuser->getAuth() != null && strtolower($cuser->getAuth()) == strtolower($auth)) {
 						$processed = true;
 						$devoicedusers = true;

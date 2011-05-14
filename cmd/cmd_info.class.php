@@ -22,7 +22,7 @@ class cmd_info extends cmd {
 		$lang = ($user == null ? DEFAULT_LANG : $user->getLang());
 		$owner = "";
 		$users = 0;
-		for($cuser = $channel->getUsers(); $cuser != null; $cuser = $channel->getUsers($cuser)) {
+		for(list($cuser,$index) = $channel->getUsers(); $cuser != null; list($cuser,$index) = $channel->getUsers($index)) {
 			if($cuser->getAccess() == 500) {
 				if($owner != "") $owner.=", ";
 				$owner.=$cuser->getUser()->getUsername();

@@ -52,7 +52,8 @@ class NeonSpam {
 		$flags = CMDManager::getFunctionFlags($bind['function']);
 		$user = Database::getUser($from);
 		$lang = ($user == null ? DEFAULT_LANG : $user->getLang());
-		if(($flags & CMDFLAG_VALIDCHAN) && ($chan == null || $chan->getUsers() == null)) {
+		$chanuser = ($chan == null ? array(null) : $chan->getUsers());
+		if(($flags & CMDFLAG_VALIDCHAN) > 0 && $chanuser[0] == null) {
 			$textbot->send("NOTICE",$from,lang::output($lang,"CMD_CHANNEL"));
 			return;
 		}

@@ -246,7 +246,7 @@ class cmd_mode extends cmd {
 				$this->textbot->send("NOTICE",$from,lang::output($this->lang,"BAN_ALREADY",$cban->getmask(),$channel->getName()));
 				return false;
 			}
-			for($cuser = $users->channel->getUsers(); $cuser != null; $cuser = $users->channel->getUsers($cuser)) {
+			for(list($cuser,$index) = $chan->getUsers(); $cuser != null; list($cuser,$index) = $chan->getUsers($index)) {
 				if($ban->match($cuser)) {
 					if($cuser->getAuth() != null && $user = Database::getUser($cuser,false)) {
 						$uaccess = $user->getChannelAccess($channel,false);

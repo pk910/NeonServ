@@ -34,7 +34,7 @@ class cmd_users extends cmd {
 		$tmp = array();
 		$onchan = array();
 		$pmatch = Tools::preg_prepare($match);
-		for($cuser = $whois->channel->getUsers(); $cuser != null; $cuser = $whois->channel->getUsers($cuser)) {
+		for(list($cuser,$index) = $whois->channel->getUsers(); $cuser != null; list($cuser,$index) = $whois->channel->getUsers($index)) {
 			if($cuser->getAuth() != null) {
 				$onchan[strtolower($cuser->getAuth())] = true;
 			}

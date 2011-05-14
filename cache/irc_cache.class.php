@@ -30,14 +30,14 @@ class IRC_Cache {
 		foreach(self::$channels as $chan) {
 			$keep = false;
 			if((self::$loopflags & self::FLAG_CHECKBOTS) > 0) {
-				for($user = $chan->getUsers(); $user != null; $user = $chan->getUsers($user)) {
+				for(list($user,$index) = $chan->getUsers(); $user != null; list($user,$index) = $chan->getUsers($index)) {
 					if($user->isBot()) $keep = true;
 				}
 			} else 
-				$keep = ($chan->getUsers() != null);
+				$keep = ($chan->getUserCount() != 0);
 			if(!$keep && !WhoisHandler::channelInUse($chan)) {
 				unset(self::$channels[$chanindex]);
-				for($user = $chan->getUsers(); $user != null; $user = $chan->getUsers($user)) {
+				for(list($user,$index) = $chan->getUsers(); $user != null; list($user,$index) = $chan->getUsers($index)) {
 					$user->delChannel($chan);
 				}
 			} else {

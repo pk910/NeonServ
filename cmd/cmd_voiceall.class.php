@@ -26,7 +26,7 @@ class cmd_voiceall extends cmd {
 			$this->textbot->send("NOTICE",$from,lang::output($this->lang,"ACCESS_DENIED",$channel->getName()));
 			return;
 		}
-		for($cuser = $chan->getUsers(); $cuser != null; $cuser = $chan->getUsers($cuser)) {
+		for(list($cuser,$index) = $chan->getUsers(); $cuser != null; list($cuser,$index) = $chan->getUsers($index)) {
 			if(($chan->getUserFlags($cuser,true) & irc_chanuser::MODE_VOICED) == 0) {
 				$this->voiceUser($cuser->getNick(),$chan);
 			}

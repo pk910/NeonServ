@@ -89,7 +89,7 @@ class WhoisHandler {
 		$newentry->targetmethod = $targetmethod;
 		$newentry->params = $params;
 		$dowho = false;
-		for($user = $channel->getUsers(); $user != null; $user = $channel->getUsers($user)) {
+		for(list($user,$index) = $channel->getUsers(); $user != null; list($user,$index) = $channel->getUsers($index)) {
 			if($user->getAuth() == null) $dowho = true;
 		}
 		if(!$dowho && !$force) {

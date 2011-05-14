@@ -62,7 +62,7 @@ class cmd_timeban extends cmd {
 			return;
 		}
 		$matching = array();
-		for($cuser = $users->channel->getUsers(); $cuser != null; $cuser = $users->channel->getUsers($cuser)) {
+		for(list($cuser,$index) = $users->channel->getUsers(); $cuser != null; list($cuser,$index) = $users->channel->getUsers($index)) {
 			if($ban->match($cuser)) {
 				if($cuser->getAuth() != null && $user = Database::getUser($cuser,false)) {
 					$uaccess = $user->getChannelAccess($channel,false);

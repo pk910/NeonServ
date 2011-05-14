@@ -383,10 +383,7 @@ class cmd_set extends cmd {
 		if($value) {
 			if($value > 0) {
 				$irc_channel = irc_cache::getChannel($channel->getName());
-				$count = 0;
-				for($cuser = $irc_channel->getUsers(); $cuser != null; $cuser = $irc_channel->getUsers($cuser)) {
-					$count++;
-				}
+				$count = $irc_channel->getUserCount();
 				$this->bot->send("MODE ".$channel->getName()." +l ".($count+$value));
 			} else {
 				$this->bot->send("MODE ".$channel->getName()." -l");

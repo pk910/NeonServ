@@ -70,7 +70,7 @@ class cmd_seen extends cmd {
 	
 	public function seen_auth($bot,$from,$channel,$auth,$chanuser,$whois) {
 		$onchan = array();
-		for($cuser = $whois->channel->getUsers(); $cuser != null; $cuser = $whois->channel->getUsers($cuser)) {
+		for(list($cuser,$index) = $whois->channel->getUsers(); $cuser != null; list($cuser,$index) = $whois->channel->getUsers($index)) {
 			if($cuser->getAuth() != null) {
 				$onchan[strtolower($cuser->getAuth())] = true;
 			}

@@ -38,7 +38,7 @@ class cmd_resync extends cmd {
 		}
 		if($match == "") $match = "*";
 		$pmatch = Tools::preg_prepare($match);
-		for($cuser = $users->channel->getUsers(); $cuser != null; $cuser = $users->channel->getUsers($cuser)) {
+		for(list($cuser,$index) = $users->channel->getUsers(); $cuser != null; list($cuser,$index) = $users->channel->getUsers($index)) {
 			if(!preg_match("#^".$pmatch."\$#i",$cuser->getNick())) continue;
 			$flags = $chan->getUserFlags($cuser,true);
 			$rights = 0;

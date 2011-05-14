@@ -22,6 +22,9 @@ class IRC_User {
 	
 	public function setNick($nick) {
 		irc_cache::changenick($this->nick,$nick);
+		foreach($this->channels as $channel) {
+			$channel->getChannel()->changeUserNick($this->nick,$nick);
+		}
 		$this->nick = $nick;
 	}
 	
@@ -129,7 +132,7 @@ class IRC_User {
 				$currentindex = $index;
 			}
 		}
-		return array(($currentindex == null ? null : $this->channels[$currentindex]->getChannel()) ,$nextindex)
+		return array(($currentindex == null ? null : $this->channels[$currentindex]->getChannel()) ,$nextindex);
 	}
 	
 	public function getHostmask($nick = true) {
