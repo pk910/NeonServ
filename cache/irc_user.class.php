@@ -117,7 +117,7 @@ class IRC_User {
 		return array_key_exists(strtolower($channel->getName()),$this->channels);
 	}
 	
-	public function getChannels($lastindex = null) {
+	public function getChannels($lastindex = false) {
 		$f = false;
 		$nextindex = null;
 		$currentindex = null;
@@ -126,7 +126,7 @@ class IRC_User {
 				$nextindex = $index;
 				break;
 			}
-			if($lastindex == null) $f = true;
+			if($lastindex === false) $f = true;
 			elseif($index == $lastindex) $f = true;
 			if($f) {
 				$currentindex = $index;

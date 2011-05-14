@@ -68,7 +68,7 @@ class IRC_Channel {
 		return null;
 	}
 	
-	public function getUsers($lastindex = null) {
+	public function getUsers($lastindex = false) {
 		$f = false;
 		$nextindex = null;
 		$currentindex = null;
@@ -77,7 +77,7 @@ class IRC_Channel {
 				$nextindex = $index;
 				break;
 			}
-			if($lastindex == null) $f = true;
+			if($lastindex === false) $f = true;
 			elseif($index == $lastindex) $f = true;
 			if($f) {
 				$currentindex = $index;
