@@ -208,7 +208,7 @@ class IRC_Cache {
 	*/
 	public static function getChannel($name, $create = false) {
 		if(!is_string($name)) return;
-		if(array_key_exists(strtolower($name),self::$firstchannel)) return self::$firstchannel[strtolower($name)];
+		if(array_key_exists(strtolower($name),self::$channels)) return self::$channels[strtolower($name)];
 		if($create) {
 			$channel = new IRC_Channel($name);
 			self::addChannel($channel);
