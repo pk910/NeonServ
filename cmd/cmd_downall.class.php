@@ -23,7 +23,7 @@ class cmd_downall extends cmd {
 		$this->lang = ($user == null ? DEFAULT_LANG : $user->getLang());
 		if($user == null) return;
 		$pattern = irc_chanuser::MODE_CHANOP | irc_chanuser::MODE_VOICED;
-		for($chan = $from->getChannels(); $chan != null; $chan = $from->getChannels($chan)) {
+		for(list($chan,$index) = $from->getChannels(null); $chan != null; list($chan,$index) = $from->getChannels($index)) {
 			$channel = Database::getChannel($chan);
 			if($channel == null) continue;
 			$uaccess = $user->getChannelAccess($channel);

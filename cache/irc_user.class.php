@@ -1,13 +1,12 @@
 <?php
 
 class IRC_User {
-	public $nextuser;
 	private $nick,$user,$host,$auth;
 	const FLAG_BOT = 0x0001;
 	const FLAG_REGISTERING = 0x0002;
 	const FLAG_PROTECTED = 0x0004;
 	private $flags;
-	private $firstchan;
+	private $channels = array();
 	
 	public function IRC_User($nick, $user, $host) {
 		$this->nick = $nick;
@@ -22,6 +21,7 @@ class IRC_User {
 	}
 	
 	public function setNick($nick) {
+		irc_cache::changenick($this->nick,$nick);
 		$this->nick = $nick;
 	}
 	
@@ -100,51 +100,36 @@ class IRC_User {
 	
 	public function addChannel($channel) {
 		if(!is_a($channel,"IRC_ChanUser")) return;
-		if($this->firstchan == null) {
-			$this->firstchan = $channel;
-			return;
-		}
-		for($chan = $this->firstchan; $chan != null; $chan = $chan->nextchannel) {
-			if($chan->nextchannel == null) {
-				$chan->nextchannel = $channel;
-				break;
-			}
-		}
+		$this->channels[strtolower($channel->getChannel()->getName())] = $channel;
 	}
 	
 	public function delChannel($channel) {
 		if(!is_a($channel,"IRC_Channel")) return;
-		$prevchan = null;
-		for($chan = $this->firstchan; $chan != null; $chan = $chan->nextchannel) {
-			if($chan->getChannel() == $channel) {
-				if($prevchan == null) {
-					$this->firstchan = $chan->nextchannel;
-				} else {
-					$prevchan->nextchannel = $chan->nextchannel;
-				}
-				break;
-			} else
-				$prevchan = $chan;
-		}
+		if(array_key_exists(strtolower($channel->getName()),$this->channels))
+			unset($this->channels[strtolower($channel->getName())]);
 	}
 	
 	public function isOnChannel($channel) {
 		if(!is_a($channel,"IRC_Channel")) return;
-		for($chan = $this->firstchan; $chan != null; $chan = $chan->nextchannel) {
-			if($chan->getChannel() == $channel) return true;
-		}
-		return false;
+		return array_key_exists(strtolower($channel->getName()),$this->channels);
 	}
 	
-	public function getChannels($lastChannel = null) {
-		if($lastChannel == null) {
-			return ($this->firstchan == null ? null : $this->firstchan->getChannel());
+	public function getChannels($lastindex = null) {
+		$f = false;
+		$nextindex = null;
+		$currentindex = null;
+		foreach($this->channels as $index => $chanuser) {
+			if($f == true) {
+				$nextindex = $index;
+				break;
+			}
+			if($lastindex == null) $f = true;
+			elseif($index == $lastindex) $f = true;
+			if($f) {
+				$currentindex = $index;
+			}
 		}
-		if(!is_a($lastChannel,"IRC_Channel")) return;
-		for($chan = $this->firstchan; $chan != null; $chan = $chan->nextchannel) {
-			if($chan->getChannel() == $lastChannel) return ($chan->nextchannel == null ? null : $chan->nextchannel->getChannel());
-		}
-		return null;
+		return array(($currentindex == null ? null : $this->channels[$currentindex]->getChannel()) ,$nextindex)
 	}
 	
 	public function getHostmask($nick = true) {

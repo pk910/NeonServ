@@ -75,7 +75,7 @@ class CacheMultiplexer {
 		for($bot = BotHandler::getBot(); $bot != null; $bot = BotHandler::getBot($bot)) {
 			if($bot->getBotUser() != null  && method_exists($bot,"quit")) {
 				$seeQuit = false;
-				for($chan = $user->getChannels(); $chan != null; $chan = $user->getChannels($chan)) {
+				for(list($chan,$index) = $user->getChannels(null); $chan != null; list($chan,$index) = $user->getChannels($index)) {
 					if($bot->getBotUser()->isOnChannel($chan)) {
 						$seeQuit = true;
 						break;
@@ -93,7 +93,7 @@ class CacheMultiplexer {
 		for($bot = BotHandler::getBot(); $bot != null; $bot = BotHandler::getBot($bot)) {
 			if($bot->getBotUser() != null  && method_exists($bot,"nick")) {
 				$seeNick = false;
-				for($chan = $user->getChannels(); $chan != null; $chan = $user->getChannels($chan)) {
+				for(list($chan,$index) = $user->getChannels(null); $chan != null; list($chan,$index) = $user->getChannels($index)) {
 					if($bot->getBotUser()->isOnChannel($chan)) {
 						$seeNick = true;
 						break;

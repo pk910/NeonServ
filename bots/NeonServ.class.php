@@ -237,7 +237,7 @@ class NeonServ {
 				}
 			}
 			$otherchan = false;
-			for($cchan = $user->getChannels(); $cchan != null; $cchan = $user->getChannels($cchan)) {
+			for(list($cchan,$index) = $user->getChannels(null); $cchan != null; list($cchan,$index) = $user->getChannels($index)) {
 				if($cchan != $channel) {
 					//TODO: Check if theres a bot using this class on the channel
 					$otherchan = true;

@@ -1,7 +1,6 @@
 <?php
 
 class IRC_Channel {
-	public $nextchannel;
 	private $name;
 	private $firstuser,$firstban;
 	private $modes,$modevalues;

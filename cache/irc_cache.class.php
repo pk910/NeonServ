@@ -5,10 +5,13 @@ require_once("irc_chanuser.class.php");
 require_once("irc_ban.class.php");
 require_once("CacheObject.class.php");
 
+/* IDEA
+only add new users and channels to the array if they are visible for the bot (onJoin , ... events)
+*/
 
 class IRC_Cache {
-	private static $firstuser;
-	private static $firstchannel;
+	private static $users = array();
+	private static $channels = array();
 	const FLAG_CHECKBOTS = 0x0001;
 	const FLAG_GOT_CHANMODE = 0x0002;
 	const FLAG_GOT_CHANFLAGS = 0x0004;
@@ -21,10 +24,10 @@ class IRC_Cache {
 	* garbage collector for invisible channels and users
 	*/
 	public static function loop() {
-		$prevchan = null;
 		$checkCacheTimeout = (time() - self::$checkcache > 10);
 		if($checkCacheTimeout) self::$checkcache = time();
-		for($chan = self::$firstchannel; $chan != null; $chan = $chan->nextchannel) {
+		
+		foreach(self::$channels as $chan) {
 			$keep = false;
 			if((self::$loopflags & self::FLAG_CHECKBOTS) > 0) {
 				for($user = $chan->getUsers(); $user != null; $user = $chan->getUsers($user)) {
@@ -33,10 +36,7 @@ class IRC_Cache {
 			} else 
 				$keep = ($chan->getUsers() != null);
 			if(!$keep && !WhoisHandler::channelInUse($chan)) {
-				if($prevchan == null)
-					self::$firstchannel = $chan->nextchannel;
-				else
-					$prevchan->nextchannel = $chan->nextchannel;
+				unset(self::$channels[$chanindex]);
 				for($user = $chan->getUsers(); $user != null; $user = $chan->getUsers($user)) {
 					$user->delChannel($chan);
 				}
@@ -48,20 +48,18 @@ class IRC_Cache {
 			}
 		}
 		$prevuser = null;
-		for($user = self::$firstuser; $user != null; $user = $user->nextuser) {
-			if($user->getChannels() == null && !$user->isBot()) {
-				if($prevuser == null)
-					self::$firstuser = $user->nextuser;
-				else
-					$prevuser->nextuser = $user->nextuser;
+		foreach(self::$users as $user) {
+			list($cchan,$index) = $user->getChannels();
+			if($cchan == null && !$user->isBot()) {
+				unset(self::$users[$userindex]);
 			} else 
 				$prevuser = $user;
 		}
 	}
 	
 	public static function shutdown() {
-		self::$firstuser = null;
-		self::$firstchannel = null;
+		self::$users = array();
+		self::$channels = array();
 	}
 	
 	/* private static void addUser(IRC_User $user)
@@ -69,16 +67,8 @@ class IRC_Cache {
 	*/
 	private static function addUser($user) {
 		if(!is_a($user,"IRC_User")) return;
-		if(self::$firstuser == null) {
-			self::$firstuser = $user;
-		} else {
-			for($irc_user = self::$firstuser; $irc_user != null; $irc_user = $irc_user->nextuser) {
-				if($irc_user->nextuser == null) {
-					$irc_user->nextuser = $user;
-					break;
-				}
-			}
-		}
+		//FIXPOINT: add check if object is already in the array
+		self::$users[strtolower($user->getNick())] = $user;
 	}
 	
 	/* private static void delUser(IRC_User $user)
@@ -86,18 +76,8 @@ class IRC_Cache {
 	*/
 	private static function delUser($user) {
 		if(!is_a($user,"IRC_User")) return;
-		$prevuser = null;
-		for($irc_user = self::$firstuser; $irc_user != null; $irc_user = $irc_user->nextuser) {
-			if($irc_user == $user) {
-				if($prevuser == null) {
-					self::$firstuser = $irc_user->nextuser;
-				} else {
-					$prevuser->nextuser = $irc_user->nextuser;
-				}
-				break;
-			}
-			$prevuser = $irc_user;
-		}
+		if(($id = array_search($user, self::$users)) == true)
+			unset(self::$users[$id]);
 	}
 	
 	/* private static void addChannel(IRC_Channel $channel)
@@ -105,16 +85,8 @@ class IRC_Cache {
 	*/
 	private static function addChannel($channel) {
 		if(!is_a($channel,"IRC_Channel")) return;
-		if(self::$firstchannel == null) {
-			self::$firstchannel = $channel;
-		} else {
-			for($chan = self::$firstchannel; $chan != null; $chan = $chan->nextchannel) {
-				if($chan->nextchannel == null) {
-					$chan->nextchannel = $channel;
-					break;
-				}
-			}
-		}
+		//FIXPOINT: add check if object is already in the array
+		self::$channels[strtolower($channel->getName())] = $channel;
 	}
 	
 	/* public static void recheckBots(void)
@@ -148,15 +120,12 @@ class IRC_Cache {
 				$host = $exp2[0];
 			}
 		}
-		if($nick != null) {
-			for($irc_user = self::$firstuser; $irc_user != null; $irc_user = $irc_user->nextuser) {
-				if(strtolower($irc_user->getNick()) == strtolower($nick)) {
-					if($irc_user->isRegistering()) {
-						$irc_user->register($host);
-					}
-					return $irc_user;
-				}
+		if($nick != null && array_key_exists(strtolower($nick),self::$users)) {
+			$irc_user = self::$users[strtolower($nick)];
+			if($irc_user->isRegistering()) {
+				$irc_user->register($host);
 			}
+			return $irc_user;
 		}
 		$newuser = new IRC_User($nick,$user,$host);
 		if($nick != null) {
@@ -169,12 +138,8 @@ class IRC_Cache {
 	* returns a existing user object (or a new one if $create is true) based on $nick
 	*/
 	public static function getUserByNick($nick, $create = true) {
-		if($nick != null) {
-			for($irc_user = self::$firstuser; $irc_user != null; $irc_user = $irc_user->nextuser) {
-				if(strtolower($irc_user->getNick()) == strtolower($nick)) {
-					return $irc_user;
-				}
-			}
+		if($nick != null && array_key_exists(strtolower($nick),self::$users)) {
+			return self::$users[strtolower($nick)];
 		}
 		if($create) {
 			$newuser = new IRC_User($nick,null,null);
@@ -190,7 +155,7 @@ class IRC_Cache {
 	* returns a existing user object based on $auth
 	*/
 	public static function getUserByAuth($auth) {
-		for($irc_user = self::$firstuser; $irc_user != null; $irc_user = $irc_user->nextuser) {
+		foreach(self::$users as $irc_user) {
 			if(strtolower($irc_user->getAuth()) == strtolower($auth)) {
 				return $irc_user;
 			}
@@ -198,15 +163,11 @@ class IRC_Cache {
 		return null;
 	}
 	
-	/* public static IRC_User getUsers(IRC_User $lastuser)
+	/* public static array getUsers(void)
 	* returns all User Objects
 	*/
-	public static function getUsers($lastuser = null) {
-		if($lastuser == null) {
-			return self::$firstuser;
-		} else {
-			return $lastuser->nextuser;
-		}
+	public static function getUsers() {
+		return self::$users;
 	}
 	
 	/* public static IRC_User newUser(String $nick, String $ident, String $host)
@@ -239,13 +200,7 @@ class IRC_Cache {
 		self::$loopflags |= self::FLAG_CHECKBOTS;
 	}
 	
-	public static function getBots($lastbot = null) {
-		if($lastbot == null) $lastbot = self::$firstuser;
-		else $lastbot = $lastbot->nextuser;
-		for($irc_user = $lastbot; $irc_user != null; $irc_user = $irc_user->nextuser) {
-			if($irc_user->isBot()) return $irc_user;
-		}
-	}
+	//getBots unused
 	
 	/* private static IRC_Channel getChannel(String $name, boolean $create = false)
 	* returns an existing channel object (or creates a new one if $create is true) based on the channels name passed in $name
@@ -253,11 +208,7 @@ class IRC_Cache {
 	*/
 	public static function getChannel($name, $create = false) {
 		if(!is_string($name)) return;
-		for($channel = self::$firstchannel; $channel != null; $channel = $channel->nextchannel) {
-			if(strtolower($channel->getName()) == strtolower($name)) {
-				return $channel;
-			}
-		}
+		if(array_key_exists(strtolower($name),self::$firstchannel)) return self::$firstchannel[strtolower($name)];
 		if($create) {
 			$channel = new IRC_Channel($name);
 			self::addChannel($channel);
@@ -337,14 +288,24 @@ class IRC_Cache {
 		return true;
 	}
 	
+	/*
+	* renames the user in the array
+	* should only be called by the User object!
+	*/
+	public static function changenick($oldnick, $newnick) {
+		self::$users[strtolower($newnick)] = self::$users[strtolower($oldnick)];
+		unset(self::$users[strtolower($oldnick)]);
+	}
+	
 	/* public static boolean quit(IRC_User $user)
 	* removes the user object from the user list of all channels the user was on and removes the user
 	* should only be called by the CacheMultiplexter!
 	*/
 	public static function quit($user) {
 		if(!is_a($user,"IRC_User")) return;
-		if($user->getChannels() == null) return false;
-		for($channel = $user->getChannels(); $channel != null; $channel = $user->getChannels($channel)) {
+		list($cchan,$index) = $user->getChannels();
+		if($cchan == null) return false;
+		for(list($channel,$index) = $user->getChannels(null); $channel != null; list($channel,$index) = $user->getChannels($index)) {
 			$channel->delUser($user);
 			//user.delChannel(channel); //not needed we'll delete the whole User later (we'll keep the channel entrys in the user object to work with them in later quit functions)
 		}
@@ -362,11 +323,7 @@ class IRC_Cache {
 	}
 	
 	public static function getUserCount() {
-		$count = 0;
-		for($irc_user = self::$firstuser; $irc_user != null; $irc_user = $irc_user->nextuser) {
-			$count++;
-		}
-		return $count;
+		return count(self::$users);
 	}
 	
 	public static function setValidChanModes($chanmodes) {

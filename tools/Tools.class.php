@@ -92,7 +92,7 @@ class Tools {
 		} else {
 			//check how many users are connected with this host
 			$matchcount = 0;
-			for($cuser = irc_cache::getUsers(); $cuser != null; $cuser = irc_cache::getUsers($cuser)) {
+			foreach(irc_cache::getUsers() as $cuser) {
 				if(strtolower($cuser->getHost()) == strtolower($user->getHost())) {
 					$matchcount++;
 					if($matchcount >= 5) { //trusted host
