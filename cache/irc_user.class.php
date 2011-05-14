@@ -21,6 +21,7 @@ class IRC_User {
 	}
 	
 	public function setNick($nick) {
+		if(strtolower($this->nick) == strtolower($nick)) return;
 		irc_cache::changenick($this->nick,$nick);
 		foreach($this->channels as $channel) {
 			$channel->getChannel()->changeUserNick($this->nick,$nick);
