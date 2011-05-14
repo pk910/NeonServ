@@ -2,7 +2,7 @@
 
 class IRC_Channel {
 	private $name;
-	private $users,$firstban;
+	private $users = array(),$firstban;
 	private $modes,$modevalues;
 	private $topic;
 	private $cache;
@@ -159,7 +159,7 @@ class IRC_Channel {
 				$prevobject = $lastobject;
 			}
 		}
-		for($user = $this->firstuser; $user != null; $user = $user->nextuser) {
+		foreach($this->users as $user) {
 			$user->checkCacheTimeout();
 		}
 	}
@@ -180,11 +180,10 @@ class IRC_Channel {
 			case "o": //TODO fix static definition of +o
 			case "v": //TODO fix static definition of +v
 				$nick = $params[$param++];
-				for($user = $this->firstuser; $user != null; $user = $user->nextuser) {
-					if(strtolower($user->getUser()->getNick()) == strtolower($nick)) {
-						if(!$user->setMode($modes[$i],$add)) return false;
-						break;
-					}
+				if(array_key_exists(strtolower($nick),$this->users)) {
+					$user = $this->users[strtolower($nick)];
+					if(!$user->setMode($modes[$i],$add)) return false;
+					break;
 				}
 				break;
 			case "b": //TODO fix static definition of +b

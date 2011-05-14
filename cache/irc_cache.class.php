@@ -27,7 +27,7 @@ class IRC_Cache {
 		$checkCacheTimeout = (time() - self::$checkcache > 10);
 		if($checkCacheTimeout) self::$checkcache = time();
 		
-		foreach(self::$channels as $chan) {
+		foreach(self::$channels as $chanindex => $chan) {
 			$keep = false;
 			if((self::$loopflags & self::FLAG_CHECKBOTS) > 0) {
 				for(list($user,$index) = $chan->getUsers(); $user != null; list($user,$index) = $chan->getUsers($index)) {
@@ -48,10 +48,10 @@ class IRC_Cache {
 			}
 		}
 		$prevuser = null;
-		foreach(self::$users as $user) {
+		foreach(self::$users as $userindex => $user) {
 			list($cchan,$index) = $user->getChannels();
 			if($cchan == null && !$user->isBot()) {
-				unset(self::$users[$userindex]);
+				unset(self::$users[$index]);
 			} else 
 				$prevuser = $user;
 		}
