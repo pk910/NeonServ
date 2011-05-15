@@ -18,7 +18,7 @@ else define("HIPHOP_BUILD",false);
 require_once("config.inc.php");
 
 //some definitions
-define("VERSION","4.0.1");
+define("VERSION","4.0.2");
 define("STARTUP", time());
 define("PIDFILE","phpbot.pid");
 define("LOOPS",10);

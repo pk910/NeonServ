@@ -16,7 +16,7 @@ class cmd_topic extends cmd {
 		$this->textbot = $bot;
 	}
 	
-	public function run_deop($bot, $from, $chan, $channel, $topic) {
+	public function run_topic($bot, $from, $chan, $channel, $topic) {
 		if($this->textbot == null) $this->textbot = $bot;
 		$this->bot = $bot;
 		$this->user = Database::getUser($from);
