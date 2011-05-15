@@ -7,7 +7,7 @@ require_once("DB_Ban.class.php");
 
 class Database {
 	private static $mysql;
-	private static $channels,$firstuser;
+	private static $channels = array(),$firstuser;
 	private static $channeltrigger = array();
 	private static $lastcollect;
 	
