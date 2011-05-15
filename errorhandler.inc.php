@@ -27,8 +27,8 @@ function errorhandler($errno, $errstr, $errfile, $errline, $errcontext) {
 	for($bot = BotHandler::getBot(); $bot != null; $bot = BotHandler::getBot($bot)) {
 		if(($user = $bot->getBotUser()) != null && $channel->userOnChan($user)) {
 			$bot->send("PRIVMSG ".ERRCHAN." :".$err);
+			break;
 		}
-        break;
 	}
 }
 
