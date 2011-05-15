@@ -555,7 +555,7 @@ class NeonServ {
 		return true;
 	}
 	
-	private function mode_handle_ban($bot,$from,$chan,$channel,$add,$modeflag,$param,$access,$replys) {
+	private function mode_handle_ban($bot,$from,$chan,$channel,$add,$modeflag,$mask,$access,$replys) {
 		$user=Database::getUser($from);
 		$lang = ($user == null ? DEFAULT_LANG : $user->getLang());
 		if($access < $channel->getSetting("canban") && ($this->user == null || !$this->user->getGodMode())) {
