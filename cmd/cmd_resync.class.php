@@ -43,7 +43,7 @@ class cmd_resync extends cmd {
 			$flags = $chan->getUserFlags($cuser,true);
 			$rights = 0;
 			$user = Database::getUser($cuser);
-			$access = ($user == null ? 0 : $user->getChannelAccess($channel));
+			$access = ($user == null ? 0 : $user->getChannelAccess($channel,false));
 			if($access >= $channel->getSetting("getop")) {
 				$rights |= irc_chanuser::MODE_CHANOP | (VOICEANDOP ? irc_chanuser::MODE_VOICED : 0);
 			} elseif($access >= $channel->getSetting("getvoice")) {

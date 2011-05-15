@@ -541,9 +541,9 @@ class NeonServ {
 		}
 		//check for protect
 		if(!$add) {
-			$uuser=Database::getUser($from);
+			$uuser=Database::getUser($target);
 			if($uuser != null) {
-				$uaccess = $uuser->getChannelAccess($channel);
+				$uaccess = $uuser->getChannelAccess($channel,false);
 			} else {
 				$uaccess = 0;
 			}

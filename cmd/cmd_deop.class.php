@@ -40,7 +40,7 @@ class cmd_deop extends cmd {
 				$auth=substr($target,1);
 				$user=Database::getUser($auth);
 				if($user != null) {
-					$uaccess = $user->getChannelAccess($channel);
+					$uaccess = $user->getChannelAccess($channel,false);
 				} else {
 					$uaccess = 0;
 				}
@@ -63,7 +63,7 @@ class cmd_deop extends cmd {
 				$targetuser = irc_cache::getUserByNick($target);
 				$user=Database::getUser($targetuser);
 				if($user != null) {
-					$uaccess = $user->getChannelAccess($channel);
+					$uaccess = $user->getChannelAccess($channel,false);
 				} else {
 					$uaccess = 0;
 				}
