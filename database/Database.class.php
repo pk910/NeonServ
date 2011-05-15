@@ -7,7 +7,7 @@ require_once("DB_Ban.class.php");
 
 class Database {
 	private static $mysql;
-	private static $channels = array(),$firstuser;
+	private static $channels = array(),$users = array();
 	private static $channeltrigger = array();
 	private static $lastcollect;
 	
@@ -45,7 +45,6 @@ class Database {
 	
 	private static function garbage_collector() {
 		//check all channels
-		$lastchan = null;
 		foreach(self::$channels as $chanindex => $chan) {
 			if(!$chan->isinuse()) {
 				//kick out of the memory
@@ -59,25 +58,16 @@ class Database {
 				}
 				$chan->destroy();
 				unset(self::$channels[$chanindex]);
-			} else {
-				$lastchan = $chan;
 			}
 		}
-		$lastuser = null;
-		for($user = self::$firstuser; $user != null; $user = $user->nextuser) {
+		foreach(self::$users as $userindex => $user) {
 			if(!$user->isinuse()) {
 				self::save_class($user);
 				for($chanuser = $user->getChannels(null,false); $chanuser != null; $chanuser = $user->getChannels($chanuser,false)) {
 					self::save_class($chanuser);
 					$chanuser->destroy(); //a chanuser can't exist without its channel AND user object
 				}
-				if($lastuser == null) {
-					self::$firstuser = $user->nextuser;
-				} else {
-					$lastuser->nextuser = $user->nextuser;
-				}
-			} else {
-				$lastuser = $user;
+				unset(self::$users[$userindex]);
 			}
 		}
 	}
@@ -121,7 +111,7 @@ class Database {
 				self::save_class($ban);
 			}
 		}
-		for($user = self::$firstuser; $user != null; $user = $user->nextuser) {
+		foreach(self::$users as $user) {
 			self::save_class($user);
 			for($chanuser = $user->getChannels(null,false); $chanuser != null; $chanuser = $user->getChannels($chanuser,false)) {
 				self::save_class($chanuser);
@@ -419,20 +409,16 @@ class Database {
 			$username = $user;
 		if($username == null) return null;
 		//bot id ($settings['id']) can be requested with $bot->getBotID();
-		$lastuser = null;
-		for($user = self::$firstuser; $user != null; $user = $user->nextuser) {
-			$lastuser = $user;
-			if(strtolower($user->getUsername()) == strtolower($username)) {
-				$user->triggered();
-				return $user;
-			}
+		if(array_key_exists(strtolower($username),self::$users)) {
+			$user = self::$users[strtolower($username)];
+			$user->triggered();
+			return $user;
 		}
 		if(!$create) return null;
 		$result = self::query("SELECT * FROM `users` WHERE `user_user` = '".mysql_real_escape_string($username)."'");
 		if(mysql_num_rows($result) > 0) {
 			$newuser = new DB_User(mysql_fetch_array($result));
-			if($lastuser == null) self::$firstuser = $newuser;
-			else $lastuser->nextuser = $newuser;
+			self::$users[strtolower($username)] = $newuser;
 			return $newuser;
 		}
 		return null;
@@ -442,9 +428,7 @@ class Database {
 	* returns a instance of DB_User for the user
 	*/
 	public static function getUserByID($id,$create = true) {
-		$lastuser = null;
-		for($user = self::$firstuser; $user != null; $user = $user->nextuser) {
-			$lastuser = $user;
+		foreach(self::$users as $user) {
 			if($user->getID() == $id) {
 				$user->triggered();
 				return $user;
@@ -454,8 +438,7 @@ class Database {
 		$result = self::query("SELECT * FROM `users` WHERE `user_id` = '".$id."'");
 		if(mysql_num_rows($result) > 0) {
 			$newuser = new DB_User(mysql_fetch_array($result));
-			if($lastuser == null) self::$firstuser = $newuser;
-			else $lastuser->nextuser = $newuser;
+			self::$users[strtolower($newuser->getUsername())] = $newuser;
 			return $newuser;
 		}
 		return null;
@@ -477,15 +460,7 @@ class Database {
 			$userid = mysql_insert_id();
 			$result = self::query("SELECT * FROM `users` WHERE `user_id` = '".$userid."'");
 			$db_user = new DB_User(mysql_fetch_array($result));
-			if(self::$firstuser == null) self::$firstuser = $db_user;
-			else {
-				for($user = self::$firstuser; $user != null; $user = $user->nextuser) {
-					if($user->nextuser == null) {
-						$user->nextuser = $db_user;
-						break;
-					}
-				}
-			}
+			self::$users[strtolower($username)] = $db_user;
 		}
 		return $db_user;
 	}
@@ -522,16 +497,7 @@ class Database {
 					$user->pass_core_data($chanuser);
 				else {
 					$user = new DB_User($chanuser);
-					if(self::$firstuser == null)
-						self::$firstuser = $user;
-					else {
-						for($cuser = self::$firstuser; $cuser != null; $cuser = $cuser->nextuser) {
-							if($cuser->nextuser == null) {
-								$cuser->nextuser = $user;
-								break;
-							}
-						}
-					}
+					self::$users[strtolower($user->getUsername())] = $user;
 				}
 				new DB_ChanUser($user,$chan,$chanuser);
 			}
@@ -614,9 +580,7 @@ class Database {
 				$stats['bans']++;
 			}
 		}
-		for($cuser = self::$firstuser; $cuser != null; $cuser = $cuser->nextuser) {
-			$stats['users']++;
-		}
+		$stats['users'] = count(self::$users);
 		return $stats;
 	}
 	
