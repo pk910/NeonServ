@@ -7,7 +7,7 @@ require_once("DB_Ban.class.php");
 
 class Database {
 	private static $mysql;
-	private static $firstchan,$firstuser;
+	private static $channels,$firstuser;
 	private static $channeltrigger = array();
 	private static $lastcollect;
 	
@@ -46,7 +46,7 @@ class Database {
 	private static function garbage_collector() {
 		//check all channels
 		$lastchan = null;
-		for($chan = self::$firstchan; $chan != null; $chan = $chan->nextchan) {
+		foreach(self::$channels as $chanindex => $chan) {
 			if(!$chan->isinuse()) {
 				//kick out of the memory
 				self::save_class($chan);
@@ -58,11 +58,7 @@ class Database {
 					self::save_class($ban);
 				}
 				$chan->destroy();
-				if($lastchan == null) {
-					self::$firstchan = $chan->nextchan;
-				} else {
-					$lastchan->nextchan = $chan->nextchan;
-				}
+				unset(self::$channels[$chanindex]);
 			} else {
 				$lastchan = $chan;
 			}
@@ -116,7 +112,7 @@ class Database {
 			if(USE_PCNTL) self::save_class($class);
 			return;
 		}
-		for($chan = self::$firstchan; $chan != null; $chan = $chan->nextchan) {
+		foreach(self::$channels as $chan) {
 			self::save_class($chan);
 			for($chanuser = $chan->getUsers(null,false); $chanuser != null; $chanuser = $chan->getUsers($chanuser,false)) {
 				self::save_class($chanuser);
@@ -376,9 +372,8 @@ class Database {
 		else
 			$channame = $channel;
 		//bot id ($settings['id']) can be requested with $bot->getBotID();
-		$lastchan = null;
-		for($chan = self::$firstchan; $chan != null; $chan = $chan->nextchan) {
-			$lastchan = $chan;
+		if(array_key_exists(strtolower($channame),self::$channels)) {
+			$chan = self::$channels[strtolower($channame)];
 			if(strtolower($chan->getName()) == strtolower($channame)) {
 				$chan->triggered();
 				return $chan;
@@ -388,8 +383,7 @@ class Database {
 		$result = self::query("SELECT * FROM `channels` WHERE `channel_name` = '".mysql_real_escape_string($channame)."'");
 		if(mysql_num_rows($result) > 0) {
 			$newchan = new DB_Channel(mysql_fetch_array($result));
-			if($lastchan == null) self::$firstchan = $newchan;
-			else $lastchan->nextchan = $newchan;
+			self::$channels[strtolower($channame)] = $newchan;
 			return $newchan;
 		}
 		return null;
@@ -410,16 +404,7 @@ class Database {
 		$chanid = mysql_insert_id();
 		$result = self::query("SELECT * FROM `channels` WHERE `channel_id` = '".$chanid."'");
 		$newchan = new DB_Channel(mysql_fetch_array($result));
-		if(self::$firstchan == null) {
-			self::$firstchan = $newchan;
-		} else {
-			for($chan = self::$firstchan; $chan != null; $chan = $chan->nextchan) {
-				if($chan->nextchan == null) {
-					$chan->nextchan = $newchan;
-					break;
-				}
-			}
-		}
+		self::$channels[strtolower($channame)] = $newchan;
 		return $newchan;
 	}
 	
@@ -562,16 +547,7 @@ class Database {
 					$chan->pass_core_data($chanuser);
 				else {
 					$chan = new DB_Channel($chanuser);
-					if(self::$firstchan == null)
-						self::$firstchan = $chan;
-					else {
-						for($cchan = self::$firstchan; $cchan != null; $cchan = $cchan->nextchan) {
-							if($cchan->nextchan == null) {
-								$cchan->nextchan = $chan;
-								break;
-							}
-						}
-					}
+					self::$channels[strtolower($chan->getName())] = $chan;
 				}
 				new DB_ChanUser($user,$chan,$chanuser);
 			}
@@ -629,7 +605,7 @@ class Database {
 	
 	public static function getCacheStats() {
 		$stats = array("channels" => 0, "users" => 0, "chanusers" => 0, "bans" => 0);
-		for($chan = self::$firstchan; $chan != null; $chan = $chan->nextchan) {
+		foreach(self::$channels as $chan) {
 			$stats['channels']++;
 			for($chanuser = $chan->getUsers(null,false); $chanuser != null; $chanuser = $chan->getUsers($chanuser,false)) {
 				$stats['chanusers']++;

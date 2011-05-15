@@ -558,7 +558,7 @@ class NeonServ {
 	private function mode_handle_ban($bot,$from,$chan,$channel,$add,$modeflag,$mask,$access,$replys) {
 		$user=Database::getUser($from);
 		$lang = ($user == null ? DEFAULT_LANG : $user->getLang());
-		if($access < $channel->getSetting("canban") && ($this->user == null || !$this->user->getGodMode())) {
+		if($access < $channel->getSetting("canban") && ($user == null || !$user->getGodMode())) {
 			if(!array_key_exists("MODE_ACCESS_B",$replys)) {
 				$replys["MODE_ACCESS_B"] = true;
 				$bot->send("NOTICE",$from,lang::output($lang,"MODE_ACCESS_B",$chan->getName()));

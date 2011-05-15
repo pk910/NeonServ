@@ -38,6 +38,7 @@ class cmd_resync extends cmd {
 		}
 		if($match == "") $match = "*";
 		$pmatch = Tools::preg_prepare($match);
+		$channel->loadUsers();
 		foreach($users->channel->getUsersArray() as $cuser) {
 			if(!preg_match("#^".$pmatch."\$#i",$cuser->getNick()) || $cuser->isBot() || $cuser->isProtected()) continue;
 			$flags = $chan->getUserFlags($cuser,true);
