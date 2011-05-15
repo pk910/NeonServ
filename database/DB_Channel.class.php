@@ -94,7 +94,7 @@ class DB_Channel {
 	}
 	
 	public function loadUsers() {
-		if(($this->loaded & self::LOADED_USERS) == 0 && $loadifmissing) {
+		if(($this->loaded & self::LOADED_USERS) == 0) {
 			Database::loadUsers($this);
 			$this->loaded |= self::LOADED_USERS;
 		}
