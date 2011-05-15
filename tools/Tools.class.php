@@ -1,5 +1,6 @@
 <?php
 require_once("Table.class.php");
+require_once("Sandbox.class.php");
 
 
 class Tools {

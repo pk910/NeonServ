@@ -133,6 +133,9 @@ if(function_exists("gc_disable")) {  // >= PHP 5.3.0
 	define("PHP_GARBAGE_COLLECTOR",false);
 }
 
+//check for some modules
+if(!defined("SANDBOX")) define("SANDBOX",false);
+
 while(!defined("HARD_CRASH")) {
 	//init Database
 	if(!Database::init()) {
@@ -160,6 +163,7 @@ function main() {
 		irc_cache::loop();
 		Database::cleanup(); //clean up Database (free mysql querys, etc)
 		if(USE_PCNTL) pcntl_signal_dispatch();
+		if(SANDBOX) Sandbox::loop();
 		if(Timer::loop()) $wait = false; 
 		if($wait) usleep($sleep);
 		if(DAEMONIZE) ob_flush();

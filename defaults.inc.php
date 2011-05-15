@@ -63,6 +63,12 @@ if(!defined("SPAMSERV_NETWORKRULES")) {
 if(!defined("PROTECTED_USERS")) {
 	define("PROTECTED_USERS","ChanServ OpServ");
 }
+if(!defined("IPV4LOCATOR")) {
+	define("IPV4LOCATOR",false);
+}
+if(!defined("IPV6LOCATOR")) {
+	define("IPV6LOCATOR",false);
+}
 
 
 ?>
