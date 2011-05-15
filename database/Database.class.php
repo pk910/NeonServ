@@ -537,7 +537,7 @@ class Database {
 	}
 	
 	public static function loadUser($user) {
-		$result = self::query("SELECT * FROM `users` WHERE `user_user` = '".$channel->getUsername()."'");
+		$result = self::query("SELECT * FROM `users` WHERE `user_user` = '".$user->getUsername()."'");
 		if(mysql_num_rows($result) > 0) {
 			$user->pass_core_data(mysql_fetch_array($result));
 		}

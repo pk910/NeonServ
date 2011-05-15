@@ -52,7 +52,7 @@ class DB_User {
 	
 	private function check_core() {
 		if(($this->loaded & self::LOADED_CORE) == 0) {
-			Database::loadChannel($this);
+			Database::loadUser($this);
 			$this->loaded |= self::LOADED_CORE;
 		}
 	}
@@ -185,16 +185,26 @@ class DB_User {
 	}
 	
 	public function getChannelAccess($channel,$override = true,$override_suspend = false) {
-		if(($this->loaded & self::LOADED_CHANS) == 0) {
-			Database::loadChannels($this);
-			$this->loaded |= self::LOADED_CHANS;
-		}
 		$chanaccess = 0;
+		$found = false;
 		for($chanuser = $this->firstchan; $chanuser != null; $chanuser = $chanuser->nextchan) {
 			if($chanuser->getChannel() === $channel) {
+				$found = true;
 				if(!$chanuser->isSuspended() || $override_suspend)
 					$chanaccess = $chanuser->getAccess();
 				break;
+			}
+		}
+		if(!$found && ($this->loaded & self::LOADED_CHANS) == 0) {
+			Database::loadChannels($this);
+			$this->loaded |= self::LOADED_CHANS;
+			for($chanuser = $this->firstchan; $chanuser != null; $chanuser = $chanuser->nextchan) {
+				if($chanuser->getChannel() === $channel) {
+					$found = true;
+					if(!$chanuser->isSuspended() || $override_suspend)
+						$chanaccess = $chanuser->getAccess();
+					break;
+				}
 			}
 		}
 		if(($channel->getSetting("nogaccess") == "1" && $this->getAccess() < SET_NOGACCESS_ACCESS) || !$this->getGodMode()) {
