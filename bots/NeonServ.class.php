@@ -156,7 +156,9 @@ class NeonServ {
 	
 	public function join($bot,$user,$channel) {
 		if($user->isBot()) return;
-		WhoisHandler::getAuth($user,$this,"join_auth",array($bot, $user, $channel));
+		//WhoisHandler::getAuth($user,$this,"join_auth",array($bot, $user, $channel));
+		//already whoised by CacheMultiplexer
+		$this->join_auth($bot,$user,$channel,null);
 	}
 	
 	public function join_auth($bot,$user,$channel,$whois) {

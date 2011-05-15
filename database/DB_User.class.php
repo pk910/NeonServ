@@ -191,7 +191,7 @@ class DB_User {
 		}
 		$chanaccess = 0;
 		for($chanuser = $this->firstchan; $chanuser != null; $chanuser = $chanuser->nextchan) {
-			if($chanuser->getChannel() == $channel) {
+			if($chanuser->getChannel() === $channel) {
 				if(!$chanuser->isSuspended() || $override_suspend)
 					$chanaccess = $chanuser->getAccess();
 				break;

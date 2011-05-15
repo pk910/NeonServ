@@ -79,7 +79,7 @@ class DB_Channel {
 	public function delUser($cuser,$removeLoadedFlag = false) {
 		$prevuser = null;
 		for($user = $this->firstuser; $user != null; $user = $user->nextuser) {
-			if($user->getUser() == $cuser) {
+			if($user->getUser() === $cuser) {
 				if($prevuser == null)
 					$this->firstuser = $user->nextuser;
 				else
@@ -140,7 +140,7 @@ class DB_Channel {
 		Database::delBanByID($ban->getID());
 		$ban->destroy();
 		for($cban = $this->firstban; $cban != null; $cban = $cban->nextban) {
-			if($cban == $ban) {
+			if($cban === $ban) {
 				if($prevban == null)
 					$this->firstban = $cban->nextban;
 				else
