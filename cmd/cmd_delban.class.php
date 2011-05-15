@@ -36,12 +36,12 @@ class cmd_delban extends cmd {
 	
 	public function checkedUser($bot, $from, $channel, $mask, $whois) {
 		if(!$whois->found) {
-			$this->addban($bot,$from,$channel,$mask);
+			$this->delban($bot,$from,$channel,$mask);
 			return;
 		}
 		$genmask = Tools::generateUserBanmask($whois->getAuthUser,true);
 		if($genmask != null) $mask = $genmask;
-		$this->addban($bot,$from,$channel,$mask);
+		$this->delban($bot,$from,$channel,$mask);
 	}
 	
 	public function delban($bot, $from, $channel, $mask) {
