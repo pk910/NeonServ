@@ -568,7 +568,7 @@ class NeonServ {
 		$ban = new irc_ban($mask);
 		if($add) {
 			if(($cban = $chan->getMatchingBan($mask)) != null) {
-				$this->textbot->send("NOTICE",$from,lang::output($lang,"BAN_ALREADY",$cban->getmask(),$channel->getName()));
+				$bot->send("NOTICE",$from,lang::output($lang,"BAN_ALREADY",$cban->getmask(),$channel->getName()));
 				return false;
 			}
 			for(list($cuser,$index) = $chan->getUsers(); $cuser != null; list($cuser,$index) = $chan->getUsers($index)) {

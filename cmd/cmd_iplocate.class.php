@@ -24,19 +24,20 @@ class cmd_iplocate extends cmd {
 		if($channel->getSetting("toys") == 0) return;
 		$this->header = ($channel->getSetting("toys") == 2 ? "PRIVMSG ".$channel->getName()." :" : "NOTICE ".$from->getNick()." :");
 		if(preg_match($pattern['ipv6'],$ip)) {
-			if(!IPV6LOCATOR) {
+			if(IPV6LOCATOR == false) {
 				$this->textbot->send("NOTICE",$from,"i can't locate ipv6 addresses, yet.");
 				return;
 			}
 			$ipv6=true;
-		} elseif(!preg_match($pattern['ipv4'],$ip)) {
-			$this->textbot->send("NOTICE",$from,"invalid ip format.");
-			return;
-		} else {
-			if(!IPV4LOCATOR) {
+		} elseif(preg_match($pattern['ipv4'],$ip)) {
+			if(IPV4LOCATOR == false) {
 				$this->textbot->send("NOTICE",$from,"i can't locate ipv4 addresses, yet.");
 				return;
 			}
+			$ipv6 = false;
+		} else {
+			$this->textbot->send("NOTICE",$from,"invalid ip format.");
+			return;
 		}
 		$php=str_replace("%ip",$ip,($ipv6 ? IPV6LOCATOR : IPV4LOCATOR)); //none free php locating script!  if you want to have a iplocating script, too you have to define it in config.inc.php
 		$sandbox = new SandBox();
