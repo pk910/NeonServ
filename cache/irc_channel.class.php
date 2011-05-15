@@ -86,6 +86,14 @@ class IRC_Channel {
 		return array(($currentindex == null ? null : $this->users[$currentindex]->getUser()) ,$nextindex);
 	}
 	
+	public function getUsersArray() {
+		$return = array();
+		foreach($this->users as $index => $chanuser) {
+			$return[] = $chanuser->getUser();
+		}
+		return $return;
+	}
+	
 	public function getUserCount() {
 		return count($this->users);
 	}
