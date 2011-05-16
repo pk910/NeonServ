@@ -136,6 +136,18 @@ class IRC_User {
 		return array(($currentindex == null ? null : $this->channels[$currentindex]->getChannel()) ,$nextindex);
 	}
 	
+	public function getChannelsArray() {
+		$return = array();
+		foreach($this->channels as $index => $chanuser) {
+			$return[] = $chanuser->getChannel();
+		}
+		return $return;
+	}
+	
+	public function getChannelCount() {
+		return count($this->channels);
+	}
+	
 	public function getHostmask($nick = true) {
 		return ($nick ? $this->nick."!" : "").$this->user."@".$this->host;
 	}

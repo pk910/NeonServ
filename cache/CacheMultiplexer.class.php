@@ -68,6 +68,9 @@ class CacheMultiplexer {
 	public static function quit($user, $reason, $botPart) {
 		if(strtolower($reason) == strtolower("Registered")) {
 			$user->setRegistering();
+			foreach($user->getChannelsArray() as $chan) {
+				self::part($user, $chan, $reason, false); //"part" all channels to join them again later (trigger JOIN event)
+			}
 			return;
 		}
 		if(!IRC_Cache::quit($user)) return;
@@ -75,7 +78,7 @@ class CacheMultiplexer {
 		for($bot = BotHandler::getBot(); $bot != null; $bot = BotHandler::getBot($bot)) {
 			if($bot->getBotUser() != null  && method_exists($bot,"quit")) {
 				$seeQuit = false;
-				for(list($chan,$index) = $user->getChannels(null); $chan != null; list($chan,$index) = $user->getChannels($index)) {
+				foreach($user->getChannelsArray() as $chan) {
 					if($bot->getBotUser()->isOnChannel($chan)) {
 						$seeQuit = true;
 						break;

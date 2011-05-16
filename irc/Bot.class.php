@@ -309,6 +309,9 @@ class Bot {
 			$modes = array_slice($tokens,$offset+3);
 			irc_cache::mode324($tokens[$offset+2],implode(" ",$modes));
 			break;
+		case "396":
+			$this->botUser->setHost($tokens[$offset+2]);
+			break;
 		default:
 			modcmd::fire_raw($this,$from,array_slice($tokens,$offset));
 		}
