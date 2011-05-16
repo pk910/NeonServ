@@ -319,6 +319,7 @@ class Database {
 	}
 	
 	public static function setChannelKey($channel, $key) {
+		$channame = $channel->getName();
 		if(array_key_exists(strtolower($channame),self::$channels)) {
 			$chan = self::$channels[strtolower($channame)];
 			$chan->setSetting("key",$key);
