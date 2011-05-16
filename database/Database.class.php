@@ -238,7 +238,7 @@ class Database {
 		if(!is_a($bot,"Bot")) return;
 		$botid = $bot->getBotID();
 		$channels = array();
-		$result = self::query("SELECT `channels`.`channel_name`, `channels`.`channel_id`, `bot_channels`.`trigger`, `channels`.`channel_key`, FROM `bot_channels` LEFT JOIN `channels` ON `bot_channels`.`chanid` = `channels`.`channel_id` WHERE `bot_channels`.`botid` = '".$botid."'");
+		$result = self::query("SELECT `channels`.`channel_name`, `channels`.`channel_id`, `bot_channels`.`trigger`, `channels`.`channel_key` FROM `bot_channels` LEFT JOIN `channels` ON `bot_channels`.`chanid` = `channels`.`channel_id` WHERE `bot_channels`.`botid` = '".$botid."'");
 		if(mysql_num_rows($result) == 0) return array();
 		while($chan = mysql_fetch_row($result)) {
 			$channels[] = array($chan[0],$chan[3]);
