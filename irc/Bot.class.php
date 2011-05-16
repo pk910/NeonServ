@@ -197,7 +197,7 @@ class Bot {
 			$channels = Database::getBotChannels($this);
 			$joinstr = "";
 			$keyjoinstr = "";
-			$keystr = "";
+			$keystr = " ";
 			foreach($channels as $channel) {
 				if($channel[1] == "") {
 					if(strlen($joinstr)+6+strlen($channel[0]) >= 511) {
@@ -213,7 +213,7 @@ class Bot {
 						$keystr = "";
 					}
 					if($keyjoinstr != "") $keyjoinstr.=",";
-					if($keystr != "") $keystr.=",";
+					if($keystr != " ") $keystr.=",";
 					$keyjoinstr.=$channel[0];
 					$keystr.=$channel[1];
 				}

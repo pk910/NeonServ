@@ -341,6 +341,7 @@ class Database {
 			$trigger = self::$channeltrigger[$botid][strtolower($channel->getName())];
 		} else {
 			$db_channel = Database::getChannel($channel);
+			if($db_channel == null) return;
 			$result = self::query("SELECT `trigger` FROM `bot_channels` WHERE `botid` = '".$botid."' AND `chanid` = '".$db_channel->getID()."'");
 			if(mysql_num_rows($result) > 0) {
 				$row = mysql_fetch_array($result);
