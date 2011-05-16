@@ -90,11 +90,13 @@ class cmd_register extends cmd {
 					$ownerset = true;
 				}
 			}
-		} else if($channel != null) {
-			$this->textbot->send("NOTICE",$from,"This channel is NOT in the database, yet. so you can't pass the \0022\002 (do not touch userlist) argument");
-			return;
-		} else {
-			$channel = Database::newChannel($chan);
+		} else if($channel == null) {
+			if($noreset == "2") {
+				$this->textbot->send("NOTICE",$from,"This channel is NOT in the database, yet. so you can't pass the \0022\002 (do not touch userlist) argument");
+				return;
+			} else {
+				$channel = Database::newChannel($chan);
+			}
 		}
 		if(!$ownerset && $noreset != "2") {
 			$chanuser = Database::newChanUser($channel,$user,500);
