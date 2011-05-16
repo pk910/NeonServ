@@ -1,4 +1,8 @@
 <?php
+ /* Translated by:
+  - Shaw
+ 
+ */
   $lang[] = array("id",3);
   $lang[] = array("name","francais");
   $lang[] = array("tag","fr");
@@ -222,7 +226,6 @@
   $lang[] = array("CSUSPEND_DONE","Channel §b%s§b a été temporairement suspendu.");
   $lang[] = array("CUNSUSPEND_NONE","§b%s§b n'est pas suspendu.");
   $lang[] = array("CUNSUSPEND_DONE","Channel §b%s§b a été restauré.");
-  
   $lang[] = array("SEARCH_CRITERIA","§b%s§b est un mauvais critère de recherche.");
   $lang[] = array("SEARCH_FLAGS","§b%s§b is not a recognized channel flag.");
   $lang[] = array("SEARCH_FOUND","Les channels suivants ont été trouvés:");
@@ -271,7 +274,6 @@
   $lang[] = array("COMMANDS_TOP3","exigé");
   $lang[] = array("SHOWINVIS_TOP","Utilisateur invisible sur %s:");
   $lang[] = array("SHOWINVIS_NONE","Il n'y a aucun utilisateur invisibles sur %s:");
-  
   $lang[] = array("CSERVSYNC_UNKNOWN","%s est un bot inconnu.");
   $lang[] = array("USERS_SEEN_HERE","Ici");
   $lang[] = array("USERS_SEEN_NEVER","jamais");
@@ -280,7 +282,7 @@
   $lang[] = array("USERS_ACCESS","Accès");
   $lang[] = array("USERS_ACCOUNT","Compte");
   $lang[] = array("USERS_SEEN","Dernière visite");
-  $lang[] = array("USERS_STATE","Status"); //
+  $lang[] = array("USERS_STATE","Status");
   $lang[] = array("USERS_END","Il y a  §b%s§b utilisateurs ajoutés dans ce channel");
   $lang[] = array("USERS_END_MATCH","Il y a §b%s§b utilisateurs ajoutés dans ce channel et §b%s§b correspondant à votre requête");
   $lang[] = array("SEARCH_ACTION","§b%s§b est une invalide action de recherche.");
@@ -303,13 +305,11 @@
   $lang[] = array("PUBCMD","Les commandes publiques dans §b%s§b sont restreintes.");
   $lang[] = array("ADDFUN_DONE","Fun commande ajouté %s.");
   $lang[] = array("DELFUN_DONE","Fun commande supprimé %s.");
-  
   $lang[] = array("PEEK_TOP","§b%s§b state:");
   $lang[] = array("PEEK_LINE1","§bTopic:        §b %s");
   $lang[] = array("PEEK_LINE2","§bModes:        §b %s");
   $lang[] = array("PEEK_LINE3","§bUser Count:   §b %s (%s channel operators, %s voiced, %s normal)");
   $lang[] = array("PEEK_LINE4","§bOps:          §b %s");
-  
   $lang[] = array("TIMEBAN_ADDED","Temponary banned §b%s§b for §b%s§b from %s.");
   //$lang[] = array("","");
   

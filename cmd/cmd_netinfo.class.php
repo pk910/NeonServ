@@ -45,7 +45,10 @@ class cmd_netinfo extends cmd {
 		$this->textbot->send("NOTICE",$from,"known Users:   ".$mysql['users']." (".$cache['users']." cached)");
 		$this->textbot->send("NOTICE",$from,"Access entrys: ".$mysql['chanusers']." (".$cache['chanusers']." cached)");
 		$this->textbot->send("NOTICE",$from,"visible Users: ".irc_cache::getUserCount());
-		$this->textbot->send("NOTICE",$from,"Bot Code:      ".$stats['lines']." lines PHP code (total size: ".Tools::readableByteUnit($stats['size']).")");
+		if(HIPHOP_BUILD)
+			$this->textbot->send("NOTICE",$from,"BotCode:       running with HipHop-PHP compiler (https://github.com/facebook/hiphop-php)");
+		else
+			$this->textbot->send("NOTICE",$from,"Bot Code:      ".$stats['lines']." lines PHP code (total size: ".Tools::readableByteUnit($stats['size']).")");
 		$this->textbot->send("NOTICE",$from,"Memory usage:  ".Tools::readableByteUnit(memory_get_usage())." (peek: ".Tools::readableByteUnit(memory_get_peak_usage()).")");
 		if(USE_POSIX) {
 			$uname = posix_uname();

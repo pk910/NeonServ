@@ -1,4 +1,8 @@
 <?php
+ /* Translated by:
+  - Buschman
+ 
+ */
   $lang[] = array("id",2);
   $lang[] = array("name","deutsch");
   $lang[] = array("tag","de");

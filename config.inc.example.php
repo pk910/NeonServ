@@ -6,6 +6,7 @@ $mysql['user']="";
 $mysql['pass']="";
 $mysql['base']="";
 
+define("ERRCHAN","#neonserv"); //channel for error outputs
 define("SET_NOGACCESS_ACCESS",600); //global access you need to set nogaccess
 define("SET_NODELETE_ACCESS",200); //global access you need to set nodelete
 define("SPAMSERV_LIMIT_TIME",120); //limit of SpamServ time setting (ram)

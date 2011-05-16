@@ -16,14 +16,15 @@ if(preg_match("#hiphop#i",phpversion())) define("HIPHOP_BUILD",true);
 else define("HIPHOP_BUILD",false);
 
 require_once("config.inc.php");
+if(!defined("DEVMODE")) define("DEVMODE",false);
 
 //some definitions
-define("VERSION","4.0.2");
+define("VERSION","4.0.2".(DEVMODE ? "-dev" : ""));
 define("STARTUP", time());
 define("PIDFILE","phpbot.pid");
 define("LOOPS",10);
-define("DEBUG_RAW",true);
-define("DEBUG_MYSQL",true);
+define("DEBUG_RAW",DEVMODE);
+define("DEBUG_MYSQL",DEVMODE);
 define("VOICEANDOP",true);
 
 //parse start parameters
@@ -73,8 +74,8 @@ if($daemon && USE_PCNTL && USE_POSIX) {
 			die("Cannot unlink PID file.\n");
 		}
 	}
-	echo"moving into background...\n";
 	if(!$foreground) {
+		echo"moving into background...\n";
 		$child = pcntl_fork();
 		if($child) {
 			echo"daemon created - killing parent... \n\n";
@@ -160,14 +161,12 @@ function main() {
 	while($running) {
 		$tick++;
 		$wait = BotHandler::loop(); //loop through all bots
+		irc_cache::loop();
+		Database::cleanup(); //clean up Database (free mysql querys, etc)
 		if(USE_PCNTL) pcntl_signal_dispatch();
 		if(SANDBOX) Sandbox::loop();
 		if(Timer::loop()) $wait = false; 
-		if($wait) {
-			irc_cache::loop();
-			Database::cleanup(); //clean up Database (free mysql querys, etc)
-			usleep($sleep);
-		}
+		if($wait) usleep($sleep);
 		if(DAEMONIZE) ob_flush();
 		if(PHP_GARBAGE_COLLECTOR && ($tick % 100) == 0) gc_collect_cycles();
 	}

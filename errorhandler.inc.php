@@ -1,5 +1,5 @@
 <?php
-define("ERRCHAN","#neonserv");
+if(!defined("ERRCHAN")) define("ERRCHAN","#neonserv");
 set_error_handler("errorhandler",E_ALL & ~E_STRICT);
 
 function errorhandler($errno, $errstr, $errfile, $errline, $errcontext) {
