@@ -196,16 +196,33 @@ class Bot {
 			}
 			$channels = Database::getBotChannels($this);
 			$joinstr = "";
+			$keyjoinstr = "";
+			$keystr = "";
 			foreach($channels as $channel) {
-				if(strlen($joinstr)+6+strlen($channel) >= 511) {
-					$this->socket->send("JOIN ".$joinstr);
-					$joinstr = "";
+				if($channel[1] == "") {
+					if(strlen($joinstr)+6+strlen($channel[0]) >= 511) {
+						$this->socket->send("JOIN ".$joinstr);
+						$joinstr = "";
+					}
+					if($joinstr != "") $joinstr.=",";
+					$joinstr.=$channel[0];
+				} else {
+					if(strlen($keyjoinstr)+7+strlen($channel[0])+strlen($channel[1]) >= 511) {
+						$this->socket->send("JOIN ".$keyjoinstr.$keystr);
+						$keyjoinstr = "";
+						$keystr = "";
+					}
+					if($keyjoinstr != "") $keyjoinstr.=",";
+					if($keystr != "") $keystr.=",";
+					$keyjoinstr.=$channel[0];
+					$keystr.=$channel[1];
 				}
-				if($joinstr != "") $joinstr.=",";
-				$joinstr.=$channel;
 			}
 			if($joinstr != "") {
 				$this->socket->send("JOIN ".$joinstr);
+			}
+			if($keyjoinstr != "") {
+				$this->socket->send("JOIN ".$keyjoinstr.$keystr);
 			}
 			$this->serverinfo = array("HOST" => $from->getHost());
 			break;

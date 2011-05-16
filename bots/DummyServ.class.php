@@ -29,7 +29,7 @@ class DummyServ {
 	
 	public function invite($bot,$user,$channel) {
 		foreach(Database::getBotChannels($bot) as $chan) {
-			if(strtolower($channel->getName()) == strtolower($chan)) {
+			if(strtolower($channel->getName()) == strtolower($chan[0])) {
 				$bot->send("JOIN ".$channel->getName());
 				return;
 			}

@@ -238,10 +238,10 @@ class Database {
 		if(!is_a($bot,"Bot")) return;
 		$botid = $bot->getBotID();
 		$channels = array();
-		$result = self::query("SELECT `channels`.`channel_name`, `channels`.`channel_id`, `bot_channels`.`trigger` FROM `bot_channels` LEFT JOIN `channels` ON `bot_channels`.`chanid` = `channels`.`channel_id` WHERE `bot_channels`.`botid` = '".$botid."'");
+		$result = self::query("SELECT `channels`.`channel_name`, `channels`.`channel_id`, `bot_channels`.`trigger`, `channels`.`channel_key`, FROM `bot_channels` LEFT JOIN `channels` ON `bot_channels`.`chanid` = `channels`.`channel_id` WHERE `bot_channels`.`botid` = '".$botid."'");
 		if(mysql_num_rows($result) == 0) return array();
 		while($chan = mysql_fetch_row($result)) {
-			$channels[] = $chan[0];
+			$channels[] = array($chan[0],$chan[3]);
 			self::$channeltrigger[$botid][$chan[1]] = $chan[2]; //TDOD: replace dirty hack to prevent requesting channel trigger each time
 		}
 		return $channels;
@@ -318,6 +318,16 @@ class Database {
 		return false;
 	}
 	
+	public static function setChannelKey($channel, $key) {
+		if(array_key_exists(strtolower($channame),self::$channels)) {
+			$chan = self::$channels[strtolower($channame)];
+			$chan->setSetting("key",$key);
+			return $chan;
+		} else {
+			self::query("UPDATE `channels` SET `channel_key` = '".mysql_real_escape_string($key)."' WHERE `channel_name` = '".mysql_real_escape_string($channel->getName())."'");
+		}
+	}
+	
 	/* public String getChannelTrigger(Bot $bot, IRC_Channel $channel)
 	* returns the trigger the bot has on the channel (or the default trigger)
 	*/
@@ -364,10 +374,8 @@ class Database {
 		//bot id ($settings['id']) can be requested with $bot->getBotID();
 		if(array_key_exists(strtolower($channame),self::$channels)) {
 			$chan = self::$channels[strtolower($channame)];
-			if(strtolower($chan->getName()) == strtolower($channame)) {
-				$chan->triggered();
-				return $chan;
-			}
+			$chan->triggered();
+			return $chan;
 		}
 		if(!$create) return null;
 		$result = self::query("SELECT * FROM `channels` WHERE `channel_name` = '".mysql_real_escape_string($channame)."'");
