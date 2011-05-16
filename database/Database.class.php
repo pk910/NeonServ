@@ -267,7 +267,7 @@ class Database {
 		$result = self::query("SELECT `bot_channels`.`id` FROM `bot_channels` WHERE `bot_channels`.`botid` = '".$botid."' AND `bot_channels`.`chanid` = '".$channel->getID()."'");
 		if(mysql_num_rows($result) == 0) return;
 		$row = mysql_fetch_array($result);
-		unset(self::$channeltrigger[$botid][$row['id']]);
+		unset(self::$channeltrigger[$botid][$channel->getID()]);
 		self::query("DELETE FROM `bot_channels` WHERE `id` = '".$row['id']."'");
 	}
 	
