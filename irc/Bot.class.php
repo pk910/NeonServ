@@ -264,7 +264,7 @@ class Bot {
 				CacheMultiplexer::mode($from,$tokens[$offset+1],implode(" ",array_slice($tokens,3)));
 				if(!$wasop && ($channel->getUserFlags($this->botUser,true) & irc_chanuser::MODE_CHANOP)) {
 					//user got oped
-					$bot->send("MODE ".$tokens[$offset+1]); //request modes again
+					$this->send("MODE ".$tokens[$offset+1]); //request modes again
 				}
 			}
 			break;
