@@ -48,7 +48,7 @@ class IRC_Cache {
 			}
 		}
 		$prevuser = null;
-		foreach(self::$users as $userindex => $user) {
+		foreach(self::$users as $index => $user) {
 			if($user->getChannelCount() == 0 && !$user->isBot() && !$user->isRegistering()) {
 				unset(self::$users[$index]);
 			} else 
