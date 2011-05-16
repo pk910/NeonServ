@@ -219,7 +219,7 @@ class IRC_Channel {
 				if($flagtype == 2 || $flagtype = 3) { //TYPE B: Mode takes parameter   TYPE C: Mode takes parameter if set
 					$this->modevalues[$modeflag] = ($add && count($params) > $param ? $params[$param++] : null); //DIRTY FIX!
 					if($modes[$i] == 'k') {	//dirty
-						Database::setChannelKey($this,($add ? $this->modevalues[$modeflag] : ""));
+						if(!($add && $this->modevalues[$modeflag] == null))Database::setChannelKey($this,($add ? $this->modevalues[$modeflag] : ""));
 					}
 				}
 				if($add) {

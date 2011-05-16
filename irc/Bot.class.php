@@ -258,8 +258,15 @@ class Bot {
 			break;
 		case "MODE":
 			if(!$this->firstBotOnChannel($tokens[$offset+1])) break;
-			if($tokens[$offset+1][0] == "#")
+			if($tokens[$offset+1][0] == "#") {
+				$channel = IRC_Cache::getChannel($tokens[$offset+1]);
+				$wasop = ($channel->getUserFlags($this->botUser(),true) & irc_chanuser::MODE_CHANOP);
 				CacheMultiplexer::mode($from,$tokens[$offset+1],implode(" ",array_slice($tokens,3)));
+				if(!$wasop && ($channel->getUserFlags($this->botUser(),true) & irc_chanuser::MODE_CHANOP)) {
+					//user got oped
+					$bot->send("MODE ".$tokens[$offset+1]); //request modes again
+				}
+			}
 			break;
 		case "NICK":
 			if(!$this->connected){
