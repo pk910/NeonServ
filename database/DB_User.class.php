@@ -185,6 +185,7 @@ class DB_User {
 	}
 	
 	public function getChannelAccess($channel,$override = true,$override_suspend = false) {
+		if($channel == null) return null;
 		$chanaccess = 0;
 		$found = false;
 		for($chanuser = $this->firstchan; $chanuser != null; $chanuser = $chanuser->nextchan) {
