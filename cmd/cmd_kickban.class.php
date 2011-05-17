@@ -77,11 +77,11 @@ class cmd_kickban extends cmd {
 				$this->textbot->send("NOTICE",$from,lang::output($this->lang,"USER_NOT_JOINED",$target,$chan->getName()));
 			} else {
 				//TODO: generate hostmask
-				$mask = $cuser."!*@*";
-				$genmask = Tools::generateUserBanmask($cuser);
+				$mask = $targetuser->getNick()."!*@*";
+				$genmask = Tools::generateUserBanmask($targetuser);
 				if($genmask != null) $mask = $genmask;
 				$bot->send("MODE ".$chan->getName()." +b ".$mask);
-				$bot->send("KICK ".$chan->getName()." ".$cuser->getNick()." :(".$from->getNick().") ".$reason);
+				$bot->send("KICK ".$chan->getName()." ".$targetuser->getNick()." :(".$from->getNick().") ".$reason);
 				$kickedusers = true;
 			}
 		}
