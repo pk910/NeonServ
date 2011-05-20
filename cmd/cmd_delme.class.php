@@ -20,7 +20,7 @@ class cmd_delme extends cmd {
 		if($this->textbot == null) $this->textbot = $bot;
 		$this->user = Database::getUser($from);
 		$this->lang = ($this->user == null ? DEFAULT_LANG : $this->user->getLang());
-		$access = ($this->user == null ? 0 : $this->user->getChannelAccess($channel));
+		$access = ($this->user == null ? 0 : $this->user->getChannelAccess($channel,false));
 		if($access == 500) {
 			//pretent channel owners from deleting theirselves
 			$this->textbot->send("NOTICE",$from,lang::output($this->lang,"DELME_OWNER",$channel->getName()));
