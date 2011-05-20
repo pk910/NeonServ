@@ -4,7 +4,7 @@ class cmd_topic extends cmd {
 	public static $forcedparams = "%B %U %C %DC";
 	public static $defaultparams = "%1-";
 	public static $forcedflags = 0;
-	public static $min_params = 1;
+	public static $min_params = 0;
 	public static $require_access = "#changetopic";
 	private $lang,$user,$bot,$textbot;
 	

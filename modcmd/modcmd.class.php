@@ -155,7 +155,8 @@ class modcmd {
 				$foundbind = true;
 			}
 		}
-		$checkcmd = ($channel == null); //check cmd if it's a query. otherwise we have to check the trigger first
+		$isquery = ($channel == null);
+		$checkcmd = $isquery; //check cmd if it's a query. otherwise we have to check the trigger first
 		if($channel != null) {
 			$trigger = Database::getChannelTrigger($bot,$channel);
 			if(strtolower(substr($text,0,strlen($trigger))) == strtolower($trigger)) {
@@ -190,7 +191,7 @@ class modcmd {
 				for($bind = self::$binds; $bind != null; $bind = $bind->nextbind) {
 					if($bind->match($bot,BIND_CMD,$command)) {
 						$foundbind = true;
-						WhoisHandler::getAuth($user,self::$modcmd,"fire_privmsg_auth",array($bot,$user,$channel,$split,false));
+						WhoisHandler::getAuth($user,self::$modcmd,"fire_privmsg_auth",array($bot,$user,$channel,$isquery,$split,false));
 						break;
 					}
 				}
@@ -198,7 +199,7 @@ class modcmd {
 					for($bind = self::$binds; $bind != null; $bind = $bind->nextbind) {
 						if($bind->match($bot,BIND_NOCMD,null)) {
 							$foundbind = true;
-							self::$modcmd->fire_privmsg_auth($bot,$user,$channel,$split,true,null);
+							self::$modcmd->fire_privmsg_auth($bot,$user,$channel,$isquery,$split,true,null);
 							break;
 						}
 					}
@@ -210,12 +211,12 @@ class modcmd {
 		}
 	}
 	
-	public function fire_privmsg_auth($bot,$user,$channel,$split,$nocmd,$whois) {
+	public function fire_privmsg_auth($bot,$user,$channel,$isquery,$split,$nocmd,$whois) {
 		$cutsplit = array();
 		for($i=0;$i<count($split);$i++) {
 			if($split[$i] != "") $cutsplit[] = $split[$i];
 		}
-		if($channel && ($db_channel = Database::getChannel($channel))) {
+		if($channel && !$isquery && ($db_channel = Database::getChannel($channel))) {
 			$pubcmd = $db_channel->getSetting("pubcmd");
 			if($pubcmd > 0) {
 				$db_user = Database::getUser($user);
