@@ -719,7 +719,7 @@ class NeonServ {
 		if($access < $db_channel->getSetting("changetopic")) {
 			//no access to change the topic
 			$bot->send("TOPIC ".$channel->getName()." :".$oldtopic);
-			$bot->send("NOTICE",$from,lang::output($lang,"IRC_TOPIC_ACCESS",$channel->getName()));
+			$bot->send("NOTICE",$user,lang::output($lang,"IRC_TOPIC_ACCESS",$channel->getName()));
 		} elseif($access >= $db_channel->getSetting("topicsnarf")) {
 			$db_channel->setSetting("defaulttopic",$newtopic);
 		}
