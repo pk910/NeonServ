@@ -2,7 +2,7 @@
 
 //CMD parent class
 
-class cmd {
+abstract class cmd {
 	public abstract static function init();
 	public abstract static function get_forcedparams();
 	public abstract static function get_defaultparams();
