@@ -159,7 +159,7 @@ class modcmd {
 		$checkcmd = $isquery; //check cmd if it's a query. otherwise we have to check the trigger first
 		if($channel != null) {
 			$trigger = Database::getChannelTrigger($bot,$channel);
-			if(strtolower(substr($text,0,strlen($trigger))) == strtolower($trigger)) {
+			if($trigger != null && strtolower(substr($text,0,strlen($trigger))) == strtolower($trigger)) {
 				$checkcmd = true;
 				$text = substr($text,strlen($trigger));
 				$split = explode(" ",$text);
