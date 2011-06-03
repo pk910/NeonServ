@@ -21,7 +21,7 @@ function errorhandler($errno, $errstr, $errfile, $errline, $errcontext) {
 			break;
 	}
 	$err = "".$errors.": ".$errstr." in ".$errfile." on line ".$errline."";
-	echo$err;
+	echo$err."\n";
 	$channel = irc_cache::getChannel(ERRCHAN);
 	if($channel == null) return;
 	if(!preg_match("#\[debug\]#i",$channel->getTopic())) return;
