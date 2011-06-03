@@ -1,11 +1,18 @@
 <?php
 error_reporting(E_ALL);
 
-declare(ticks = 1);
+
 
 //check for PCNTL
-if(extension_loaded('pcntl')) define("USE_PCNTL",true);
-else define("USE_PCNTL",false);
+if(extension_loaded('pcntl')) {
+	define("USE_PCNTL",true);
+	if(function_exists("pcntl_signal_dispatch")) // >= PHP 5.3.0
+		define("PCNTL_DISPATCH",true);
+	else {
+		declare(ticks = 1);
+		define("PCNTL_DISPATCH",false);
+	}
+} else define("USE_PCNTL",false);
 
 //check for POSIX
 if(extension_loaded('posix')) define("USE_POSIX",true);
@@ -163,7 +170,7 @@ function main() {
 		$wait = BotHandler::loop(); //loop through all bots
 		irc_cache::loop();
 		Database::cleanup(); //clean up Database (free mysql querys, etc)
-		if(USE_PCNTL) pcntl_signal_dispatch();
+		if(USE_PCNTL && PCNTL_DISPATCH) pcntl_signal_dispatch();
 		if(SANDBOX) Sandbox::loop();
 		if(Timer::loop()) $wait = false; 
 		if($wait) usleep($sleep);

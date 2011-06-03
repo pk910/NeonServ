@@ -17,7 +17,7 @@ class CMDManager {
 				include_once("cmd_".$name.".class.php");
 				if(class_exists("cmd_".$name)) {
 					$class = "cmd_".$name;
-					$class::init();
+					call_user_func($class."::init");
 					return true;
 				}
 			}
@@ -28,7 +28,7 @@ class CMDManager {
 	public static function getFunctionArgs($name) {
 		if(self::functionExists($name)) {
 			$class = "cmd_".$name;
-			return $class::$forcedparams;
+			return call_user_func($class."::get_forcedparams");
 		} else
 			return null;
 	}
@@ -36,7 +36,7 @@ class CMDManager {
 	public static function getFunctionDefaultArgs($name) {
 		if(self::functionExists($name)) {
 			$class = "cmd_".$name;
-			return $class::$defaultparams;
+			return call_user_func($class."::get_defaultparams");
 		} else
 			return null;
 	}
@@ -44,7 +44,7 @@ class CMDManager {
 	public static function getFunctionFlags($name) {
 		if(self::functionExists($name)) {
 			$class = "cmd_".$name;
-			return $class::$forcedflags;
+			return call_user_func($class."::get_forcedflags");
 		} else
 			return null;
 	}
@@ -52,7 +52,7 @@ class CMDManager {
 	public static function getFunctionMinArgs($name) {
 		if(self::functionExists($name)) {
 			$class = "cmd_".$name;
-			return $class::$min_params;
+			return call_user_func($class."::get_min_params");
 		} else
 			return null;
 	}

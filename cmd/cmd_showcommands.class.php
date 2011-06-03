@@ -65,7 +65,7 @@ class cmd_showcommands extends cmd {
 		$function=$bind['function'];
 		if(class_exists("cmd_".$function)) {
 			$class = "cmd_".$function;
-			$access = $class::$require_access;
+			$access = call_user_func($class."::get_require_access");
 		} else {
 			$access = 0;
 		}
