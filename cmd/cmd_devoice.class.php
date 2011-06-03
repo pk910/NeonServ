@@ -12,6 +12,12 @@ class cmd_devoice extends cmd {
 		self::$forcedflags = CMDFLAG_VALIDCHAN | CMDFLAG_DATABASECHAN | CMDFLAG_VALIDAUTH;
 	}
 	
+	public static function get_forcedparams() { return self::$forcedparams; }
+	public static function get_defaultparams() { return self::$defaultparams; }
+	public static function get_forcedflags() { return self::$forcedflags; }
+	public static function get_min_params() { return self::$min_params; }
+	public static function get_require_access() { return self::$require_access; }
+	
 	public function settextbot($bot) {
 		$this->textbot = $bot;
 	}
