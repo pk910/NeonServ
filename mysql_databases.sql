@@ -3,7 +3,7 @@
 -- http://www.phpmyadmin.net
 --
 -- Host: 127.0.0.1
--- Erstellungszeit: 05. Mai 2011 um 16:01
+-- Erstellungszeit: 04. Juni 2011 um 00:23
 -- Server Version: 5.1.49
 -- PHP-Version: 5.3.6
 
@@ -28,7 +28,7 @@ CREATE TABLE IF NOT EXISTS `bans` (
   `ban_owner` varchar(250) NOT NULL,
   `ban_reason` varchar(512) NOT NULL,
   PRIMARY KEY (`ban_id`)
-) ENGINE=MyISAM  DEFAULT CHARSET=latin1 AUTO_INCREMENT=11 ;
+) ENGINE=MyISAM DEFAULT CHARSET=latin1 AUTO_INCREMENT=1 ;
 
 --
 -- Daten für Tabelle `bans`
@@ -58,6 +58,7 @@ CREATE TABLE IF NOT EXISTS `bots` (
   `botclass` varchar(50) NOT NULL,
   `bindFrom` int(11) DEFAULT NULL COMMENT 'use same binds like this bot',
   `textbot` tinyint(1) NOT NULL,
+  `defaulttrigger` varchar(10) NOT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `nick` (`nick`)
 ) ENGINE=MyISAM  DEFAULT CHARSET=latin1 AUTO_INCREMENT=5 ;
@@ -66,10 +67,10 @@ CREATE TABLE IF NOT EXISTS `bots` (
 -- Daten für Tabelle `bots`
 --
 
-INSERT INTO `bots` (`id`, `active`, `owner`, `nick`, `server`, `port`, `pass`, `ssl`, `bind`, `ident`, `realname`, `automodes`, `whoisbot`, `botclass`, `bindFrom`, `textbot`) VALUES
-(1, 1, 0, 'NeonServ[DEV]', 'irc.onlinegamesnet.net', 6667, '', 0, NULL, 'NeonServ', 'NeonServ Test Bot', 'iIncx', 1, 'NeonServ', NULL, 1),
-(4, 0, 1, 'NS2[DEV]', 'ipv6.onlinegamesnet.net', 6667, '', 0, '[2001:41d0:2:1d3b:0:a:bad:c0de]', 'neonserv', 'NeonServ', 'ix', 0, '', 1, 0),
-(2, 1, 0, 'NeonSpam[DEV]', 'irc.onlinegamesnet.net', 6667, '', 0, NULL, 'NeonServ', 'NeonServ Test Bot', '+iIncx', 1, 'NeonSpam', NULL, 1);
+INSERT INTO `bots` (`id`, `active`, `owner`, `nick`, `server`, `port`, `pass`, `ssl`, `bind`, `ident`, `realname`, `automodes`, `whoisbot`, `botclass`, `bindFrom`, `textbot`, `defaulttrigger`) VALUES
+(1, 1, 0, 'NeonServ', 'irc.onlinegamesnet.net', 6667, '', 0, NULL, 'neonserv', 'NeonServ', 'iIncx', 1, 'NeonServ', NULL, 1, '+'),
+(4, 1, 1, 'NeonServ2', 'irc.onlinegamesnet.net', 6667, '', 0, NULL, 'neonserv', 'NeonServ', 'ix', 0, '', 1, 0, '+'),
+(2, 1, 0, 'NeonSpam', 'irc.onlinegamesnet.net', 6667, '', 0, NULL, 'neonserv', 'NeonSpam', '+iIncx', 1, 'NeonSpam', NULL, 1, '-');
 
 -- --------------------------------------------------------
 
@@ -86,7 +87,7 @@ CREATE TABLE IF NOT EXISTS `bot_binds` (
   `global_access` int(3) NOT NULL,
   `flags` tinyint(4) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=MyISAM  DEFAULT CHARSET=latin1 AUTO_INCREMENT=89 ;
+) ENGINE=MyISAM  DEFAULT CHARSET=latin1 AUTO_INCREMENT=103 ;
 
 --
 -- Daten für Tabelle `bot_binds`
@@ -179,7 +180,20 @@ INSERT INTO `bot_binds` (`id`, `botid`, `command`, `function`, `parameters`, `gl
 (85, 1, 'showbans', 'showban', '', 0, 0),
 (86, 3, 'set', 'ss_set', '', 0, 0),
 (87, 1, 'ma', 'myaccess', '', 0, 0),
-(88, 1, 'va', 'voiceall', '', 0, 0);
+(88, 1, 'va', 'voiceall', '', 0, 0),
+(89, 1, 'iplocate', 'iplocate', '', 0, 0),
+(90, 1, 'topic', 'topic', '', 0, 0),
+(91, 1, 'raw', 'raw', '', 900, 0),
+(92, 2, 'register', 'register', '', 0, 0),
+(93, 2, 'unregister', 'unregister', '', 0, 0),
+(94, 2, 'set', 'ss_set', '', 0, 0),
+(96, 2, 'opbot', 'op', '*NeonServ', 0, 0),
+(97, 2, 'raw', 'raw', '', 0, 0),
+(98, 2, 'command', 'command', '', 0, 0),
+(99, 2, 'version', 'version', '', 0, 0),
+(100, 2, 'netinfo', 'netinfo', '', 0, 0),
+(101, 1, 'unreg', 'unregister', '', 0, 0),
+(102, 1, 'inviteme', 'invite', '', 0, 0);
 
 -- --------------------------------------------------------
 
@@ -209,7 +223,7 @@ CREATE TABLE IF NOT EXISTS `bot_channels` (
 CREATE TABLE IF NOT EXISTS `channels` (
   `channel_id` int(11) NOT NULL AUTO_INCREMENT,
   `channel_name` varchar(250) NOT NULL,
-  `channel_disabled` tinyint(1) NOT NULL,
+  `channel_key` varchar(50) NOT NULL,
   `channel_maxusers` int(5) NOT NULL,
   `channel_lastvisit` int(11) NOT NULL,
   `channel_pubcmd` smallint(3) DEFAULT NULL,
@@ -557,7 +571,7 @@ CREATE TABLE IF NOT EXISTS `fundata` (
   `name` varchar(50) NOT NULL,
   `value` text NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=MyISAM  DEFAULT CHARSET=latin1 COMMENT='neonserv v3' AUTO_INCREMENT=2 ;
+) ENGINE=MyISAM DEFAULT CHARSET=latin1 COMMENT='neonserv v3' AUTO_INCREMENT=1 ;
 
 --
 -- Daten für Tabelle `fundata`
