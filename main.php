@@ -26,7 +26,8 @@ require_once("config.inc.php");
 if(!defined("DEVMODE")) define("DEVMODE",false);
 
 //some definitions
-define("VERSION","4.0.2".(DEVMODE ? "-dev" : ""));
+define("CODEVERSION","4.0.3");
+define("VERSION",CODEVERSION.(DEVMODE ? "-dev" : ""));
 define("STARTUP", time());
 define("PIDFILE","phpbot.pid");
 define("LOOPS",10);
