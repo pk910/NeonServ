@@ -66,6 +66,14 @@ if(USE_POSIX && function_exists("posix_getuid") && posix_getuid() == 0) {
 	die("you can't start this script with root privilegies!");
 }
 
+//check bot version
+if(!defined("SKIP_VERSIONCHECK") || SKIP_VERSIONCHECK == false) {
+	$version = file_get_contents("http://git.pk910.de/git/latest_version.php");
+	if(CODEVERSION != $version) {
+		echo"[UPDATE] There is an version update available on http://git.pk910.de/git";
+	}
+} 
+
 //daemonize if wanted
 if($daemon && USE_PCNTL && USE_POSIX) {
 	//PIDFILE
