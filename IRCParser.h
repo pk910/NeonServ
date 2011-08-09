@@ -1,0 +1,21 @@
+#ifndef _IRCParser_h
+#define _IRCParser_h
+
+#include "main.h"
+#include "ClientSocket.h"
+
+#define MAXNUMPARAMS 200 /* maximum number of parameters in one line */
+
+#define IRC_CMD(NAME) int NAME(UNUSED_ARG(const char *from), UNUSED_ARG(char **argv), UNUSED_ARG(unsigned int argc))
+typedef IRC_CMD(irc_cmd_t);
+
+struct irc_cmd {
+    char *cmd;
+    irc_cmd_t *func;
+    struct irc_cmd *next;
+}
+
+int parse_lines(struct ClientSocket *client, char *lines, int len);
+void parser_init();
+
+#endif

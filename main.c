@@ -1,0 +1,30 @@
+
+#include "main.h"
+#include "ClientSocket.h"
+#include "UserNode.h"
+
+//all c files - so we don't need a big Makefile right now :D
+#include "ClientSocket.c"
+#include "IRCParser.c"
+#include "UserNode.c"
+
+#include "ChanUser.h"
+#include "ChanNode.h"
+
+void just_test_it() {
+    struct UserNode *user = addUser("TestBot");
+    strcpy(user->ident, "test");
+    strcpy(user->realname, "testUser!");
+    user->flags |= USERFLAG_ISBOT;
+    create_socket("pk910.de", 6667, NULL, user);
+}
+
+int main(void)
+{
+    parser_init();
+    init_UserNode();
+    just_test_it();
+    while(1) {
+        socket_loop(1);
+    }
+}

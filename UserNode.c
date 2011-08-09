@@ -1,0 +1,125 @@
+#include "UserNode.h"
+
+static struct UserNode **userList;
+
+void init_UserNode() {
+    userList = calloc(VALID_NICK_CHARS_FIRST_LEN, sizeof(*userList));
+    
+}
+
+int is_valid_nick(const char *nick) {
+    unsigned int i;
+    //first char must be one of: a-zA-Z{|}~[\]^_`
+    if (!strchr(VALID_NICK_CHARS_FIRST, *nick))
+        return 0;
+    //all other chars must be one of: a-zA-Z0-9{|}~[\]^_`
+    for (i = 0; nick[i]; ++i)
+        if (!strchr(VALID_NICK_CHARS, nick[i]))
+            return 0;
+    if (strlen(nick) > NICKLEN)
+        return 0;
+    return 1;
+}
+
+static int get_nicklist_entry(const char *nick) {
+    int i;
+    char valid_chars = VALID_NICK_CHARS_FIRST;
+    for(i = 0; i < VALID_NICK_CHARS_FIRST_LEN; i++) {
+        if(valid_chars[i] == *nick)
+            return i;
+    }
+    return -1; //ERROR!
+}
+
+struct UserNode* getUserByNick(const char *nick) { //case sensitive
+    int userListIndex = get_nicklist_entry(nick);
+    if(userListIndex == -1 || userList[userListIndex] == NULL)
+        return NULL;
+    struct UserNode *user;
+    for(user = userList[userListIndex]; user; user = user->next) {
+        if(!stricmp(nick, user->nick))
+            return user;
+    }
+    return NULL;
+}
+
+struct UserNode* searchUserByNick(const char *nick) { //case insensitive
+    if(!isalpha(*nick)) 
+        return getUserByNick(nick);
+
+    int userListIndex;
+    struct UserNode *user;
+
+    //search in the lower case "section"
+    userListIndex = get_nicklist_entry(tolower(nick));
+    if(userListIndex != -1 && userList[userListIndex] != NULL) {
+        for(user = userList[userListIndex]; user; user = user->next) {
+            if(!stricmp(nick, user->nick))
+                return user;
+        }
+    }
+    //search in the upper case "section"
+    userListIndex = get_nicklist_entry(toupper(nick));
+    if(userListIndex != -1 && userList[userListIndex] != NULL) {
+        for(user = userList[userListIndex]; user; user = user->next) {
+            if(!stricmp(nick, user->nick))
+                return user;
+        }
+    }
+    return NULL;
+}
+
+struct UserNode* addUser(const char *nick) {
+    int userListIndex = get_nicklist_entry(nick);
+    if(userListIndex == -1 || !is_valid_nick(nick))
+        return NULL;
+    struct UserNode *user = malloc(sizeof(*user));
+    if (!user)
+    {
+        perror("malloc() failed");
+        return;
+    }
+    strcpy(user->nick, nick);
+    user->ident[0] = 0;
+    user->host[0] = 0;
+    user->realname[0] = 0;
+    user->flags = 0;
+    user->channel = NULL;
+    user->next = userList[userListIndex];
+    userList[userListIndex] = user;
+}
+
+int renameUser(struct UserNode* user, const char *new_nick) {
+    if(!is_valid_nick(new_nick))
+        return 0;
+    if(user->nick[0] == *new_nick) {
+        strcpy(user->nick, new_nick);
+        return 1;
+    }
+    int userListIndex = get_nicklist_entry(new_nick);
+    delUser(user, 0);
+    strcpy(user->nick, new_nick);
+    user->next = userList[userListIndex];
+    userList[userListIndex] = user;
+    return 1;
+}
+
+void delUser(struct UserNode* user, int freeUser) {
+    int userListIndex = get_nicklist_entry(user->nick);
+    if(userListIndex == -1) return;
+    struct UserNode *cuser, *last_user = NULL;
+    for(cuser = userList[userListIndex]; cuser; cuser = cuser->next) {
+        if(cuser == user) {
+            if(last_user)
+                last_user->next = user->next;
+            else
+                userList[userListIndex] = user->next;
+            break;
+        } else
+            last_user = cuser;
+    }
+    if(freeUser)
+        free(user);
+    else
+        user->next = NULL;
+}

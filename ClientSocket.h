@@ -1,0 +1,33 @@
+#ifndef _ClientSocket_h
+#define _ClientSocket_h
+
+#include "main.h"
+
+#define SOCKET_FLAG_DEAD 0x01;
+#define SOCKET_FLAG_CONNECTED 0x02;
+#define SOCKET_FLAG_READY 0x04;
+
+#define BUF_SIZ 512
+
+struct UserNode;
+
+struct ClientSocket {
+    int sock;
+    unsigned char flags;
+    char buffer[BUF_SIZ*2]; //we need to store up to 2 full commands at once
+    unsigned int bufferpos;
+    char *host;
+    int port;
+    char *pass;
+    struct UserNode *user;
+    
+    struct ClientSocket *next;
+}
+
+struct ClientSocket* create_socket(char *host, int *port, char *pass, struct UserNode *user);
+int connect_socket(struct ClientSocket *socket);
+int close_socket(struct ClientSocket *socket);
+int write_socket(struct ClientSocket *socket, char* msg, int len);
+void socket_loop(int timeout);
+
+#endif
