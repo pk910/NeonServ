@@ -17,6 +17,6 @@ struct ChanUser {
     
     struct ChanUser *next_user;
     struct ChanUser *next_chan;
-}
+};
 
 #endif

@@ -14,7 +14,7 @@ struct UserNode {
     struct ChanUser *channel;
     
     struct UserNode *next;
-}
+};
 
 void init_UserNode();
 int is_valid_nick(const char *nick);

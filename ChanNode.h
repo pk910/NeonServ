@@ -10,7 +10,7 @@ struct ChanNode {
     struct ChanUser *user;
     
     struct ChanNode *next;
-}
+};
 
 /*
 void init_UserNode();

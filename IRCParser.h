@@ -13,7 +13,7 @@ struct irc_cmd {
     char *cmd;
     irc_cmd_t *func;
     struct irc_cmd *next;
-}
+};
 
 int parse_lines(struct ClientSocket *client, char *lines, int len);
 void parser_init();
