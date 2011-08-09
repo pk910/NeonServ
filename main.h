@@ -12,6 +12,15 @@
 #include <unistd.h>
 #include <netdb.h>
 
+#if __GNUC__ >= 2
+#define UNUSED_ARG(ARG) ARG __attribute__((unused))
+#elif defined(S_SPLINT_S)
+#define UNUSED_ARG(ARG) /*@unused@*/ ARG
+#define const /*@observer@*/ /*@temp@*/
+#else
+#define UNUSED_ARG(ARG) ARG
+#endif
+
 
 #define NICKLEN         30
 #define USERLEN         10
