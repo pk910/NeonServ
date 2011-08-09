@@ -11,9 +11,9 @@ static void parse_raw(struct ClientSocket *client, char *from, char *cmd, char *
 int parse_lines(struct ClientSocket *client, char *lines, int len) {
     int i, startpos = 0;
     for(i = 0; i < len; i++) {
-        if(*lines[i] == "\r") //just zero it out :D
+        if(lines[i] == '\r') //just zero it out :D
             lines[i] = 0;
-        if(*lines[i] == "\n") {
+        if(lines[i] == '\n') {
             lines[i] = 0;
             parse_line(client, lines);
             startpos = i+1;
@@ -76,6 +76,7 @@ static void parse_raw(struct ClientSocket *client, char *from, char *cmd, char *
 static IRC_CMD(raw_001) {
     client->flags |= SOCKET_FLAG_READY;
     write_socket(client, "PRIVMSG Watchcat :hi\n", 21);
+    return 1;
 }
 
 void parser_init() {
