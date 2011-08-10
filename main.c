@@ -24,6 +24,7 @@ int main(void)
 {
     parser_init();
     init_UserNode();
+    init_ChanNode();
     just_test_it();
     while(1) {
         socket_loop(1);
