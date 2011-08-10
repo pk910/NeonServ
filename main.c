@@ -16,7 +16,8 @@ void just_test_it() {
     strcpy(user->ident, "test");
     strcpy(user->realname, "testUser!");
     user->flags |= USERFLAG_ISBOT;
-    create_socket("pk910.de", 6667, NULL, user);
+    struct ClientSocket *client = create_socket("pk910.de", 6667, NULL, user);
+    connect_socket(client);
 }
 
 int main(void)
