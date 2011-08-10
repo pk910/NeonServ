@@ -18,7 +18,7 @@ int parse_lines(struct ClientSocket *client, char *lines, int len) {
             lines[i] = 0;
             parse_line(client, lines);
             lines += strlen(lines)+1;
-            printf("SKIP %d: %s\n", strlen(lines)+1, lines);
+            printf("SKIP %lu: %s\n", (unsigned long) strlen(lines)+1, lines);
             startpos = i+1;
         }
     }
