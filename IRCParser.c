@@ -78,7 +78,7 @@ static void parse_raw(struct ClientSocket *client, char *from, char *cmd, char *
         }
     }
     if(!ret) {
-        fprintf(stderr,"PARSE ERROR: %s", cmd);
+        //fprintf(stderr,"PARSE ERROR: %s", cmd); commented out right now - we're still developing and this is very spammy
     }
 }
 
