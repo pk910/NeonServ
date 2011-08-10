@@ -10,6 +10,7 @@ static void parse_raw(struct ClientSocket *client, char *from, char *cmd, char *
 
 int parse_lines(struct ClientSocket *client, char *lines, int len) {
     int i, startpos = 0;
+    printf("PARSE: %s %d\n", lines, len);
     for(i = 0; i < len; i++) {
         if(lines[i] == '\r') //just zero it out :D
             lines[i] = 0;
@@ -17,6 +18,7 @@ int parse_lines(struct ClientSocket *client, char *lines, int len) {
             lines[i] = 0;
             parse_line(client, lines);
             lines += strlen(lines)+1;
+            printf("SKIP %d: %s\n", strlen(lines)+1, lines);
             startpos = i+1;
         }
     }
