@@ -31,7 +31,6 @@ int is_valid_chan(const char *name) {
 }
 
 static int get_chanlist_entry(int name) {
-    int i;
     if((name > 0 && name <= 32) || name == ',' || name == '\xa0') return -1; //invalid name
     if(tolower(name) >= 97 && tolower(name) <= 122) {
         return (tolower(name) - 97);
