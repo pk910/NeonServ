@@ -108,6 +108,7 @@ int close_socket(struct ClientSocket *client) {
     free(client->host);
     free(client->pass);
     free(client);
+    return 1;
 }
 
 int write_socket(struct ClientSocket *client, char* msg, int len) {

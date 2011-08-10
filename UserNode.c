@@ -87,6 +87,7 @@ struct UserNode* addUser(const char *nick) {
     user->channel = NULL;
     user->next = userList[userListIndex];
     userList[userListIndex] = user;
+    return user;
 }
 
 int renameUser(struct UserNode* user, const char *new_nick) {
