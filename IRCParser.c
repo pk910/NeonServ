@@ -23,7 +23,7 @@ int parse_lines(struct ClientSocket *client, char *lines, int len) {
             used = i+1;
         }
     }
-    return startpos;
+    return used;
 }
 
 static void parse_line(struct ClientSocket *client, char *line) {
