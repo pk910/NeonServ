@@ -16,7 +16,7 @@ int parse_lines(struct ClientSocket *client, char *lines, int len) {
         if(lines[i] == '\n') {
             lines[i] = 0;
             parse_line(client, lines);
-            lines += i-startpos;
+            lines += strlen(lines)+1;
             startpos = i+1;
         }
     }
