@@ -29,6 +29,6 @@ int connect_socket(struct ClientSocket *client);
 int close_socket(struct ClientSocket *client);
 int write_socket(struct ClientSocket *client, char* msg, int len);
 void socket_loop(int timeout_seconds);
-void putsock(struct ClientSocket *client, const char *text, ...) PRINTF_LIKE(1, 2);
+void putsock(struct ClientSocket *client, const char *text, ...) PRINTF_LIKE(2, 3);
 
 #endif
