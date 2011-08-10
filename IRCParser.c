@@ -16,10 +16,9 @@ int parse_lines(struct ClientSocket *client, char *lines, int len) {
             lines[i] = 0;
         if(lines[i] == '\n') {
             lines[i] = 0;
-            startpos = strlen(lines); //save length of the current line
             parse_line(client, lines);
-            lines += startpos+1;
-            printf("SKIP %d: %s\n", startpos+1, lines);
+            lines += i-startpos+1;
+            printf("SKIP %d: %s\n", i-startpos+1, lines);
             startpos = i+1;
         }
     }
