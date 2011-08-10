@@ -26,7 +26,7 @@ int parse_lines(struct ClientSocket *client, char *lines, int len) {
 static void parse_line(struct ClientSocket *client, char *line) {
     int i = 0, argc = 0;
     char *argv[MAXNUMPARAMS];
-    printf("[recv %d] %s", strlen(line), line);
+    printf("[recv %lu] %s", strlen(line), (unsigned long) line);
     if(line[0] == ':')
         i = 1;
     else
@@ -66,7 +66,7 @@ static void register_irc_function(char *command, irc_cmd_t *func) {
 static void parse_raw(struct ClientSocket *client, char *from, char *cmd, char **argv, int argc) {
     struct irc_cmd *irc_cmd;
     for(irc_cmd = irc_commands; irc_cmd; irc_cmd = irc_cmd->next) {
-        if(!stricmp(irc_cmd->cmd)) {
+        if(!stricmp(irc_cmd->cmd, cmd)) {
             irc_cmd->func(client, from, argv, argc);
             break;
         }

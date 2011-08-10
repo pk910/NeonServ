@@ -25,7 +25,7 @@ static int get_nicklist_entry(int nick) {
     int i;
     char *valid_chars = VALID_NICK_CHARS_FIRST;
     for(i = 0; i < VALID_NICK_CHARS_FIRST_LEN; i++) {
-        if(valid_chars[i] == *nick)
+        if(valid_chars[i] == nick)
             return i;
     }
     return -1; //ERROR!
