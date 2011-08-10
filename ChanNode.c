@@ -12,7 +12,7 @@ void init_ChanNode() {
      ---------------------------
      = 47
     */
-    userList = calloc(47, sizeof(*userList));
+    chanList = calloc(47, sizeof(*chanList));
 }
 
 int is_valid_chan(const char *name) {
@@ -53,7 +53,7 @@ static int get_chanlist_entry(int name) {
 }
 
 struct ChanNode* getChanByName(const char *name) { //case insensitive
-    int chanListIndex = get_chanlist_entry(*name);
+    int chanListIndex = get_chanlist_entry(name[1]);
     if(chanListIndex == -1 || chanList[chanListIndex] == NULL)
         return NULL;
     struct ChanNode *chan;
