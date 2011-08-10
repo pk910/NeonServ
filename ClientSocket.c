@@ -72,6 +72,9 @@ int connect_socket(struct ClientSocket *client) {
         return 0;
     }
 
+    client->sock = sock;
+    client->flags |= SOCKET_FLAG_CONNECTED;
+
     //send the IRC Headers
     char sendBuf[512];
     int len;
@@ -85,8 +88,6 @@ int connect_socket(struct ClientSocket *client) {
     len = sprintf(sendBuf, "NICK %s\n", client->user->nick);
     write_socket(client, sendBuf, len);
 
-    client->sock = sock;
-    client->flags |= SOCKET_FLAG_CONNECTED;
     return 1;
 }
 
