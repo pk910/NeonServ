@@ -127,7 +127,7 @@ void socket_loop(int timeout_seconds) {
     FD_ZERO(&fds);
     for (sock = sockets->data; sock; sock = sock->next) {
         if(!(sock->flags & SOCKET_FLAG_CONNECTED)) continue; //skip disconnected sockets
-        FD_SET(sock->sock, fds);
+        FD_SET(sock->sock, &fds);
         if(sock->sock > ret)
             ret = sock->sock;
     }

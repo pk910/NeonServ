@@ -26,7 +26,7 @@ int parse_lines(struct ClientSocket *client, char *lines, int len) {
 static void parse_line(struct ClientSocket *client, char *line) {
     int i = 0, argc = 0;
     char *argv[MAXNUMPARAMS];
-    printf("[recv %lu] %s", strlen(line), (unsigned long) line);
+    printf("[recv %lu] %s", (unsigned long) strlen(line), line);
     if(line[0] == ':')
         i = 1;
     else
