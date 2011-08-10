@@ -177,16 +177,16 @@ void
 putsock(struct ClientSocket *client, const char *text, ...)
 {
     va_list arg_list;
-    char buffer[MAXLEN];
+    char sendBuf[MAXLEN];
     int pos;
     if (!(client->flags & SOCKET_FLAG_CONNECTED)) return;
-    buffer[0] = '\0';
+    sendBuf[0] = '\0';
     va_start(arg_list, text);
-    pos = vsnprintf(buffer, MAXLEN - 2, text, arg_list);
+    pos = vsnprintf(sendBuf, MAXLEN - 2, text, arg_list);
     va_end(arg_list);
     if (pos < 0 || pos > (MAXLEN - 2)) pos = MAXLEN - 2;
-    buffer[pos] = '\n';
-    buffer[pos+1] = '0';
-    write_socket(client, buffer, pos+1);
+    sendBuf[pos] = '\n';
+    sendBuf[pos+1] = '0';
+    write_socket(client, sendBuf, pos+1);
 }
 
