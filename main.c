@@ -7,9 +7,9 @@
 #include "ClientSocket.c"
 #include "IRCParser.c"
 #include "UserNode.c"
+#include "ChanNode.c"
 
 #include "ChanUser.h"
-#include "ChanNode.h"
 
 void just_test_it() {
     struct UserNode *user = addUser("TestBot");
