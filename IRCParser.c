@@ -26,7 +26,7 @@ int parse_lines(struct ClientSocket *client, char *lines, int len) {
 static void parse_line(struct ClientSocket *client, char *line) {
     int i = 0, argc = 0;
     char *argv[MAXNUMPARAMS];
-    printf("[recv %lu] %s", (unsigned long) strlen(line), line);
+    printf("[recv %lu] %s\n", (unsigned long) strlen(line), line);
     if(line[0] == ':')
         i = 1;
     else
@@ -75,12 +75,18 @@ static void parse_raw(struct ClientSocket *client, char *from, char *cmd, char *
 
 static IRC_CMD(raw_001) {
     client->flags |= SOCKET_FLAG_READY;
-    write_socket(client, "PRIVMSG Watchcat :hi\n", 21);
+    putsock(client, "PRIVMSG Watchcat :hi");
+    return 1;
+}
+
+static IRC_CMD(raw_ping) {
+    if(argc == 0) return 0;
+    putsock(client, "POMG :%s", argv[0]);
     return 1;
 }
 
 void parser_init() {
-    
+    //all the raws we receive...
     register_irc_function("001", raw_001);
-    
+    register_irc_function("PING", raw_ping);
 }
