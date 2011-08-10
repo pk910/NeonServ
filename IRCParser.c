@@ -81,7 +81,7 @@ static IRC_CMD(raw_001) {
 
 static IRC_CMD(raw_ping) {
     if(argc == 0) return 0;
-    putsock(client, "POMG :%s", argv[0]);
+    putsock(client, "PONG :%s", argv[0]);
     return 1;
 }
 
