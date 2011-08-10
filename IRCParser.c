@@ -19,7 +19,7 @@ int parse_lines(struct ClientSocket *client, char *lines, int len) {
             lines[i] = 0;
             parse_line(client, line);
             line = lines+(i+1);
-            printf("SKIP %d: %s\n", i-startpos+1, line);
+            printf("SKIP %d: %s\n", i+1, line);
             used = i+1;
         }
     }
