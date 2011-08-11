@@ -188,9 +188,6 @@ static IRC_CMD(raw_kick) {
         delChanUser(chanuser, 0); //we need to free the chanuser manually!
         event_kick(user, chanuser, argv[1]);
         free(chanuser);
-        if(user->flags & USERFLAG_ISTMPUSER) {
-            free(user);
-        }
         if(target->flags & USERFLAG_ISBOT) {
             //check if theres another bot in the channel - otherwise free it
             checkChannelVisibility(chan);
@@ -215,9 +212,6 @@ static IRC_CMD(raw_topic) {
     }
     event_topic(user, chan, argv[1]);
     strcpy(chan->topic, argv[1]);
-    if(user->flags & USERFLAG_ISTMPUSER) {
-        free(user);
-    }
     return 1;
 }
 
@@ -237,9 +231,33 @@ static IRC_CMD(raw_privmsg) {
         if(target)
             event_privmsg(user, target, argv[1]);
     }
-    if(user->flags & USERFLAG_ISTMPUSER) {
-        free(user);
+    return 1;
+}
+
+static IRC_CMD(raw_notice) {
+    if(from == NULL || argc < 2) return 0;
+    struct UserNode *user = getUserByMask(from);
+    if(user == NULL) {
+        user = createTempUser(from);
+        user->flags |= USERFLAG_ISTMPUSER;
     }
+    if(argv[0][0] == '#') { //Channel notice
+        struct ChanNode *chan = getChanByName(argv[0]);
+        if(chan && chan->chanbot == client->user)
+            event_channotice(user, chan, argv[1]);
+    } else {
+        struct UserNode *target = getUserByNick(argv[0]);
+        if(target)
+            event_privnotice(user, target, argv[1]);
+    }
+    return 1;
+}
+
+static IRC_CMD(raw_nick) {
+    if(from == NULL || argc == 0) return 0;
+    struct UserNode *user = getUserByMask(from);
+    event_nick(user, argv[0]);
+    renameUser(user, argv[0]);
     return 1;
 }
 
@@ -262,11 +280,13 @@ static IRC_CMD(raw_315) {
 void parser_init() {
     //all the raws we receive...
     register_irc_function("001", raw_001);
+    register_irc_function("NOTICE", raw_notice);
     register_irc_function("TOPIC", raw_topic);
     register_irc_function("KICK", raw_kick);
-    register_irc_function("JOIN", raw_join);
     register_irc_function("PART", raw_part);
     register_irc_function("QUIT", raw_quit);
+    register_irc_function("JOIN", raw_join);
+    register_irc_function("NICK", raw_nick);
     register_irc_function("354", raw_354);
     register_irc_function("315", raw_315);
     register_irc_function("PING", raw_ping);

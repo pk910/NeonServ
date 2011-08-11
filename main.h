@@ -41,6 +41,7 @@ int stricmp (const char *s1, const char *s2)
    return c1 - c2;
 }
 
+#define SOCKET_SELECT_TIME 2
 
 #define NICKLEN         30
 #define USERLEN         10
@@ -58,5 +59,7 @@ int stricmp (const char *s1, const char *s2)
 //                              1234567890123456789012345678901234567890123456789012345678 9012   62
 #define VALID_NICK_CHARS_FIRST "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ{|}~[\\]^_`"
 #define VALID_NICK_CHARS_FIRST_LEN 62
+
+#define TEMPUSER_LIST_INDEX VALID_NICK_CHARS_FIRST_LEN
 
 #endif

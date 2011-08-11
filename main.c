@@ -27,7 +27,13 @@ int main(void)
     init_UserNode();
     init_ChanNode();
     just_test_it();
+    
+    time_t socket_wait;
     while(1) {
-        socket_loop(1);
+        socket_wait = time(0) + SOCKET_SELECT_TIME;
+        do {
+            socket_loop(SOCKET_SELECT_TIME);
+        } while(time(0) > socket_wait);
+        clearTempUsers();
     }
 }
