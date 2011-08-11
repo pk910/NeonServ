@@ -13,6 +13,7 @@ struct WHOQueueEntry {
     struct UserNode *user;
     struct WHOQueueEntry *next;
     userlist_callback_t *callback;
+    void *data;
 };
 
 static struct WHOQueueEntry *first_entry = NULL, *last_entry = NULL;
@@ -49,7 +50,7 @@ static struct WHOQueueEntry* getNextWHOQueueEntry(struct ClientSocket *client, i
     return entry;
 }
 
-void get_userlist(struct ChanNode *chan, userlist_callback_t callback) {
+void get_userlist(struct ChanNode *chan, userlist_callback_t callback, void *data) {
     struct ClientSocket *bot;
     for(bot = getBots(SOCKET_FLAG_READY, NULL); bot; bot = getBots(SOCKET_FLAG_READY, bot)) {
         if(isUserOnChan(bot->user, chan))
@@ -60,6 +61,7 @@ void get_userlist(struct ChanNode *chan, userlist_callback_t callback) {
     entry->type = WHOQUEUETYPE_ISONQUEUE | WHOQUEUETYPE_USERLIST;
     entry->chan = chan;
     entry->callback = callback;
+    entry->data = data;
     //WHO ".$channel->getName().",".$id." d%tuhnaf,".$id
     putsock(bot, "WHO %s,%d %%tuhnaf,%d", chan->name, entry->type, entry->type);
 }
@@ -124,7 +126,7 @@ void recv_whohandler_315(struct ClientSocket *client, char **argv, unsigned int 
     if(type & WHOQUEUETYPE_USERLIST) {
         //:OGN2.OnlineGamesNet.net 315 skynet #pk910,1 :End of /WHO list.
         entry->chan->flags |= CHANFLAG_RECEIVED_USERLIST;
-        entry->callback(client, entry->chan);
+        entry->callback(client, entry->chan, entry->data);
     }
     free(entry);
 }

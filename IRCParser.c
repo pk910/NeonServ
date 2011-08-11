@@ -108,7 +108,7 @@ static IRC_CMD(raw_join) {
         chan = addChannel(argv[0]);
         //request member list
         addChanUser(chan, user); //it must be a bot
-        get_userlist(chan, got_channel_userlist);
+        get_userlist(chan, got_channel_userlist, NULL);
     } else if(!isUserOnChan(user, chan) && (chan->flags & CHANFLAG_RECEIVED_USERLIST)) {
         struct ChanUser *chanuser = addChanUser(chan, user);
         event_join(chanuser);
