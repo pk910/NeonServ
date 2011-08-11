@@ -8,8 +8,8 @@
 #include "IRCParser.c"
 #include "UserNode.c"
 #include "ChanNode.c"
-
-#include "ChanUser.h"
+#include "ChanUser.c"
+#include "IRCEvents.c"
 
 void just_test_it() {
     struct UserNode *user = addUser("TestBot");
