@@ -30,6 +30,7 @@ static struct WHOQueueEntry* addWHOQueueEntry(struct ClientSocket *client) {
         last_entry->next = entry;
     if(!first_entry)
         first_entry = entry;
+    return entry;
 }
 
 static struct WHOQueueEntry* getNextWHOQueueEntry(struct ClientSocket *client, int freeEntry) {
