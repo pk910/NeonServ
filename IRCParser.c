@@ -227,7 +227,13 @@ static IRC_CMD(raw_privmsg) {
         user = createTempUser(from);
         user->flags |= USERFLAG_ISTMPUSER;
     }
-    //event_topic(user, chan, argv[1]);
+    //TEST
+    struct ChanUser *chanuser;
+    putsock(client, "PRIVMSG %s :[PRIVMSG] Users on this Channel:", chan->name);
+    for(chanuser = getChannelUsers(chan, NULL); chanuser; chanuser = getChannelUsers(chan, chanuser)) {
+        putsock(client, "PRIVMSG %s :  %s!%s@%s [%s]  rights: %d", chan->name, chanuser->user->nick, chanuser->user->ident, chanuser->user->host, ((chanuser->user->flags & USERFLAG_ISAUTHED) ? chanuser->user->auth : "*"), chanuser->flags);
+    }
+    //END TEST
     if(user->flags & USERFLAG_ISTMPUSER) {
         free(user);
     }
