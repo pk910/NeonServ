@@ -4,10 +4,13 @@
 
 struct ChanUser;
 
+#define CHANFLAG_RECEIVED_USERLIST  0x01;
+
 struct ChanNode {
     char name[CHANNELLEN+1];
     char topic[TOPICLEN+1];
     struct ChanUser *user;
+    char flags;
     
     struct ChanNode *next;
 };

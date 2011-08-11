@@ -1,4 +1,5 @@
 #include "UserNode.h"
+#include "ChanUser.h"
 
 static struct UserNode **userList;
 
@@ -164,6 +165,13 @@ void delUser(struct UserNode* user, int freeUser) {
             break;
         } else
             last_user = cuser;
+    }
+    if(user->channel) {
+        struct ChanUser *chanUser, *next;
+        for(chanUser = user->channel; chanUser; chanUser = next) {
+            next = chanUser->next_chan;
+            quitChanUser(chanUser, freeUser);
+        }
     }
     if(freeUser)
         free(user);

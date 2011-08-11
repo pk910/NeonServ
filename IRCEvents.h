@@ -9,6 +9,7 @@
 int event_join(struct ChanUser *chanuser);
 int event_part(struct ChanUser *chanuser, char *reason);
 int event_quit(struct UserNode *user, char *reason);
+int event_kick(struct UserNode *user, struct ChanUser *target, char *reason);
 int event_chanmsg(struct UserNode *user, struct ChanNode *chan, char *message);
 int event_privmsg(struct UserNode *user, struct UserNode *target, char *message);
 
