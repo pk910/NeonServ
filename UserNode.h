@@ -2,7 +2,7 @@
 #define _UserNode_h
 #include "main.h"
 
-#define USERFLAG_ISBOT 0x01;
+#define USERFLAG_ISBOT 0x01
 struct ChanUser;
 
 struct UserNode {
