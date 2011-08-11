@@ -17,6 +17,10 @@ int event_kick(struct UserNode *user, struct ChanUser *target, char *reason) {
     return 1;
 }
 
+int event_topic(struct UserNode *user, struct ChanNode *chan, const char *new_topic) {
+    return 1;
+}
+
 int event_chanmsg(struct UserNode *user, struct ChanNode *chan, char *message) {
     return 1;
 }
