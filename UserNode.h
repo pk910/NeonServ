@@ -2,7 +2,9 @@
 #define _UserNode_h
 #include "main.h"
 
-#define USERFLAG_ISBOT 0x01
+#define USERFLAG_ISBOT    0x01
+#define USERFLAG_ISAUTHED 0x02
+#define USERFLAG_ISIRCOP  0x04
 struct ChanUser;
 
 struct UserNode {
@@ -10,6 +12,7 @@ struct UserNode {
     char ident[USERLEN+1];
     char host[HOSTLEN+1];
     char realname[REALLEN+1];
+    char auth[AUTHLEN+1];
     char flags;
     struct ChanUser *channel;
     

@@ -44,6 +44,7 @@ int stricmp (const char *s1, const char *s2)
 
 #define NICKLEN         30
 #define USERLEN         10
+#define AUTHLEN         32
 #define HOSTLEN         63
 #define REALLEN         50
 #define TOPICLEN        500
