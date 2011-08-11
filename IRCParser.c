@@ -211,7 +211,7 @@ static IRC_CMD(raw_topic) {
         user->flags |= USERFLAG_ISTMPUSER;
     }
     event_topic(user, chan, argv[1]);
-    strcpy(chan->topic, argv[1])
+    strcpy(chan->topic, argv[1]);
     if(user->flags & USERFLAG_ISTMPUSER) {
         free(user);
     }
