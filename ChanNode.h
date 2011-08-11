@@ -4,7 +4,7 @@
 
 struct ChanUser;
 
-#define CHANFLAG_RECEIVED_USERLIST  0x01;
+#define CHANFLAG_RECEIVED_USERLIST  0x01
 
 struct ChanNode {
     char name[CHANNELLEN+1];

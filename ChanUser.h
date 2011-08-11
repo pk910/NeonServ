@@ -12,7 +12,7 @@ struct UserNode;
 
 struct ChanUser {
     char flags;
-    struct ChanNode *channel;
+    struct ChanNode *chan;
     struct UserNode *user;
     
     struct ChanUser *next_user;
@@ -25,5 +25,6 @@ struct ChanUser* getChanUser(struct UserNode *user, struct ChanNode *chan);
 struct ChanUser* getChannelUsers(struct ChanNode *chan, struct ChanUser *last);
 struct ChanUser* getUserChannels(struct UserNode *user, struct ChanUser *last);
 void delChanUser(struct ChanUser *chanuser, int freeChanUser);
+void quitChanUser(struct ChanUser *chanuser, int freeChanUser)
 
 #endif
