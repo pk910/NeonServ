@@ -11,7 +11,7 @@ struct ChanNode {
     char topic[TOPICLEN+1];
     struct ChanUser *user;
     char flags;
-    
+    struct UserNode *chanbot;
     struct ChanNode *next;
 };
 
