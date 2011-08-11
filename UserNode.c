@@ -134,7 +134,7 @@ struct UserNode* addUserMask(const char *mask) {
             strcpy(user->host, &cmask[ii]);
         }
     }
-    return NULL;
+    return user;
 }
 
 int renameUser(struct UserNode* user, const char *new_nick) {
