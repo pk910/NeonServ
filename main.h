@@ -12,6 +12,7 @@
 #include <unistd.h>
 #include <netdb.h>
 #include <stdarg.h>
+#include <time.h>
 
 #if __GNUC__
 #define PRINTF_LIKE(M,N) __attribute__((format (printf, M, N)))
