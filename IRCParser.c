@@ -254,7 +254,7 @@ static IRC_CMD(raw_privmsg) {
                         text[strlen(text)-1] = '\0';
                 } else if(strlen(cmd) && cmd[strlen(cmd)-1] == '\001')
                     cmd[strlen(cmd)-1] = '\0';
-                event_privctcp(user, chan, cmd, text);
+                event_privctcp(user, target, cmd, text);
             } else
                 event_privmsg(user, target, argv[1]);
         }
