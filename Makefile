@@ -9,6 +9,7 @@ all:
 	gcc -g -O2 -I. -c UserNode.c -o UserNode.o ${CFLAGS}
 	gcc -g -O2 -I. -c ChanUser.c -o ChanUser.o ${CFLAGS}
 	gcc -g -O2 -I. -c WHOHandler.c -o WHOHandler.o ${CFLAGS}
+	gcc -g -O2 -I. -c modcmd.c -o modcmd.o ${CFLAGS}
 
 install:
 	gcc -g -O0 -I. -o neonserv *.o ${CFLAGS}

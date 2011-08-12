@@ -5,6 +5,7 @@
 #include "ChanNode.h"
 #include "IRCEvents.h"
 #include "IRCParser.h"
+#include "modcmd.h"
 
 void just_test_it() {
     struct UserNode *user;
@@ -31,6 +32,7 @@ int main(void)
     init_UserNode();
     init_ChanNode();
     init_bind();
+	init_modcmd();
     just_test_it();
     
     time_t socket_wait;

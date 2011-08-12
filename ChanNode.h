@@ -15,7 +15,7 @@ struct ChanNode {
     char **mode_str_args;
     int *mode_int_args;
     struct UserNode *chanbot;
-
+	
     struct ChanNode *next;
 };
 
