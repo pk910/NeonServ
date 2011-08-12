@@ -141,6 +141,7 @@ struct ChanNode* addChannel(const char *name) {
     chan->topic[0] = 0;
     chan->flags = 0;
     /* mode lists */
+    chan->modes = 0;
     chan->mode_str_args = calloc(modes_with_strarg, sizeof(char*));
     chan->mode_int_args = calloc(modes_with_intarg, sizeof(int));
     
