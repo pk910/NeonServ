@@ -1,6 +1,10 @@
 
 #include "modcmd.h"
 #include "IRCEvents.h"
+#include "ClientSocket.h"
+#include "UserNode.h"
+#include "ChanNode.h"
+#include "ChanUser.h"
 
 static void got_chanmsg(struct UserNode *user, struct ChanNode *chan, char *message) {
 	struct ClientSocket *client = getBots(SOCKET_FLAG_READY, NULL);
