@@ -312,6 +312,25 @@ static IRC_CMD(raw_invite) {
     return 1;
 }
 
+static IRC_CMD(raw_mode) {
+    if(from == NULL || argc < 2) return 0;
+    struct UserNode *user = getUserByMask(from);
+    if(user == NULL) {
+        user = createTempUser(from);
+        user->flags |= USERFLAG_ISTMPUSER;
+    }
+    if(argv[0][0] == '#') {
+        //ChannelMode
+        struct ChanNode *chan = getChanByName(argv[0]);
+        if(!chan) return;
+        event_mode(user, chan, argv[1], argv+2, argc-2);
+        parseModes(chan, argv[1], argv+2, argc-2);
+    } else {
+        //UserMode
+    }
+    return 1;
+}
+
 void parser_init() {
     //all the raws we receive...
     register_irc_function("001", raw_001);
@@ -322,6 +341,7 @@ void parser_init() {
     register_irc_function("PART", raw_part);
     register_irc_function("QUIT", raw_quit);
     register_irc_function("JOIN", raw_join);
+    register_irc_function("MODE", raw_mode);
     register_irc_function("NICK", raw_nick);
     register_irc_function("354", raw_354);
     register_irc_function("315", raw_315);
