@@ -16,6 +16,7 @@ void just_test_it() {
     strcpy(user->realname, "testUser!");
     user->flags |= USERFLAG_ISBOT;
     client = create_socket("127.0.0.1", 6667, "pktest:pktest123", user); //pktest Hostmask(s): *@127.0.0.1
+    client->flags |= SOCKET_FLAG_PREFERRED;
     connect_socket(client);
     
     user = addUser("TestBot2");
