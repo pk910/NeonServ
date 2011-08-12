@@ -9,6 +9,7 @@ struct ChanUser;
 struct ClientSocket;
 
 void init_bind();
+void free_bind();
 
 typedef void join_func_t(struct ChanUser *chanuser);
 int bind_join(join_func_t *func);

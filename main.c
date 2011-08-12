@@ -6,6 +6,8 @@
 #include "IRCEvents.h"
 #include "IRCParser.h"
 #include "modcmd.h"
+#include "WHOHandler.h"
+#include "bots.h"
 
 void just_test_it() {
     struct UserNode *user;
@@ -27,13 +29,25 @@ void just_test_it() {
     connect_socket(client);
 }
 
+void cleanup() {
+    free_sockets();
+    free_parser();
+    free_UserNode();
+    free_ChanNode();
+    free_bind();
+    free_modcmd();
+    free_whoqueue();
+    free_bots();
+}
+
 int main(void)
 {
-    parser_init();
+    init_parser();
     init_UserNode();
     init_ChanNode();
     init_bind();
 	init_modcmd();
+    init_bots();
     just_test_it();
     
     time_t socket_wait;

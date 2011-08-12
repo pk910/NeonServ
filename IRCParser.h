@@ -17,6 +17,7 @@ struct irc_cmd {
 
 int parse_lines(struct ClientSocket *client, char *lines, int len);
 void bot_disconnect(struct ClientSocket *client);
-void parser_init();
+void init_parser();
+void free_parser();
 
 #endif
