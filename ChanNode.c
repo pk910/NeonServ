@@ -326,7 +326,7 @@ void getModeString(struct ChanNode* chan, char *modesStr) {
     #define MODE_VALUE_INDEX (mode[2] & CHANNEL_MODE_VALUE_INDEX_MASK) >> CHANNEL_MODE_VALUE_INDEX_SHIFT
     char paramStr[MAXLEN];
     modesStr[0] = '+';
-    unsigned int *mode, flag = 1;
+    unsigned int *mode;
     int modePos = 1;
     int paramPos = 0;
     for (mode = valid_modes; mode[1]; mode += 3) {
