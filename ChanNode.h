@@ -29,5 +29,6 @@ void checkChannelVisibility(struct ChanNode* chan);
 int isModeSet(struct ChanNode* chan, char modeChar);
 void* getModeValue(struct ChanNode* chan, char modeChar);
 void parseModes(struct ChanNode* chan, char *modeStr, char **argv, int argc);
+void getModeString(struct ChanNode* chan, char *modesStr);
 
 #endif
