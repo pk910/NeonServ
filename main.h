@@ -29,19 +29,6 @@
 #define UNUSED_ARG(ARG) ARG
 #endif
 
-int stricmp (const char *s1, const char *s2)
-{
-   if (s1 == NULL) return s2 == NULL ? 0 : -(*s2);
-   if (s2 == NULL) return *s1;
-   char c1, c2;
-   while ((c1 = tolower (*s1)) == (c2 = tolower (*s2)))
-   {
-     if (*s1 == '\0') break;
-     ++s1; ++s2;
-   }
-   return c1 - c2;
-}
-
 #define SOCKET_SELECT_TIME 2
 
 #define NICKLEN         30
@@ -62,5 +49,7 @@ int stricmp (const char *s1, const char *s2)
 #define VALID_NICK_CHARS_FIRST_LEN 62
 
 #define TEMPUSER_LIST_INDEX VALID_NICK_CHARS_FIRST_LEN
+
+int stricmp (const char *s1, const char *s2);
 
 #endif
