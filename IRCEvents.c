@@ -52,7 +52,7 @@ int event_chanctcp(struct UserNode *user, struct ChanNode *chan, char *command, 
     return 1;
 }
 
-int event_privctcp(struct UserNode *user, struct ChanNode *chan, char *command, char *text) {
+int event_privctcp(struct UserNode *user, struct UserNode *target, char *command, char *text) {
     return 1;
 }
 

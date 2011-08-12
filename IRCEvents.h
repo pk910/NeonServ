@@ -19,7 +19,7 @@ int event_privmsg(struct UserNode *user, struct UserNode *target, char *message)
 int event_channotice(struct UserNode *user, struct ChanNode *chan, char *message);
 int event_privnotice(struct UserNode *user, struct UserNode *target, char *message);
 int event_chanctcp(struct UserNode *user, struct ChanNode *chan, char *command, char *text);
-int event_privctcp(struct UserNode *user, struct ChanNode *chan, char *command, char *text);
+int event_privctcp(struct UserNode *user, struct UserNode *target, char *command, char *text);
 int event_invite(struct UserNode *user, char *channel);
 int event_raw(struct ClientSocket *client, char *from, char *cmd, char **argv, int argc);
 
