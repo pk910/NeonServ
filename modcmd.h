@@ -33,7 +33,7 @@ struct trigger_cache {
 };
 
 void init_modcmd();
-struct* ClientSocket get_prefered_bot(int botid);
+struct ClientSocket* get_prefered_bot(int botid);
 int register_command(int botid, char *name, cmd_bind_t *func);
 int set_trigger_callback(int botid, trigger_callback_t *func);
 int changeChannelTrigger(int botid, struct ChanNode *chan, char *new_trigger);
