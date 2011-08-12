@@ -56,7 +56,7 @@ int event_privctcp(struct UserNode *user, struct ChanNode *chan, char *command, 
     return 1;
 }
 
-int event_invite(struct UserNode *user, struct ChanUser *target, char *channel) {
+int event_invite(struct UserNode *user, char *channel) {
     return 1;
 }
 
