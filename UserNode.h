@@ -34,5 +34,6 @@ struct UserNode* addUserMask(const char *mask);
 struct UserNode* createTempUser(const char *mask);
 int renameUser(struct UserNode* user, const char *new_nick);
 void delUser(struct UserNode* user, int freeUser);
+void clearTempUsers();
 
 #endif

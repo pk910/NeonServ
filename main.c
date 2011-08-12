@@ -2,7 +2,9 @@
 #include "main.h"
 #include "ClientSocket.h"
 #include "UserNode.h"
+#include "ChanNode.h"
 #include "IRCEvents.h"
+#include "IRCParser.h"
 
 void just_test_it() {
     struct UserNode *user;
