@@ -11,7 +11,7 @@ struct ChanNode;
 struct UserNode;
 
 struct ChanUser {
-    char flags;
+    unsigned char flags;
     struct ChanNode *chan;
     struct UserNode *user;
     
