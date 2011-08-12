@@ -3,6 +3,7 @@
 #include "main.h"
 
 struct ChanUser;
+struct trigger_cache;
 
 #define CHANFLAG_RECEIVED_USERLIST  0x01
 
@@ -15,6 +16,8 @@ struct ChanNode {
     char **mode_str_args;
     int *mode_int_args;
     struct UserNode *chanbot;
+    
+    struct trigger_cache *trigger;
 	
     struct ChanNode *next;
 };

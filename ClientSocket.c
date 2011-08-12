@@ -37,6 +37,8 @@ struct ClientSocket* create_socket(char *host, int port, char *pass, struct User
     client->user = user;
     client->flags = 0;
     client->bufferpos = 0;
+	client->botid = 0;
+    client->trigger = NULL;
     client->next = sockets->data;
     sockets->data = client;
     return client;

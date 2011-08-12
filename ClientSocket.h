@@ -6,11 +6,12 @@
 #define SOCKET_FLAG_DEAD      0x01
 #define SOCKET_FLAG_CONNECTED 0x02
 #define SOCKET_FLAG_READY     0x04
-#define SOCKET_FLAG_NOWHO     0x08
+#define SOCKET_FLAG_PREFERED  0x08 /* prefered bot to send datas to the IRC World (NOTICE's WHO's etc pp) */
 
 #define BUF_SIZ 512
 
 struct UserNode;
+struct trigger_cache;
 
 struct ClientSocket {
     int sock;
@@ -21,6 +22,8 @@ struct ClientSocket {
     int port;
     char *pass;
     struct UserNode *user;
+	
+	int botid;
     
     struct ClientSocket *next;
 };
