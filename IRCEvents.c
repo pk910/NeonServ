@@ -8,7 +8,7 @@
 struct binding {
     void *func;
     struct binding *next;
-}
+};
 
 static void **binds;
 #define BIND_TYPE_JOIN       0
@@ -87,7 +87,7 @@ int event_##NAME(PDECLARATION) { \
 
 FUNC_BIND(join, join_func_t, BIND_TYPE_JOIN)
 FUNC_UNBIND(join, join_func_t, BIND_TYPE_JOIN)
-FUNC_EVENT(join, join_func_t, BIND_TYPE_JOIN, struct ChanUser *chanuser, chanuser)
+FUNC_EVENT(join, join_func_t, BIND_TYPE_JOIN, (struct ChanUser *chanuser), (chanuser))
 
 FUNC_BIND(nick, nick_func_t, BIND_TYPE_NICK)
 FUNC_UNBIND(nick, nick_func_t, BIND_TYPE_NICK)
