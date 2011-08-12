@@ -322,7 +322,7 @@ static IRC_CMD(raw_mode) {
     if(argv[0][0] == '#') {
         //ChannelMode
         struct ChanNode *chan = getChanByName(argv[0]);
-        if(!chan) return;
+        if(!chan) return 0;
         event_mode(user, chan, argv[1], argv+2, argc-2);
         parseModes(chan, argv[1], argv+2, argc-2);
     } else {
