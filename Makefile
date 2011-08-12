@@ -13,4 +13,7 @@ all:
 install:
 	gcc -g -O0 -I. -o neonserv *.o ${CFLAGS}
 
+clean:
+	rm *.o
+
 binary:
