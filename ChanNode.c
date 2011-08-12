@@ -222,7 +222,7 @@ static unsigned int* getModeOptions(char mode) {
 
 int isModeSet(struct ChanNode* chan, char modeChar) {
     unsigned int *modeOpt = getModeOptions(modeChar);
-    return (chan->modes & modeOpt[0])
+    return (chan->modes & modeOpt[0]);
 }
 
 void* getModeValue(struct ChanNode* chan, char modeChar) {
