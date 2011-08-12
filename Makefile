@@ -1,9 +1,16 @@
-CFLAGS=-O0 -g -Wall -Wshadow -Werror
+CFLAGS=-Wall -Wshadow -Werror
 
 all:
-	gcc -o neonserv -O0 -g -Wall main.c -Wshadow -Werror
+	gcc -g -O2 -I. -c IRCEvents.c -o IRCEvents.o ${CFLAGS}
+	gcc -g -O2 -I. -c main.c -o main.o ${CFLAGS}
+	gcc -g -O2 -I. -c ChanNode.c -o ChanNode.o ${CFLAGS}
+	gcc -g -O2 -I. -c IRCParser.c -o IRCParser.o ${CFLAGS}
+	gcc -g -O2 -I. -c ClientSocket.c -o ClientSocket.o ${CFLAGS}
+	gcc -g -O2 -I. -c UserNode.c -o UserNode.o ${CFLAGS}
+	gcc -g -O2 -I. -c ChanUser.c -o ChanUser.o ${CFLAGS}
+	gcc -g -O2 -I. -c WHOHandler.c -o WHOHandler.o ${CFLAGS}
 
-library:
-	gcc -o libneonserv.so
+install:
+	gcc -g -O0 -I. -o neonserv *.o ${CFLAGS}
 
 binary:

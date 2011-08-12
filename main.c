@@ -4,15 +4,6 @@
 #include "UserNode.h"
 #include "IRCEvents.h"
 
-//all c files - so we don't need a big Makefile right now :D
-#include "ClientSocket.c"
-#include "IRCParser.c"
-#include "UserNode.c"
-#include "ChanNode.c"
-#include "ChanUser.c"
-#include "IRCEvents.c"
-#include "WHOHandler.c"
-
 void just_test_it() {
     struct UserNode *user;
     struct ClientSocket *client;
