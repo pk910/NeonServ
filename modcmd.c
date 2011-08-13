@@ -81,7 +81,6 @@ static void handle_command(struct ClientSocket *client, struct UserNode *user, s
     struct cmd_binding *cbind;
     for(cbind = cmd_binds[bind_index]; cbind; cbind = cbind->next) {
         if(cbind->botid == client->botid && strcmp(cbind->cmd, message) == 0) {
-            struct cmd_function *cmdfunc = cbind->func;
             //parse the arguments...
             char *arga[MAXNUMPARAMS];
             char **argv;
@@ -105,7 +104,7 @@ static void handle_command(struct ClientSocket *client, struct UserNode *user, s
                     chan = chan2;
                 }
             }
-            cmdfunc->func(client, user, chan, argv, argc);
+            cbind->func->func(client, user, chan, argv, argc);
             return;
         }
     }
