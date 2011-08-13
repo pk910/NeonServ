@@ -92,7 +92,7 @@ static USERLIST_CALLBACK(got_channel_userlist) {
 
 static IRC_CMD(raw_001) {
     client->flags |= SOCKET_FLAG_READY;
-    putsock(client, "JOIN #pktest");
+    event_bot_ready(client);
     return 1;
 }
 
