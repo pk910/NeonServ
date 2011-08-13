@@ -41,6 +41,7 @@ static void start_bots() {
     user->flags |= USERFLAG_ISBOT;
     client = create_socket("127.0.0.1", 6667, "pktest:pktest123", user); //pktest Hostmask(s): *@127.0.0.1
     client->flags |= SOCKET_FLAG_PREFERRED;
+    client->botid = BOTID;
     connect_socket(client);
     
     user = addUser("TestBot2");
@@ -48,6 +49,7 @@ static void start_bots() {
     strcpy(user->realname, "testUser!");
     user->flags |= USERFLAG_ISBOT;
     client = create_socket("127.0.0.1", 6667, "pktest:pktest123", user); //pktest Hostmask(s): *@127.0.0.1
+    client->botid = BOTID;
     connect_socket(client);
 }
 
