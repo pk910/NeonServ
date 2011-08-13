@@ -6,6 +6,7 @@ struct ClientSocket;
 struct UserNode;
 struct ChanNode;
 
+#define CMD_BIND(NAME) void NAME(UNUSED_ARG(struct ClientSocket *client), UNUSED_ARG(struct UserNode *user), UNUSED_ARG(struct ChanNode *chan), UNUSED_ARG(char **argv), UNUSED_ARG(char argc))
 typedef void cmd_bind_t(struct ClientSocket *client, struct UserNode *user, struct ChanNode *chan, char **argv, char argc);
 typedef void trigger_callback_t(struct ChanNode *chan, char *trigger);
 
