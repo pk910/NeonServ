@@ -8,6 +8,7 @@
 #include "modcmd.h"
 #include "WHOHandler.h"
 #include "bots.h"
+#include "mysqlConn.h"
 
 void cleanup() {
     free_sockets();
@@ -18,10 +19,12 @@ void cleanup() {
     free_modcmd();
     free_whoqueue();
     free_bots();
+    free_mysql();
 }
 
 int main(void)
 {
+    init_mysql();
     init_parser();
     init_UserNode();
     init_ChanNode();
