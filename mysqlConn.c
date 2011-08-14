@@ -48,7 +48,7 @@ void mysql_free() {
         free(escaped->string);
         free(escaped);
     }
-    escaped_strings = NULL
+    escaped_strings = NULL;
 }
 
 void init_mysql() {
