@@ -42,7 +42,7 @@ void mysql_free() {
         free(result);
     }
     struct escaped_string *escaped, *next_escaped;
-    for(escaped = escaped_string; escaped; escaped = next_escaped) {
+    for(escaped = escaped_strings; escaped; escaped = next_escaped) {
         next_escaped = escaped->next;
         free(escaped->string);
         free(escaped);
