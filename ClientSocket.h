@@ -23,7 +23,8 @@ struct ClientSocket {
     char *pass;
     struct UserNode *user;
 	
-	int botid;
+	int botid : 16;
+    int clientid : 16;
     
     struct ClientSocket *next;
 };

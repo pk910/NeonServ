@@ -4,11 +4,17 @@
 #include "main.h"
 #include <mysql.h>
 
-MYSQL *getMySQL();
+#define MYSQLMAXLEN 1024
+
+extern MYSQL *mysql_conn;
+
 void check_mysql();
 MYSQL_RES *mysql_use();
 void mysql_free();
 void init_mysql();
 void free_mysql();
+void show_mysql_error();
+void printf_mysql_query(const char *text, ...) PRINTF_LIKE(1, 2);
+char* escape_string(const char *str);
 
 #endif
