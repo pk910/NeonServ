@@ -57,10 +57,10 @@ static void start_bots() {
         strcpy(user->ident, row[1]);
         strcpy(user->realname, row[2]);
         user->flags |= USERFLAG_ISBOT;
-        client = create_socket(row[3], row[4], row[5], user);
-        client->flags |= (row[6] == 1 ? SOCKET_FLAG_PREFERRED : 0);
+        client = create_socket(row[3], *row[4], row[5], user);
+        client->flags |= (*row[6] == 1 ? SOCKET_FLAG_PREFERRED : 0);
         client->botid = BOTID;
-        client->clientid = row[7];
+        client->clientid = *row[7];
         connect_socket(client);
         
     }
