@@ -45,7 +45,7 @@ static void neonserv_trigger_callback(struct ChanNode *chan, char *trigger) {
 static void start_bots() {
     struct UserNode *user;
     struct ClientSocket *client;
-    MYSQL_RES *res;
+    MYSQL_RES *res, *res2;
     MYSQL_ROW row;
     
     printf_mysql_query("SELECT `nick`, `ident`, `realname`, `server`, `port`, `pass`, `whoisbot`, `id` FROM `bots` WHERE `botclass` = '%s' AND `active` = '1'", escape_string(CLASSNAME));
@@ -62,20 +62,23 @@ static void start_bots() {
         client->botid = BOTID;
         client->clientid = atoi(row[7]);
         connect_socket(client);
-        
+        printf_mysql_query("SELECT `command`, `function`, `parameters`, `global_access` FROM `bot_binds` WHERE `botid` = '%d'", client->clientid);
+        res2 = mysql_use();
+        while ((row = mysql_fetch_row(res2)) != NULL) {
+            
+        }
     }
 }
 
 void init_NeonServ() {
     check_mysql();
     
-    start_bots();
-    bind_bot_ready(neonserv_bot_ready);
-    set_trigger_callback(BOTID, neonserv_trigger_callback);
-    
     register_command(BOTID, "users", neonserv_cmd_users);
     register_command(BOTID, "modes", neonserv_cmd_modes);
     
+    start_bots();
+    bind_bot_ready(neonserv_bot_ready);
+    set_trigger_callback(BOTID, neonserv_trigger_callback);
     bind_cmd_to_command(BOTID, "users", "users");
     bind_cmd_to_command(BOTID, "modes", "modes");
 }

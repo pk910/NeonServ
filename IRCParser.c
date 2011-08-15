@@ -366,3 +366,7 @@ void free_parser() {
     }
 }
 
+void reply(struct ClientSocket *client, struct UserNode *user, const char *text, ...) {
+    //following
+}
+
