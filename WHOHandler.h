@@ -5,6 +5,7 @@
 
 struct ClientSocket;
 struct ChanNode;
+struct UserNode;
 
 #define USERLIST_CALLBACK(NAME) void NAME(UNUSED_ARG(struct ClientSocket *client), UNUSED_ARG(struct ChanNode *chan), UNUSED_ARG(void *data))
 typedef USERLIST_CALLBACK(userlist_callback_t);

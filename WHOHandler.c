@@ -72,10 +72,10 @@ void get_userlist(struct ChanNode *chan, userlist_callback_t callback, void *dat
 void get_userauth(struct UserNode *user, userauth_callback_t callback, void *data) {
     struct ClientSocket *bot;
     for(bot = getBots(SOCKET_FLAG_READY, NULL); bot; bot = getBots(SOCKET_FLAG_READY, bot)) {
-        if(isUserOnChan(bot->user, chan))
+        if(bot->flags & SOCKET_FLAG_PREFERRED)
             break;
     }
-    if(bot == NULL) return;
+    if(bot == NULL) bot = getBots(SOCKET_FLAG_READY, NULL);
     struct WHOQueueEntry* entry = addWHOQueueEntry(bot);
     entry->type = WHOQUEUETYPE_ISONQUEUE | WHOQUEUETYPE_USERAUTH;
     entry->user = user;
