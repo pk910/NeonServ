@@ -1,0 +1,30 @@
+#ifndef _lang_h
+#define _lang_h
+
+struct UserNode;
+
+struct default_language_entry {
+    char *ident;
+    char *text;
+};
+
+struct language_table {
+    char *ident;
+    char *text;
+    
+    struct language_table *next;
+};
+
+struct language {
+    char *langtag;
+    char *langname;
+    struct language_table **entrys;
+};
+
+struct language* get_language_by_tag(char *tag);
+struct language* get_language_by_name(char *name);
+struct language* get_default_language();
+void register_default_language_table(const struct default_language_entry **msgtab);
+char *get_language_string(struct UserNode *user, char* msg_ident);
+
+#endif

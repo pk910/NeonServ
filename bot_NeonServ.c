@@ -11,6 +11,10 @@
 #define BOTID 1
 #define CLASSNAME "NeonServ"
 
+static const struct default_language_entry msgtab[] = {
+
+};
+
 static CMD_BIND(neonserv_cmd_users) {
     struct ChanUser *chanuser;
     putsock(client, "PRIVMSG %s :[BOT JOIN] Users on this Channel:", chan->name);

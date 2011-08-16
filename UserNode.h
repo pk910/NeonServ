@@ -2,14 +2,17 @@
 #define _UserNode_h
 #include "main.h"
 
-#define USERFLAG_ISBOT       0x0001
-#define USERFLAG_ISAUTHED    0x0002
-#define USERFLAG_ISIRCOP     0x0004
-#define USERFLAG_ISTMPUSER   0x0008
-#define USERFLAG_ISSERVER    0x0010
-#define USERFLAG_FREETMPUSER 0x0020
+#define USERFLAG_ISBOT              0x0001
+#define USERFLAG_ISAUTHED           0x0002
+#define USERFLAG_ISIRCOP            0x0004
+#define USERFLAG_ISTMPUSER          0x0008
+#define USERFLAG_ISSERVER           0x0010
+#define USERFLAG_FREETMPUSER        0x0020
+#define USERFLAG_LOADED_SETTINGS    0x0040
+#define USERFLAG_REPLY_PRIVMSG      0x0080
 
 struct ChanUser;
+struct language;
 
 struct UserNode {
     char nick[NICKLEN+1];
@@ -20,6 +23,7 @@ struct UserNode {
     unsigned int flags;
     time_t created;
     struct ChanUser *channel;
+    struct language *language;
     
     struct UserNode *next;
 };
@@ -36,5 +40,7 @@ struct UserNode* createTempUser(const char *mask);
 int renameUser(struct UserNode* user, const char *new_nick);
 void delUser(struct UserNode* user, int freeUser);
 void clearTempUsers();
+
+void load_user_settings(struct UserNode* user);
 
 #endif
