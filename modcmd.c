@@ -8,6 +8,7 @@
 #include "ChanUser.h"
 #include "WHOHandler.h"
 #include "lang.h"
+#include "mysqlConn.h"
 
 struct trigger_callback {
     int botid;
