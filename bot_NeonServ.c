@@ -18,7 +18,8 @@
 static const struct default_language_entry msgtab[] = {
     {"NS_USER_UNKNOWN", "User with nick \002%s\002 does not exist."},
     {"NS_AUTH_UNKNOWN", "Account \002%s\002 has not been registered."},
-    {"NS_USER_NEED_AUTH", "%s must first authenticate with \002AuthServ\002."}
+    {"NS_USER_NEED_AUTH", "%s must first authenticate with \002AuthServ\002."},
+    
     {NULL, NULL}
 };
 
