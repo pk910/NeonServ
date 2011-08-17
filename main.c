@@ -20,19 +20,19 @@ void cleanup() {
     free_modcmd();
     free_whoqueue();
     free_bots();
-    free_lang();
     free_mysql();
+    free_lang();
 }
 
 int main(void)
 {
     init_mysql();
+    init_lang();
     init_parser();
     init_UserNode();
     init_ChanNode();
     init_bind();
 	init_modcmd();
-    init_lang();
     init_bots();
     
     time_t socket_wait;

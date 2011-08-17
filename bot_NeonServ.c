@@ -7,12 +7,13 @@
 #include "ChanUser.h"
 #include "ClientSocket.h"
 #include "mysqlConn.h"
+#include "lang.h"
 
 #define BOTID 1
 #define CLASSNAME "NeonServ"
 
 static const struct default_language_entry msgtab[] = {
-
+    {NULL, NULL}
 };
 
 static CMD_BIND(neonserv_cmd_users) {
@@ -85,6 +86,8 @@ void init_NeonServ() {
     set_trigger_callback(BOTID, neonserv_trigger_callback);
     bind_cmd_to_command(BOTID, "users", "users");
     bind_cmd_to_command(BOTID, "modes", "modes");
+    
+    register_default_language_table(msgtab);
 }
 
 void free_NeonServ() {

@@ -278,6 +278,6 @@ void load_user_settings(struct UserNode *user) {
         if(strcmp(row[1], "0"))
             user->flags |= USERFLAG_REPLY_PRIVMSG;
     } else
-        user->language = lang_c;
-    user->flags |= USERFLAG_LOADED_SETTINGS
+        user->language = get_default_language();
+    user->flags |= USERFLAG_LOADED_SETTINGS;
 }
