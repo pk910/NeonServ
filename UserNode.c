@@ -285,6 +285,6 @@ void load_user_settings(struct UserNode *user) {
 }
 
 int isGodMode(struct UserNode *user) {
-    load_user_settings();
+    load_user_settings(user);
     return (user->flags & USERFLAG_GOD_MODE);
 }
