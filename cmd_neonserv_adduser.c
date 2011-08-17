@@ -97,5 +97,5 @@ static USERAUTH_CALLBACK(neonserv_cmd_adduser_nick_lookup) {
 
 static void neonserv_cmd_adduser_async1(struct ClientSocket *client, struct ClientSocket *textclient, struct UserNode *user, struct ChanNode *chan, char *nick, char *auth, int access) {
     //we've got a valid auth now...
-    putsock(client, "PRIVMSG %s :%s: %s", chan->name, nick, auth);
+    putsock(client, "PRIVMSG %s :%s: %s   %d", chan->name, nick, auth, access);
 }
