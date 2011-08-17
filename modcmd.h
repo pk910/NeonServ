@@ -32,7 +32,7 @@ struct cmd_binding {
     struct cmd_function *func;
     unsigned int flags;
     char *parameters;
-    int access;
+    int gaccess;
     
     struct cmd_binding *next;
 };
@@ -55,6 +55,6 @@ int bind_cmd_to_command(int botid, char *cmd, char *func);
 int unbind_cmd(int botid, char *cmd);
 struct ClientSocket *getTextBot();
 void bind_set_parameters(int botid, char *cmd, char *parameters);
-void bind_set_gaccess(int botid, char *cmd, int access);
+void bind_set_gaccess(int botid, char *cmd, int gaccess);
 
 #endif
