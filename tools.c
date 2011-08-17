@@ -55,14 +55,14 @@ int match(const char *mask, const char *name)
         for (n_tmp = n; *n && *n != *m; n++) ;
       } else {
         m_tmp = m;
-        for (n_tmp = n; *n && ToLower(*n) != ToLower(*m); n++) ;
+        for (n_tmp = n; *n && tolower(*n) != tolower(*m); n++) ;
       }
     }
     /* and fall through */
   default:
     if (!*n)
       return *m != '\0';
-    if (ToLower(*m) != ToLower(*n))
+    if (tolower(*m) != tolower(*n))
       goto backtrack;
     m++;
     n++;

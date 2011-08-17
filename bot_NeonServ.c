@@ -8,7 +8,8 @@
 #include "ClientSocket.h"
 #include "mysqlConn.h"
 #include "lang.h"
-#include "HandleInfoHandle.h"
+#include "HandleInfoHandler.h"
+#include "WHOHandler.h"
 
 #define BOTID 1
 #define CLASSNAME "NeonServ"
@@ -22,6 +23,7 @@ INCLUDE ALL CMD's HERE
 */
 #include "cmd_neonserv_users.c"
 #include "cmd_neonserv_modes.c"
+#include "cmd_neonserv_adduser.c"
 
 static void neonserv_bot_ready(struct ClientSocket *client) {
     MYSQL_RES *res;
