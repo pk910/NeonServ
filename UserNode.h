@@ -10,6 +10,7 @@
 #define USERFLAG_FREETMPUSER        0x0020
 #define USERFLAG_LOADED_SETTINGS    0x0040
 #define USERFLAG_REPLY_PRIVMSG      0x0080
+#define USERFLAG_GOD_MODE           0x0100
 
 struct ChanUser;
 struct language;
@@ -42,5 +43,6 @@ void delUser(struct UserNode* user, int freeUser);
 void clearTempUsers();
 
 void load_user_settings(struct UserNode* user);
+int isGodMode(struct UserNode *user);
 
 #endif
