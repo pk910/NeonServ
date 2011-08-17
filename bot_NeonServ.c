@@ -8,6 +8,7 @@
 #include "ClientSocket.h"
 #include "mysqlConn.h"
 #include "lang.h"
+#include "HandleInfoHandle.h"
 
 #define BOTID 1
 #define CLASSNAME "NeonServ"
