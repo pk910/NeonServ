@@ -66,7 +66,7 @@ void lookup_authname(char *auth, authlookup_callback_t callback, void *data) {
     struct HandleInfoQueueEntry* entry = addHandleInfoQueueEntry(bot);
     entry->callback = callback;
     entry->data = data;
-    putsock(bot, "PRIVMSG " AUTHSERV_NICK " :USERINFO *%s", auth);
+    putsock(bot, "PRIVMSG " AUTHSERV_NICK " :ACCOUNTINFO *%s", auth);
 }
 
 static void recv_notice(struct UserNode *user, struct UserNode *target, char *message) {
