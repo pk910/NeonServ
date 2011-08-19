@@ -21,7 +21,8 @@ static const struct default_language_entry msgtab[] = {
     {"NS_INVALID_ACCESS", "\002%d\002 is an invalid access level."},
     {"NS_ADDUSER_ALREADY_ADDED", "%s is already on the \002%s\002 user list (with access %d)."},
     {"NS_ADDUSER_DONE", "Added %s to the %s user list with access %d."},
-    
+    {"NS_NOT_ON_USERLIST", "%s lacks access to \002%s\002."},
+    {"NS_DELUSER_DONE", "Deleted %s (with access %d) from the %s user list."},
     {NULL, NULL}
 };
 
@@ -31,6 +32,7 @@ INCLUDE ALL CMD's HERE
 #include "cmd_neonserv_users.c"
 #include "cmd_neonserv_modes.c"
 #include "cmd_neonserv_adduser.c"
+#include "cmd_neonserv_deluser.c"
 
 static void neonserv_bot_ready(struct ClientSocket *client) {
     MYSQL_RES *res;
@@ -97,6 +99,7 @@ void init_NeonServ() {
     register_command(BOTID, "modes", neonserv_cmd_modes, 1, CMDFLAG_REQUIRE_CHAN | CMDFLAG_REQUIRE_AUTH | CMDFLAG_CHECK_AUTH);
     
     register_command(BOTID, "adduser", neonserv_cmd_adduser, 2, CMDFLAG_REQUIRE_CHAN | CMDFLAG_REGISTERED_CHAN | CMDFLAG_REQUIRE_AUTH | CMDFLAG_CHECK_AUTH);
+    register_command(BOTID, "deluser", neonserv_cmd_deluser, 1, CMDFLAG_REQUIRE_CHAN | CMDFLAG_REGISTERED_CHAN | CMDFLAG_REQUIRE_AUTH | CMDFLAG_CHECK_AUTH);
     
     start_bots();
     bind_bot_ready(neonserv_bot_ready);
