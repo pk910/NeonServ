@@ -13,9 +13,6 @@ struct neonserv_cmd_deluser_cache {
 };
 
 static CMD_BIND(neonserv_cmd_deluser) {
-    int caccess;
-    MYSQL_RES *res;
-    MYSQL_ROW row;
     check_mysql();
     checkChannelAccess(user, chan, "channel_candel", 1, 0);
     if(argv[0][0] == '*') {
@@ -76,7 +73,7 @@ static void neonserv_cmd_deluser_async1(struct ClientSocket *client, struct Clie
         res = mysql_use();
         if ((row = mysql_fetch_row(res)) != NULL) {
             if(atoi(row[0]) >= getChannelAccess(user, chan, 1)) {
-                reply(textclient, cache->user, "NS_USER_OUTRANKED", nick);
+                reply(textclient, user, "NS_USER_OUTRANKED", nick);
                 return;
             }
             //delete
