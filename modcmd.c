@@ -9,6 +9,7 @@
 #include "WHOHandler.h"
 #include "lang.h"
 #include "mysqlConn.h"
+#include "DBHelper.h"
 
 struct trigger_callback {
     int botid;
@@ -200,7 +201,7 @@ static void handle_command(struct ClientSocket *client, struct UserNode *user, s
                 break;
             }
             if((cbind->func->flags & CMDFLAG_REGISTERED_CHAN)) {
-                load_channel_settings(chan);
+                loadChannelSettings(chan);
                 if(!(chan->flags & CHANFLAG_CHAN_REGISTERED)) {
                     reply(tmp_text_client, user, "MODCMD_CHAN_REQUIRED");
                     break;

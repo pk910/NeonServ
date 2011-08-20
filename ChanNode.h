@@ -38,6 +38,4 @@ void* getModeValue(struct ChanNode* chan, char modeChar);
 void parseModes(struct ChanNode* chan, char *modeStr, char **argv, int argc);
 void getModeString(struct ChanNode* chan, char *modesStr);
 
-void load_channel_settings(struct ChanNode *chan);
-
 #endif

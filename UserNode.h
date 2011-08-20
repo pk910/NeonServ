@@ -42,7 +42,4 @@ int renameUser(struct UserNode* user, const char *new_nick);
 void delUser(struct UserNode* user, int freeUser);
 void clearTempUsers();
 
-void load_user_settings(struct UserNode* user);
-int isGodMode(struct UserNode *user);
-
 #endif

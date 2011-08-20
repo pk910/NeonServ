@@ -16,6 +16,7 @@ all:
 	gcc -g -O2 ${LIBS} -c lang.c -o lang.o ${CFLAGS}
 	gcc -g -O2 ${LIBS} -c HandleInfoHandler.c -o HandleInfoHandler.o ${CFLAGS}
 	gcc -g -O2 ${LIBS} -c tools.c -o tools.o ${CFLAGS}
+	gcc -g -O2 ${LIBS} -c DBHelper.c -o DBHelper.o ${CFLAGS}
 	gcc -g -O2 ${LIBS} -c bots.c -o bots.o ${CFLAGS}
 	gcc -g -O2 ${LIBS} -c bot_NeonServ.c -o bot_NeonServ.o ${CFLAGS}
 
