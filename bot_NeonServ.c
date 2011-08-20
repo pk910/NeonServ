@@ -47,6 +47,8 @@ INCLUDE ALL CMD's HERE
 #include "cmd_neonserv_modes.c"
 #include "cmd_neonserv_adduser.c"
 #include "cmd_neonserv_deluser.c"
+#include "cmd_neonserv_clvl.c"
+#include "cmd_neonserv_a.c"
 
 static void neonserv_bot_ready(struct ClientSocket *client) {
     MYSQL_RES *res;
