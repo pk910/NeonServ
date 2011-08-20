@@ -16,8 +16,6 @@ struct neonserv_cmd_clvl_cache {
 
 static CMD_BIND(neonserv_cmd_clvl) {
     int caccess;
-    MYSQL_RES *res;
-    MYSQL_ROW row;
     check_mysql();
     checkChannelAccess(user, chan, "channel_canclvl", 1, 0);
     caccess = atoi(argv[1]);
@@ -89,7 +87,7 @@ static void neonserv_cmd_clvl_async1(struct ClientSocket *client, struct ClientS
         if ((row = mysql_fetch_row(res)) != NULL) {
             //clvl
             if(atoi(row[0]) >= getChannelAccess(user, chan, 1)) {
-                reply(cache->textclient, cache->user, "NS_USER_OUTRANKED", nick);
+                reply(cache->textclient, user, "NS_USER_OUTRANKED", nick);
                 return;
             }
             printf_mysql_query("UPDATE `chanusers` SET `chanuser_access` = '%d' WHERE `chanuser_id` = '%s'", caccess, row[1]);
