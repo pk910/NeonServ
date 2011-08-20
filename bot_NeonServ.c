@@ -33,8 +33,8 @@ static const struct default_language_entry msgtab[] = {
     {"NS_A_LACKS_ACCESS_BUT_GOD_AUTH", "%s (%s) lacks access to %s but has \002security override\002 enabled."},
     {"NS_A_ACCESS_NICK", "%s has access \002%d\002 in %s."},
     {"NS_A_ACCESS_AUTH", "%s (%s) has access \002%d\002 in %s."},
-    {"NS_A_ACCESS_NICK_GOD", "%s has access \002%d\002 in %s and has \0020security override\002 enabled."},
-    {"NS_A_ACCESS_AUTH_GOD", "%s (%s) has access \002%d\002 in %s and has \0020security override\002 enabled."},
+    {"NS_A_ACCESS_NICK_GOD", "%s has access \002%d\002 in %s and has \002security override\002 enabled."},
+    {"NS_A_ACCESS_AUTH_GOD", "%s (%s) has access \002%d\002 in %s and has \002security override\002 enabled."},
     {"NS_A_SUSPENDED", "\002%s\002's access to %s has been suspended."},
     {"NS_A_IS_IRCOP", "%s is an \002IRC operator\002." },
     {NULL, NULL}
