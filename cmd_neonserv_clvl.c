@@ -87,7 +87,7 @@ static void neonserv_cmd_clvl_async1(struct ClientSocket *client, struct ClientS
         if ((row = mysql_fetch_row(res)) != NULL) {
             //clvl
             if(atoi(row[0]) >= getChannelAccess(user, chan, 1)) {
-                reply(cache->textclient, user, "NS_USER_OUTRANKED", nick);
+                reply(textclient, user, "NS_USER_OUTRANKED", nick);
                 return;
             }
             printf_mysql_query("UPDATE `chanusers` SET `chanuser_access` = '%d' WHERE `chanuser_id` = '%s'", caccess, row[1]);
