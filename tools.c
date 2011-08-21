@@ -195,7 +195,7 @@ int timeToStr(struct UserNode *user, int seconds, int items, char *buf) {
         item[citem++] = build_language_string(user, NULL, (tmp == 1 ? "TIME_DAY" : "TIME_DAYS"), tmp);
         seconds -= tmp * 86400;
     }
-    if(citem != items && seconds >= 3600) { //60*60 = 86400
+    if(citem != items && seconds >= 3600) { //60*60 = 3600
         tmp = seconds / 3600;
         item[citem++] = build_language_string(user, NULL, (tmp == 1 ? "TIME_HOUR" : "TIME_HOURS"), tmp);
         seconds -= tmp * 3600;
