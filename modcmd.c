@@ -450,7 +450,16 @@ void free_modcmd() {
 }
 
 void bind_set_parameters(int botid, char *cmd, char *parameters) {
-    
+    int bind_index = get_binds_index(cmd[0]);
+    struct cmd_binding *cbind;
+    for(cbind = cmd_binds[bind_index]; cbind; cbind = cbind->next) {
+        if(cbind->botid == botid && strcmp(cbind->cmd, cmd) == 0) {
+            if(cbind->parameters)
+                free(cbind->parameters);
+            cbind->parameters = strdup(parameters);
+            return;
+        }
+    }
 }
 
 void bind_set_gaccess(int botid, char *cmd, int gaccess) {
