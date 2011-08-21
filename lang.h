@@ -1,6 +1,8 @@
 #ifndef _lang_h
 #define _lang_h
 
+#include "main.h"
+
 struct UserNode;
 
 struct default_language_entry {
@@ -28,5 +30,6 @@ struct language* get_language_by_name(char *name);
 struct language* get_default_language();
 void register_default_language_table(const struct default_language_entry *msgtab);
 char *get_language_string(struct UserNode *user, const char* msg_ident);
+char *build_language_string(struct UserNode *user, char *buffer, const char *msg_ident, ...);
 
 #endif

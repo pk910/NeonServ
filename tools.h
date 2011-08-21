@@ -6,6 +6,8 @@
 #define TABLE_FLAG_USE_POINTER 0x01
 #define TABLE_FLAG_COL_BOLD    0x02
 
+struct UserNode;
+
 struct Table {
     char ***contents;
     int length;
@@ -13,10 +15,10 @@ struct Table {
     int flags;
     int *col_flags;
     
-    int c_entry;
+    int entrys;
     int *maxwidth;
     
-    char **table; //we just store this to free it in table_free
+    char **table_lines; //we just store this to free it in table_free
 };
 
 int match(const char *mask, const char *name);
@@ -26,5 +28,9 @@ int table_add(struct Table *table, char **entry);
 int table_set_bold(struct Table *table, int collum, int bold);
 char **table_end(struct Table *table);
 void table_free(struct Table *table);
+
+int timeToStr(struct UserNode *user, int seconds, int items, char *buf);
+
+void init_tools();
 
 #endif

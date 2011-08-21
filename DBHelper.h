@@ -2,13 +2,12 @@
 #define _DBHelper_h
 
 #include "main.h"
+#include "ChanNode.h"
+#include "UserNode.h"
 
 #define DB_CHANUSER_SUSPENDED 0x01
 #define DB_CHANUSER_AUTOINVITE 0x02
 #define DB_CHANUSER_NOAUTOOP 0x04
-
-struct ChanNode;
-struct UserNode;
 
 void _loadUserSettings(struct UserNode* user);
 #define loadUserSettings(USER) if((USER->flags & USERFLAG_ISAUTHED) && !(USER->flags & USERFLAG_LOADED_SETTINGS)) _loadUserSettings(USER)

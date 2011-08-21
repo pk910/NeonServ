@@ -11,6 +11,7 @@
 #include "mysqlConn.h"
 #include "HandleInfoHandler.h"
 #include "lang.h"
+#include "tools.h"
 
 void cleanup() {
     free_sockets();
@@ -36,6 +37,7 @@ int main(void)
     init_bind();
 	init_modcmd();
     init_handleinfohandler();
+    init_tools();
     init_bots();
     
     time_t socket_wait;
