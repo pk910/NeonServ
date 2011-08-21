@@ -53,10 +53,10 @@ static const struct default_language_entry msgtab[] = {
     {"NS_USERS_SEEN_NEVER", "Never"},
     {"NS_USERS_STATE_SUSPENDED", "Suspended"},
     {"NS_USERS_STATE_NORMAL", "Normal"},
-    {"NS_SUSPEND_ALREADY", "$b%s$b is already suspended." },
-    {"NS_SUSPEND_NOT", "$b%s$b is not suspended." },
-    {"NS_SUSPEND_DONE", "$b%s$b's access to $b%s$b has been suspended." },
-    {"NS_SUSPEND_RESTORED", "$b%s$b's access to $b%s$b has been restored." },
+    {"NS_SUSPEND_ALREADY", "\002%s\002 is already suspended." },
+    {"NS_SUSPEND_NOT", "\002%s\002 is not suspended." },
+    {"NS_SUSPEND_DONE", "\002%s\002's access to \002%s\002 has been suspended." },
+    {"NS_SUSPEND_RESTORED", "\002%s\002's access to \002%s\002 has been restored." },
     {NULL, NULL}
 };
 
@@ -141,7 +141,7 @@ void init_NeonServ() {
     register_command(BOTID, "a",            neonserv_cmd_a,         0, CMDFLAG_REQUIRE_CHAN | CMDFLAG_REGISTERED_CHAN);
     register_command(BOTID, "users",        neonserv_cmd_users,     0, CMDFLAG_REQUIRE_CHAN | CMDFLAG_REGISTERED_CHAN);
     register_command(BOTID, "suspend",      neonserv_cmd_suspend,   1, CMDFLAG_REQUIRE_CHAN | CMDFLAG_REGISTERED_CHAN | CMDFLAG_REQUIRE_AUTH | CMDFLAG_CHECK_AUTH);
-    register_command(BOTID, "unsuspend",    neonserv_cmd_unsuspend, 2, CMDFLAG_REQUIRE_CHAN | CMDFLAG_REGISTERED_CHAN | CMDFLAG_REQUIRE_AUTH | CMDFLAG_CHECK_AUTH);
+    register_command(BOTID, "unsuspend",    neonserv_cmd_unsuspend, 1, CMDFLAG_REQUIRE_CHAN | CMDFLAG_REGISTERED_CHAN | CMDFLAG_REQUIRE_AUTH | CMDFLAG_CHECK_AUTH);
     
     start_bots();
     bind_bot_ready(neonserv_bot_ready);

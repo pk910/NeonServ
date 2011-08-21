@@ -14,7 +14,7 @@ struct neonserv_cmd_unsuspend_cache {
 
 static CMD_BIND(neonserv_cmd_unsuspend) {
     check_mysql();
-    checkChannelAccess(user, chan, "channel_canunsuspend", 1, 0);
+    checkChannelAccess(user, chan, "channel_cansuspend", 1, 0);
     if(argv[0][0] == '*') {
         //we've got an auth
         argv[0]++;
