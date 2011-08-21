@@ -12,6 +12,7 @@
 #include "HandleInfoHandler.h"
 #include "WHOHandler.h"
 #include "DBHelper.h"
+#include "tools.h"
 
 #define BOTID 1
 
