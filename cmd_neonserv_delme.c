@@ -31,10 +31,10 @@ static CMD_BIND(neonserv_cmd_delme) {
             } else {
                 //delete
                 printf_mysql_query("DELETE FROM `chanusers` WHERE `chanuser_id` = '%s'", row[1]);
-                reply(textclient, user, "NS_DELME_DONE", atoi(row[0]), chan->name);
+                reply(getTextBot(), user, "NS_DELME_DONE", atoi(row[0]), chan->name);
                 return;
             }
         }
     }
-    reply(textclient, user, "NS_NOT_ON_USERLIST_YOU", chan->name);
+    reply(getTextBot(), user, "NS_NOT_ON_USERLIST_YOU", chan->name);
 }
