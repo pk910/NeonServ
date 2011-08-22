@@ -14,7 +14,10 @@ struct neonserv_cmd_deluser_cache {
 
 static CMD_BIND(neonserv_cmd_deluser) {
     check_mysql();
-    checkChannelAccess(user, chan, "channel_candel", 1, 0);
+    if(!checkChannelAccess(user, chan, "channel_candel", 1, 0)) {
+        reply(getTextBot(), user, "NS_ACCESS_DENIED");
+        return;
+    }
     if(argv[0][0] == '*') {
         //we've got an auth
         argv[0]++;

@@ -17,7 +17,10 @@ struct neonserv_cmd_clvl_cache {
 static CMD_BIND(neonserv_cmd_clvl) {
     int caccess;
     check_mysql();
-    checkChannelAccess(user, chan, "channel_canclvl", 1, 0);
+    if(!checkChannelAccess(user, chan, "channel_canclvl", 1, 0)) {
+        reply(getTextBot(), user, "NS_ACCESS_DENIED");
+        return;
+    }
     caccess = atoi(argv[1]);
     if(caccess <= 0 || caccess > 500) {
         reply(getTextBot(), user, "NS_INVALID_ACCESS", caccess);
