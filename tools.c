@@ -145,15 +145,16 @@ char **table_end(struct Table *table) {
             for(i = 0; i < strlen(table->contents[row][col]); i++) {
                 table->table_lines[row][pos++] = table->contents[row][col][i];
             }
-            for(;i < table->maxwidth[col]; i++) {
+            if(col < table->width-1) {
+                for(;i < table->maxwidth[col]; i++) {
+                    table->table_lines[row][pos++] = ' ';
+                }
                 table->table_lines[row][pos++] = ' ';
-            }
+            } else
+                table->table_lines[row][pos++] = '\0';
+            
             if(table->col_flags[col] & TABLE_FLAG_COL_BOLD)
                 table->table_lines[row][pos++] = '\002';
-            if(col < table->width-1)
-                table->table_lines[row][pos++] = ' ';
-            else
-                table->table_lines[row][pos++] = '\0';
         }
     }
     return table->table_lines;
