@@ -179,7 +179,7 @@ static void neonserv_bot_ready(struct ClientSocket *client) {
 }
 
 static void neonserv_trigger_callback(struct ChanNode *chan, char *trigger) {
-    strcpy(trigger, "!");
+    strcpy(trigger, "+");
 }
 
 static void start_bots() {
