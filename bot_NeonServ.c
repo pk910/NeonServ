@@ -92,8 +92,8 @@ INCLUDE ALL CMD's HERE
 #include "cmd_neonserv_users.c"
 #include "cmd_neonserv_up.c"
 #include "cmd_neonserv_down.c"
-//#include "cmd_neonserv_upall.c"
-//#include "cmd_neonserv_downall.c"
+#include "cmd_neonserv_upall.c"
+#include "cmd_neonserv_downall.c"
 //#include "cmd_neonserv_op.c"
 //#include "cmd_neonserv_opall.c"
 //#include "cmd_neonserv_deop.c"
@@ -233,6 +233,8 @@ void init_NeonServ() {
     register_command(BOTID, "myaccess",     neonserv_cmd_myaccess,  0, CMDFLAG_REQUIRE_AUTH | CMDFLAG_CHECK_AUTH);
     register_command(BOTID, "up",           neonserv_cmd_up,        0, CMDFLAG_REQUIRE_CHAN | CMDFLAG_REGISTERED_CHAN);
     register_command(BOTID, "down",         neonserv_cmd_down,      0, CMDFLAG_REQUIRE_CHAN | CMDFLAG_REGISTERED_CHAN);
+    register_command(BOTID, "upall",        neonserv_cmd_upall,     0, CMDFLAG_REQUIRE_AUTH | CMDFLAG_CHECK_AUTH);
+    register_command(BOTID, "downall",      neonserv_cmd_downall,   0, 0);
     
     start_bots();
     bind_bot_ready(neonserv_bot_ready);
