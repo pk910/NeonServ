@@ -34,7 +34,7 @@ static CMD_BIND(neonserv_cmd_up) {
         } else
             reply(getTextBot(), user, "NS_UP_ALREADY_OP", chan->name);
     } else if(caccess >= chan_getvoice) {
-        if(!(chanuser->flags & CHANUSERFLAG_OPPED)) {
+        if(!(chanuser->flags & CHANUSERFLAG_VOICED)) {
             putsock(client, "MODE %s +v %s", chan->name, user->nick);
         } else
             reply(getTextBot(), user, "NS_UP_ALREADY_VOICE", chan->name);
