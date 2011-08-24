@@ -90,7 +90,7 @@ INCLUDE ALL CMD's HERE
 #include "cmd_neonserv_deluser.c"
 #include "cmd_neonserv_delme.c"
 #include "cmd_neonserv_mdeluser.c"
-//#include "cmd_neonserv_trim.c"
+#include "cmd_neonserv_trim.c"  /* TODO: trim bans */
 //#include "cmd_neonserv_giveownership.c"
 #include "cmd_neonserv_users.c"
 #include "cmd_neonserv_up.c"
@@ -239,6 +239,7 @@ void init_NeonServ() {
     register_command(BOTID, "upall",        neonserv_cmd_upall,     0, CMDFLAG_REQUIRE_AUTH | CMDFLAG_CHECK_AUTH);
     register_command(BOTID, "downall",      neonserv_cmd_downall,   0, 0);
     register_command(BOTID, "mdeluser",     neonserv_cmd_mdeluser,  2, CMDFLAG_REQUIRE_CHAN | CMDFLAG_REGISTERED_CHAN | CMDFLAG_REQUIRE_AUTH | CMDFLAG_CHECK_AUTH);
+    register_command(BOTID, "trim",         neonserv_cmd_trim,      2, CMDFLAG_REQUIRE_CHAN | CMDFLAG_REGISTERED_CHAN | CMDFLAG_REQUIRE_AUTH | CMDFLAG_CHECK_AUTH);
     
     start_bots();
     bind_bot_ready(neonserv_bot_ready);
