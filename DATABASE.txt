@@ -1,0 +1,15 @@
+//Database of NeonServ V4 modifications for NeonServ V5
+
+ALTER TABLE `bots` CHANGE `botclass` `botclass` INT( 10 ) NOT NULL;
+
+ALTER TABLE `users` CHANGE `user_lang` `user_lang` VARCHAR( 6 ) CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL;
+
+CREATE TABLE IF NOT EXISTS `godlog` (
+  `godlog_id` int(11) NOT NULL AUTO_INCREMENT,
+  `godlog_uid` int(11) NOT NULL,
+  `godlog_cid` int(15) NOT NULL,
+  `godlog_time` int(15) NOT NULL,
+  `godlog_cmd` varchar(512) NOT NULL,
+  PRIMARY KEY (`godlog_id`)
+) ENGINE=MyISAM DEFAULT CHARSET=latin1 AUTO_INCREMENT=1 ;
+

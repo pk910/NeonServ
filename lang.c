@@ -121,7 +121,6 @@ char *build_language_string(struct UserNode *user, char *buffer, const char *msg
     pos = vsnprintf(buffer, MAXLEN - 2, formatStr, arg_list);
     va_end(arg_list);
     if (pos < 0 || pos > (MAXLEN - 2)) pos = MAXLEN - 2;
-    buffer[pos] = '\n';
-    buffer[pos+1] = '\0';
+    buffer[pos] = '\0';
     return buffer;
 }

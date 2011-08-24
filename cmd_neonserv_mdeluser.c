@@ -13,7 +13,7 @@ static CMD_BIND(neonserv_cmd_mdeluser) {
     int min_access, max_access;
     char *seperator = strstr(argv[0], "-");
     if(seperator) {
-        seperator = '\0';
+        *seperator = '\0';
         seperator++;
         min_access = atoi(argv[0]);
         max_access = atoi(seperator);
