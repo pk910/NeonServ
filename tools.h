@@ -8,7 +8,7 @@
 
 struct ClientSocket;
 struct UserNode;
-struct ChanNode
+struct ChanNode;
 
 struct Table {
     char ***contents;
@@ -30,8 +30,8 @@ struct ModeBuffer {
     char delModes[MAXMODES];
     char *addModesParams[MAXMODES];
     char *delModesParams[MAXMODES];
-    char addCount;
-    char delCount;
+    int addCount;
+    int delCount;
 };
 
 int match(const char *mask, const char *name);

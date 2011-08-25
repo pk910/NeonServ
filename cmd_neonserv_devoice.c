@@ -4,7 +4,7 @@
 */
 
 static CMD_BIND(neonserv_cmd_devoice) {
-    int i, done_users;
+    int i, done_users = 0;
     struct UserNode *cuser;
     struct ChanUser *chanuser;
     struct ModeBuffer *modeBuf;
