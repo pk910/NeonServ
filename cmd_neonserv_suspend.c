@@ -14,10 +14,6 @@ struct neonserv_cmd_suspend_cache {
 
 static CMD_BIND(neonserv_cmd_suspend) {
     check_mysql();
-    if(!checkChannelAccess(user, chan, "channel_cansuspend", 1, 0)) {
-        reply(getTextBot(), user, "NS_ACCESS_DENIED");
-        return;
-    }
     if(argv[0][0] == '*') {
         //we've got an auth
         argv[0]++;
