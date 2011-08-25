@@ -29,6 +29,8 @@ struct UserNode {
     struct UserNode *next;
 };
 
+#define isNetworkService(USER) (USER->flags & (USERFLAG_ISBOT | USERFLAG_ISIRCOP))
+
 void init_UserNode();
 void free_UserNode();
 int is_valid_nick(const char *nick);
