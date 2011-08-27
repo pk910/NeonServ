@@ -58,7 +58,7 @@ static void neonserv_cmd_kick_async1(struct ClientSocket *client, struct ClientS
             char usermask[NICKLEN+USERLEN+HOSTLEN+3];
             struct ChanUser *kick_chanuser[chan->usercount];
             int kick_chanuser_pos = 0;
-            for(chanuser = getChannelUsers(chan, NULL); NULL; chanuser = getChannelUsers(chan, chanuser)) {
+            for(chanuser = getChannelUsers(chan, NULL); chanuser; chanuser = getChannelUsers(chan, chanuser)) {
                 cuser = chanuser->user;
                 sprintf(usermask, "%s!%s@%s", cuser->nick, cuser->ident, cuser->host);
                 if(!match(nick, usermask)) {
@@ -87,7 +87,7 @@ static void neonserv_cmd_kick_async1(struct ClientSocket *client, struct ClientS
             //KICK AUTH
             nick++;
             cuser = NULL;
-            for(chanuser = getChannelUsers(chan, NULL); NULL; chanuser = getChannelUsers(chan, chanuser)) {
+            for(chanuser = getChannelUsers(chan, NULL); chanuser; chanuser = getChannelUsers(chan, chanuser)) {
                 if((chanuser->user->flags & USERFLAG_ISAUTHED) && !stricmp(chanuser->user->auth, nick)) {
                     provided_nicks++;
                     if(isNetworkService(chanuser->user)) {
