@@ -36,7 +36,7 @@ static CMD_BIND(neonserv_cmd_deopall) {
 }
 
 static USERLIST_CALLBACK(neonserv_cmd_deopall_userlist_lookup) {
-    struct neonserv_cmd_kick_cache *cache = data;
+    struct neonserv_cmd_deopall_cache *cache = data;
     neonserv_cmd_deopall_async1(cache->client, cache->textclient, cache->user, chan, cache->argv, cache->argc);
     int i;
     for(i = 0; i < cache->argc; i++) {

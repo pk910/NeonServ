@@ -16,6 +16,7 @@ struct ChanUser* addChanUser(struct ChanNode *chan, struct UserNode *user) {
 
     chanuser->next_user = chan->user;
     chan->user = chanuser;
+    chan->usercount++;
 
     chanuser->next_chan = user->channel;
     user->channel = chanuser;
@@ -74,6 +75,7 @@ void delChanUser(struct ChanUser *chanuser, int freeChanUser) {
     last = NULL;
     for(cchanuser = chanuser->chan->user; cchanuser; cchanuser = cchanuser->next_user) {
         if(cchanuser == chanuser) {
+            chanuser->chan->usercount--;
             if(last) 
                 last->next_user = chanuser->next_user;
             else
@@ -98,6 +100,7 @@ void removeChanUserFromLists(struct ChanUser *chanuser, int remove_from_userlist
         last = NULL;
         for(cchanuser = chanuser->chan->user; cchanuser; cchanuser = cchanuser->next_user) {
             if(cchanuser == chanuser) {
+                chanuser->chan->usercount--;
                 if(last) 
                     last->next_user = chanuser->next_user;
                 else

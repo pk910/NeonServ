@@ -13,6 +13,7 @@ struct ChanNode {
     char name[CHANNELLEN+1];
     char topic[TOPICLEN+1];
     struct ChanUser *user;
+    unsigned int usercount;
     unsigned char flags;
     unsigned int modes;
     char **mode_str_args;
