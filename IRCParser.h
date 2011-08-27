@@ -21,5 +21,6 @@ void init_parser();
 void free_parser();
 void reply(struct ClientSocket *client, struct UserNode *user, const char *text, ...);
 char* merge_argv(char **argv, int start, int end);
+char* merge_argv_char(char **argv, int start, int end, char seperator);
 
 #endif
