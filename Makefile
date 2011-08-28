@@ -10,6 +10,7 @@ all:
 	gcc -g -O2 ${LIBS} -c ClientSocket.c -o ClientSocket.o ${CFLAGS}
 	gcc -g -O2 ${LIBS} -c UserNode.c -o UserNode.o ${CFLAGS}
 	gcc -g -O2 ${LIBS} -c ChanUser.c -o ChanUser.o ${CFLAGS}
+	gcc -g -O2 ${LIBS} -c BanNode.c -o BanNode.o ${CFLAGS}
 	gcc -g -O2 ${LIBS} -c WHOHandler.c -o WHOHandler.o ${CFLAGS}
 	gcc -g -O2 ${LIBS} -c modcmd.c -o modcmd.o ${CFLAGS}
 	gcc -g -O2 ${LIBS} -c mysqlConn.c -o mysqlConn.o ${CFLAGS}
