@@ -59,6 +59,8 @@ void freeModeBuffer(struct ModeBuffer *modeBuf);
 int is_ircmask(const char *text);
 
 char* generate_banmask(struct UserNode *user, char *buffer); 
+char* make_banmask(char *input, char* buffer);
+int isFakeHost(char *host);
 
 void init_tools();
 
