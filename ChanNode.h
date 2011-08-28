@@ -18,8 +18,9 @@ struct ChanNode {
     unsigned int modes;
     char **mode_str_args;
     int *mode_int_args;
-    struct UserNode *chanbot;
+    struct BanNode *bans;
     
+    struct UserNode *chanbot;
     struct trigger_cache *trigger;
     int channel_id;
 	
