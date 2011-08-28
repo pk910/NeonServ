@@ -104,6 +104,9 @@ static const struct default_language_entry msgtab[] = {
     {"NS_BAN_DONE", "\002%d\002 masks added to the %s ban list. (matching %d users)"},
     {"NS_BAN_FAIL", "\002%s\002 could not kickban some of the nicks you provided."},
     {"NS_LAME_MASK", "\002%s\002 is a little too general. Try making it more specific."},
+    {"NS_SET_HEADER", "Channel Settings for %s:"},
+    {"NS_SET_ON", "on"},
+    {"NS_SET_OFF", "off"},
     {NULL, NULL}
 };
 
