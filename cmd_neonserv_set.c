@@ -232,6 +232,8 @@ static void neonserv_cmd_set_setting(struct ClientSocket *client, struct UserNod
                 reply(getTextBot(), user, "NS_SET_BADLEVEL");
                 return;
             }
+            sprintf(nameBuf, "%d", caccess);
+            args = nameBuf;
         }
         if(valid & NS_VALID_OPTIONS) {
             int options = atoi((char *) channel_settings[setting].parameter);
