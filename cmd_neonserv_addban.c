@@ -71,7 +71,7 @@ static void neonserv_cmd_addban_async1(struct ClientSocket *client, struct Clien
     //check if the provided mask is already banned by another ban
     char *ban = getBanAffectingMask(chan, mask);
     if(ban != NULL) {
-        reply(textclient, user, "NS_BAN_ALREADY_ADDED", ban, chan->name);
+        reply(textclient, user, "NS_BAN_ALREADY_ADDED", mask, chan->name);
         return;
     }
     //check if the provided mask affects any existing bans
