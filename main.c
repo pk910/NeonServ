@@ -12,6 +12,7 @@
 #include "HandleInfoHandler.h"
 #include "lang.h"
 #include "tools.h"
+#include "timeq.h"
 
 void cleanup() {
     free_sockets();
@@ -46,6 +47,7 @@ int main(void)
         do {
             socket_loop(SOCKET_SELECT_TIME);
         } while(time(0) < socket_wait);
+        timeq_tick();
         clearTempUsers();
     }
 }

@@ -1,7 +1,6 @@
 
 /*
-* argv[0]    nick[,*auth[,*!*@mask[...]]]
-* argv[1-*]  reason
+* argv[0-*]    nick[,*auth[,*!*@mask[...]]]
 */
 static USERLIST_CALLBACK(neonserv_cmd_ban_userlist_lookup);
 static void neonserv_cmd_ban_async1(struct ClientSocket *client, struct ClientSocket *textclient, struct UserNode *user, struct ChanNode *chan, char *masks);
