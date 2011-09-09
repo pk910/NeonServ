@@ -338,7 +338,7 @@ void loop_NeonServ() {
     check_mysql();
     MYSQL_RES *res;
     MYSQL_ROW row;
-    printf_mysql_query("SELECT `ban_mask`, `ban_id` FROM `bans` WHERE `ban_expire` != '0' AND `ban_expire` <= UNIX_TIMESTAMP()");
+    printf_mysql_query("SELECT `ban_mask`, `ban_id` FROM `bans` WHERE `ban_timeout` != '0' AND `ban_timeout` <= UNIX_TIMESTAMP()");
     res = mysql_use();
     while ((row = mysql_fetch_row(res)) != NULL) {
         printf_mysql_query("DELETE FROM `bans` WHERE `ban_id` = '%s'", row[1]);
