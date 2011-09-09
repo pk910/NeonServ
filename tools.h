@@ -3,8 +3,9 @@
 
 #include "main.h"
 
-#define TABLE_FLAG_USE_POINTER 0x01
-#define TABLE_FLAG_COL_BOLD    0x02
+#define TABLE_FLAG_USE_POINTER  0x01
+#define TABLE_FLAG_COL_BOLD     0x02
+#define TABLE_FLAG_COL_CONTENTS 0x04
 
 struct ClientSocket;
 struct UserNode;
@@ -38,6 +39,8 @@ int match(const char *mask, const char *name);
 
 struct Table *table_init(int width, int length, int flags);
 int table_add(struct Table *table, char **entry);
+int table_change(struct Table *table, int row, char **entry);
+int table_change_field(struct Table *table, int row, int col, char *entry);
 int table_set_bold(struct Table *table, int collum, int bold);
 char **table_end(struct Table *table);
 void table_free(struct Table *table);

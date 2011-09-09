@@ -91,5 +91,5 @@ static CMD_BIND(neonserv_cmd_trace) {
             reply(getTextBot(), user, "%s!%s@%s %s", cuser->nick, cuser->ident, cuser->host, ((cuser->flags & USERFLAG_ISAUTHED) ? cuser->auth : "*"));
         }
     }
-    reply(getTextBot(), user, "NS_TRACE_FOUND", matches);
+    reply(getTextBot(), user, "NS_TABLE_COUNT", matches);
 }
