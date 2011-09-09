@@ -3,6 +3,8 @@ LIBS=-I. -I/usr/include/mysql
 LINK=-lmysqlclient
 
 all:
+	./version.sh
+	gcc -g -O2 ${LIBS} -c version.c -o version.o ${CFLAGS}
 	gcc -g -O2 ${LIBS} -c IRCEvents.c -o IRCEvents.o ${CFLAGS}
 	gcc -g -O2 ${LIBS} -c main.c -o main.o ${CFLAGS}
 	gcc -g -O2 ${LIBS} -c ChanNode.c -o ChanNode.o ${CFLAGS}

@@ -14,6 +14,7 @@
 #include "DBHelper.h"
 #include "tools.h"
 #include "timeq.h"
+#include "version.h"
 
 #define BOTID 1
 
@@ -138,6 +139,12 @@ static const struct default_language_entry msgtab[] = {
     {"NS_NETINFO_CHANNEL", "  Channel:"},
     {"NS_NETINFO_USER", "  User:"},
     {"NS_NETINFO_CHANUSER", "  Channel-User:"},
+    {"NS_NETINFO_VERSION", "Version:"},
+    {"NS_NETINFO_CODE", "Code:"},
+    {"NS_NETINFO_CODE_VALUE", "%s lines c code (view it at http://git.pk910.de/?p=NeonServV5.git;a=summary)"},
+    {"NS_NETINFO_COMPILER", "Compiler:"},
+    {"NS_NETINFO_COMPILER_VALUE", "%s  (%s)"},
+    
     {NULL, NULL}
 };
 
