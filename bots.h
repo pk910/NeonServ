@@ -4,6 +4,7 @@
 #include "main.h"
 
 void init_bots();
+void loop_bots();
 void free_bots();
 
 #endif

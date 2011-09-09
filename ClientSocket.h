@@ -22,6 +22,9 @@ struct ClientSocket {
     int port;
     char *pass;
     struct UserNode *user;
+    unsigned long traffic_in;
+    unsigned long traffic_out;
+    time_t connection_time;
 	
 	int botid : 16;
     int clientid : 16;

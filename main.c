@@ -14,6 +14,8 @@
 #include "tools.h"
 #include "timeq.h"
 
+time_t start_time;
+
 void cleanup() {
     free_sockets();
     free_parser();
@@ -30,6 +32,8 @@ void cleanup() {
 
 int main(void)
 {
+    start_time = time(0);
+    
     init_mysql();
     init_lang();
     init_parser();
@@ -48,6 +52,7 @@ int main(void)
             socket_loop(SOCKET_SELECT_TIME);
         } while(time(0) < socket_wait);
         timeq_tick();
+        loop_bots();
         clearTempUsers();
     }
 }

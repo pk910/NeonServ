@@ -4,6 +4,7 @@
 #include "main.h"
 
 void init_NeonServ();
+void loop_NeonServ();
 void free_NeonServ();
 
 #endif
