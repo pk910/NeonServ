@@ -452,7 +452,7 @@ char* make_banmask(char *input, char* buffer) {
         host = p+1;
     } else if((p = strstr(input, "."))) {
         host = input;
-    } else if(*input == '*' && !strstr(input+1, "*")) {
+    } else if(*input == '*' && input[1] != '\0' && !strstr(input+1, "*")) {
         //AUTH MASK
         p = getAuthFakehost(input+1);
         if(p)
