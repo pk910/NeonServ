@@ -73,6 +73,8 @@ static CMD_BIND(neonserv_cmd_topic) {
             return;
         }
         newtopic = merge_argv(argv, 1, argc);
+        if(!strcmp(newtopic, "*")) 
+            newtopic = "";
         advtopics[topic_id-1] = newtopic;
         char topiclist[MAXLEN*2];
         topiclist[0] = '\0';
