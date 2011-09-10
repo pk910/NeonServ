@@ -15,7 +15,6 @@ struct neonserv_cmd_trim_cache {
 };
 
 static CMD_BIND(neonserv_cmd_trim) {
-    check_mysql();
     if(stricmp(argv[0], "bans") && !checkChannelAccess(user, chan, "channel_candel", 1, 0)) {
         reply(getTextBot(), user, "NS_ACCESS_DENIED");
         return;

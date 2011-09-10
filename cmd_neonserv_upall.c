@@ -4,7 +4,6 @@
 */
 
 static CMD_BIND(neonserv_cmd_upall) {
-    check_mysql();
     MYSQL_RES *res, *default_res;
     MYSQL_ROW row, default_row;
     struct ChanUser *chanuser;

@@ -41,7 +41,6 @@ static void neonserv_cmd_ban_async1(struct ClientSocket *client, struct ClientSo
     struct ModeBuffer *modeBuf;
     modeBuf = initModeBuffer(client, chan);
     nextmask = masks;
-    check_mysql();
     while((mask = nextmask)) {
         nextmask = strstr(mask, ",");
         if(nextmask) {

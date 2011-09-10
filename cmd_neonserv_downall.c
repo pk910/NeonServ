@@ -4,7 +4,6 @@
 */
 
 static CMD_BIND(neonserv_cmd_downall) {
-    check_mysql();
     struct ChanUser *chanuser;
     for(chanuser = getUserChannels(user, NULL); chanuser; chanuser = getUserChannels(user, chanuser)) {
         chan = chanuser->chan;

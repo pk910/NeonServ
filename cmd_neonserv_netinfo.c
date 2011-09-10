@@ -71,7 +71,6 @@ static CMD_BIND(neonserv_cmd_netinfo) {
     
     MYSQL_RES *res;
     MYSQL_ROW row;
-    check_mysql();
     printf_mysql_query("SHOW TABLE STATUS");
     res = mysql_use();
     int mysql_entrys[4];

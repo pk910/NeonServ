@@ -5,7 +5,6 @@
 
 static CMD_BIND(neonserv_cmd_delban) {
     char hostmask_buffer[NICKLEN+USERLEN+HOSTLEN+3];
-    check_mysql();
     char *mask = make_banmask(argv[0], hostmask_buffer);
     int matching_bans = 0;
     MYSQL_RES *res;

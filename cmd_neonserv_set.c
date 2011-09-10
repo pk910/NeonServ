@@ -83,7 +83,6 @@ static CMD_BIND(neonserv_cmd_set) {
         if(argc > 1 && !strcmp(argv[1], defaultskey)) {
             char query[MAX_QUERY_LEN];
             int querypos = 0;
-            check_mysql();
             i = 0;
             while(channel_settings[i].setting) {
                 if(channel_settings[i].chanfield)
@@ -122,7 +121,6 @@ static CMD_BIND(neonserv_cmd_set) {
             reply(getTextBot(), user, "NS_SET_UNKNOWN_SETTING", argv[0]);
         }
     } else {
-        check_mysql();
         char query[MAX_QUERY_LEN], *value, *org_value, *tmp, nameBuf[64];
         int querypos = 0;
         MYSQL_RES *res, *defaults_res;
@@ -197,7 +195,6 @@ static void neonserv_cmd_set_setting(struct ClientSocket *client, struct UserNod
     //get current value
     MYSQL_RES *res;
     MYSQL_ROW row;
-    check_mysql();
     printf_mysql_query("SELECT `%s` FROM `channels` WHERE `channel_id` = '%d'", channel_settings[setting].chanfield, chan->channel_id);
     res = mysql_use();
     row = mysql_fetch_row(res);
@@ -290,7 +287,6 @@ static char* neonserv_cmd_set_trigger(struct ClientSocket *client, struct UserNo
     //get current trigger
     MYSQL_RES *res;
     MYSQL_ROW row;
-    check_mysql();
     printf_mysql_query("SELECT `trigger` FROM `bot_channels` WHERE `chanid` = '%d' AND `botid` = '%d'", chan->channel_id, client->clientid);
     res = mysql_use();
     row = mysql_fetch_row(res);
@@ -318,7 +314,6 @@ static char* neonserv_cmd_set_modes(struct ClientSocket *client, struct UserNode
     //get current value
     MYSQL_RES *res;
     MYSQL_ROW row;
-    check_mysql();
     printf_mysql_query("SELECT `channel_modes` FROM `channels` WHERE `channel_id` = '%d'", chan->channel_id);
     res = mysql_use();
     row = mysql_fetch_row(res);
@@ -344,7 +339,6 @@ static char* neonserv_cmd_set_dynlimit(struct ClientSocket *client, struct UserN
     //get current value
     MYSQL_RES *res;
     MYSQL_ROW row;
-    check_mysql();
     printf_mysql_query("SELECT `channel_dynlimit` FROM `channels` WHERE `channel_id` = '%d'", chan->channel_id);
     res = mysql_use();
     row = mysql_fetch_row(res);
@@ -375,7 +369,6 @@ static char* neonserv_cmd_set_nodelete(struct ClientSocket *client, struct UserN
     //get current value
     MYSQL_RES *res;
     MYSQL_ROW row;
-    check_mysql();
     printf_mysql_query("SELECT `channel_nodelete` FROM `channels` WHERE `channel_id` = '%d'", chan->channel_id);
     res = mysql_use();
     row = mysql_fetch_row(res);

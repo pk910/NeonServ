@@ -11,7 +11,6 @@
 #define ADVANCEDTOPIC_MAXID 9
 
 static CMD_BIND(neonserv_cmd_topic) {
-    check_mysql();
     MYSQL_RES *res;
     MYSQL_ROW row, default_row = NULL;
     int advanced_topic, i;

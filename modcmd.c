@@ -257,7 +257,6 @@ static void handle_command_async(struct ClientSocket *client, struct UserNode *u
         }
     }
     if((cbind->func->flags & CMDFLAG_REGISTERED_CHAN)) {
-        check_mysql();
         MYSQL_ROW defaults = NULL;
         char access_list[256];
         int access_pos = 0;

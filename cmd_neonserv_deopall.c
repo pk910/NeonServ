@@ -45,7 +45,6 @@ static void neonserv_cmd_deopall_async1(struct ClientSocket *client, struct Clie
     char *nickmask = NULL;
     struct ChanUser *chanuser;
     struct ModeBuffer *modeBuf;
-    check_mysql();
     if(!checkChannelAccess(user, chan, "channel_canop", 1, 0)) {
         reply(getTextBot(), user, "NS_ACCESS_DENIED");
         return;

@@ -46,7 +46,6 @@ static void neonserv_cmd_kickban_async1(struct ClientSocket *client, struct Clie
     struct ChanUser *chanuser;
     char usermask[NICKLEN+USERLEN+HOSTLEN+3];
     nextnick = nicks;
-    check_mysql();
     while((nick = nextnick)) {
         nextnick = strstr(nick, ",");
         if(nextnick) {

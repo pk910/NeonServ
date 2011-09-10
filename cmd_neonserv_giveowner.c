@@ -18,7 +18,6 @@ struct neonserv_cmd_giveowner_cache {
 };
 
 static CMD_BIND(neonserv_cmd_giveowner) {
-    check_mysql();
     if(getChannelAccess(user, chan, 0) != 500) {
         reply(getTextBot(), user, "NS_ACCESS_DENIED");
         return;

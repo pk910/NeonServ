@@ -45,7 +45,6 @@ static void neonserv_cmd_addban_async1(struct ClientSocket *client, struct Clien
     char usermask[NICKLEN+USERLEN+HOSTLEN+3];
     struct UserNode *cuser;
     struct ChanUser *chanuser;
-    check_mysql();
     mask = make_banmask(mask, hostmask_buffer);
     for(chanuser = getChannelUsers(chan, NULL); chanuser; chanuser = getChannelUsers(chan, chanuser)) {
         cuser = chanuser->user;

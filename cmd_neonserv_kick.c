@@ -45,7 +45,6 @@ static void neonserv_cmd_kick_async1(struct ClientSocket *client, struct ClientS
     struct UserNode *cuser;
     struct ChanUser *chanuser;
     nextnick = nicks;
-    check_mysql();
     while((nick = nextnick)) {
         nextnick = strstr(nick, ",");
         if(nextnick) {

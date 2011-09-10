@@ -13,7 +13,6 @@ struct neonserv_cmd_wipeinfo_cache {
 };
 
 static CMD_BIND(neonserv_cmd_wipeinfo) {
-    check_mysql();
     if(argv[0][0] == '*') {
         //we've got an auth
         argv[0]++;

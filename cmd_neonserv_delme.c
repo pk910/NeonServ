@@ -4,7 +4,6 @@
 */
 
 static CMD_BIND(neonserv_cmd_delme) {
-    check_mysql();
     MYSQL_RES *res;
     MYSQL_ROW row;
     int userid;
