@@ -8,6 +8,7 @@ struct trigger_cache;
 #define CHANFLAG_RECEIVED_USERLIST  0x01
 #define CHANFLAG_REQUESTED_CHANINFO 0x02
 #define CHANFLAG_CHAN_REGISTERED    0x04
+#define CHANFLAG_HAVE_INVISIBLES    0x08
 
 struct ChanNode {
     char name[CHANNELLEN+1];
