@@ -32,12 +32,13 @@ static struct WHOQueueEntry* addWHOQueueEntry(struct ClientSocket *client) {
     }
     entry->next = NULL;
     entry->client = client;
-    if(last_entry)
+    if(last_entry) {
         last_entry->next = entry;
-    else
         last_entry = entry;
-    if(!first_entry)
+    } else {
+        last_entry = entry;
         first_entry = entry;
+    }
     return entry;
 }
 

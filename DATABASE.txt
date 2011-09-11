@@ -3,6 +3,7 @@
 ALTER TABLE `bots` CHANGE `botclass` `botclass` INT( 10 ) NOT NULL;
 
 ALTER TABLE `users` CHANGE `user_lang` `user_lang` VARCHAR( 6 ) CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL;
+ALTER TABLE `users` ADD `user_reply_privmsg` TINYINT( 1 ) NOT NULL ;
 
 CREATE TABLE IF NOT EXISTS `godlog` (
   `godlog_id` int(11) NOT NULL AUTO_INCREMENT,
@@ -13,7 +14,7 @@ CREATE TABLE IF NOT EXISTS `godlog` (
   PRIMARY KEY (`godlog_id`)
 ) ENGINE=MyISAM;
 
-ALTER TABLE `channels` ADD `channel_lastgiveowner` INT( 11 ) NOT NULL AFTER `channel_lastvisit` 
+ALTER TABLE `channels` ADD `channel_lastgiveowner` INT( 11 ) NOT NULL AFTER `channel_lastvisit`;
 
 CREATE TABLE IF NOT EXISTS `owner_history` (
 `owner_history_id` INT( 11 ) NOT NULL AUTO_INCREMENT PRIMARY KEY ,
@@ -26,11 +27,11 @@ INDEX ( `owner_history_cid` )
 ALTER TABLE `chanusers` ADD INDEX ( `chanuser_cid` ) ;
 ALTER TABLE `chanusers` ADD INDEX ( `chanuser_uid` ) ;
 
-ALTER TABLE `bot_binds` ADD `chan_access` VARCHAR( 256 ) NULL DEFAULT NULL AFTER `parameters` 
+ALTER TABLE `bot_binds` ADD `chan_access` VARCHAR( 256 ) NULL DEFAULT NULL AFTER `parameters`;
 
-ALTER TABLE `bot_binds` CHANGE `global_access` `global_access` INT( 3 ) NULL 
+ALTER TABLE `bot_binds` CHANGE `global_access` `global_access` INT( 3 ) NULL;
 
-ALTER TABLE `bans` CHANGE `ban_owner` `ban_owner` INT( 11 ) NOT NULL 
+ALTER TABLE `bans` CHANGE `ban_owner` `ban_owner` INT( 11 ) NOT NULL;
 
 ALTER TABLE `channels` ADD `channel_exttopic` TINYINT( 1 ) NOT NULL AFTER `channel_topicmask` ,
-ADD `channel_exttopic_topic` VARCHAR( 512 ) NOT NULL AFTER `channel_exttopic` 
+ADD `channel_exttopic_topic` VARCHAR( 512 ) NOT NULL AFTER `channel_exttopic`;
