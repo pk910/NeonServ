@@ -27,7 +27,7 @@ static CMD_BIND(neonserv_cmd_kick) {
         cache->reason = strdup(merge_argv(argv, 1, argc));
     } else
         cache->reason = NULL;
-    get_userlist(chan, neonserv_cmd_kick_userlist_lookup, cache);
+    get_userlist_with_invisible(chan, neonserv_cmd_kick_userlist_lookup, cache);
 }
 
 static USERLIST_CALLBACK(neonserv_cmd_kick_userlist_lookup) {
