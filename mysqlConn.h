@@ -3,6 +3,7 @@
 
 #include "main.h"
 #include <mysql.h>
+#include <mysql/errmsg.h>
 
 #define MYSQLMAXLEN 1024
 
