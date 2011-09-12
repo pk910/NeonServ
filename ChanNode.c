@@ -246,7 +246,7 @@ void freeChanNode(struct ChanNode* chan) {
     if(chan->trigger) {
         struct trigger_cache *trigger, *next_trigger;
         for(trigger = chan->trigger; trigger; trigger = next_trigger) {
-            next_trigger = trigger;
+            next_trigger = trigger->next;
             free(trigger->trigger);
             free(trigger);
         }
