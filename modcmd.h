@@ -2,13 +2,14 @@
 #define _modcmd_h
 #include "main.h"
 
-#define CMDFLAG_REQUIRE_CHAN 0x01
-#define CMDFLAG_REQUIRE_AUTH 0x02
-#define CMDFLAG_REQUIRE_GOD  0x04
-#define CMDFLAG_CHECK_AUTH   0x08
-#define CMDFLAG_REGISTERED_CHAN 0x10
-#define CMDFLAG_OVERRIDE_GLOBAL_ACCESS 0x20
+#define CMDFLAG_REQUIRE_CHAN            0x01
+#define CMDFLAG_REQUIRE_AUTH            0x02
+#define CMDFLAG_REQUIRE_GOD             0x04
+#define CMDFLAG_CHECK_AUTH              0x08
+#define CMDFLAG_REGISTERED_CHAN         0x10
+#define CMDFLAG_OVERRIDE_GLOBAL_ACCESS  0x20
 #define CMDFLAG_OVERRIDE_CHANNEL_ACCESS 0x40
+#define CMDFLAG_CHAN_PARAM              0x80
 
 struct ClientSocket;
 struct UserNode;
