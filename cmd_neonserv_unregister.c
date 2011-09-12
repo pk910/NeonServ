@@ -36,4 +36,5 @@ static CMD_BIND(neonserv_cmd_unregister) {
     }
     printf_mysql_query("DELETE FROM `bot_channels` WHERE `id` = '%s'", row[1]);
     reply(getTextBot(), user, "NS_UNREGISTER_DONE", channel);
+    logEvent(event);
 }

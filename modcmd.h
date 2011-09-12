@@ -2,21 +2,24 @@
 #define _modcmd_h
 #include "main.h"
 
-#define CMDFLAG_REQUIRE_CHAN            0x01
-#define CMDFLAG_REQUIRE_AUTH            0x02
-#define CMDFLAG_REQUIRE_GOD             0x04
-#define CMDFLAG_CHECK_AUTH              0x08
-#define CMDFLAG_REGISTERED_CHAN         0x10
-#define CMDFLAG_OVERRIDE_GLOBAL_ACCESS  0x20
-#define CMDFLAG_OVERRIDE_CHANNEL_ACCESS 0x40
-#define CMDFLAG_CHAN_PARAM              0x80
+#define CMDFLAG_REQUIRE_CHAN            0x0001
+#define CMDFLAG_REQUIRE_AUTH            0x0002
+#define CMDFLAG_REQUIRE_GOD             0x0004
+#define CMDFLAG_CHECK_AUTH              0x0008
+#define CMDFLAG_REGISTERED_CHAN         0x0010
+#define CMDFLAG_OVERRIDE_GLOBAL_ACCESS  0x0020
+#define CMDFLAG_OVERRIDE_CHANNEL_ACCESS 0x0040
+#define CMDFLAG_CHAN_PARAM              0x0080
+#define CMDFLAG_LOG                     0x0100
+#define CMDFLAG_OPLOG                   0x0200
 
 struct ClientSocket;
 struct UserNode;
 struct ChanNode;
+struct Event;
 
-#define CMD_BIND(NAME) void NAME(UNUSED_ARG(struct ClientSocket *client), UNUSED_ARG(struct UserNode *user), UNUSED_ARG(struct ChanNode *chan), UNUSED_ARG(char **argv), UNUSED_ARG(char argc))
-typedef void cmd_bind_t(struct ClientSocket *client, struct UserNode *user, struct ChanNode *chan, char **argv, char argc);
+#define CMD_BIND(NAME) void NAME(UNUSED_ARG(struct ClientSocket *client), UNUSED_ARG(struct UserNode *user), UNUSED_ARG(struct ChanNode *chan), UNUSED_ARG(char **argv), UNUSED_ARG(char argc), UNUSED_ARG(struct Event *event))
+typedef void cmd_bind_t(struct ClientSocket *client, struct UserNode *user, struct ChanNode *chan, char **argv, char argc, struct Event *event);
 typedef void trigger_callback_t(struct ChanNode *chan, char *trigger);
 
 struct cmd_function {

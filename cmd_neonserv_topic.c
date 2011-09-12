@@ -33,9 +33,10 @@ static CMD_BIND(neonserv_cmd_topic) {
         //default topic!
         putsock(client, "TOPIC %s :%s", chan->name, row[5]);
         reply(getTextBot(), user, "NS_TOPIC_DONE", row[5]);
+        logEvent(event);
         return;
     }
-    int uaccess = getChannelAccess(user, chan, 1);
+    int uaccess = getChannelAccess(user, chan, 0);
     if(uaccess >= atoi((row[3] ? row[3] : default_row[1]))) {
         //just set the topic
         newtopic = merge_argv(argv, 0, argc);
@@ -45,6 +46,7 @@ static CMD_BIND(neonserv_cmd_topic) {
         }
         putsock(client, "TOPIC %s :%s", chan->name, newtopic);
         reply(getTextBot(), user, "NS_TOPIC_DONE", newtopic);
+        logEvent(event);
         return;
     }
     if(advanced_topic) {
@@ -102,6 +104,7 @@ static CMD_BIND(neonserv_cmd_topic) {
             topiclist[MAXLEN] = '\0';
         putsock(client, "TOPIC %s :%s", chan->name, topiclist);
         reply(getTextBot(), user, "NS_TOPIC_DONE", topiclist);
+        logEvent(event);
     } else {
         newtopic = merge_argv(argv, 0, argc);
         char topiclist[MAXLEN*2];
@@ -118,6 +121,7 @@ static CMD_BIND(neonserv_cmd_topic) {
             topiclist[MAXLEN] = '\0';
         putsock(client, "TOPIC %s :%s", chan->name, topiclist);
         reply(getTextBot(), user, "NS_TOPIC_DONE", topiclist);
+        logEvent(event);
     }
 }
 

@@ -40,5 +40,7 @@ static CMD_BIND(neonserv_cmd_mdeluser) {
         }
     }
     reply(getTextBot(), user, "NS_MDELUSER_DONE", del_count, argv[1], min_access, max_access, chan->name);
+    if(del_count)
+        logEvent(event);
 }
 

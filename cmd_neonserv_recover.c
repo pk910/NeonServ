@@ -54,4 +54,5 @@ static CMD_BIND(neonserv_cmd_recover) {
         reply(getTextBot(), user, "NS_REGISTER_DISCONNECTED");
     printf_mysql_query("INSERT INTO `bot_channels` (`botid`, `chanid`, `trigger`) VALUES ('%d', '%d', '%s')", botid, chanid, bottrigger);
     reply(getTextBot(), user, "NS_RECOVER_DONE", channel);
+    logEvent(event);
 }

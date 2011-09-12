@@ -31,6 +31,7 @@ static CMD_BIND(neonserv_cmd_delme) {
                 //delete
                 printf_mysql_query("DELETE FROM `chanusers` WHERE `chanuser_id` = '%s'", row[1]);
                 reply(getTextBot(), user, "NS_DELME_DONE", atoi(row[0]), chan->name);
+                logEvent(event);
                 return;
             }
         }

@@ -27,4 +27,6 @@ static CMD_BIND(neonserv_cmd_devoice) {
         reply(getTextBot(), user, "NS_DEVOICE_DONE", chan->name);
     else
         reply(getTextBot(), user, "NS_DEVOICE_FAIL", client->user->nick);
+    if(done_users)
+        logEvent(event);
 }

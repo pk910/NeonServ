@@ -3,11 +3,12 @@
 * argv[0]    (optional) nick mask
 */
 static USERLIST_CALLBACK(neonserv_cmd_deopall_userlist_lookup);
-static void neonserv_cmd_deopall_async1(struct ClientSocket *client, struct ClientSocket *textclient, struct UserNode *user, struct ChanNode *chan, char **argv, int argc);
+static void neonserv_cmd_deopall_async1(struct ClientSocket *client, struct ClientSocket *textclient, struct UserNode *user, struct ChanNode *chan, struct Event *event, char **argv, int argc);
 
 struct neonserv_cmd_deopall_cache {
     struct ClientSocket *client, *textclient;
     struct UserNode *user;
+    struct Event *event;
     char **argv;
     int argc;
 };
@@ -21,6 +22,7 @@ static CMD_BIND(neonserv_cmd_deopall) {
     cache->client = client;
     cache->textclient = getTextBot();
     cache->user = user;
+    cache->event = event;
     cache->argv = calloc(argc, sizeof(char*));
     int i;
     for(i = 0; i < argc; i++) {
@@ -32,7 +34,7 @@ static CMD_BIND(neonserv_cmd_deopall) {
 
 static USERLIST_CALLBACK(neonserv_cmd_deopall_userlist_lookup) {
     struct neonserv_cmd_deopall_cache *cache = data;
-    neonserv_cmd_deopall_async1(cache->client, cache->textclient, cache->user, chan, cache->argv, cache->argc);
+    neonserv_cmd_deopall_async1(cache->client, cache->textclient, cache->user, chan, cache->event, cache->argv, cache->argc);
     int i;
     for(i = 0; i < cache->argc; i++) {
         free(cache->argv[i]);
@@ -40,15 +42,11 @@ static USERLIST_CALLBACK(neonserv_cmd_deopall_userlist_lookup) {
     free(cache);
 }
 
-static void neonserv_cmd_deopall_async1(struct ClientSocket *client, struct ClientSocket *textclient, struct UserNode *user, struct ChanNode *chan, char **argv, int argc) {
+static void neonserv_cmd_deopall_async1(struct ClientSocket *client, struct ClientSocket *textclient, struct UserNode *user, struct ChanNode *chan, struct Event *event, char **argv, int argc) {
     int issuer_access, victim_access, done_users = 0;
     char *nickmask = NULL;
     struct ChanUser *chanuser;
     struct ModeBuffer *modeBuf;
-    if(!checkChannelAccess(user, chan, "channel_canop", 1, 0)) {
-        reply(getTextBot(), user, "NS_ACCESS_DENIED");
-        return;
-    }
     if(argc > 0)
         nickmask = argv[0];
     modeBuf = initModeBuffer(client, chan);
@@ -63,4 +61,6 @@ static void neonserv_cmd_deopall_async1(struct ClientSocket *client, struct Clie
     }
     freeModeBuffer(modeBuf);
     reply(getTextBot(), user, "NS_DEOPALL_DONE", done_users, chan->name);
+    if(done_users)
+        logEvent(event);
 }

@@ -13,6 +13,7 @@
 #include "lang.h"
 #include "tools.h"
 #include "timeq.h"
+#include "EventLogger.h"
 
 time_t start_time;
 
@@ -54,6 +55,7 @@ int main(void)
         timeq_tick();
         loop_bots();
         clearTempUsers();
+        destroyEvents();
     }
 }
 

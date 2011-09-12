@@ -3,11 +3,12 @@
 * argv[0-*]    nicks
 */
 static USERLIST_CALLBACK(neonserv_cmd_deop_userlist_lookup);
-static void neonserv_cmd_deop_async1(struct ClientSocket *client, struct ClientSocket *textclient, struct UserNode *user, struct ChanNode *chan, char **argv, int argc);
+static void neonserv_cmd_deop_async1(struct ClientSocket *client, struct ClientSocket *textclient, struct UserNode *user, struct ChanNode *chan, struct Event *event, char **argv, int argc);
 
 struct neonserv_cmd_deop_cache {
     struct ClientSocket *client, *textclient;
     struct UserNode *user;
+    struct Event *event;
     char **argv;
     int argc;
 };
@@ -21,6 +22,7 @@ static CMD_BIND(neonserv_cmd_deop) {
     cache->client = client;
     cache->textclient = getTextBot();
     cache->user = user;
+    cache->event = event;
     cache->argv = calloc(argc, sizeof(char*));
     int i;
     for(i = 0; i < argc; i++) {
@@ -32,7 +34,7 @@ static CMD_BIND(neonserv_cmd_deop) {
 
 static USERLIST_CALLBACK(neonserv_cmd_deop_userlist_lookup) {
     struct neonserv_cmd_deop_cache *cache = data;
-    neonserv_cmd_deop_async1(cache->client, cache->textclient, cache->user, chan, cache->argv, cache->argc);
+    neonserv_cmd_deop_async1(cache->client, cache->textclient, cache->user, chan, cache->event, cache->argv, cache->argc);
     int i;
     for(i = 0; i < cache->argc; i++) {
         free(cache->argv[i]);
@@ -40,7 +42,7 @@ static USERLIST_CALLBACK(neonserv_cmd_deop_userlist_lookup) {
     free(cache);
 }
 
-static void neonserv_cmd_deop_async1(struct ClientSocket *client, struct ClientSocket *textclient, struct UserNode *user, struct ChanNode *chan, char **argv, int argc) {
+static void neonserv_cmd_deop_async1(struct ClientSocket *client, struct ClientSocket *textclient, struct UserNode *user, struct ChanNode *chan, struct Event *event, char **argv, int argc) {
     int i, done_users = 0;
     struct UserNode *cuser;
     struct ChanUser *chanuser;
@@ -68,4 +70,6 @@ static void neonserv_cmd_deop_async1(struct ClientSocket *client, struct ClientS
         reply(textclient, user, "NS_DEOP_DONE", chan->name);
     else
         reply(textclient, user, "NS_DEOP_FAIL", client->user->nick);
+    if(done_users)
+        logEvent(event);
 }
