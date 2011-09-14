@@ -8,6 +8,7 @@
 #include "WHOHandler.h"
 #include "lang.h"
 #include "DBHelper.h"
+#include "BanNode.h"
 
 struct irc_cmd *irc_commands = NULL;
 
@@ -352,6 +353,7 @@ static IRC_CMD(raw_367) {
         removeChannelBan(ban);
     }
     addChannelBan(chan, argv[2]);
+    return 1;
 }
 
 void init_parser() {
