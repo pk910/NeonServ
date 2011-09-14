@@ -11,6 +11,16 @@ struct BanNode* addChannelBan(struct ChanNode *chan, char *mask) {
     return ban;
 }
 
+struct BanNode* getMatchingChannelBan(struct ChanNode *chan, char *mask) {
+    struct BanNode *cban;
+    for(cban = chan->bans; cban; cban = cban->next) {
+        if(!match(cban->mask, mask)) {
+            return cban;
+        }
+    }
+    return NULL;
+}
+
 void removeChannelBanMask(struct ChanNode *chan, char *mask) {
     struct BanNode *cban, *last = NULL;
     for(cban = chan->bans; cban; cban = cban->next) {
