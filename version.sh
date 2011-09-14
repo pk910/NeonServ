@@ -25,7 +25,7 @@ if test "x$svn_revision" = "x" ; then
   if test "x$svn_revision" = "x" ; then
     svn_revision="0"
   else
-    git_commitcount=`git rev-list --all | wc -l | sed "s/[ \t]//g"`
+    git_commitcount=`git rev-list --all --no-merges | wc -l | sed "s/[ \t]//g"`
     svn_revision="git-$git_commitcount-$svn_revision"
   fi
 else
