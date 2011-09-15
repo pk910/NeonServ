@@ -32,7 +32,7 @@ static CMD_BIND(neonserv_cmd_bans) {
                     table_change_field(table, i+1, 3, get_language_string(user, "NS_USERS_SEEN_NEVER"));
                 with_expire = 1;
             }
-            content[3] = timeToStr(user, (time(0) - atoi(row[3])), 2, expires_str);
+            content[3] = timeToStr(user, (atoi(row[3]) - time(0)), 2, expires_str);
         } else
             content[3] = (with_expire ? get_language_string(user, "NS_USERS_SEEN_NEVER") : NULL);
         content[4] = row[4];
