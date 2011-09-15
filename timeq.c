@@ -14,6 +14,7 @@ void timeq_tick() {
         } else
             break;
     }
+    timeq_events = entry;
 }
 
 struct timeq_entry* timeq_add(int seconds, timeq_callback_t *callback, void *data) {

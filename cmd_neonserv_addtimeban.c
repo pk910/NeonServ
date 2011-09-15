@@ -115,6 +115,6 @@ static void neonserv_cmd_addtimeban_async1(struct ClientSocket *client, struct C
     sprintf(nameBuf, "ban_%d", banid);
     sprintf(banidBuf, "%d", banid);
     timeq_add_name(nameBuf, duration, channel_ban_timeout, strdup(banidBuf));
-    reply(textclient, user, "NS_ADDTIMEBAN_DONE", mask, chan->name, timeToStr(user, duration, 2, nameBuf), match_count);
+    reply(textclient, user, "NS_TIMEBAN_DONE", mask, chan->name, timeToStr(user, duration, 2, nameBuf), match_count);
     logEvent(event);
 }
