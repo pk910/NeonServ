@@ -14,6 +14,7 @@
 #include "tools.h"
 #include "timeq.h"
 #include "EventLogger.h"
+#include "ModeNode.h"
 
 time_t start_time;
 
@@ -40,6 +41,7 @@ int main(void)
     init_parser();
     init_UserNode();
     init_ChanNode();
+    init_ModeNode();
     init_bind();
 	init_modcmd();
     init_handleinfohandler();

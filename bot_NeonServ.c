@@ -7,6 +7,7 @@
 #include "ChanNode.h"
 #include "ChanUser.h"
 #include "BanNode.h"
+#include "ModeNode.h"
 #include "ClientSocket.h"
 #include "mysqlConn.h"
 #include "lang.h"

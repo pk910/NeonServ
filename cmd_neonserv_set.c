@@ -374,7 +374,7 @@ static char* neonserv_cmd_set_dynlimit(struct ClientSocket *client, struct UserN
         printf_mysql_query("UPDATE `channels` SET `channel_dynlimit` = '%s' WHERE `channel_id` = '%d'", escape_string(argument), chan->channel_id);
         if(strcmp(argument, "0"))
             putsock(client, "MODE %s +l %d", chan->name, (chan->usercount + atoi(argument)));
-        else if(isModeSet(chan, 'l'))
+        else if(isModeSet(chan->modes, 'l'))
             putsock(client, "MODE %s -l", chan->name);
         logEvent(event);
     }
