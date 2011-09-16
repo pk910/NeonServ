@@ -1,0 +1,175 @@
+
+/*
+* argv[0] - modes
+* argv[1-*] - parameters
+*/
+static USERLIST_CALLBACK(neonserv_cmd_mode_userlist_lookup);
+static void neonserv_cmd_mode_async1(struct ClientSocket *client, struct ClientSocket *textclient, struct UserNode *user, struct ChanNode *chan, struct Event *event, char *mode);
+
+struct neonserv_cmd_mode_cache {
+    struct ClientSocket *client, *textclient;
+    struct UserNode *user;
+    struct Event *event;
+    char *mode;
+};
+
+static CMD_BIND(neonserv_cmd_mode) {
+    struct neonserv_cmd_mode_cache *cache = malloc(sizeof(*cache));
+    if (!cache) {
+        perror("malloc() failed");
+        return;
+    }
+    cache->client = client;
+    cache->textclient = getTextBot();
+    cache->user = user;
+    cache->event = event;
+    cache->mode = strdup(merge_argv(argv, 0, argc));
+    get_userlist_with_invisible(chan, neonserv_cmd_mode_userlist_lookup, cache);
+}
+
+static USERLIST_CALLBACK(neonserv_cmd_mode_userlist_lookup) {
+    struct neonserv_cmd_mode_cache *cache = data;
+    neonserv_cmd_mode_async1(cache->client, cache->textclient, cache->user, chan, cache->event, cache->mode);
+    free(cache->mode);
+    free(cache);
+}
+
+static void neonserv_cmd_mode_async1(struct ClientSocket *client, struct ClientSocket *textclient, struct UserNode *user, struct ChanNode *chan, struct Event *event, char *mode) {
+    MYSQL_ROW row, defaults = NULL;
+    int i, arg, add = 1;
+    unsigned int modetype;
+    int db_canop, db_canvoice, db_canban, db_enfmodes;
+    struct ModeNode *modelock = createModeNode(NULL), *changemodes = createModeNode(NULL);
+    struct ModeBuffer *modeBuf;
+    modeBuf = initModeBuffer(client, chan);
+    printf_mysql_query("SELECT `channel_canop`, `channel_canvoice`, `channel_canban`, `channel_enfmodes`, `channel_modes` FROM `channels` WHERE `channel_id` = '%d'", chan->channel_id);
+    row = mysql_fetch_row(mysql_use());
+    if(row[0] == NULL || row[1] == NULL || row[2] == NULL || row[3] == NULL) {
+        printf_mysql_query("SELECT `channel_canop`, `channel_canvoice`, `channel_canban`, `channel_enfmodes`, `channel_modes` FROM `channels` WHERE `channel_name` = 'defaults'");
+        defaults = mysql_fetch_row(mysql_use());
+    }
+    db_canop = atoi((row[0] ? row[0] : defaults[0]));
+    db_canvoice = atoi((row[1] ? row[1] : defaults[1]));
+    db_canban = atoi((row[2] ? row[2] : defaults[2]));
+    db_enfmodes = atoi((row[3] ? row[3] : defaults[3]));
+    if(row[4])
+        parseModeString(modelock, row[4]);
+    else if(defaults[4])
+        parseModeString(modelock, defaults[4]);
+    int uaccess = getChannelAccess(user, chan, 0);
+    char *a, *b = mode;
+    char *argv[MAXNUMPARAMS];
+    char *carg;
+    char tmp[MAXLEN];
+    int argc = 0;
+    do {
+        a = strstr(b, " ");
+        if(a) *a = '\0';
+        argv[argc++] = b;
+        if(argc == MAXNUMPARAMS) break;
+        if(a) b = a+1;
+    } while(a);
+    arg = 0;
+    while(arg < argc) {
+        char *modeStr = argv[arg++];
+        for(i = 0; i < strlen(modeStr); i++) {
+            switch(modeStr[i]) {
+                case '+':
+                    add = 1;
+                    break;
+                case '-':
+                    add = 0;
+                    break;
+                case 'o':
+                    
+                    break;
+                case 'v':
+                    
+                    break;
+                case 'b':
+                    
+                    break;
+                default:
+                    modetype = getModeType(modelock, modeStr[i]);
+                    if(modetype == 0) {
+                        reply(textclient, user, "NS_MODE_INVALID", modeStr[i]);
+                        return;
+                    }
+                    if(isModeAffected(modelock, modeStr[i]) && add == !isModeSet(modelock, modeStr[i]) && uaccess < db_enfmodes) {
+                        if(isGodMode(user))
+                            event->flags |= CMDFLAG_OPLOG;
+                        else {
+                            getFullModeString(modelock, tmp);
+                            reply(textclient, user, "NS_MODE_LOCKED", tmp, chan->name);
+                            return;
+                        }
+                    }
+                    if(add && (modetype & CHANNEL_MODE_TYPE) != CHANNEL_MODE_TYPE_D) {
+                        if(arg == argc) {
+                            reply(textclient, user, "NS_MODE_INVALID", modeStr[i]);
+                            return;
+                        }
+                        carg = argv[arg++];
+                        if((modetype & CHANNEL_MODE_VALUE) == CHANNEL_MODE_VALUE_STRING && isModeSet(modelock, modeStr[i])) {
+                            char *modelock_val = getModeValue(modelock, modeStr[i]);
+                            if(stricmp(carg, modelock_val)) {
+                                if(isGodMode(user))
+                                    event->flags |= CMDFLAG_OPLOG;
+                                else {
+                                    getFullModeString(modelock, tmp);
+                                    reply(textclient, user, "NS_MODE_LOCKED", tmp, chan->name);
+                                    return;
+                                }
+                            }
+                        }
+                        if((modetype & CHANNEL_MODE_VALUE) == CHANNEL_MODE_VALUE_STRING && isModeSet(modelock, modeStr[i])) {
+                            int *modelock_val = getModeValue(modelock, modeStr[i]);
+                            if(atoi(carg) != *modelock_val) {
+                                if(isGodMode(user))
+                                    event->flags |= CMDFLAG_OPLOG;
+                                else {
+                                    getFullModeString(modelock, tmp);
+                                    reply(textclient, user, "NS_MODE_LOCKED", tmp, chan->name);
+                                    return;
+                                }
+                            }
+                        }
+                    } else
+                        carg = NULL;
+                    if((modetype & CHANNEL_MODE_TYPE) == CHANNEL_MODE_TYPE_D && isModeSet(chan->modes, modeStr[i]) == add)
+                        continue;
+                    if(!isModeAffected(changemodes, modeStr[i])) {
+                        if(!add && (modetype & CHANNEL_MODE_KEY)) {
+                            if(isModeSet(chan->modes, modeStr[i])) {
+                                char *current_val = getModeValue(chan->modes, modeStr[i]);
+                                carg = current_val;
+                            }
+                        }
+                        if(parseMode(changemodes, add, modeStr[i], carg)) {
+                            if(carg) {
+                                if(add && (modetype & CHANNEL_MODE_KEY) && isModeSet(chan->modes, modeStr[i])) {
+                                    char *current_val = getModeValue(chan->modes, modeStr[i]);
+                                    modeBufferSet(modeBuf, 0, modeStr[i], current_val);
+                                    flushModeBuffer(modeBuf);
+                                }
+                                if(!add && !isModeSet(chan->modes, modeStr[i])) continue;
+                                modeBufferSet(modeBuf, add, modeStr[i], carg);
+                            } else {
+                                modeBufferSimpleMode(modeBuf, add, modeStr[i]);
+                            }
+                        } else {
+                            reply(textclient, user, "NS_MODE_INVALID", modeStr[i]);
+                            return;
+                        }
+                    }
+                    break;
+            }
+        }
+    }
+    getFullModeString(changemodes, tmp);
+    freeModeBuffer(modeBuf);
+    reply(textclient, user, "NS_MODE_DONE", tmp);
+    logEvent(event);
+    freeModeNode(modelock);
+    freeModeNode(changemodes);
+}
