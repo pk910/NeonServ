@@ -46,7 +46,7 @@ static CMD_BIND(neonserv_cmd_trim) {
             seperator++;
             min_access = atoi(argv[0]);
             max_access = atoi(seperator);
-            if(max_access > min_access) {
+            if(max_access < min_access) {
                 reply(getTextBot(), user, "NS_INVALID_ACCESS_RANGE", min_access, max_access);
                 return;
             }
