@@ -176,6 +176,8 @@ static const struct default_language_entry msgtab[] = {
     {"NS_MODE_ENFOPS", "You may not op or deop users on \002%s\002."},
     {"NS_MODE_ENFVOICE", "You may not voice or devoice users on \002%s\002."},
     {"NS_MODE_CANBAN", "You may not ban or unban users on \002%s\002."},
+    {"NS_GOD_ON", "Security override has been enabled."},
+    {"NS_GOD_OFF", "Security override has been disabled."},
     {NULL, NULL}
 };
 
@@ -245,7 +247,7 @@ INCLUDE ALL CMD's HERE
 #include "cmd_neonserv_recover.c"
 //#include "cmd_neonserv_allowregister.c"
 //#include "cmd_neonserv_noregister.c"
-//#include "cmd_neonserv_god.c"
+#include "cmd_neonserv_god.c"
 //#include "cmd_neonserv_expire.c"
 //#include "cmd_neonserv_csuspend.c"
 //#include "cmd_neonserv_cunsuspend.c"
@@ -415,6 +417,7 @@ void init_NeonServ() {
     register_command(BOTID, "emote",        neonserv_cmd_emote,     2, CMDFLAG_REQUIRE_AUTH | CMDFLAG_CHECK_AUTH | CMDFLAG_CHAN_PARAM | CMDFLAG_OPLOG,              NULL,                   600);
     register_command(BOTID, "notice",       neonserv_cmd_notice,    2, CMDFLAG_REQUIRE_AUTH | CMDFLAG_CHECK_AUTH | CMDFLAG_CHAN_PARAM | CMDFLAG_OPLOG,              NULL,                   600);
     register_command(BOTID, "raw",          neonserv_cmd_raw,       1, CMDFLAG_REQUIRE_AUTH | CMDFLAG_CHECK_AUTH | CMDFLAG_OPLOG,                                   NULL,                   800);
+    register_command(BOTID, "god",          neonserv_cmd_god,       0, CMDFLAG_REQUIRE_AUTH | CMDFLAG_CHECK_AUTH | CMDFLAG_OPLOG,                                   NULL,                   1);
     
     start_bots();
     bind_bot_ready(neonserv_bot_ready);
