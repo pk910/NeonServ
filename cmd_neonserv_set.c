@@ -376,6 +376,7 @@ static char* neonserv_cmd_set_dynlimit(struct ClientSocket *client, struct UserN
             putsock(client, "MODE %s +l %d", chan->name, (chan->usercount + atoi(argument)));
         else if(isModeSet(chan->modes, 'l'))
             putsock(client, "MODE %s -l", chan->name);
+        value = argument;
         logEvent(event);
     }
     if(setting) {
@@ -410,6 +411,7 @@ static char* neonserv_cmd_set_nodelete(struct ClientSocket *client, struct UserN
         }
         printf_mysql_query("UPDATE `channels` SET `channel_nodelete` = '%s' WHERE `channel_id` = '%d'", escape_string(argument), chan->channel_id);
         event->flags |= CMDFLAG_OPLOG;
+        value = argument;
         logEvent(event);
     }
     if(setting) {
