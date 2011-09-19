@@ -32,7 +32,8 @@ static void neonserv_cmd_peek_async1(struct ClientSocket *client, struct ClientS
     reply(textclient, user, "NS_PEEK_HEADER", chan->name);
     reply(textclient, user, "NS_PEEK_TOPIC", chan->topic);
     char tmpStr[MAXLEN];
-    reply(textclient, user, "NS_PEEK_MODES", getModeString(chan->modes, tmpStr));
+    getModeString(chan->modes, tmpStr);
+    reply(textclient, user, "NS_PEEK_MODES", tmpStr);
     struct ChanUser *chanuser;
     int op_count = 0, voice_count = 0, normal_count = 0, invi_count = 0;
     for(chanuser = getChannelUsers(chan, NULL); chanuser; chanuser = getChannelUsers(chan, chanuser)) {
