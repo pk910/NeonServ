@@ -44,6 +44,7 @@ static struct language* add_language(char *langtag, char *langname) {
     lang->langname = strdup(langname);
     struct language_table **entrys = calloc(27, sizeof(*entrys));
     lang->entrys = entrys;
+    langdict[cindex] = lang;
     return lang;
 }
 
