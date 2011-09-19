@@ -1,6 +1,7 @@
 #include "lang.h"
 #include "UserNode.h"
 #include "DBHelper.h"
+#include "mysqlConn.h"
 
 #define DEFAULT_LANG_TAG "EN"
 #define DEFAULT_LANG_NAME "English"
@@ -14,6 +15,16 @@ void init_lang() {
 
 void free_lang() {
     
+}
+
+void load_languages() {
+    MYSQL_RES *res;
+    MYSQL_ROW row;
+    printf_mysql_query("SELECT `lang`, `text` FROM `language` WHERE `ident` = 'name'");
+    res = mysql_use();
+    while((row = mysql_fetch_row(res)) != NULL) {
+        load_language(row[0], row[1]);
+    }
 }
 
 static struct language* add_language(char *langtag, char *langname) {
@@ -40,6 +51,34 @@ static int get_entry_index(const char *ident) {
     const char *underscore = strstr(ident, "_");
     if(!underscore || !(underscore[1] >= 65 && underscore[1] <= 90)) return 26;
     return (underscore[1] - 'A');
+}
+
+void load_language(char *tag, char *name) {
+    struct language *lang = get_language_by_tag(tag);
+    if(lang == get_default_language()) return;
+    if(lang) {
+        //remove all entrys
+        int cindex;
+        struct language_table *entry, *next;
+        for(cindex = 0; cindex < 27; cindex++) {
+            for(entry = lang->entrys[cindex]; entry; entry = next) {
+                next = entry->next;
+                free(entry->ident);
+                free(entry->text);
+                free(entry);
+            }
+            lang->entrys[cindex] = NULL;
+        }
+    } else
+        lang = add_language(tag, name);
+    if(!lang) return;
+    MYSQL_RES *res;
+    MYSQL_ROW row;
+    printf_mysql_query("SELECT `ident`, `text` FROM `language` WHERE `lang` = '%s' AND `ident` != 'name'", escape_string(tag));
+    res = mysql_use();
+    while((row = mysql_fetch_row(res)) != NULL) {
+        register_language_string(lang, row[0], row[1]);
+    }
 }
 
 struct language* get_language_by_tag(char *tag) {
@@ -86,6 +125,19 @@ void register_default_language_table(const struct default_language_entry *msgtab
         lang_c->entrys[cindex] = lang_entry;
         msgtab++;
     }
+}
+
+void register_language_string(struct language *lang, char *ident, char *text) {
+    int cindex = get_entry_index(ident);
+    struct language_table *lang_entry = malloc(sizeof(*lang_entry));
+    if (!lang_entry) {
+        perror("malloc() failed");
+        return;
+    }
+    lang_entry->ident = strdup(ident);
+    lang_entry->text = strdup(text);
+    lang_entry->next = lang->entrys[cindex];
+    lang->entrys[cindex] = lang_entry;
 }
 
 char *get_language_string(struct UserNode *user, const char* msg_ident) {

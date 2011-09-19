@@ -48,6 +48,8 @@ int main(void)
     init_tools();
     init_bots();
     
+    load_languages();
+    
     time_t socket_wait;
     while(1) {
         socket_wait = time(0) + SOCKET_SELECT_TIME;
