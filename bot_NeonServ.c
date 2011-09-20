@@ -297,7 +297,7 @@ static void neonserv_bot_ready(struct ClientSocket *client) {
         putsock(client, "MODE %s +%s", client->user->nick, row[0]);
     }
     
-    printf_mysql_query("SELECT `channel_name`, `channel_key` FROM `bot_channels` LEFT JOIN `channels` ON `chanid` = `channel_id` WHERE `botid` = '%d'", client->clientid);
+    printf_mysql_query("SELECT `channel_name`, `channel_key` FROM `bot_channels` LEFT JOIN `channels` ON `chanid` = `channel_id` WHERE `botid` = '%d' AND `suspended` = '0'", client->clientid);
     res = mysql_use();
     
     while ((row = mysql_fetch_row(res)) != NULL) {
