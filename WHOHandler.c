@@ -179,7 +179,7 @@ void recv_whohandler_354(struct ClientSocket *client, char **argv, unsigned int 
             entry->user->flags |= USERFLAG_ISAUTHED;
         }
         userauth_callback_t *callback = entry->callback;
-        callback(client, entry->user, entry->data);
+        callback(client, entry->user->nick, entry->user, entry->data);
     }
 }
 
@@ -208,7 +208,7 @@ void recv_whohandler_315(struct ClientSocket *client, char **argv, unsigned int 
     } else if(type & WHOQUEUETYPE_USERAUTH) {
         if(!(entry->type & WHOQUEUETYPE_FOUND)) {
             userauth_callback_t *callback = entry->callback;
-            callback(client, NULL, entry->data);
+            callback(client, entry->user->nick, NULL, entry->data);
         }
     }
     free(entry);
