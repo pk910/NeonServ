@@ -73,7 +73,7 @@ static void neonserv_event_join_async1(struct ClientSocket *client, struct ChanU
     //GREETING
     char greeting[MAXLEN];
     int greetingPos = 0;
-    char *a, *b = (chanuserrow ? row[2] : row[1]);
+    char *a, *b = (chanuserrow && row[2] ? row[2] : row[1]);
     do {
         if(!b) break;
         a = strstr(b, "$");
