@@ -20,5 +20,6 @@ struct timeq_entry* timeq_add(int seconds, timeq_callback_t *callback, void *dat
 struct timeq_entry* timeq_add_name(char *name, int seconds, timeq_callback_t *callback, void *data);
 int timeq_del(struct timeq_entry* entry);
 int timeq_del_name(char *name);
+int timeq_name_exists(char *name);
 
 #endif

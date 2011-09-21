@@ -88,3 +88,13 @@ int timeq_del_name(char *name) {
     }
     return 0;
 }
+
+int timeq_name_exists(char *name) {
+    struct timeq_entry *centry;
+    for(centry = timeq_events; centry; centry = centry->next) {
+        if(centry->name && !stricmp(centry->name, name)) {
+            return 1;
+        }
+    }
+    return 0;
+}
