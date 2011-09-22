@@ -303,7 +303,7 @@ INCLUDE ALL CMD's HERE
 
 //EVENTS
 #include "event_neonserv_join.c"
-//#include "event_neonserv_part.c"
+#include "event_neonserv_part.c"
 //#include "event_neonserv_quit.c"
 //#include "event_neonserv_kick.c"
 //#include "event_neonserv_mode.c"
@@ -491,6 +491,7 @@ void init_NeonServ() {
     //register events
     bind_bot_ready(neonserv_bot_ready);
     bind_join(neonserv_event_join);
+    bind_part(neonserv_event_part);
     
     set_trigger_callback(BOTID, neonserv_trigger_callback);
     
