@@ -68,8 +68,8 @@ static USERAUTH_CALLBACK(neonserv_cmd_invite_nick_lookup) {
     if(!user) {
         //USER_DOES_NOT_EXIST
         reply(cache->textclient, cache->user, "NS_USER_UNKNOWN", cache->nick);
-    }
-    neonserv_cmd_invite_async1(cache->client, cache->textclient, cache->user, cache->chan, cache->event, user->nick, ((user->flags & USERFLAG_ISAUTHED) ? user->auth : NULL));
+    } else
+        neonserv_cmd_invite_async1(cache->client, cache->textclient, cache->user, cache->chan, cache->event, user->nick, ((user->flags & USERFLAG_ISAUTHED) ? user->auth : NULL));
     free(cache->nick);
     free(cache);
 }
