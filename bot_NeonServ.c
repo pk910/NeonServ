@@ -217,6 +217,7 @@ static const struct default_language_entry msgtab[] = {
     {"NS_UNBIND_DONE", "Unbound command $b%s$b."}, /* {ARGS: "TestCommand"} */
     {"NS_EVENTS_HEADER", "The following channel events were found:"},
     {"NS_OPLOG_HEADER", "The following oper events were found:"},
+    {"NS_SEARCH_HEADER", "The following channels were found:"},
     {NULL, NULL}
 };
 
@@ -297,7 +298,7 @@ INCLUDE ALL CMD's HERE
 //#include "cmd_neonserv_merge.c"
 #include "cmd_neonserv_move.c"
 //#include "cmd_neonserv_dnrsearch.c"
-//#include "cmd_neonserv_search.c"
+#include "cmd_neonserv_search.c"
 #include "cmd_neonserv_trace.c"
 #include "cmd_neonserv_say.c"
 #include "cmd_neonserv_emote.c"
@@ -503,6 +504,7 @@ void init_NeonServ() {
     OPER_COMMAND("bind",         neonserv_cmd_bind,      2,     900,  CMDFLAG_REQUIRE_AUTH | CMDFLAG_CHECK_AUTH | CMDFLAG_OPLOG);
     OPER_COMMAND("unbind",       neonserv_cmd_unbind,    1,     900,  CMDFLAG_REQUIRE_AUTH | CMDFLAG_CHECK_AUTH | CMDFLAG_OPLOG);
     OPER_COMMAND("oplog",        neonserv_cmd_oplog,     0,     1,    CMDFLAG_REQUIRE_AUTH | CMDFLAG_CHECK_AUTH | CMDFLAG_OPLOG);
+    OPER_COMMAND("search",       neonserv_cmd_search,    1,     400,  CMDFLAG_REQUIRE_AUTH | CMDFLAG_CHECK_AUTH);
     #undef OPER_COMMAND
     
     start_bots();
