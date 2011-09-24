@@ -2,20 +2,20 @@
 /*
 * argv[0] - nick / *auth
 */
-static USERAUTH_CALLBACK(neonserv_cmd_a_nick_lookup);
-static void neonserv_cmd_a_async1(struct ClientSocket *client, struct ClientSocket *textclient, struct UserNode *user, struct ChanNode *chan, char *nick, char *auth, struct UserNode *target);
+static USERAUTH_CALLBACK(neonserv_cmd_access_nick_lookup);
+static void neonserv_cmd_access_async1(struct ClientSocket *client, struct ClientSocket *textclient, struct UserNode *user, struct ChanNode *chan, char *nick, char *auth, struct UserNode *target);
 
-struct neonserv_cmd_a_cache {
+struct neonserv_cmd_access_cache {
     struct ClientSocket *client, *textclient;
     struct UserNode *user;
     struct ChanNode *chan;
     char *nick;
 };
 
-static CMD_BIND(neonserv_cmd_a) {
+static CMD_BIND(neonserv_cmd_access) {
     if(argc == 0) {
         if(!(user->flags & USERFLAG_ISAUTHED)) {
-            struct neonserv_cmd_a_cache *cache = malloc(sizeof(*cache));
+            struct neonserv_cmd_access_cache *cache = malloc(sizeof(*cache));
             if (!cache) {
                 perror("malloc() failed");
                 return;
@@ -25,14 +25,14 @@ static CMD_BIND(neonserv_cmd_a) {
             cache->user = user;
             cache->chan = chan;
             cache->nick = strdup(argv[0]);
-            get_userauth(user, neonserv_cmd_a_nick_lookup, cache);
+            get_userauth(user, neonserv_cmd_access_nick_lookup, cache);
         } else
-            neonserv_cmd_a_async1(client, getTextBot(), user, chan, user->nick, user->auth, user);
+            neonserv_cmd_access_async1(client, getTextBot(), user, chan, user->nick, user->auth, user);
     }
     else if(argv[0][0] == '*') {
         //we've got an auth
         argv[0]++;
-        neonserv_cmd_a_async1(client, getTextBot(), user, chan, NULL, argv[0], NULL);
+        neonserv_cmd_access_async1(client, getTextBot(), user, chan, NULL, argv[0], NULL);
     } else {
         struct UserNode *cuser = getUserByNick(argv[0]);
         if(!cuser) {
@@ -40,9 +40,9 @@ static CMD_BIND(neonserv_cmd_a) {
             cuser->flags |= USERFLAG_ISTMPUSER;
         }
         if(cuser->flags & USERFLAG_ISAUTHED) {
-            neonserv_cmd_a_async1(client, getTextBot(), user, chan, argv[0], cuser->auth, cuser);
+            neonserv_cmd_access_async1(client, getTextBot(), user, chan, argv[0], cuser->auth, cuser);
         } else {
-            struct neonserv_cmd_a_cache *cache = malloc(sizeof(*cache));
+            struct neonserv_cmd_access_cache *cache = malloc(sizeof(*cache));
             if (!cache) {
                 perror("malloc() failed");
                 return;
@@ -52,13 +52,13 @@ static CMD_BIND(neonserv_cmd_a) {
             cache->user = user;
             cache->chan = chan;
             cache->nick = strdup(argv[0]);
-            get_userauth(cuser, neonserv_cmd_a_nick_lookup, cache);
+            get_userauth(cuser, neonserv_cmd_access_nick_lookup, cache);
         }
     }
 }
 
-static USERAUTH_CALLBACK(neonserv_cmd_a_nick_lookup) {
-    struct neonserv_cmd_a_cache *cache = data;
+static USERAUTH_CALLBACK(neonserv_cmd_access_nick_lookup) {
+    struct neonserv_cmd_access_cache *cache = data;
     if(!user) {
         //USER_DOES_NOT_EXIST
         reply(cache->textclient, cache->user, "NS_USER_UNKNOWN", cache->nick);
@@ -71,12 +71,12 @@ static USERAUTH_CALLBACK(neonserv_cmd_a_nick_lookup) {
             reply(cache->textclient, cache->user, "NS_USER_NEED_AUTH", cache->nick);
     }
     else
-        neonserv_cmd_a_async1(cache->client, cache->textclient, cache->user, cache->chan, user->nick, user->auth, user);
+        neonserv_cmd_access_async1(cache->client, cache->textclient, cache->user, cache->chan, user->nick, user->auth, user);
     free(cache->nick);
     free(cache);
 }
 
-static void neonserv_cmd_a_async1(struct ClientSocket *client, struct ClientSocket *textclient, struct UserNode *user, struct ChanNode *chan, char *nick, char *auth, struct UserNode *target) {
+static void neonserv_cmd_access_async1(struct ClientSocket *client, struct ClientSocket *textclient, struct UserNode *user, struct ChanNode *chan, char *nick, char *auth, struct UserNode *target) {
     //we've got a valid auth now...
     MYSQL_RES *res;
     MYSQL_ROW user_row, chanuser_row;
