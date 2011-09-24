@@ -17,7 +17,11 @@ static CMD_BIND(neonserv_cmd_uset) {
                     } else {
                         printf_mysql_query("INSERT INTO `users` (`user_user`, `user_lang`) VALUES ('%s', '%s')", escape_string(user->auth), escape_string(lang->langtag));
                     }
-                    user->language = lang;
+                    struct UserNode *cuser;
+                    for(cuser = getAllUsers(NULL); cuser; cuser = getAllUsers(cuser)) {
+                        if((cuser->flags & USERFLAG_ISAUTHED) && !stricmp(user->auth, cuser->auth))
+                            cuser->language = lang;
+                    }
                 }
             } else
                 lang = user->language;
