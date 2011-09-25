@@ -317,11 +317,11 @@ INCLUDE ALL CMD's HERE
 //EVENTS
 #include "event_neonserv_join.c"
 #include "event_neonserv_part.c"
-//#include "event_neonserv_quit.c"
+#include "event_neonserv_quit.c"
 //#include "event_neonserv_kick.c"
 //#include "event_neonserv_mode.c"
-//#include "event_neonserv_ctcp.c"
-//#include "event_neonserv_notice.c"
+#include "event_neonserv_ctcp.c"
+#include "event_neonserv_notice.c"
 //#include "event_neonserv_invite.c"
 
 static struct ClientSocket *getBotForChannel(struct ChanNode *chan) {
@@ -517,6 +517,10 @@ void init_NeonServ() {
     bind_bot_ready(neonserv_bot_ready);
     bind_join(neonserv_event_join);
     bind_part(neonserv_event_part);
+    bind_quit(neonserv_event_quit);
+    bind_chanctcp(neonserv_event_chanctcp);
+    bind_privctcp(neonserv_event_privctcp);
+    bind_channotice(neonserv_event_channotice);
     
     set_trigger_callback(BOTID, neonserv_trigger_callback);
     
