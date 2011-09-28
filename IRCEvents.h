@@ -76,10 +76,10 @@ int bind_privctcp(privctcp_func_t *func);
 void unbind_privctcp(privctcp_func_t *func);
 int event_privctcp(struct UserNode *user, struct UserNode *target, char *command, char *text);
 
-typedef void invite_func_t(struct UserNode *user, char *channel);
+typedef void invite_func_t(struct ClientSocket *client, struct UserNode *user, char *channel);
 int bind_invite(invite_func_t *func);
 void unbind_invite(invite_func_t *func);
-int event_invite(struct UserNode *user, char *channel);
+int event_invite(struct ClientSocket *client, struct UserNode *user, char *channel);
 
 typedef void raw_func_t(struct ClientSocket *client, char *from, char *cmd, char **argv, int argc);
 int bind_raw(raw_func_t *func);

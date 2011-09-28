@@ -4,6 +4,9 @@
 #define NEONSERV_VERSION "5.0.1-dev"
 
 #include "config.h"
+#ifndef BOTWAR_ALERT_CHAN
+#define BOTWAR_ALERT_CHAN NULL
+#endif
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -63,6 +66,8 @@
 #define MAXLANGUAGES    5
 #define MAXMODES        6
 #define INVITE_TIMEOUT  30
+#define BOTWAR_DETECTION_TIME 7
+#define BOTWAR_DETECTION_EVENTS 6
 
 //valid nick chars
 #define VALID_NICK_CHARS "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890{|}~[\\]^-_`"

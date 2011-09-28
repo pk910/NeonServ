@@ -1,5 +1,6 @@
 #ifndef _ChanUser_h
 #define _ChanUser_h
+#include "main.h"
 
 #define CHANUSERFLAG_OPPED  0x01
 #define CHANUSERFLAG_VOICED 0x02
@@ -14,6 +15,9 @@ struct ChanUser {
     unsigned char flags;
     struct ChanNode *chan;
     struct UserNode *user;
+    
+    int chageEvents;
+    time_t changeTime;
     
     struct ChanUser *next_user;
     struct ChanUser *next_chan;
