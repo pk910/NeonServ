@@ -276,7 +276,6 @@ INCLUDE ALL CMD's HERE
 #include "cmd_neonserv_netinfo.c"
 #include "cmd_neonserv_peek.c"
 #include "cmd_neonserv_set.c" /* TODO: parse, check and set modelock */
-//#include "cmd_neonserv_events.c"
 #include "cmd_neonserv_resync.c"
 #include "cmd_neonserv_help.c"
 #include "cmd_neonserv_version.c"
@@ -323,6 +322,7 @@ INCLUDE ALL CMD's HERE
 #include "event_neonserv_ctcp.c"
 #include "event_neonserv_notice.c"
 //#include "event_neonserv_invite.c"
+//#include "event_neonserv_topic.c"
 
 static struct ClientSocket *getBotForChannel(struct ChanNode *chan) {
     struct ClientSocket *bot, *use_bot = NULL, *second_bot = NULL, *third_bot = NULL;
