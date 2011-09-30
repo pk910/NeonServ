@@ -321,6 +321,10 @@ static IRC_CMD(raw_324) { //MODE LIST
 static IRC_CMD(raw_invite) {
     if(from == NULL || argc < 2) return 0;
     struct UserNode *user = getUserByMask(from);
+    if(user == NULL) {
+        user = createTempUser(from);
+        user->flags |= USERFLAG_ISTMPUSER;
+    }
     event_invite(client, user, argv[1]);
     return 1;
 }
