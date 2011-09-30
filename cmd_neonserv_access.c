@@ -24,7 +24,7 @@ static CMD_BIND(neonserv_cmd_access) {
             cache->textclient = getTextBot();
             cache->user = user;
             cache->chan = chan;
-            cache->nick = strdup(argv[0]);
+            cache->nick = strdup(user->nick);
             get_userauth(user, neonserv_cmd_access_nick_lookup, cache);
         } else
             neonserv_cmd_access_async1(client, getTextBot(), user, chan, user->nick, user->auth, user);
