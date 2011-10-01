@@ -1,4 +1,6 @@
 
+#include "cmd_neonserv.h"
+
 /*
 * argv[0-*]    nicks
 */
@@ -12,7 +14,7 @@ struct neonserv_cmd_voice_cache {
     char *nicks;
 };
 
-static CMD_BIND(neonserv_cmd_voice) {
+CMD_BIND(neonserv_cmd_voice) {
     struct neonserv_cmd_voice_cache *cache = malloc(sizeof(*cache));
     if (!cache) {
         perror("malloc() failed");

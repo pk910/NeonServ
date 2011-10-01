@@ -1,4 +1,6 @@
 
+#include "cmd_neonserv.h"
+
 /*
 * argv[0] - nick / *auth
 * argv[1] - access
@@ -15,7 +17,7 @@ struct neonserv_cmd_clvl_cache {
     int access;
 };
 
-static CMD_BIND(neonserv_cmd_clvl) {
+CMD_BIND(neonserv_cmd_clvl) {
     int caccess;
     caccess = atoi(argv[1]);
     if(caccess <= 0 || caccess > 500) {

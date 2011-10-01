@@ -1,11 +1,13 @@
 
+#include "cmd_neonserv.h"
+
 /*
 * argv[0]   command name
 * argv[1]   command function
 * argv[2-*] parameters (optional)
 */
 
-static CMD_BIND(neonserv_cmd_bind) {
+CMD_BIND(neonserv_cmd_bind) {
     MYSQL_RES *res;
     MYSQL_ROW row;
     printf_mysql_query("SELECT `function` FROM `bot_binds` WHERE `botclass` = '%d' AND `command` = '%s'", client->botid, escape_string(argv[0]));

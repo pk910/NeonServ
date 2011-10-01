@@ -1,9 +1,11 @@
 
+#include "cmd_neonserv.h"
+
 /*
 * argv[0]    language tag
 */
 
-static CMD_BIND(neonserv_cmd_reloadlang) {
+CMD_BIND(neonserv_cmd_reloadlang) {
     MYSQL_RES *res;
     MYSQL_ROW row;
     printf_mysql_query("SELECT `text`, `lang` FROM `language` WHERE `ident` = 'name' AND `lang` = '%s'", escape_string(argv[0]));

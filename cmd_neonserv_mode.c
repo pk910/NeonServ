@@ -1,4 +1,6 @@
 
+#include "cmd_neonserv.h"
+
 /*
 * argv[0] - modes
 * argv[1-*] - parameters
@@ -13,7 +15,7 @@ struct neonserv_cmd_mode_cache {
     char *mode;
 };
 
-static CMD_BIND(neonserv_cmd_mode) {
+CMD_BIND(neonserv_cmd_mode) {
     struct neonserv_cmd_mode_cache *cache = malloc(sizeof(*cache));
     if (!cache) {
         perror("malloc() failed");

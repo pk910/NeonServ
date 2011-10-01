@@ -1,4 +1,6 @@
 
+#include "cmd_neonserv.h"
+
 /*
 * argv[0]  target (format: minaccess-maxaccess/users/bans)
 * argv[1]  duration
@@ -15,7 +17,7 @@ struct neonserv_cmd_trim_cache {
     int duration;
 };
 
-static CMD_BIND(neonserv_cmd_trim) {
+CMD_BIND(neonserv_cmd_trim) {
     if(stricmp(argv[0], "bans") && !checkChannelAccess(user, chan, "channel_candel", 0, 0)) {
         if(isGodMode(user)) {
             event->flags |= CMDFLAG_OPLOG;

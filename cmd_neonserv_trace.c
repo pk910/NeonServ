@@ -1,4 +1,6 @@
 
+#include "cmd_neonserv.h"
+
 #define NS_TRACE_CRITERIA_AUTHED  0x01
 #define NS_TRACE_CRITERIA_NUMCHAN 0x02
 
@@ -16,7 +18,7 @@ struct neonserv_cmd_trace_criteria {
     unsigned int limit : 16;
 };
 
-static CMD_BIND(neonserv_cmd_trace) {
+CMD_BIND(neonserv_cmd_trace) {
     //ok parse the criterias
     struct neonserv_cmd_trace_criteria *criteria = malloc(sizeof(*criteria));
     if (!criteria) {

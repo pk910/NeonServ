@@ -1,4 +1,6 @@
 
+#include "cmd_neonserv.h"
+
 /*
 * argv[0]    nick|*auth|*!*@mask
 * argv[1]    time
@@ -16,7 +18,7 @@ struct neonserv_cmd_addtimeban_cache {
     char *reason;
 };
 
-static CMD_BIND(neonserv_cmd_addtimeban) {
+CMD_BIND(neonserv_cmd_addtimeban) {
     int duration = strToTime(user, argv[1]);
     if(duration < 30) {
         reply(getTextBot(), user, "NS_TIMEBAN_DURATION_TOO_SHORT", 30);

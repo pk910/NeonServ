@@ -1,5 +1,7 @@
 
-static CMD_BIND(neonserv_cmd_uset) {
+#include "cmd_neonserv.h"
+
+CMD_BIND(neonserv_cmd_uset) {
     MYSQL_RES *res;
     MYSQL_ROW row;
     loadUserSettings(user);

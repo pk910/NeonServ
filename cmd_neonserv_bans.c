@@ -1,8 +1,10 @@
 
+#include "cmd_neonserv.h"
+
 /*
 * argv[0]    (optional) mask
 */
-static CMD_BIND(neonserv_cmd_bans) {
+CMD_BIND(neonserv_cmd_bans) {
     MYSQL_RES *res;
     MYSQL_ROW row;
     //ban list

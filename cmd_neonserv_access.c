@@ -1,4 +1,6 @@
 
+#include "cmd_neonserv.h"
+
 /*
 * argv[0] - nick / *auth
 */
@@ -12,7 +14,7 @@ struct neonserv_cmd_access_cache {
     char *nick;
 };
 
-static CMD_BIND(neonserv_cmd_access) {
+CMD_BIND(neonserv_cmd_access) {
     if(argc == 0) {
         if(!(user->flags & USERFLAG_ISAUTHED)) {
             struct neonserv_cmd_access_cache *cache = malloc(sizeof(*cache));

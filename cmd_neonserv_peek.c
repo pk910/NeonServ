@@ -1,4 +1,6 @@
 
+#include "cmd_neonserv.h"
+
 /*
 * no parameters
 */
@@ -10,7 +12,7 @@ struct neonserv_cmd_peek_cache {
     struct UserNode *user;
 };
 
-static CMD_BIND(neonserv_cmd_peek) {
+CMD_BIND(neonserv_cmd_peek) {
     struct neonserv_cmd_peek_cache *cache = malloc(sizeof(*cache));
     if (!cache) {
         perror("malloc() failed");

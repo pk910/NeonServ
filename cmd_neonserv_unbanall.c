@@ -1,9 +1,11 @@
 
+#include "cmd_neonserv.h"
+
 /*
 * argv[0-*]    nothing
 */
 
-static CMD_BIND(neonserv_cmd_unbanall) {
+CMD_BIND(neonserv_cmd_unbanall) {
     struct ModeBuffer *modeBuf;
     int bans = 0;
     struct BanNode *ban;

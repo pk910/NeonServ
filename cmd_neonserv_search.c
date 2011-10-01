@@ -1,4 +1,6 @@
 
+#include "cmd_neonserv.h"
+
 #define CMD_SEARCH_FLAG_HAS_NODELETE 0x01
 #define CMD_SEARCH_FLAG_NOT_NODELETE 0x02
 #define CMD_SEARCH_FLAG_HAS_SUSPENDED 0x04
@@ -13,7 +15,7 @@ struct neonserv_cmd_search_criteria {
     unsigned int limit : 16;
 };
 
-static CMD_BIND(neonserv_cmd_search) {
+CMD_BIND(neonserv_cmd_search) {
     //ok parse the criterias
     struct neonserv_cmd_search_criteria *criteria = malloc(sizeof(*criteria));
     if (!criteria) {

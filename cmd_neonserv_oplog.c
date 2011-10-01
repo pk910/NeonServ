@@ -1,10 +1,12 @@
 
+#include "cmd_neonserv.h"
+
 /*
 * argv[0]     time
 * argv[1-*]   match
 */
 
-static CMD_BIND(neonserv_cmd_oplog) {
+CMD_BIND(neonserv_cmd_oplog) {
     char *str_match;
     int duration = (argc ? strToTime(user, argv[0]) : 0);
     if(argc > (duration ? 1 : 0))

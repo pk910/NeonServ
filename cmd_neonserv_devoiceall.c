@@ -1,9 +1,11 @@
 
+#include "cmd_neonserv.h"
+
 /*
 * argv[0]    (optional) nick mask
 */
 
-static CMD_BIND(neonserv_cmd_devoiceall) {
+CMD_BIND(neonserv_cmd_devoiceall) {
     int issuer_access, victim_access, done_users = 0;
     char *nickmask = NULL;
     struct ChanUser *chanuser;

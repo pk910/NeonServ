@@ -1,4 +1,6 @@
 
+#include "cmd_neonserv.h"
+
 /*
 * argv[0] - nick / *auth
 */
@@ -27,7 +29,7 @@ struct neonserv_cmd_invite_timeout {
 
 static struct neonserv_cmd_invite_timeout *first_timeout = NULL, *last_timeout = NULL;
 
-static CMD_BIND(neonserv_cmd_invite) {
+CMD_BIND(neonserv_cmd_invite) {
     if(neonserv_cmd_invite_is_timeout(argv[0], chan->name)) {
         reply(getTextBot(), user, "NS_INVITE_TIMEOUT", argv[0], chan->name);
         return;

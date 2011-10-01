@@ -1,9 +1,11 @@
 
+#include "cmd_neonserv.h"
+
 /*
 * no arguments
 */
 
-static CMD_BIND(neonserv_cmd_inviteme) {
+CMD_BIND(neonserv_cmd_inviteme) {
     if(getChanUser(user, chan)) {
         reply(getTextBot(), user, "NS_INVITEME_ON_CHAN", chan->name);
         /* BUG

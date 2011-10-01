@@ -1,4 +1,6 @@
 
+#include "cmd_neonserv.h"
+
 /*
 * argv[0-*]    nicks
 */
@@ -13,7 +15,7 @@ struct neonserv_cmd_deop_cache {
     int argc;
 };
 
-static CMD_BIND(neonserv_cmd_deop) {
+CMD_BIND(neonserv_cmd_deop) {
     struct neonserv_cmd_deop_cache *cache = malloc(sizeof(*cache));
     if (!cache) {
         perror("malloc() failed");

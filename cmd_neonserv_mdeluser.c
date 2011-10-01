@@ -1,10 +1,12 @@
 
+#include "cmd_neonserv.h"
+
 /*
 * argv[0]  access (format: minaccess-maxaccess)
 * argv[1]  pattern
 */
 
-static CMD_BIND(neonserv_cmd_mdeluser) {
+CMD_BIND(neonserv_cmd_mdeluser) {
     if(!checkChannelAccess(user, chan, "channel_candel", 1, 0)) {
         reply(getTextBot(), user, "NS_ACCESS_DENIED");
         return;

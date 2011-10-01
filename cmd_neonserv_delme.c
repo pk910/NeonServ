@@ -1,9 +1,11 @@
 
+#include "cmd_neonserv.h"
+
 /*
 * argv[0] - key
 */
 
-static CMD_BIND(neonserv_cmd_delme) {
+CMD_BIND(neonserv_cmd_delme) {
     MYSQL_RES *res;
     MYSQL_ROW row;
     int userid;

@@ -1,4 +1,6 @@
 
+#include "cmd_neonserv.h"
+
 /*
 * argv[0-*]    nick[,*auth[,*!*@mask[...]]]
 */
@@ -16,7 +18,7 @@ static void neonserv_cmd_unban_nick(struct neonserv_cmd_unban_cache *cache, stru
 static void neonserv_cmd_unban_mask(struct neonserv_cmd_unban_cache *cache, char *mask);
 static void neonserv_cmd_unban_finish(struct neonserv_cmd_unban_cache *cache);
 
-static CMD_BIND(neonserv_cmd_unban) {
+CMD_BIND(neonserv_cmd_unban) {
     char *mask, *nextmask;
     struct ModeBuffer *modeBuf;
     modeBuf = initModeBuffer(client, chan);

@@ -1,4 +1,6 @@
 
+#include "cmd_neonserv.h"
+
 /*
 * ADVANCEDTOPIC enabled
 * argv[0]    topic id
@@ -10,7 +12,7 @@
 
 #define ADVANCEDTOPIC_MAXID 9
 
-static CMD_BIND(neonserv_cmd_topic) {
+CMD_BIND(neonserv_cmd_topic) {
     MYSQL_RES *res;
     MYSQL_ROW row, default_row = NULL;
     int advanced_topic, i;

@@ -1,11 +1,13 @@
 
+#include "cmd_neonserv.h"
+
 /*
 * argv[0-1]     command
 */
 static int neonserv_cmd_command_chanaccess(struct cmd_binding *cbind, struct ChanNode *chan);
 static int neonserv_cmd_command_operaccess(struct cmd_binding *cbind);
 
-static CMD_BIND(neonserv_cmd_command) {
+CMD_BIND(neonserv_cmd_command) {
     char *ident;
     MYSQL_RES *res;
     MYSQL_ROW row;

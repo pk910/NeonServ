@@ -1,4 +1,6 @@
 
+#include "cmd_neonserv.h"
+
 /*
 * argv[0] - nick / *auth
 * argv[1] - global access
@@ -15,7 +17,7 @@ struct neonserv_cmd_setaccess_cache {
     char *nick;
 };
 
-static CMD_BIND(neonserv_cmd_setaccess) {
+CMD_BIND(neonserv_cmd_setaccess) {
     int caccess;
     MYSQL_RES *res;
     MYSQL_ROW row;

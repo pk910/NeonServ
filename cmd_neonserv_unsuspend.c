@@ -1,4 +1,6 @@
 
+#include "cmd_neonserv.h"
+
 /*
 * argv[0] - nick / *auth
 */
@@ -13,7 +15,7 @@ struct neonserv_cmd_unsuspend_cache {
     char *nick;
 };
 
-static CMD_BIND(neonserv_cmd_unsuspend) {
+CMD_BIND(neonserv_cmd_unsuspend) {
     if(argv[0][0] == '*') {
         //we've got an auth
         argv[0]++;

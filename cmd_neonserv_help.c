@@ -1,9 +1,11 @@
 
+#include "cmd_neonserv.h"
+
 /*
 * argv[0-*]     index
 */
 
-static CMD_BIND(neonserv_cmd_help) {
+CMD_BIND(neonserv_cmd_help) {
     char *ident;
     if(argc)
         ident = merge_argv(argv, 0, argc);

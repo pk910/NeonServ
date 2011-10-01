@@ -1,8 +1,10 @@
 
+#include "cmd_neonserv.h"
+
 /*
 * argv[0] - channel
 */
-static CMD_BIND(neonserv_cmd_recover) {
+CMD_BIND(neonserv_cmd_recover) {
     MYSQL_RES *res;
     MYSQL_ROW row, row2;
     char *channel = argv[0];

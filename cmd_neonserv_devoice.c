@@ -1,9 +1,11 @@
 
+#include "cmd_neonserv.h"
+
 /*
 * argv[0-*]    nicks
 */
 
-static CMD_BIND(neonserv_cmd_devoice) {
+CMD_BIND(neonserv_cmd_devoice) {
     int i, done_users = 0;
     struct UserNode *cuser;
     struct ChanUser *chanuser;

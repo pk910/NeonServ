@@ -1,4 +1,6 @@
 
+#include "cmd_neonserv.h"
+
 /*
 * argv[0]    "force"
 * argv[1]    (optional) nick mask
@@ -13,7 +15,7 @@ struct neonserv_cmd_opall_cache {
     char *nickmask;
 };
 
-static CMD_BIND(neonserv_cmd_opall) {
+CMD_BIND(neonserv_cmd_opall) {
     if(!argc || strcmp(argv[0], "FORCE")) {
         reply(getTextBot(), user, "NS_OPALL_SECURITY", chan->name);
         return;

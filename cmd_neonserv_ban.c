@@ -1,4 +1,6 @@
 
+#include "cmd_neonserv.h"
+
 /*
 * argv[0-*]    nick[,*auth[,*!*@mask[...]]]
 */
@@ -12,7 +14,7 @@ struct neonserv_cmd_ban_cache {
     char *masks;
 };
 
-static CMD_BIND(neonserv_cmd_ban) {
+CMD_BIND(neonserv_cmd_ban) {
     struct neonserv_cmd_ban_cache *cache = malloc(sizeof(*cache));
     if (!cache) {
         perror("malloc() failed");

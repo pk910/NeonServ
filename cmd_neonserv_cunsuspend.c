@@ -1,8 +1,10 @@
 
+#include "cmd_neonserv.h"
+
 /*
 * argv[0] - channel
 */
-static CMD_BIND(neonserv_cmd_cunsuspend) {
+CMD_BIND(neonserv_cmd_cunsuspend) {
     MYSQL_RES *res;
     MYSQL_ROW row;
     char *channel = argv[0];

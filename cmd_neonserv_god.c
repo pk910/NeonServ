@@ -1,9 +1,11 @@
 
+#include "cmd_neonserv.h"
+
 /*
 * argv[0]    (optional) on/off
 */
 
-static CMD_BIND(neonserv_cmd_god) {
+CMD_BIND(neonserv_cmd_god) {
     if(argc > 0) {
         if(!strcmp(argv[0], "0") || !stricmp(argv[0], "off") || !stricmp(argv[0], get_language_string(user, "NS_SET_OFF"))) {
             if(isGodMode(user)) {
