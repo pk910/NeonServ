@@ -1,2 +1,2 @@
-config.h
-version.c
+mysqlConfig.h
+src/version.c

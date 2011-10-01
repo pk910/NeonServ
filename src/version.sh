@@ -33,7 +33,7 @@ else
 fi
 
 
-/bin/cat >version.c <<!SUB!THIS!
+/bin/cat > version.c <<!SUB!THIS!
 //Auto generated file!
 
 #include "version.h"
