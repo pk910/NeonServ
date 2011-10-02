@@ -12,12 +12,17 @@
 #include <stdlib.h>
 #include <string.h>
 #include <ctype.h>
+#ifdef WIN32
+#include <windows.h>
+#include <winsock2.h>
+#else
 #include <sys/types.h>
 #include <sys/socket.h>
 #include <netinet/in.h>
 #include <arpa/inet.h>
-#include <unistd.h>
 #include <netdb.h>
+#endif
+#include <unistd.h>
 #include <stdarg.h>
 #include <time.h>
 

@@ -98,4 +98,4 @@ neonserv_SOURCES = src/version.c \
       src/cmd_neonserv_voiceall.c \
       src/cmd_neonserv_wipeinfo.c
 
-neonserv_LDADD = $(MYSQL_LIBS)
+neonserv_LDADD = $(MYSQL_LIBS) $(WINSOCK_LIBS)
