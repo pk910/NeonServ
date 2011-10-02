@@ -106,7 +106,7 @@ static void neonserv_cmd_kick_async1(struct ClientSocket *client, struct ClientS
                         cuser = chanuser->user;
                     }
                     kicked_users++;
-                    putsock(client, "KICK %s %s :%s", chan->name, cuser->nick, reason);
+                    putsock(client, "KICK %s %s :(%s) %s", chan->name, cuser->nick, user->nick, reason);
                 }
             }
         } else {
@@ -127,7 +127,7 @@ static void neonserv_cmd_kick_async1(struct ClientSocket *client, struct ClientS
                 continue;
             }
             kicked_users++;
-            putsock(client, "KICK %s %s :%s", chan->name, cuser->nick, reason);
+            putsock(client, "KICK %s %s :(%s) %s", chan->name, cuser->nick, user->nick, reason);
         }
     }
     if(kicked_users == provided_nicks)
