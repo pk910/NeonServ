@@ -1,7 +1,10 @@
 mysqlConfig.h
+neonserv.ini
 src/version.c
 src/.deps
 src/.dirstamp
+src/lib/.deps
+src/lib/.dirstamp
 src/*.o
 autom4te.cache
 aclocal.m4

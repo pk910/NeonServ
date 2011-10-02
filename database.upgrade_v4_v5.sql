@@ -1,4 +1,4 @@
-//Database of NeonServ V4 modifications for NeonServ V5
+-- Database of NeonServ V4 modifications for NeonServ V5
 
 ALTER TABLE `bots` CHANGE `botclass` `botclass` INT( 10 ) NOT NULL;
 

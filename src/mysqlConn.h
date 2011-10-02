@@ -12,7 +12,7 @@ extern MYSQL *mysql_conn;
 void check_mysql();
 MYSQL_RES *mysql_use();
 void mysql_free();
-void init_mysql();
+void init_mysql(char *host, int port, char *user, char *pass, char *base);
 void free_mysql();
 void show_mysql_error();
 void printf_mysql_query(const char *text, ...) PRINTF_LIKE(1, 2);

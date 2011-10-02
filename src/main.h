@@ -3,7 +3,6 @@
 
 #define NEONSERV_VERSION "5.0.1-dev"
 
-#include "../mysqlConfig.h"
 #ifndef BOTWAR_ALERT_CHAN
 #define BOTWAR_ALERT_CHAN NULL
 #endif
