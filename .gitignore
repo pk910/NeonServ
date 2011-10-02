@@ -5,6 +5,7 @@ src/.deps
 src/.dirstamp
 src/lib/.deps
 src/lib/.dirstamp
+src/lib/*.o
 src/*.o
 autom4te.cache
 aclocal.m4
