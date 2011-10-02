@@ -59,9 +59,11 @@ void logEvent(struct Event *event) {
             userid = 0;
         else
             userid = atoi(row[0]);
-        loadChannelSettings(event->chan);
-        if((event->chan->flags & CHANFLAG_CHAN_REGISTERED))
-            printf_mysql_query("INSERT INTO `godlog` (`godlog_cid`, `godlog_uid`, `godlog_time`, `godlog_cmd`) VALUES ('%d', '%d', UNIX_TIMESTAMP(), '%s')", event->chan->channel_id, userid, escape_string(fullcmd));
+        if(event->chan) {
+            loadChannelSettings(event->chan);
+            if((event->chan->flags & CHANFLAG_CHAN_REGISTERED))
+                printf_mysql_query("INSERT INTO `godlog` (`godlog_cid`, `godlog_uid`, `godlog_time`, `godlog_cmd`) VALUES ('%d', '%d', UNIX_TIMESTAMP(), '%s')", event->chan->channel_id, userid, escape_string(fullcmd));
+        }
     }
 }
 
