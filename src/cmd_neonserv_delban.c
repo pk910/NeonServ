@@ -11,12 +11,6 @@ CMD_BIND(neonserv_cmd_delban) {
     int matching_bans = 0;
     MYSQL_RES *res;
     MYSQL_ROW row;
-    //check if the provided mask is already banned by another ban
-    char *ban = getBanAffectingMask(chan, mask);
-    if(ban != NULL) {
-        reply(getTextBot(), user, "NS_DELBAN_BANNED_BY", mask, ban);
-        return;
-    }
     //check if the provided mask affects any existing bans
     char nameBuf[20];
     printf_mysql_query("SELECT `ban_mask`, `ban_id`, `ban_timeout` FROM `bans` WHERE `ban_channel` = '%d'", chan->channel_id);
