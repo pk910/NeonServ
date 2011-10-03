@@ -97,6 +97,11 @@ neonserv_SOURCES = src/version.c \
       src/cmd_neonserv_voice.c \
       src/cmd_neonserv_voiceall.c \
       src/cmd_neonserv_wipeinfo.c \
+      src/cmd_neonserv_addrank.c \
+      src/cmd_neonserv_assignrank.c \
+      src/cmd_neonserv_delrank.c \
+      src/cmd_neonserv_listrank.c \
+      src/cmd_neonserv_setrank.c \
       src/lib/ini.c
 
 neonserv_LDADD = $(MYSQL_LIBS) $(WINSOCK_LIBS)
