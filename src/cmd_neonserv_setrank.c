@@ -76,6 +76,7 @@ static void neonserv_cmd_setrank_access(struct UserNode *user, int rank_id, char
             reply(getTextBot(), user, "NS_INVALID_ACCESS", new_access);
             return;
         }
+        printf_mysql_query("UPDATE `users` SET `user_access` = '%d' WHERE `user_rank` = '%d'", new_access, rank_id);
         printf_mysql_query("UPDATE `support_ranks` SET `rank_access` = '%d' WHERE `rank_id` = '%d'", new_access, rank_id);
         current = value;
     }
