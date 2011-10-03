@@ -32,5 +32,5 @@ CMD_BIND(neonserv_cmd_addrank) {
         return;
     }
     printf_mysql_query("INSERT INTO `support_ranks` (`rank_name`) VALUES ('%s')", escape_string(name));
-    reply(getTextBot(), user, "NS_ADDRANK_EXISTS", name);
+    reply(getTextBot(), user, "NS_ADDRANK_DONE", name);
 }

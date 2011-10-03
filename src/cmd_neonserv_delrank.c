@@ -32,6 +32,6 @@ CMD_BIND(neonserv_cmd_delrank) {
         return;
     }
     printf_mysql_query("UPDATE `users` SET `user_rank` = '0', `user_access` = '0' WHERE `user_rank` = '%s'", row[0]);
-    printf_mysql_query("REMOVE FROM `support_ranks` WHERE `rank_id` = '%s'", row[0]);
+    printf_mysql_query("DELETE FROM `support_ranks` WHERE `rank_id` = '%s'", row[0]);
     reply(getTextBot(), user, "NS_DELRANK_DELETED", row[1]);
 }
