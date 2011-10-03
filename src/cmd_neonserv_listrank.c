@@ -26,6 +26,7 @@ CMD_BIND(neonserv_cmd_listrank) {
         res2 = mysql_use();
         row = mysql_fetch_row(res2);
         content[2] = row[0];
+        table_add(table, content);
     }
     //send the table
     char **table_lines = table_end(table);
