@@ -180,10 +180,11 @@ static void handle_command(struct ClientSocket *client, struct UserNode *user, s
                     if(b[0] == '%') {
                         b++;
                         if(b[strlen(b)-1] == '-') {
-                            allargs = 1;
-                            b[strlen(b)-1] = '\0';
+                            allargs = strlen(b)-1;
+                            b[allargs] = '\0';
                             argi = atoi(b);
-                            b[strlen(b)-1] = '-';
+                            b[allargs] = '-';
+                            allargs = 1;
                         } else {
                             allargs = 0;
                             argi = atoi(b);
