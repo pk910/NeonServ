@@ -160,7 +160,7 @@ void register_language_string(struct language *lang, char *ident, char *text) {
 
 char *get_language_string(struct UserNode *user, const char* msg_ident) {
     struct language* lang;
-    if((user->flags & USERFLAG_ISAUTHED)) {
+    if(user && (user->flags & USERFLAG_ISAUTHED)) {
         loadUserSettings(user);
         lang = user->language;
     } else
