@@ -8,7 +8,7 @@ version.c: checkversion
 checkversion:
 	cd src && chmod +x version.sh && ./version.sh && cd ..
 
-bin_PROGRAMS = neonserv
+noinst_PROGRAMS = neonserv
 neonserv_SOURCES = src/version.c \
       src/EventLogger.c \
       src/IRCEvents.c \
@@ -106,7 +106,7 @@ install-exec-local:
 	$(INSTALL) -m 744 ./neonserv $(prefix)
 	$(INSTALL) -m 644 $(srcdir)/database.sql $(prefix)
 	$(INSTALL) -m 644 $(srcdir)/database.upgrade.sql $(prefix)
-	$(INSTALL) -m 644 $(srcdir)/defaults.sql $(prefix)
+	$(INSTALL) -m 644 $(srcdir)/database.defaults.sql $(prefix)
 	$(INSTALL) -m 600 $(srcdir)/neonserv.example.ini $(prefix)
 	@echo
 	@echo NeonServ-$(VERSION) has been installed to $(prefix)
