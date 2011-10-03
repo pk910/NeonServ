@@ -20,7 +20,7 @@ struct neonserv_cmd_assignrank_cache {
 CMD_BIND(neonserv_cmd_assignrank) {
     MYSQL_RES *res;
     MYSQL_ROW row;
-    char *name = merge_argv(argv, 0, argc);
+    char *name = merge_argv(argv, 1, argc);
     int rank_id = 0;
     if(stricmp(name, "*") && stricmp(name, "user") && stricmp(name, "none")) {
         printf_mysql_query("SELECT `rank_id`, `rank_name` FROM `support_ranks` WHERE `rank_name` = '%s'", escape_string(name));
