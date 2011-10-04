@@ -306,7 +306,7 @@ static const struct default_language_entry msgtab[] = {
     {"NS_INFO_REGISTERED", "Registered:"},
     {"NS_INFO_REGISTRAR", "Registered by:"},
     {"NS_INFO_OWNERLOG", "Ownership transfer history for $b%s$b:"},
-    {"NS_INFO_OWNERCHANGE", " from %s to %s on %s (%s)"},
+    {"NS_INFO_OWNERCHANGE", " from %s to %s on %s"},
     {NULL, NULL}
 };
 
