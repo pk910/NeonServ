@@ -111,6 +111,4 @@ CMD_BIND(neonserv_cmd_voice);
 CMD_BIND(neonserv_cmd_voiceall);
 CMD_BIND(neonserv_cmd_wipeinfo);
 
-CMD_BIND(neonserv_cmd_debug);
-
 #endif
