@@ -29,6 +29,7 @@ CMD_BIND(neonserv_cmd_info) {
     res = mysql_use();
     row = mysql_fetch_row(res);
     table = table_init(2, 9, 0);
+    table_set_bold(table, 0, 1);
     char *content[2];
     reply(getTextBot(), user, "NS_INFO_HEADER", chan->name);
     content[0] = get_language_string(user, "NS_INFO_DEFAULTTOPIC");
