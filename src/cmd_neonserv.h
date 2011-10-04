@@ -66,6 +66,7 @@ CMD_BIND(neonserv_cmd_events);
 CMD_BIND(neonserv_cmd_giveowner);
 CMD_BIND(neonserv_cmd_god);
 CMD_BIND(neonserv_cmd_help);
+CMD_BIND(neonserv_cmd_info);
 CMD_BIND(neonserv_cmd_invite);
 CMD_BIND(neonserv_cmd_inviteme);
 CMD_BIND(neonserv_cmd_kick);
@@ -109,5 +110,7 @@ CMD_BIND(neonserv_cmd_version);
 CMD_BIND(neonserv_cmd_voice);
 CMD_BIND(neonserv_cmd_voiceall);
 CMD_BIND(neonserv_cmd_wipeinfo);
+
+CMD_BIND(neonserv_cmd_debug);
 
 #endif
