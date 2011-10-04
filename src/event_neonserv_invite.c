@@ -24,6 +24,10 @@ static void neonserv_event_invite(struct ClientSocket *client, struct UserNode *
         reply(client, user, "NS_INVITE_FAIL", channel, client->user->nick);
         return;
     }
+    if(!strcmp(row[2], "1")) {
+        reply(client, user, "MODCMD_CHAN_SUSPENDED");
+        return;
+    }
     int botid = atoi(row[0]);
     struct ClientSocket *bot;
     for(bot = getBots(SOCKET_FLAG_READY, NULL); bot; bot = getBots(SOCKET_FLAG_READY, bot)) {
