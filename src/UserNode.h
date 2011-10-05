@@ -49,6 +49,7 @@ struct UserNode {
 };
 
 #define isNetworkService(USER) (USER->flags & (USERFLAG_ISBOT | USERFLAG_ISIRCOP))
+#define isBot(USER) (USER->flags & (USERFLAG_ISBOT))
 
 void init_UserNode();
 void free_UserNode();
