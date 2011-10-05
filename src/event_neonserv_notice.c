@@ -28,7 +28,7 @@ static void neonserv_event_notice_async1(struct ClientSocket *client, struct Use
 static void neonserv_event_channotice(struct UserNode *user, struct ChanNode *chan, char *message) {
     struct ClientSocket *client = getBotForChannel(chan);
     if(!client) return; //we can't "see" this event
-    if(user->flags & (USERFLAG_ISBOT | USERFLAG_ISIRCOP)) return; 
+    if(isNetworkService(user)) return; 
     loadChannelSettings(chan);
     if(!(chan->flags & CHANFLAG_CHAN_REGISTERED)) return;
     if(!(user->flags & USERFLAG_ISAUTHED)) {
