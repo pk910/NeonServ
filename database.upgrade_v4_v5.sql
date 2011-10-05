@@ -63,3 +63,10 @@ ALTER TABLE `bot_channels` ADD `suspended` TINYINT( 1 ) NOT NULL;
 ALTER TABLE `users` ADD UNIQUE (`user_user`);
 
 ALTER TABLE `noinvite` ADD INDEX ( `cid`, `uid` );
+
+CREATE TABLE IF NOT EXISTS `version` (
+  `database_version` int(5) NOT NULL,
+  PRIMARY KEY (`database_version`)
+) ENGINE=MyISAM DEFAULT CHARSET=latin1;
+
+INSERT INTO `version` (`database_version`) VALUES (1);
