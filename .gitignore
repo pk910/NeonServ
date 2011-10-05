@@ -1,6 +1,7 @@
 mysqlConfig.h
 neonserv.ini
 src/version.c
+src/version.php
 src/.deps
 src/.dirstamp
 src/lib/.deps
