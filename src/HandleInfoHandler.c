@@ -63,7 +63,7 @@ static struct HandleInfoQueueEntry* getNextHandleInfoQueueEntry(struct ClientSoc
         if(entry == first_entry)
             first_entry = entry->next;
         if(entry == last_entry) {
-            struct HandleInfoQueueEntry *last;
+            struct HandleInfoQueueEntry *last = NULL;
             for(last = first_entry; last; last = last->next)
                 if(last->next == NULL) break;
             last_entry = last;

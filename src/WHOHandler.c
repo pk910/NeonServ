@@ -70,7 +70,7 @@ static struct WHOQueueEntry* getNextWHOQueueEntry(struct ClientSocket *client, i
         if(entry == first_entry)
             first_entry = entry->next;
         if(entry == last_entry) {
-            struct WHOQueueEntry *last;
+            struct WHOQueueEntry *last = NULL;
             for(last = first_entry; last; last = last->next)
                 if(last->next == NULL) break;
             last_entry = last;
