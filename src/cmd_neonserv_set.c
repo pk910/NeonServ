@@ -348,6 +348,7 @@ static char* neonserv_cmd_set_trigger(struct ClientSocket *client, struct UserNo
 
 static char* neonserv_cmd_set_modes(struct ClientSocket *client, struct UserNode *user, struct ChanNode *chan, struct Event *event, const char *setting, char *argument) {
     char *value;
+    char valueBuf[MAXLEN];
     //get current value
     MYSQL_RES *res;
     MYSQL_ROW row;
@@ -362,7 +363,13 @@ static char* neonserv_cmd_set_modes(struct ClientSocket *client, struct UserNode
     value = row[0];
     if(argument) {
         //change the channel setting
-        //TODO: parse, check and set modelock
+        struct ModeNode *modenode = createModeNode(NULL);
+        parseModeString(modeNode, argument);
+        getFullModeString(modeNode, valueBuf);
+        value = valueBuf;
+        printf_mysql_query("UPDATE `channels` SET `channel_modes` = '%s' WHERE `channel_id` = '%d'", escape_string(value), chan->channel_id);
+        //TODO: set modelock
+        freeModeNode(modenode);
     }
     if(setting) {
         reply(getTextBot(), user, "\002%s\002 %s", setting, value);

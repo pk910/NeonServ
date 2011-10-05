@@ -314,8 +314,7 @@ static const struct default_language_entry msgtab[] = {
 /* TODO: 
 trim bans
 cmd_neonserv_open.c
-cmd_neonserv_info.c
-parse, check and set modelock
+set modelock
 cmd_neonserv_modcmd.c
 cmd_neonserv_allowregister.c
 cmd_neonserv_noregister.c
