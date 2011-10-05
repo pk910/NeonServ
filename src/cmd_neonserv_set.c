@@ -364,8 +364,8 @@ static char* neonserv_cmd_set_modes(struct ClientSocket *client, struct UserNode
     if(argument) {
         //change the channel setting
         struct ModeNode *modenode = createModeNode(NULL);
-        parseModeString(modeNode, argument);
-        getFullModeString(modeNode, valueBuf);
+        parseModeString(modenode, argument);
+        getFullModeString(modenode, valueBuf);
         value = valueBuf;
         printf_mysql_query("UPDATE `channels` SET `channel_modes` = '%s' WHERE `channel_id` = '%d'", escape_string(value), chan->channel_id);
         //TODO: set modelock
