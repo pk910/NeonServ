@@ -331,7 +331,7 @@ cmd_neonserv_calc.c
 #include "event_neonserv_join.c"
 #include "event_neonserv_part.c"
 #include "event_neonserv_quit.c"
-//#include "event_neonserv_kick.c"
+#include "event_neonserv_kick.c"
 #include "event_neonserv_mode.c"
 #include "event_neonserv_ctcp.c"
 #include "event_neonserv_notice.c"
@@ -545,6 +545,7 @@ void init_NeonServ() {
     bind_topic(neonserv_event_topic);
     bind_invite(neonserv_event_invite);
     bind_mode(neonserv_event_mode);
+    bind_kick(neonserv_event_kick);
     
     set_trigger_callback(BOTID, neonserv_trigger_callback);
     
