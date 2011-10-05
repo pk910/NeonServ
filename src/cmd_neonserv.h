@@ -86,6 +86,7 @@ CMD_BIND(neonserv_cmd_raw);
 CMD_BIND(neonserv_cmd_recover);
 CMD_BIND(neonserv_cmd_register);
 CMD_BIND(neonserv_cmd_reloadlang);
+CMD_BIND(neonserv_cmd_rename);
 CMD_BIND(neonserv_cmd_resync);
 CMD_BIND(neonserv_cmd_say);
 CMD_BIND(neonserv_cmd_search);
