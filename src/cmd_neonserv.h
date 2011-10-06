@@ -103,6 +103,7 @@ CMD_BIND(neonserv_cmd_unbanme);
 CMD_BIND(neonserv_cmd_unbind);
 CMD_BIND(neonserv_cmd_unregister);
 CMD_BIND(neonserv_cmd_unsuspend);
+CMD_BIND(neonserv_cmd_unvisited);
 CMD_BIND(neonserv_cmd_up);
 CMD_BIND(neonserv_cmd_upall);
 CMD_BIND(neonserv_cmd_users);

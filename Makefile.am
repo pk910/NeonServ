@@ -104,6 +104,7 @@ neonserv_SOURCES = src/version.c \
       src/cmd_neonserv_setrank.c \
       src/cmd_neonserv_info.c \
       src/cmd_neonserv_rename.c \
+      src/cmd_neonserv_unvisited.c \
       src/lib/ini.c
 
 neonserv_LDADD = $(MYSQL_LIBS) $(WINSOCK_LIBS)
