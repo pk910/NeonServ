@@ -115,9 +115,11 @@ static void recv_notice(struct UserNode *user, struct UserNode *target, char *me
     }
     if(do_match) {
         struct HandleInfoQueueEntry* entry = getNextHandleInfoQueueEntry(bot, 1);
-        authlookup_callback_t *callback = entry->callback;
-        callback(auth, exists, entry->data);
-        free(entry);
+        if(entry) {
+            authlookup_callback_t *callback = entry->callback;
+            callback(auth, exists, entry->data);
+            free(entry);
+        }
     }
 }
 
