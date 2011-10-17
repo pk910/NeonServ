@@ -1,0 +1,11 @@
+<?php
+//example script
+//bind it with:
+//  +bind example extscript php scripts/example.php.txt $n $1 $2 $3 %1+
+
+echo "Hello ".$argv[1].", this is an external PHP Script :)\n";
+echo "Your parameters:\n";
+for($i = 2; $i < count($argv); $i++) {
+    echo"  ".$argv[$i];
+}
+?>
