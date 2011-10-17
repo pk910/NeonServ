@@ -8,6 +8,7 @@ src/lib/.deps
 src/lib/.dirstamp
 src/lib/*.o
 src/*.o
+bin/
 autom4te.cache
 aclocal.m4
 config.h.in~
