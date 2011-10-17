@@ -74,6 +74,10 @@ static void neonserv_cmd_addban_async1(struct ClientSocket *client, struct Clien
                 reply(textclient, user, "NS_SERVICE_IMMUNE", chanuser->user->nick);
                 return;
             }
+            if(cuser == user || ((cuser->flags & USERFLAG_ISAUTHED) && !stricmp(user->auth, cuser->auth))) {
+                reply(textclient, user, "NS_YOU_PROTECTED");
+                return;
+            }
             if(isUserProtected(chan, cuser, user)) {
                 reply(textclient, user, "NS_USER_PROTECTED", cuser->nick);
                 return;
