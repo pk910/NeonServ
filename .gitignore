@@ -9,6 +9,7 @@ src/lib/.dirstamp
 src/lib/*.o
 src/*.o
 bin/
+scripts/*.php
 autom4te.cache
 aclocal.m4
 config.h.in~
