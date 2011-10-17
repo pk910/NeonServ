@@ -63,6 +63,7 @@ CMD_BIND(neonserv_cmd_down);
 CMD_BIND(neonserv_cmd_downall);
 CMD_BIND(neonserv_cmd_emote);
 CMD_BIND(neonserv_cmd_events);
+CMD_BIND(neonserv_cmd_extscript);
 CMD_BIND(neonserv_cmd_giveowner);
 CMD_BIND(neonserv_cmd_god);
 CMD_BIND(neonserv_cmd_help);
