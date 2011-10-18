@@ -20,6 +20,7 @@
 #include "main.h"
 #include "timeq.h"
 
+struct UserNode;
 struct ChanNode;
 struct ClientSocket;
 
@@ -29,5 +30,6 @@ void free_bots();
 
 struct ClientSocket *getChannelBot(struct ChanNode *chan, int botid);
 TIMEQ_CALLBACK(channel_ban_timeout);
+void general_event_privctcp(struct UserNode *user, struct UserNode *target, char *command, char *text);
 
 #endif
