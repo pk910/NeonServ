@@ -21,6 +21,7 @@
 struct ChanUser;
 struct trigger_cache;
 struct ModeNode;
+struct NeonSpamSettings;
 
 #define CHANFLAG_RECEIVED_USERLIST  0x01
 #define CHANFLAG_REQUESTED_CHANINFO 0x02
@@ -39,6 +40,8 @@ struct ChanNode {
     struct UserNode *chanbot;
     struct trigger_cache *trigger;
     int channel_id;
+    
+    struct NeonSpamSettings *spam_settings;
 	
     struct ChanNode *next;
 };

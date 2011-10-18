@@ -20,6 +20,25 @@
 
 #include "main.h"
 
+#define SPAMSETTINGS_SPAMSCAN  0x01
+#define SPAMSETTINGS_FLOODSCAN 0x02
+#define SPAMSETTINGS_JOINSCAN  0x04
+#define SPAMSETTINGS_SCANOPS   0x08
+#define SPAMSETTINGS_SCANVOICE 0x10
+
+struct NeonSpamSettings {
+    unsigned int flags;
+    unsigned char spam_amount;
+    unsigned char spam_time;
+    unsigned char flood_amount;
+    unsigned char flood_time;
+    
+};
+
+struct NeonSpamNode {
+    unsigned int flags;
+};
+
 void init_NeonSpam();
 void loop_NeonSpam();
 void free_NeonSpam();

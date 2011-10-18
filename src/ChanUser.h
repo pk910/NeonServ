@@ -26,6 +26,7 @@
 
 struct ChanNode;
 struct UserNode;
+struct NeonSpamNode;
 
 struct ChanUser {
     unsigned char flags;
@@ -34,6 +35,8 @@ struct ChanUser {
     
     int chageEvents;
     time_t changeTime;
+    
+    struct NeonSpamNode *spamnode;
     
     struct ChanUser *next_user;
     struct ChanUser *next_chan;

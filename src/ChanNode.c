@@ -47,6 +47,8 @@ void free_ChanNode() {
             next = chan->next;
             for(chanuser = getChannelUsers(chan, NULL); chanuser; chanuser = next_chanuser) {
                 next_chanuser = getChannelUsers(chan, chanuser);
+                if(chanuser->spamnode)
+                    free(chanuser->spamnode);
                 free(chanuser);
             }
             freeChanNode(chan);
@@ -132,6 +134,7 @@ struct ChanNode* addChannel(const char *name) {
     strcpy(chan->name, name);
     chan->user = NULL;
     chan->bans = NULL;
+    chan->spam_settings = NULL;
     chan->usercount = 0;
     chan->chanbot = NULL;
     chan->topic[0] = 0;
@@ -220,6 +223,8 @@ void freeChanNode(struct ChanNode* chan) {
     freeModeNode(chan->modes);
     if(chan->bans)
         removeChannelBans(chan);
+    if(chan->spam_settings)
+        free(chan->spam_settings);
     free(chan);
 }
 
@@ -240,6 +245,8 @@ void checkChannelVisibility(struct ChanNode* chan) {
             //free the user (no more channels)
             delUser(chanuser->user, 1);
         }
+        if(chanuser->spamnode)
+            free(chanuser->spamnode);
         free(chanuser);
     }
     chan->user = NULL;
