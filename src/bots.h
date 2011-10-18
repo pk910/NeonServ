@@ -18,9 +18,16 @@
 #define _bots_h
 
 #include "main.h"
+#include "timeq.h"
+
+struct ChanNode;
+struct ClientSocket;
 
 void init_bots();
 void loop_bots();
 void free_bots();
+
+struct ClientSocket *getChannelBot(struct ChanNode *chan, int botid);
+TIMEQ_CALLBACK(channel_ban_timeout);
 
 #endif

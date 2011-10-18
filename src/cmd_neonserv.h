@@ -35,6 +35,7 @@
 #include "timeq.h"
 #include "version.h"
 #include "EventLogger.h"
+#include "bots.h"
 #include "bot_NeonServ.h"
 
 CMD_BIND(neonserv_cmd_access);
