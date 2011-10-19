@@ -17,7 +17,8 @@
 #ifndef _main_h
 #define _main_h
 
-#define NEONSERV_VERSION "5.1.0"
+#define NEONSERV_VERSION "5.1"
+#define VERSION_PATCHLEVEL 352
 
 #ifndef BOTWAR_ALERT_CHAN
 #define BOTWAR_ALERT_CHAN NULL
