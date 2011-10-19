@@ -36,6 +36,7 @@
 #include "EventLogger.h"
 #include "bots.h"
 #include "cmd_neonserv.h"
+#include "cmd_neonspam.h"
 
 #define BOTID 2
 
@@ -149,6 +150,7 @@ void init_NeonSpam() {
     //               NAME              FUNCTION        PARAMS     PRIVS                FLAGS
     USER_COMMAND("netinfo",      neonserv_cmd_netinfo,   0, NULL,                   0);
     USER_COMMAND("version",      neonserv_cmd_version,   0, NULL,                   0);
+    USER_COMMAND("set",          neonspam_cmd_set,       0, "#channel_setters",     CMDFLAG_REQUIRE_CHAN | CMDFLAG_REGISTERED_CHAN | CMDFLAG_REQUIRE_AUTH | CMDFLAG_CHECK_AUTH | CMDFLAG_LOG);
     #undef USER_COMMAND
     
     #define OPER_COMMAND(NAME,FUNCTION,PARAMCOUNT,GACCESS,FLAGS) register_command(BOTID, NAME, FUNCTION, PARAMCOUNT, NULL, GACCESS, FLAGS)
