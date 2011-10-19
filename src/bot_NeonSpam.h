@@ -39,6 +39,8 @@ struct NeonSpamSettings {
     unsigned char spam_amount;
     unsigned char flood_amount;
     unsigned char flood_time;
+    unsigned char join_amount;
+    unsigned char join_time;
     
 };
 /* PENALTY SYSTEM
