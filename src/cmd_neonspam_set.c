@@ -482,6 +482,8 @@ static char* neonspam_cmd_setexceptlevel(struct ClientSocket *client, struct Use
         //change value
         printf_mysql_query("UPDATE `channels` SET `channel_scanexcept` = '%d' WHERE `channel_id` = '%d' ", atoi(argument), chan->channel_id);
         sprintf(cvalue, "%d", atoi(argument));
+        if(chan->spam_settings)
+            chan->spam_settings->exceptlevel = atoi(argument);
     }
     return cvalue;
 }

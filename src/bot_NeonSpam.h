@@ -41,7 +41,7 @@ struct NeonSpamSettings {
     unsigned char flood_time;
     unsigned char join_amount;
     unsigned char join_time;
-    
+    unsigned int exceptlevel : 10;
 };
 /* PENALTY SYSTEM
 * user gets MAX_FLOOD_TIME points per message
