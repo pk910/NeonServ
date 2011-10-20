@@ -40,7 +40,7 @@ static void neonspam_event_join(struct ChanUser *chanuser) {
     int action = SPAMSERV_CHECK_IGNORE;
     char reason[MAXLEN];
     char *reaction = NULL;
-    if(action != SPAMSERV_CHECK_PUNISH && (settings->flags & SPAMSETTINGS_FLOODSCAN)) {
+    if(action != SPAMSERV_CHECK_PUNISH && (settings->flags & SPAMSETTINGS_JOINSCAN)) {
         result = neonspam_joinfloodscan(settings, chanuser);
         switch(result) {
             case SPAMSERV_CHECK_IGNORE:
@@ -48,13 +48,13 @@ static void neonspam_event_join(struct ChanUser *chanuser) {
             case SPAMSERV_CHECK_WARN:
                 if(action == SPAMSERV_CHECK_IGNORE) {
                     action = result;
-                    sprintf(reason, SPAMSERV_MSG_WARNING, SPAMSERV_MSG_FLOOD);
+                    sprintf(reason, SPAMSERV_MSG_WARNING, SPAMSERV_MSG_JOINFLOOD);
                 }
                 break;
             case SPAMSERV_CHECK_PUNISH:
                 if(action != SPAMSERV_CHECK_PUNISH) {
                     action = result;
-                    sprintf(reason, SPAMSERV_MSG_WARNING, SPAMSERV_MSG_FLOOD);
+                    sprintf(reason, SPAMSERV_MSG_WARNING, SPAMSERV_MSG_JOINFLOOD);
                     reaction = "channel_joinreaction";
                 }
                 break;
