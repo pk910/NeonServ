@@ -97,7 +97,7 @@ static void neonspam_event_join_punish(struct ClientSocket *client, struct ChanU
     if(uaccess >= settings->exceptlevel) return;
     //scanops / scanvoiced
     MYSQL_RES *res;
-    MYSQL_ROW row, defaults;
+    MYSQL_ROW row, defaults = NULL;
     loadChannelSettings(chanuser->chan);
     printf_mysql_query("SELECT `%s`, `channel_getop`, `channel_getvoice` FROM `channels` WHERE `channel_id` = '%d'", reaction, chanuser->chan->channel_id);
     res = mysql_use();
