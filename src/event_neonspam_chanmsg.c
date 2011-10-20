@@ -23,7 +23,7 @@
 #define SPAMSERV_MSG_FLOOD      "Flooding the channel/network"
 #define SPAMSERV_MSG_ADV        "Advertising"
 #define SPAMSERV_MSG_JOINFLOOD  "Join flooding the channel"
-#define SPAMSERV_MSG_WARNING    "%s is against the network rules"
+#define SPAMSERV_MSG_WARNING    "%s is against the channel rules"
 
 static int neonspam_spamscan(struct NeonSpamSettings *settings, struct ChanUser *chanuser, char *message);
 static int neonspam_floodscan(struct NeonSpamSettings *settings, struct ChanUser *chanuser);
@@ -85,13 +85,13 @@ static void neonspam_event_chanmsg(struct UserNode *user, struct ChanNode *chan,
             case SPAMSERV_CHECK_WARN:
                 if(action == SPAMSERV_CHECK_IGNORE) {
                     action = result;
-                    sprintf(reason, SPAMSERV_MSG_WARNING, SPAMSERV_MSG_SPAM);
+                    sprintf(reason, SPAMSERV_MSG_WARNING, SPAMSERV_MSG_FLOOD);
                 }
                 break;
             case SPAMSERV_CHECK_PUNISH:
                 if(action != SPAMSERV_CHECK_PUNISH) {
                     action = result;
-                    sprintf(reason, SPAMSERV_MSG_WARNING, SPAMSERV_MSG_SPAM);
+                    sprintf(reason, SPAMSERV_MSG_WARNING, SPAMSERV_MSG_FLOOD);
                     reaction = "channel_floodreaction";
                 }
                 break;
