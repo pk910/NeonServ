@@ -52,12 +52,14 @@ static struct NeonSpamJoinNode *getNeonSpamJoinNode(struct ChanUser *chanuser);
 #define SPAMSERV_CHECK_IGNORE 0
 #define SPAMSERV_CHECK_WARN   1
 #define SPAMSERV_CHECK_PUNISH 2
+#define SPAMSERV_CHECK_DEAD   3 /* scanner has already killed the user */
 
 #define SPAMSERV_MSG_SPAM       "Spamming"
 #define SPAMSERV_MSG_FLOOD      "Flooding the channel/network"
 #define SPAMSERV_MSG_ADV        "Advertising"
 #define SPAMSERV_MSG_JOINFLOOD  "Join flooding the channel"
 #define SPAMSERV_MSG_WARNING    "%s is against the channel rules"
+#define SPAMSERV_MSG_BOTNET     "BotNet detected."
 
 //EVENTS
 #include "event_neonspam_join.c"
@@ -155,6 +157,10 @@ static int loadNeonSpamSettings(struct ChanNode *chan) {
     settings->join_time = atoi(row[5] ? row[5] : defaults[5]);
     settings->exceptlevel = atoi(row[6] ? row[6] : defaults[6]);
     settings->join_nodes = NULL;
+    settings->lastmsg_time = 0;
+    int i;
+    for(i = 0; i < BOTNETSCAN_USERS; i++) 
+        settings->botnicks[i] = NULL;
     chan->spam_settings = settings;
     return 1;
 }
