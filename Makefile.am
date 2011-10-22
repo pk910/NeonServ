@@ -1,7 +1,7 @@
 AUTOMAKE_OPTIONS = foreign
 AM_CFLAGS = $(MYSQL_CFLAGS)
 
-CFLAGS = -g -O2 -Wall -Wshadow -Werror
+CFLAGS = -g -O0 -Wall -Wshadow -Werror
 
 BUILT_SOURCES = version.c
 version.c: checkversion
