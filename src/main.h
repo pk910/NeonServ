@@ -40,6 +40,7 @@
 #endif
 #include <unistd.h>
 #include <stdarg.h>
+#include <sys/time.h>
 #include <time.h>
 
 #if __GNUC__
@@ -72,7 +73,7 @@
 #define COMPILER "Unknown"
 #endif
 
-#define SOCKET_SELECT_TIME 2
+#define SOCKET_SELECT_TIME 1
 
 #define NICKLEN         30
 #define USERLEN         10

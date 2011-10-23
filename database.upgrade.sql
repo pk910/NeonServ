@@ -59,3 +59,7 @@ ALTER TABLE `channels`
   ADD `channel_digit_except` SMALLINT(3) NULL;
   
 -- version: 4
+
+ALTER TABLE `bots` ADD `queue` TINYINT( 1 ) NOT NULL AFTER `textbot` 
+
+-- version: 5

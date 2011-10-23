@@ -31,6 +31,7 @@
 #include "timeq.h"
 #include "EventLogger.h"
 #include "ModeNode.h"
+#include "IRCQueue.h"
 #include "lib/ini.h"
 
 time_t start_time;
@@ -109,6 +110,7 @@ int main(void)
     
     if(!load_mysql_config()) return 0;
     
+    queue_init();
     init_lang();
     init_parser();
     init_UserNode();
@@ -132,6 +134,7 @@ int main(void)
         loop_bots();
         clearTempUsers();
         destroyEvents();
+        queue_loop();
     }
 }
 

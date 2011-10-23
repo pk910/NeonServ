@@ -28,6 +28,7 @@ neonserv_SOURCES = src/version.c \
       src/tools.c \
       src/timeq.c \
       src/DBHelper.c \
+      src/IRCQueue.c \
       src/bots.c \
       src/bot_NeonServ.c \
       src/bot_NeonSpam.c \
