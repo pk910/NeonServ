@@ -160,6 +160,7 @@ void get_userauth(struct UserNode *user, userauth_callback_t callback, void *dat
             for(i = 1; i < MAXCALLBACKS; i++) {
                 if(!entry->callback[i]) {
                     entry->callback[i] = callback;
+                    entry->data[i] = data;
                     return;
                 }
             }
