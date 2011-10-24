@@ -73,7 +73,8 @@
 #define COMPILER "Unknown"
 #endif
 
-#define SOCKET_SELECT_TIME 1
+#define SOCKET_SELECT_TIME    1
+#define SOCKET_RECONNECT_TIME 20
 
 #define NICKLEN         30
 #define USERLEN         10

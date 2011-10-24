@@ -24,6 +24,7 @@
 #define SOCKET_FLAG_READY     0x04
 #define SOCKET_FLAG_PREFERRED 0x08 /* prefered bot to send datas to the IRC World (NOTICE's WHO's etc pp) */
 #define SOCKET_FLAG_USE_QUEUE 0x10
+#define SOCKET_FLAG_RECONNECT 0x20
 
 #define BUF_SIZ 512
 
