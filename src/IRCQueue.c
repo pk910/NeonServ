@@ -17,7 +17,7 @@
 #include "IRCQueue.h"
 #include "ClientSocket.h"
 
-#define MAXPENALTY 6
+#define MAXPENALTY 8 /* 4 messages */
 
 struct QueueEntry {
     char *msg;
