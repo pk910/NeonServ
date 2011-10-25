@@ -57,7 +57,7 @@ CMD_BIND(neonserv_cmd_register) {
     if(multibot && argc < 2) {
         //skip all these owner check lines
         multibot = 2;
-        
+        neonserv_cmd_register_async1(client, getTextBot(), user, chan, event, channel, NULL, multibot);
         return;
     } else if(argc < 2) {
         reply(getTextBot(), user, "MODCMD_LESS_PARAM_COUNT");
