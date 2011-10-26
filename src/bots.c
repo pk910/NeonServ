@@ -26,10 +26,12 @@
 
 #include "bot_NeonServ.h"
 #include "bot_NeonSpam.h"
+#include "bot_DummyServ.h"
 
 void init_bots() {
     init_NeonServ();
     init_NeonSpam();
+    init_DummyServ();
     
     MYSQL_RES *res;
     MYSQL_ROW row;
@@ -51,11 +53,13 @@ void init_bots() {
 void loop_bots() {
     loop_NeonServ();
     loop_NeonSpam();
+    loop_DummyServ();
 }
 
 void free_bots() {
     free_NeonServ();
     free_NeonSpam();
+    free_DummyServ();
 }
 
 struct ClientSocket *getChannelBot(struct ChanNode *chan, int botid) {
