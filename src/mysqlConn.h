@@ -1,4 +1,4 @@
-/* mysqlConn.h - NeonServ v5.1
+/* mysqlConn.h - NeonServ v5.2
  * Copyright (C) 2011  Philipp Kreil (pk910)
  * 
  * This program is free software: you can redistribute it and/or modify
