@@ -45,6 +45,9 @@ struct ClientSocket {
     time_t connection_time;
     
     struct BotQueue *queue;
+    
+    struct WHOQueueEntry *whoqueue_first;
+    struct WHOQueueEntry *whoqueue_last;
 	
 	int botid : 16;
     int clientid : 16;
