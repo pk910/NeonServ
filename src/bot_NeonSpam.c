@@ -178,6 +178,7 @@ static unsigned int convertNeonSpamSettingsToFlags(char *str) {
             if(*str == chars[j]) {
                 flags |= i;
                 j++;
+                i = i << 1;
                 break;
             }
             j++;
