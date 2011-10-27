@@ -32,6 +32,7 @@
 #include "EventLogger.h"
 #include "ModeNode.h"
 #include "IRCQueue.h"
+#include "DBHelper.h"
 #include "lib/ini.h"
 
 time_t start_time;
@@ -121,6 +122,7 @@ int main(void)
     init_handleinfohandler();
     init_tools();
     init_bots();
+    init_DBHelper();
     
     load_languages();
     
