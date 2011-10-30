@@ -151,7 +151,7 @@ void init_mysql(char *host, int port, char *user, char *pass, char *base) {
                         mysql_query(mysql_conn, query_buffer);
                         query_buffer_pos = 0;
                     }
-                } else if(!stricmp(query_buffer, line)) {
+                } else if(!stricmplen(query_buffer, line, strlen(query_buffer))) {
                     use_querys = 1;
                 }
             }
