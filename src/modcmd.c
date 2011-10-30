@@ -718,8 +718,9 @@ void bind_unbound_required_functions(int botid) {
                 if(found)
                     break;
             }
-            if(!found) {
-                bind_cmd_to_function(botid, cmdfunc->name, cmdfunc);
+            if(!found && bind_cmd_to_function(botid, cmdfunc->name, cmdfunc)) {
+                cbind = find_cmd_binding(botid, cmdfunc->name);
+                cbind->flags |= CMDFLAG_TEMPONARY_BIND;
             }
         }
     }
