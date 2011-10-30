@@ -27,6 +27,7 @@
 #define USERFLAG_LOADED_SETTINGS    0x0040
 #define USERFLAG_REPLY_PRIVMSG      0x0080
 #define USERFLAG_GOD_MODE           0x0100
+#define USERFLAG_HAS_USERID         0x0200
 
 #define USERFLAG_SCRIPTFLAG1        0x40000000
 #define USERFLAG_SCRIPTFLAG2        0x80000000
@@ -44,6 +45,8 @@ struct UserNode {
     time_t created, last_who;
     struct ChanUser *channel;
     struct language *language;
+    
+    int user_id;
     
     struct UserNode *next;
 };
