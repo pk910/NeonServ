@@ -43,7 +43,8 @@ neonserv_SOURCES = src/version.c \
       src/cmd_global_bind.c \
       src/cmd_neonserv_chanservsync.c \
       src/cmd_neonserv_clvl.c \
-      src/cmd_neonserv_command.c \
+      src/cmd_global_command.c \
+      src/cmd_global_commands.c \
       src/cmd_neonserv_csuspend.c \
       src/cmd_neonserv_cunsuspend.c \
       src/cmd_neonserv_delban.c \

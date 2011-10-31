@@ -48,7 +48,6 @@ CMD_BIND(neonserv_cmd_ban);
 CMD_BIND(neonserv_cmd_bans);
 CMD_BIND(neonserv_cmd_chanservsync);
 CMD_BIND(neonserv_cmd_clvl);
-CMD_BIND(neonserv_cmd_command);
 CMD_BIND(neonserv_cmd_csuspend);
 CMD_BIND(neonserv_cmd_cunsuspend);
 CMD_BIND(neonserv_cmd_delban);

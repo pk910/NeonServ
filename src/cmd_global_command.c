@@ -1,4 +1,4 @@
-/* cmd_neonserv_command.c - NeonServ v5.2
+/* cmd_global_command.c - NeonServ v5.2
  * Copyright (C) 2011  Philipp Kreil (pk910)
  * 
  * This program is free software: you can redistribute it and/or modify
@@ -15,15 +15,15 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>. 
  */
 
-#include "cmd_neonserv.h"
+#include "cmd_global.h"
 
 /*
 * argv[0-1]     command
 */
-static int neonserv_cmd_command_chanaccess(struct cmd_binding *cbind, struct ChanNode *chan);
-static int neonserv_cmd_command_operaccess(struct cmd_binding *cbind);
+static int global_cmd_command_chanaccess(struct cmd_binding *cbind, struct ChanNode *chan);
+static int global_cmd_command_operaccess(struct cmd_binding *cbind);
 
-CMD_BIND(neonserv_cmd_command) {
+CMD_BIND(global_cmd_command) {
     char *ident;
     MYSQL_RES *res;
     MYSQL_ROW row;
@@ -43,7 +43,7 @@ CMD_BIND(neonserv_cmd_command) {
         parameters[0] = '\0';
     reply(getTextBot(), user, "NS_COMMAND_BINDING", cbind->cmd, cbind->func->name, parameters);
     if(chan)
-        reply(getTextBot(), user, "NS_COMMAND_ACCESS", neonserv_cmd_command_chanaccess(cbind, chan), neonserv_cmd_command_operaccess(cbind));
+        reply(getTextBot(), user, "NS_COMMAND_ACCESS", global_cmd_command_chanaccess(cbind, chan), global_cmd_command_operaccess(cbind));
     printf_mysql_query("SELECT `user_lang` FROM `users` WHERE `user_user` = '%s'", escape_string(user->auth));
     res = mysql_use();
     char *lang;
@@ -120,7 +120,7 @@ CMD_BIND(neonserv_cmd_command) {
     }
 }
 
-static int neonserv_cmd_command_chanaccess(struct cmd_binding *cbind, struct ChanNode *chan) {
+static int global_cmd_command_chanaccess(struct cmd_binding *cbind, struct ChanNode *chan) {
     char access_list[256];
     int access_pos = 0;
     int access_count = 0;
@@ -170,6 +170,6 @@ static int neonserv_cmd_command_chanaccess(struct cmd_binding *cbind, struct Cha
     return minaccess;
 }
 
-static int neonserv_cmd_command_operaccess(struct cmd_binding *cbind) {
+static int global_cmd_command_operaccess(struct cmd_binding *cbind) {
     return ((cbind->flags & CMDFLAG_OVERRIDE_GLOBAL_ACCESS) ? cbind->global_access : cbind->func->global_access);
 }
