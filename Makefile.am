@@ -29,6 +29,7 @@ neonserv_SOURCES = src/version.c \
       src/timeq.c \
       src/DBHelper.c \
       src/IRCQueue.c \
+      src/commands.c \
       src/bots.c \
       src/bot_NeonServ.c \
       src/bot_NeonSpam.c \
@@ -39,7 +40,7 @@ neonserv_SOURCES = src/version.c \
       src/cmd_neonserv_adduser.c \
       src/cmd_neonserv_ban.c \
       src/cmd_neonserv_bans.c \
-      src/cmd_neonserv_bind.c \
+      src/cmd_global_bind.c \
       src/cmd_neonserv_chanservsync.c \
       src/cmd_neonserv_clvl.c \
       src/cmd_neonserv_command.c \
@@ -54,10 +55,10 @@ neonserv_SOURCES = src/version.c \
       src/cmd_neonserv_devoiceall.c \
       src/cmd_neonserv_down.c \
       src/cmd_neonserv_downall.c \
-      src/cmd_neonserv_emote.c \
+      src/cmd_global_emote.c \
       src/cmd_neonserv_events.c \
       src/cmd_neonserv_giveowner.c \
-      src/cmd_neonserv_god.c \
+      src/cmd_global_god.c \
       src/cmd_neonserv_help.c \
       src/cmd_neonserv_invite.c \
       src/cmd_neonserv_inviteme.c \
@@ -67,21 +68,21 @@ neonserv_SOURCES = src/version.c \
       src/cmd_neonserv_mode.c \
       src/cmd_neonserv_move.c \
       src/cmd_neonserv_myaccess.c \
-      src/cmd_neonserv_netinfo.c \
-      src/cmd_neonserv_notice.c \
+      src/cmd_global_netinfo.c \
+      src/cmd_global_notice.c \
       src/cmd_neonserv_op.c \
       src/cmd_neonserv_opall.c \
       src/cmd_neonserv_oplog.c \
       src/cmd_neonserv_peek.c \
-      src/cmd_neonserv_raw.c \
+      src/cmd_global_raw.c \
       src/cmd_neonserv_recover.c \
-      src/cmd_neonserv_register.c \
-      src/cmd_neonserv_reloadlang.c \
+      src/cmd_global_register.c \
+      src/cmd_global_reloadlang.c \
       src/cmd_neonserv_resync.c \
-      src/cmd_neonserv_say.c \
+      src/cmd_global_say.c \
       src/cmd_neonserv_search.c \
       src/cmd_neonserv_set.c \
-      src/cmd_neonserv_setaccess.c \
+      src/cmd_global_setaccess.c \
       src/cmd_neonserv_suspend.c \
       src/cmd_neonserv_topic.c \
       src/cmd_neonserv_trace.c \
@@ -89,14 +90,14 @@ neonserv_SOURCES = src/version.c \
       src/cmd_neonserv_unban.c \
       src/cmd_neonserv_unbanall.c \
       src/cmd_neonserv_unbanme.c \
-      src/cmd_neonserv_unbind.c \
-      src/cmd_neonserv_unregister.c \
+      src/cmd_global_unbind.c \
+      src/cmd_global_unregister.c \
       src/cmd_neonserv_unsuspend.c \
       src/cmd_neonserv_up.c \
       src/cmd_neonserv_upall.c \
       src/cmd_neonserv_users.c \
       src/cmd_neonserv_uset.c \
-      src/cmd_neonserv_version.c \
+      src/cmd_global_version.c \
       src/cmd_neonserv_voice.c \
       src/cmd_neonserv_voiceall.c \
       src/cmd_neonserv_wipeinfo.c \

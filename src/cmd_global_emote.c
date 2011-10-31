@@ -1,4 +1,4 @@
-/* cmd_neonserv_emote.c - NeonServ v5.2
+/* cmd_global_emote.c - NeonServ v5.2
  * Copyright (C) 2011  Philipp Kreil (pk910)
  * 
  * This program is free software: you can redistribute it and/or modify
@@ -15,14 +15,14 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>. 
  */
 
-#include "cmd_neonserv.h"
+#include "cmd_global.h"
 
 /*
 * argv[0]    target
 * argv[1-*]  message
 */
 
-CMD_BIND(neonserv_cmd_emote) {
+CMD_BIND(global_cmd_emote) {
     char *message = merge_argv(argv, 1, argc);
     putsock(client, "PRIVMSG %s :\001ACTION %s\001", argv[0], message);
 }

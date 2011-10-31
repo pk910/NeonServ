@@ -33,6 +33,7 @@
 #include "ModeNode.h"
 #include "IRCQueue.h"
 #include "DBHelper.h"
+#include "commands.h"
 #include "lib/ini.h"
 
 time_t start_time;
@@ -121,6 +122,7 @@ int main(void)
 	init_modcmd();
     init_handleinfohandler();
     init_tools();
+    register_commands();
     init_bots();
     init_DBHelper();
     

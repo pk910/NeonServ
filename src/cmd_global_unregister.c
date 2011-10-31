@@ -1,4 +1,4 @@
-/* cmd_neonserv_unregister.c - NeonServ v5.2
+/* cmd_global_unregister.c - NeonServ v5.2
  * Copyright (C) 2011  Philipp Kreil (pk910)
  * 
  * This program is free software: you can redistribute it and/or modify
@@ -15,12 +15,12 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>. 
  */
 
-#include "cmd_neonserv.h"
+#include "cmd_global.h"
 
 /*
 * argv[0] - channel
 */
-CMD_BIND(neonserv_cmd_unregister) {
+CMD_BIND(global_cmd_unregister) {
     MYSQL_RES *res;
     MYSQL_ROW row;
     char *channel = argv[0];

@@ -1,4 +1,4 @@
-/* cmd_neonserv_notice.c - NeonServ v5.2
+/* commands.h - NeonServ v5.2
  * Copyright (C) 2011  Philipp Kreil (pk910)
  * 
  * This program is free software: you can redistribute it and/or modify
@@ -14,15 +14,10 @@
  * You should have received a copy of the GNU General Public License 
  * along with this program. If not, see <http://www.gnu.org/licenses/>. 
  */
+#ifndef _commands_h
+#define _commands_h
+#include "main.h"
 
-#include "cmd_neonserv.h"
+void register_commands();
 
-/*
-* argv[0]    target
-* argv[1-*]  message
-*/
-
-CMD_BIND(neonserv_cmd_notice) {
-    char *message = merge_argv(argv, 1, argc);
-    putsock(client, "NOTICE %s :%s", argv[0], message);
-}
+#endif

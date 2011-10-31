@@ -1,4 +1,4 @@
-/* cmd_neonserv_register.c - NeonServ v5.2
+/* cmd_global_register.c - NeonServ v5.2
  * Copyright (C) 2011  Philipp Kreil (pk910)
  * 
  * This program is free software: you can redistribute it and/or modify
@@ -15,17 +15,17 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>. 
  */
 
-#include "cmd_neonserv.h"
+#include "cmd_global.h"
 
 /*
 * argv[0] - channel
 * argv[0/1] - nick / *auth
 */
-static AUTHLOOKUP_CALLBACK(neonserv_cmd_register_auth_lookup);
-static USERAUTH_CALLBACK(neonserv_cmd_register_nick_lookup);
-static void neonserv_cmd_register_async1(struct ClientSocket *client, struct ClientSocket *textclient, struct UserNode *user, struct ChanNode *chan, struct Event *event, char *channel, char *auth, int multibot);
+static AUTHLOOKUP_CALLBACK(global_cmd_register_auth_lookup);
+static USERAUTH_CALLBACK(global_cmd_register_nick_lookup);
+static void global_cmd_register_async1(struct ClientSocket *client, struct ClientSocket *textclient, struct UserNode *user, struct ChanNode *chan, struct Event *event, char *channel, char *auth, int multibot);
 
-struct neonserv_cmd_register_cache {
+struct global_cmd_register_cache {
     struct ClientSocket *client, *textclient;
     struct UserNode *user;
     struct ChanNode *chan;
@@ -35,7 +35,7 @@ struct neonserv_cmd_register_cache {
     int multibot;
 };
 
-CMD_BIND(neonserv_cmd_register) {
+CMD_BIND(global_cmd_register) {
     MYSQL_RES *res;
     MYSQL_ROW row;
     char *channel = argv[0];
@@ -57,7 +57,7 @@ CMD_BIND(neonserv_cmd_register) {
     if(multibot && argc < 2) {
         //skip all these owner check lines
         multibot = 2;
-        neonserv_cmd_register_async1(client, getTextBot(), user, chan, event, channel, NULL, multibot);
+        global_cmd_register_async1(client, getTextBot(), user, chan, event, channel, NULL, multibot);
         return;
     } else if(argc < 2) {
         reply(getTextBot(), user, "MODCMD_LESS_PARAM_COUNT");
@@ -70,11 +70,11 @@ CMD_BIND(neonserv_cmd_register) {
         printf_mysql_query("SELECT `user_user` FROM `users` WHERE `user_user` = '%s'", escape_string(argv[1]));
         res = mysql_use();
         if ((row = mysql_fetch_row(res)) != NULL) {
-            neonserv_cmd_register_async1(client, getTextBot(), user, chan, event, channel, row[0], multibot);
+            global_cmd_register_async1(client, getTextBot(), user, chan, event, channel, row[0], multibot);
         } else {
             //we need to create a new user...
             //but first lookup the auth to check if it really exists
-            struct neonserv_cmd_register_cache *cache = malloc(sizeof(*cache));
+            struct global_cmd_register_cache *cache = malloc(sizeof(*cache));
             if (!cache) {
                 perror("malloc() failed");
                 return;
@@ -87,7 +87,7 @@ CMD_BIND(neonserv_cmd_register) {
             cache->nick = strdup(argv[1]);
             cache->channel = strdup(channel);
             cache->multibot = multibot;
-            lookup_authname(argv[1], neonserv_cmd_register_auth_lookup, cache);
+            lookup_authname(argv[1], global_cmd_register_auth_lookup, cache);
         }
     } else {
         struct UserNode *cuser = getUserByNick(argv[1]);
@@ -96,9 +96,9 @@ CMD_BIND(neonserv_cmd_register) {
             cuser->flags |= USERFLAG_ISTMPUSER;
         }
         if(cuser->flags & USERFLAG_ISAUTHED) {
-            neonserv_cmd_register_async1(client, getTextBot(), user, chan, event, channel, cuser->auth, multibot);
+            global_cmd_register_async1(client, getTextBot(), user, chan, event, channel, cuser->auth, multibot);
         } else {
-            struct neonserv_cmd_register_cache *cache = malloc(sizeof(*cache));
+            struct global_cmd_register_cache *cache = malloc(sizeof(*cache));
             if (!cache) {
                 perror("malloc() failed");
                 return;
@@ -111,25 +111,25 @@ CMD_BIND(neonserv_cmd_register) {
             cache->nick = strdup(argv[1]);
             cache->channel = strdup(channel);
             cache->multibot = multibot;
-            get_userauth(cuser, neonserv_cmd_register_nick_lookup, cache);
+            get_userauth(cuser, global_cmd_register_nick_lookup, cache);
         }
     }
 }
 
-static AUTHLOOKUP_CALLBACK(neonserv_cmd_register_auth_lookup) {
-    struct neonserv_cmd_register_cache *cache = data;
+static AUTHLOOKUP_CALLBACK(global_cmd_register_auth_lookup) {
+    struct global_cmd_register_cache *cache = data;
     if(!exists) {
         //AUTH_DOES_NOT_EXIST
         reply(cache->textclient, cache->user, "NS_AUTH_UNKNOWN", cache->nick);
     } else
-        neonserv_cmd_register_async1(cache->client, cache->textclient, cache->user, cache->chan, cache->event, cache->channel, auth, cache->multibot);
+        global_cmd_register_async1(cache->client, cache->textclient, cache->user, cache->chan, cache->event, cache->channel, auth, cache->multibot);
     free(cache->channel);
     free(cache->nick);
     free(cache);
 }
 
-static USERAUTH_CALLBACK(neonserv_cmd_register_nick_lookup) {
-    struct neonserv_cmd_register_cache *cache = data;
+static USERAUTH_CALLBACK(global_cmd_register_nick_lookup) {
+    struct global_cmd_register_cache *cache = data;
     if(!user) {
         //USER_DOES_NOT_EXIST
         reply(cache->textclient, cache->user, "NS_USER_UNKNOWN", cache->nick);
@@ -139,13 +139,13 @@ static USERAUTH_CALLBACK(neonserv_cmd_register_nick_lookup) {
         reply(cache->textclient, cache->user, "NS_USER_NEED_AUTH", cache->nick);
     }
     else
-        neonserv_cmd_register_async1(cache->client, cache->textclient, cache->user, cache->chan, cache->event, cache->channel, user->auth, cache->multibot);
+        global_cmd_register_async1(cache->client, cache->textclient, cache->user, cache->chan, cache->event, cache->channel, user->auth, cache->multibot);
     free(cache->channel);
     free(cache->nick);
     free(cache);
 }
 
-static void neonserv_cmd_register_async1(struct ClientSocket *client, struct ClientSocket *textclient, struct UserNode *user, struct ChanNode *chan, struct Event *event, char *channel, char *auth, int multibot) {
+static void global_cmd_register_async1(struct ClientSocket *client, struct ClientSocket *textclient, struct UserNode *user, struct ChanNode *chan, struct Event *event, char *channel, char *auth, int multibot) {
     //we've got a valid auth now...
     MYSQL_RES *res;
     MYSQL_ROW row, row2;

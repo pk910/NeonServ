@@ -1,4 +1,4 @@
-/* cmd_neonserv_netinfo.c - NeonServ v5.2
+/* cmd_global_netinfo.c - NeonServ v5.2
  * Copyright (C) 2011  Philipp Kreil (pk910)
  * 
  * This program is free software: you can redistribute it and/or modify
@@ -15,13 +15,13 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>. 
  */
 
-#include "cmd_neonserv.h"
+#include "cmd_global.h"
 
 /*
 * no args
 */
 
-CMD_BIND(neonserv_cmd_netinfo) {
+CMD_BIND(global_cmd_netinfo) {
     reply(getTextBot(), user, "NS_NETINFO_HEADER");
     char tmp[MAXLEN];
     struct Table *table;

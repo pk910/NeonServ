@@ -1,4 +1,4 @@
-/* cmd_neonserv_bind.c - NeonServ v5.2
+/* cmd_global_bind.c - NeonServ v5.2
  * Copyright (C) 2011  Philipp Kreil (pk910)
  * 
  * This program is free software: you can redistribute it and/or modify
@@ -15,7 +15,7 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>. 
  */
 
-#include "cmd_neonserv.h"
+#include "cmd_global.h"
 
 /*
 * argv[0]   command name
@@ -23,7 +23,7 @@
 * argv[2-*] parameters (optional)
 */
 
-CMD_BIND(neonserv_cmd_bind) {
+CMD_BIND(global_cmd_bind) {
     MYSQL_RES *res;
     MYSQL_ROW row;
     printf_mysql_query("SELECT `function` FROM `bot_binds` WHERE `botclass` = '%d' AND `command` = '%s'", client->botid, escape_string(argv[0]));

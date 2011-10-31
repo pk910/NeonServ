@@ -1,4 +1,4 @@
-/* cmd_neonserv_setaccess.c - NeonServ v5.2
+/* cmd_global_setaccess.c - NeonServ v5.2
  * Copyright (C) 2011  Philipp Kreil (pk910)
  * 
  * This program is free software: you can redistribute it and/or modify
@@ -15,17 +15,17 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>. 
  */
 
-#include "cmd_neonserv.h"
+#include "cmd_global.h"
 
 /*
 * argv[0] - nick / *auth
 * argv[1] - global access
 */
-static AUTHLOOKUP_CALLBACK(neonserv_cmd_setaccess_auth_lookup);
-static USERAUTH_CALLBACK(neonserv_cmd_setaccess_nick_lookup);
-static void neonserv_cmd_setaccess_async1(struct ClientSocket *client, struct ClientSocket *textclient, struct UserNode *user, struct Event *event, char *nick, char *auth, int access);
+static AUTHLOOKUP_CALLBACK(global_cmd_setaccess_auth_lookup);
+static USERAUTH_CALLBACK(global_cmd_setaccess_nick_lookup);
+static void global_cmd_setaccess_async1(struct ClientSocket *client, struct ClientSocket *textclient, struct UserNode *user, struct Event *event, char *nick, char *auth, int access);
 
-struct neonserv_cmd_setaccess_cache {
+struct global_cmd_setaccess_cache {
     struct ClientSocket *client, *textclient;
     struct UserNode *user;
     struct Event *event;
@@ -33,7 +33,7 @@ struct neonserv_cmd_setaccess_cache {
     char *nick;
 };
 
-CMD_BIND(neonserv_cmd_setaccess) {
+CMD_BIND(global_cmd_setaccess) {
     int caccess;
     MYSQL_RES *res;
     MYSQL_ROW row;
@@ -54,11 +54,11 @@ CMD_BIND(neonserv_cmd_setaccess) {
         printf_mysql_query("SELECT `user_user` FROM `users` WHERE `user_user` = '%s'", escape_string(argv[0]));
         res = mysql_use();
         if ((row = mysql_fetch_row(res)) != NULL) {
-            neonserv_cmd_setaccess_async1(client, getTextBot(), user, event, argv[0], row[0], caccess);
+            global_cmd_setaccess_async1(client, getTextBot(), user, event, argv[0], row[0], caccess);
         } else {
             //we need to create a new user...
             //but first lookup the auth to check if it really exists
-            struct neonserv_cmd_setaccess_cache *cache = malloc(sizeof(*cache));
+            struct global_cmd_setaccess_cache *cache = malloc(sizeof(*cache));
             if (!cache) {
                 perror("malloc() failed");
                 return;
@@ -69,7 +69,7 @@ CMD_BIND(neonserv_cmd_setaccess) {
             cache->event = event;
             cache->access = caccess;
             cache->nick = strdup(argv[0]);
-            lookup_authname(argv[0], neonserv_cmd_setaccess_auth_lookup, cache);
+            lookup_authname(argv[0], global_cmd_setaccess_auth_lookup, cache);
         }
     } else {
         struct UserNode *cuser = getUserByNick(argv[0]);
@@ -78,9 +78,9 @@ CMD_BIND(neonserv_cmd_setaccess) {
             cuser->flags |= USERFLAG_ISTMPUSER;
         }
         if(cuser->flags & USERFLAG_ISAUTHED) {
-            neonserv_cmd_setaccess_async1(client, getTextBot(), user, event, argv[0], cuser->auth, caccess);
+            global_cmd_setaccess_async1(client, getTextBot(), user, event, argv[0], cuser->auth, caccess);
         } else {
-            struct neonserv_cmd_setaccess_cache *cache = malloc(sizeof(*cache));
+            struct global_cmd_setaccess_cache *cache = malloc(sizeof(*cache));
             if (!cache) {
                 perror("malloc() failed");
                 return;
@@ -91,24 +91,24 @@ CMD_BIND(neonserv_cmd_setaccess) {
             cache->event = event;
             cache->access = caccess;
             cache->nick = strdup(argv[0]);
-            get_userauth(cuser, neonserv_cmd_setaccess_nick_lookup, cache);
+            get_userauth(cuser, global_cmd_setaccess_nick_lookup, cache);
         }
     }
 }
 
-static AUTHLOOKUP_CALLBACK(neonserv_cmd_setaccess_auth_lookup) {
-    struct neonserv_cmd_setaccess_cache *cache = data;
+static AUTHLOOKUP_CALLBACK(global_cmd_setaccess_auth_lookup) {
+    struct global_cmd_setaccess_cache *cache = data;
     if(!exists) {
         //AUTH_DOES_NOT_EXIST
         reply(cache->textclient, cache->user, "NS_AUTH_UNKNOWN", cache->nick);
     } else
-        neonserv_cmd_setaccess_async1(cache->client, cache->textclient, cache->user, cache->event, cache->nick, auth, cache->access);
+        global_cmd_setaccess_async1(cache->client, cache->textclient, cache->user, cache->event, cache->nick, auth, cache->access);
     free(cache->nick);
     free(cache);
 }
 
-static USERAUTH_CALLBACK(neonserv_cmd_setaccess_nick_lookup) {
-    struct neonserv_cmd_setaccess_cache *cache = data;
+static USERAUTH_CALLBACK(global_cmd_setaccess_nick_lookup) {
+    struct global_cmd_setaccess_cache *cache = data;
     if(!user) {
         //USER_DOES_NOT_EXIST
         reply(cache->textclient, cache->user, "NS_USER_UNKNOWN", cache->nick);
@@ -118,12 +118,12 @@ static USERAUTH_CALLBACK(neonserv_cmd_setaccess_nick_lookup) {
         reply(cache->textclient, cache->user, "NS_USER_NEED_AUTH", cache->nick);
     }
     else
-        neonserv_cmd_setaccess_async1(cache->client, cache->textclient, cache->user, cache->event, user->nick, user->auth, cache->access);
+        global_cmd_setaccess_async1(cache->client, cache->textclient, cache->user, cache->event, user->nick, user->auth, cache->access);
     free(cache->nick);
     free(cache);
 }
 
-static void neonserv_cmd_setaccess_async1(struct ClientSocket *client, struct ClientSocket *textclient, struct UserNode *user, struct Event *event, char *nick, char *auth, int caccess) {
+static void global_cmd_setaccess_async1(struct ClientSocket *client, struct ClientSocket *textclient, struct UserNode *user, struct Event *event, char *nick, char *auth, int caccess) {
     //we've got a valid auth now...
     MYSQL_RES *res;
     MYSQL_ROW row;

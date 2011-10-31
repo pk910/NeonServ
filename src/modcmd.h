@@ -92,4 +92,6 @@ void bind_set_channel_access(int botid, char *cmd, char *chanaccess);
 struct cmd_binding *find_cmd_binding(int botid, char *cmd);
 void bind_unbound_required_functions(int botid);
 
+void register_bot_alias(int botid, char *alias);
+
 #endif

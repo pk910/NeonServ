@@ -1,4 +1,4 @@
-/* cmd_neonserv_god.c - NeonServ v5.2
+/* cmd_global_god.c - NeonServ v5.2
  * Copyright (C) 2011  Philipp Kreil (pk910)
  * 
  * This program is free software: you can redistribute it and/or modify
@@ -15,13 +15,13 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>. 
  */
 
-#include "cmd_neonserv.h"
+#include "cmd_global.h"
 
 /*
 * argv[0]    (optional) on/off
 */
 
-CMD_BIND(neonserv_cmd_god) {
+CMD_BIND(global_cmd_god) {
     if(argc > 0) {
         if(!strcmp(argv[0], "0") || !stricmp(argv[0], "off") || !stricmp(argv[0], get_language_string(user, "NS_SET_OFF"))) {
             if(isGodMode(user)) {

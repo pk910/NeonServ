@@ -1,4 +1,4 @@
-/* cmd_neonserv_raw.c - NeonServ v5.2
+/* cmd_global_reloadlang.c - NeonServ v5.2
  * Copyright (C) 2011  Philipp Kreil (pk910)
  * 
  * This program is free software: you can redistribute it and/or modify
@@ -15,13 +15,21 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>. 
  */
 
-#include "cmd_neonserv.h"
+#include "cmd_global.h"
 
 /*
-* argv[0-*]    raw
+* argv[0]    language tag
 */
 
-CMD_BIND(neonserv_cmd_raw) {
-    char *raw = merge_argv(argv, 0, argc);
-    putsock(client, "%s", raw);
+CMD_BIND(global_cmd_reloadlang) {
+    MYSQL_RES *res;
+    MYSQL_ROW row;
+    printf_mysql_query("SELECT `text`, `lang` FROM `language` WHERE `ident` = 'name' AND `lang` = '%s'", escape_string(argv[0]));
+    res = mysql_use();
+    if((row = mysql_fetch_row(res)) != NULL) {
+        load_language(row[1], row[0]);
+        reply(getTextBot(), user, "NS_RELOADLANG_DONE", row[0], row[1]);
+    } else {
+        reply(getTextBot(), user, "NS_RELOADLANG_UNKNOWN", argv[0]);
+    }
 }
