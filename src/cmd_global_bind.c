@@ -43,7 +43,7 @@ CMD_BIND(global_cmd_bind) {
         return;
     }
     bind_cmd_to_function(client->botid, argv[0], function);
-    printf_mysql_query("INSERT INTO `bot_binds` (`botclass`, `command`, `function`, `parameters`) VALUES ('%d', '%s', '%s', '%s')", client->botid, escape_string(argv[0]), escape_string(function->name), params);
+    printf_mysql_query("INSERT INTO `bot_binds` (`botclass`, `command`, `function`, `parameters`) VALUES ('%d', '%s', '%s', '%s')", client->botid, escape_string(argv[0]), escape_string(argv[1]), params);
     if(*params)
         bind_set_parameters(client->botid, argv[0], params);
     reply(getTextBot(), user, "NS_BIND_DONE", argv[0], function->name);
