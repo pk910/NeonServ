@@ -32,6 +32,7 @@ static const struct default_language_entry msgtab[] = {
 
 void init_funcmds() {
     register_default_language_table(msgtab);
+    srand(time(NULL));
 }
 
 struct current_funcmd_header {
