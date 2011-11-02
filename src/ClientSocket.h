@@ -48,6 +48,9 @@ struct ClientSocket {
     
     struct WHOQueueEntry *whoqueue_first;
     struct WHOQueueEntry *whoqueue_last;
+    
+    struct HandleInfoQueueEntry *handleinfo_first;
+    struct HandleInfoQueueEntry *handleinfo_last;
 	
 	int botid : 16;
     int clientid : 16;
