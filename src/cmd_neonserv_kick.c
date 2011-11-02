@@ -104,7 +104,7 @@ static void neonserv_cmd_kick_async1(struct ClientSocket *client, struct ClientS
             }
             for(i = 0; i < kick_chanuser_pos; i++) {
                 kicked_users++;
-                putsock(client, "KICK %s %s :%s", chan->name, kick_chanuser[i]->user->nick, reason);
+                putsock(client, "KICK %s %s :(%s) %s", chan->name, kick_chanuser[i]->user->nick, user->nick, reason);
             }
         } else if(*nick == '*') {
             //KICK AUTH
