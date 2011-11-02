@@ -24,5 +24,6 @@ void init_funcmds();
 CMD_BIND(funcmd_ping);
 CMD_BIND(funcmd_pong);
 CMD_BIND(funcmd_dice);
+CMD_BIND(funcmd_8ball);
 
 #endif
