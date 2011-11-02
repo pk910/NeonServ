@@ -130,7 +130,7 @@ static void neonserv_cmd_chanservsync_notice_listener(struct UserNode *user, str
             *q = '\0';
             do {
                 q++;
-            } while(*q == ' ');
+            } while(*q == ' ' || *q == '-');
             if(*p) {
                 tokens[tokensPos++] = p;
             }
@@ -152,8 +152,13 @@ static void neonserv_cmd_chanservsync_notice_listener(struct UserNode *user, str
             } else
                 return;
         } else if(tokensPos >= 2) {
-            caccess = atoi(tokens[0]);
-            username = tokens[1];
+            if(atoi(tokens[0]) > 0) {
+                caccess = atoi(tokens[0]);
+                username = tokens[1];
+            } else {
+                caccess = atoi(tokens[1]);
+                username = tokens[0];
+            }
         } else
             return;
         if(caccess < 1 || caccess > 500) return;
