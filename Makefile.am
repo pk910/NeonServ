@@ -124,6 +124,7 @@ install-exec-local:
 	$(INSTALL) -m 644 $(srcdir)/database.upgrade.sql $(prefix)
 	$(INSTALL) -m 644 $(srcdir)/database.defaults.sql $(prefix)
 	$(INSTALL) -m 600 $(srcdir)/neonserv.example.ini $(prefix)
+	$(INSTALL) -m 744 $(srcdir)/language.php $(prefix)
 	@echo
 	@echo NeonServ-$(VERSION) has been installed to $(prefix)
 	@echo Edit the neonserv.example.ini and save it as neonserv.ini before you start!
