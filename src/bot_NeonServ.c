@@ -329,7 +329,7 @@ static const struct default_language_entry msgtab[] = {
     {"NS_DNR_USER", "Issuer"},
     {"NS_DNR_EXPIRES", "Expires"},
     {"NS_DNR_REASON", "Reason"},
-    
+    {"NS_STAFF_LOGGEDIN", "Logged in as"},
     {NULL, NULL}
 };
 

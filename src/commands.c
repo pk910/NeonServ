@@ -30,6 +30,7 @@ void register_commands() {
     USER_COMMAND("netinfo",      global_cmd_netinfo,   0, NULL,                   0);
     USER_COMMAND("commands",     global_cmd_commands,  0, NULL,                   0);
     USER_COMMAND("command",      global_cmd_command,   1, NULL,                   0);
+    USER_COMMAND("staff",        global_cmd_staff,     0, NULL,                   0);
     #undef USER_COMMAND
     
     #define OPER_COMMAND(NAME,FUNCTION,PARAMCOUNT,GACCESS,FLAGS) register_command(0, NAME, FUNCTION, PARAMCOUNT, NULL, GACCESS, FLAGS)

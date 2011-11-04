@@ -49,6 +49,7 @@ CMD_BIND(global_cmd_register);
 CMD_BIND(global_cmd_reloadlang);
 CMD_BIND(global_cmd_say);
 CMD_BIND(global_cmd_setaccess);
+CMD_BIND(global_cmd_staff);
 CMD_BIND(global_cmd_unbind);
 CMD_BIND(global_cmd_unregister);
 CMD_BIND(global_cmd_version);
