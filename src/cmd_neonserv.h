@@ -74,6 +74,7 @@ CMD_BIND(neonserv_cmd_mdeluser);
 CMD_BIND(neonserv_cmd_mode);
 CMD_BIND(neonserv_cmd_move);
 CMD_BIND(neonserv_cmd_myaccess);
+CMD_BIND(neonserv_cmd_noregister);
 CMD_BIND(neonserv_cmd_op);
 CMD_BIND(neonserv_cmd_opall);
 CMD_BIND(neonserv_cmd_oplog);
