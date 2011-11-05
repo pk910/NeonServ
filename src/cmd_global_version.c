@@ -28,7 +28,7 @@ CMD_BIND(global_cmd_version) {
     //helpers :D
     reply(getTextBot(), user, "special thanks to:");
     reply(getTextBot(), user, "  Zer0n, TeaTow  (testing and ideas current version)");
-    reply(getTextBot(), user, "  Buchman, Zer0n  (translating current version)");
+    reply(getTextBot(), user, "  Buschman, Zer0n, Neon  (translating current version)");
     reply(getTextBot(), user, "  Patschi95, DerGrinch, Darkfly, Zer0n, Buschman  (testing and ideas older versions)");
     reply(getTextBot(), user, "  Buschman, Georg, richard  (translating older versions)");
     reply(getTextBot(), user, "and all the other users that reported all these nasty bugs :D");
