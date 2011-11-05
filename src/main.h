@@ -37,11 +37,11 @@
 #include <netinet/in.h>
 #include <arpa/inet.h>
 #include <netdb.h>
+#include <sys/wait.h>
 #endif
 #include <unistd.h>
 #include <stdarg.h>
 #include <sys/time.h>
-#include <sys/wait.h>
 #include <time.h>
 
 #if __GNUC__
