@@ -52,6 +52,7 @@ struct cmd_function {
     int paramcount;
     int global_access;
     char *channel_access;
+    int triggered;
     
     struct cmd_function *next;
 };
@@ -75,6 +76,8 @@ struct trigger_cache {
     
     struct trigger_cache *next;
 };
+
+extern int statistics_commands;
 
 void init_modcmd();
 void free_modcmd();

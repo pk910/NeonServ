@@ -31,6 +31,10 @@ struct irc_cmd {
     struct irc_cmd *next;
 };
 
+extern int statistics_privmsg;
+extern int statistics_network_users;
+extern int statistics_network_channels;
+
 int parse_lines(struct ClientSocket *client, char *lines, int len);
 void bot_disconnect(struct ClientSocket *client);
 void init_parser();
