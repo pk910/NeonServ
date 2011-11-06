@@ -115,7 +115,7 @@ neonserv_SOURCES = src/version.c \
       src/cmd_neonserv_noregister.c \
       src/cmd_global_staff.c \
       src/cmd_funcmds.c \
-      src/lib/ini.c
+      src/ConfigParser.c
 
 neonserv_LDADD = $(MYSQL_LIBS) $(WINSOCK_LIBS)
 
@@ -125,10 +125,10 @@ install-exec-local:
 	$(INSTALL) -m 644 $(srcdir)/database.sql $(prefix)
 	$(INSTALL) -m 644 $(srcdir)/database.upgrade.sql $(prefix)
 	$(INSTALL) -m 644 $(srcdir)/database.defaults.sql $(prefix)
-	$(INSTALL) -m 600 $(srcdir)/neonserv.example.ini $(prefix)
+	$(INSTALL) -m 600 $(srcdir)/neonserv.example.conf $(prefix)
 	$(INSTALL) -m 744 $(srcdir)/language.php $(prefix)
 	@echo
 	@echo NeonServ-$(VERSION) has been installed to $(prefix)
-	@echo Edit the neonserv.example.ini and save it as neonserv.ini before you start!
+	@echo Edit the neonserv.example.conf and save it as neonserv.conf before you start!
 	@echo You should use an own database for this Bot - table names are NOT prefixed!
 	@echo

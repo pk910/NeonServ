@@ -17,8 +17,8 @@ Quick Install:
 $ ./autogen.sh
 $ ./configure
 $ make
-$ ${EDITOR} neonserv.ini
-    NOTE: You may want to copy neonserv.example.ini to neonserv.ini and
+$ ${EDITOR} neonserv.conf
+    NOTE: You may want to copy neonserv.example.conf to neonserv.conf and
     edit that.
 $ ./neonserv
 
@@ -50,7 +50,7 @@ Compiling:
   6) You may now either type "make install" to install it to your
      installation path, or work from your build directory, either is fine.
 
-  7) Copy neonserv.example.ini to neonserv.ini and edit the mysql information.
+  7) Copy neonserv.example.conf to neonserv.conf and edit the mysql information.
 
  10) Once you have NeonServ for the first time, it will create the neccesary
      tables in your database. Take a look into `bots` to edit Bot settings like
