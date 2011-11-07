@@ -143,7 +143,8 @@ static void neonserv_event_mode_async1(struct ClientSocket *client, struct UserN
                 if(!add) {
                     //check protection
                     if(isBot(cuser)) {
-                        reply(textclient, user, "NS_SERVICE_IMMUNE", cuser->nick);
+                        //don't send this - just try to reop
+                        //reply(textclient, user, "NS_SERVICE_IMMUNE", cuser->nick);
                         if(!neonserv_cmd_mode_botwar_detect(client, user, chan))
                             modeBufferSet(modeBuf, !add, modes[i], carg);
                         break;
