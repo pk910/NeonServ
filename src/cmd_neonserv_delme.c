@@ -33,6 +33,10 @@ CMD_BIND(neonserv_cmd_delme) {
         printf_mysql_query("SELECT `chanuser_access`, `chanuser_id` FROM `chanusers` WHERE `chanuser_cid` = '%d' AND `chanuser_uid` = '%d'", chan->channel_id, userid);
         res = mysql_use();
         if ((row = mysql_fetch_row(res)) != NULL) {
+            if(atoi(row[0]) == 500) {
+                reply(getTextBot(), user, "NS_DELME_OWNER", chan->name);
+                return;
+            }
             //check key
             int seed = 0;
             char *tmp;
