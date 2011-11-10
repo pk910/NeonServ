@@ -24,9 +24,10 @@
 CMD_BIND(global_cmd_motd) {
     FILE *f;
     f = fopen("motd.txt", "rb");
-    if(!f) return 0;
+    if(!f) return;
     char line[MAXLEN];
-    while (fgets(line, MAXLEN, fp) != NULL) {
+    char *a;
+    while (fgets(line, MAXLEN, f) != NULL) {
         if((a = strchr(line, '\n'))) 
             *a = '\0';
         reply(getTextBot(), user, "%s", line);
