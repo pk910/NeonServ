@@ -39,6 +39,7 @@
 #include "cmd_neonspam.h"
 
 #define BOTID 3
+#define BOTALIAS "DummyServ"
 
 static void dummyserv_bot_ready(struct ClientSocket *client) {
     MYSQL_RES *res;
@@ -105,6 +106,7 @@ static void start_bots() {
 
 void init_DummyServ() {
     
+    set_bot_alias(BOTID, BOTALIAS);
     start_bots();
     
     //register events
@@ -122,3 +124,4 @@ void free_DummyServ() {
 }
 
 #undef BOTID
+#undef BOTALIAS

@@ -31,5 +31,8 @@ void free_bots();
 struct ClientSocket *getChannelBot(struct ChanNode *chan, int botid);
 TIMEQ_CALLBACK(channel_ban_timeout);
 void general_event_privctcp(struct UserNode *user, struct UserNode *target, char *command, char *text);
+void set_bot_alias(int botid, char *alias);
+const char *resolve_botid(int botid);
+int resolve_botalias(const char *alias);
 
 #endif

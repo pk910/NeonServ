@@ -38,6 +38,7 @@
 #include "bots.h"
 
 CMD_BIND(global_cmd_bind);
+CMD_BIND(global_cmd_bots);
 CMD_BIND(global_cmd_command);
 CMD_BIND(global_cmd_commands);
 CMD_BIND(global_cmd_emote);
