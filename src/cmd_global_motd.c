@@ -1,0 +1,34 @@
+/* cmd_global_motd.c - NeonServ v5.2
+ * Copyright (C) 2011  Philipp Kreil (pk910)
+ * 
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License 
+ * along with this program. If not, see <http://www.gnu.org/licenses/>. 
+ */
+
+#include "cmd_global.h"
+
+/*
+* no args
+*/
+
+CMD_BIND(global_cmd_motd) {
+    FILE *f;
+    f = fopen("motd.txt", "rb");
+    if(!f) return 0;
+    char line[MAXLEN];
+    while (fgets(line, MAXLEN, fp) != NULL) {
+        if((a = strchr(line, '\n'))) 
+            *a = '\0';
+        reply(getTextBot(), user, "%s", line);
+    }
+}

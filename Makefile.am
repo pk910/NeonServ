@@ -114,6 +114,7 @@ neonserv_SOURCES = src/version.c \
       src/cmd_neonspam_set.c \
       src/cmd_neonserv_noregister.c \
       src/cmd_global_staff.c \
+      src/cmd_global_motd.c \
       src/cmd_funcmds.c \
       src/ConfigParser.c
 

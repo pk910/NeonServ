@@ -42,6 +42,7 @@ CMD_BIND(global_cmd_command);
 CMD_BIND(global_cmd_commands);
 CMD_BIND(global_cmd_emote);
 CMD_BIND(global_cmd_god);
+CMD_BIND(global_cmd_motd);
 CMD_BIND(global_cmd_netinfo);
 CMD_BIND(global_cmd_notice);
 CMD_BIND(global_cmd_raw);
