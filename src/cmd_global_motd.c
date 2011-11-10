@@ -31,4 +31,5 @@ CMD_BIND(global_cmd_motd) {
             *a = '\0';
         reply(getTextBot(), user, "%s", line);
     }
+    fclose(f);
 }
