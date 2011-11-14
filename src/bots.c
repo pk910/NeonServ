@@ -27,6 +27,7 @@
 #include "bot_NeonServ.h"
 #include "bot_NeonSpam.h"
 #include "bot_DummyServ.h"
+#include "bot_NeonHelp.h"
 
 struct cmd_bot_alias {
     int botid;
@@ -40,6 +41,7 @@ void init_bots() {
     init_NeonServ();
     init_NeonSpam();
     init_DummyServ();
+    init_NeonHelp();
     
     MYSQL_RES *res;
     MYSQL_ROW row;
@@ -62,12 +64,14 @@ void loop_bots() {
     loop_NeonServ();
     loop_NeonSpam();
     loop_DummyServ();
+    loop_NeonHelp();
 }
 
 void free_bots() {
     free_NeonServ();
     free_NeonSpam();
     free_DummyServ();
+    free_NeonHelp();
 }
 
 struct ClientSocket *getChannelBot(struct ChanNode *chan, int botid) {

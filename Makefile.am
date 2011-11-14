@@ -34,6 +34,7 @@ neonserv_SOURCES = src/version.c \
       src/bot_NeonServ.c \
       src/bot_NeonSpam.c \
       src/bot_DummyServ.c \
+      src/bot_NeonHelp.c \
       src/cmd_neonserv_access.c \
       src/cmd_neonserv_addban.c \
       src/cmd_neonserv_addtimeban.c \
