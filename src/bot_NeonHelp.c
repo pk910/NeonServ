@@ -18,6 +18,15 @@
 #include "bot_NeonHelp.h"
 #include "modcmd.h"
 #include "cmd_neonhelp.h"
+#include "mysqlConn.h"
+#include "ClientSocket.h"
+#include "UserNode.h"
+#include "ChanNode.h"
+#include "ChanUser.h"
+#include "IRCEvents.h"
+#include "IRCParser.h"
+#include "bots.h"
+#include "DBHelper.h"
 
 #define BOTID 4
 #define BOTALIAS "NeonHelp"
