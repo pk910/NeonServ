@@ -43,7 +43,7 @@ if(!$fp) {
 shell_color(BLUE,BLACK);
 echo"NeonServ v5 - Languagepack Updater\n";
 shell_color(CYAN,BLACK);
-echo"This tool will donload the actual language pack from\n";
+echo"This tool will download the actual language pack from\n";
 echo"dev.pk910.de and copy it into your database.\n";
 echo"\n";
 shell_color(YELLOW,BLACK);
