@@ -24,6 +24,7 @@ struct ClientSocket;
 #ifdef HAVE_SSL
 #include <openssl/rand.h>
 #include <openssl/ssl.h>
+#include <openssl/err.h>
 
 struct SSLConnection {
     SSL *sslHandle;
