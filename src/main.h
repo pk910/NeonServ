@@ -16,6 +16,7 @@
  */
 #ifndef _main_h
 #define _main_h
+#include "../config.h"
 
 #define NEONSERV_VERSION "5.2"
 #define VERSION_PATCHLEVEL 414
