@@ -120,7 +120,7 @@ static void neonserv_cmd_addban_async1(struct ClientSocket *client, struct Clien
         cuser = chanuser->user;
         sprintf(usermask, "%s!%s@%s", cuser->nick, cuser->ident, cuser->host);
         if(!match(mask, usermask)) {
-            putsock(client, "KICK %s %s :%s", chan->name, cuser->nick, reason);
+            putsock(client, "KICK %s %s :(%s) %s", chan->name, cuser->nick, user->nick, reason);
         }
     }
     reply(textclient, user, "NS_ADDBAN_DONE", mask, chan->name, match_count);
