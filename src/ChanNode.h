@@ -27,6 +27,7 @@ struct NeonSpamSettings;
 #define CHANFLAG_REQUESTED_CHANINFO 0x02
 #define CHANFLAG_CHAN_REGISTERED    0x04
 #define CHANFLAG_HAVE_INVISIBLES    0x08
+#define CHANFLAG_REJOINING          0x10
 
 struct ChanNode {
     char name[CHANNELLEN+1];
@@ -43,6 +44,8 @@ struct ChanNode {
     
     struct NeonSpamSettings *spam_settings;
 	
+    void *rejoin_array;
+    
     struct ChanNode *next;
 };
 
@@ -57,6 +60,6 @@ int getChanUserCount();
 int getChanBanCount();
 void delChannel(struct ChanNode* chan, int freeChan);
 void freeChanNode(struct ChanNode* chan);
-void checkChannelVisibility(struct ChanNode* chan);
+int checkChannelVisibility(struct ChanNode* chan);
 
 #endif

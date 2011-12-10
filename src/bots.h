@@ -29,6 +29,7 @@ void loop_bots();
 void free_bots();
 
 struct ClientSocket *getChannelBot(struct ChanNode *chan, int botid);
+void requestOp(struct UserNode *user, struct ChanNode *chan);
 TIMEQ_CALLBACK(channel_ban_timeout);
 void general_event_privctcp(struct UserNode *user, struct UserNode *target, char *command, char *text);
 void set_bot_alias(int botid, char *alias);
