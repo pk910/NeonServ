@@ -20,6 +20,7 @@ $ make
 $ ${EDITOR} neonserv.conf
     NOTE: You may want to copy neonserv.example.conf to neonserv.conf and
     edit that.
+$ php language.php    (optional) 
 $ ./neonserv
 
 Compiling:
@@ -57,7 +58,10 @@ Compiling:
      nick and server (You need to restart the bot to apply these settings). 
      You also need to add youself into the `users` table with 1000 access. 
 
- 11) You can now register a channel via the bots query ;)
+ 11) To get the actual language pack (including help strings) run the included 
+     language.php  (and rehash the bot's language cache with `reloadlang <tag>`)
+
+ 12) You can now register a channel via the bots query ;)
 
 End of file, INSTALL.
 
