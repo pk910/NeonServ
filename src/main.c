@@ -153,7 +153,11 @@ main:
         memcpy(restart_argv, argv, argc * sizeof(char *));
         restart_argv[argc] = NULL;
         
+        #ifdef WIN32
+        execv(argv[0], (const char * const*)restart_argv);
+        #else
         execv(argv[0], restart_argv);
+        #endif
     }
     goto main;
 }
