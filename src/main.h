@@ -36,6 +36,7 @@
 #include <sys/types.h>
 #include <sys/socket.h>
 #include <netinet/in.h>
+#include <netinet/tcp.h>
 #include <arpa/inet.h>
 #include <netdb.h>
 #include <sys/wait.h>
@@ -111,7 +112,7 @@ extern int statistics_enabled;
 int stricmp (const char *s1, const char *s2);
 int stricmplen (const char *s1, const char *s2, int len);
 
-void restart_bot(int hard_restart);
+void restart_bot(int do_hard_restart);
 void stop_bot();
 void reload_config();
 
