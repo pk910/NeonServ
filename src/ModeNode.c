@@ -145,6 +145,8 @@ static void parseModesUserPriv(struct ModeNode* modes, unsigned char flag, int a
         chanuser->flags |= flag;
     else
         chanuser->flags &= ~flag;
+    if((chanuser->flags & CHANUSERFLAG_OPPED_OR_VOICED) && (chanuser->flags & CHANUSERFLAG_INVISIBLE))
+        chanuser->flags &= ~CHANUSERFLAG_INVISIBLE;
 }
 
 static void parseModesBan(struct ModeNode* modes, int add, char *mask) {
