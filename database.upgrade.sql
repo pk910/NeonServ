@@ -83,3 +83,8 @@ ALTER TABLE `fundata` ADD INDEX ( `user` );
 ALTER TABLE `fundata` ADD INDEX ( `name` );
 
 -- version: 7
+
+ALTER TABLE `bot_binds` ADD `botid` INT( 11 ) NOT NULL AFTER `botclass`;
+ALTER TABLE `bot_binds` ADD INDEX ( `botclass` );
+
+-- version: 8
