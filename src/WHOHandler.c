@@ -224,7 +224,7 @@ void recv_whohandler_354(struct ClientSocket *client, char **argv, unsigned int 
         
         struct UserNode *user = getUserByNick(argv[4]);
         struct ChanUser *chanuser;
-        if((chanuserflags & CHANUSERFLAG_INVISIBLE) && !isBot(user)) {
+        if((chanuserflags & CHANUSERFLAG_INVISIBLE) && (!user || !isBot(user))) {
             user = createTempUser(argv[4]);
             user->flags |= USERFLAG_ISTMPUSER;
             chan->flags |= CHANFLAG_HAVE_INVISIBLES;
@@ -237,7 +237,7 @@ void recv_whohandler_354(struct ClientSocket *client, char **argv, unsigned int 
             if(!(chanuser = getChanUser(user, chan))) {
                 chanuser = addChanUser(chan, user);
             }
-            chanuser->flags = (chanuser->flags & ~CHANUSERFLAG_OPPED_OR_VOICED) | chanuserflags;
+            chanuser->flags = (chanuser->flags & ~(CHANUSERFLAG_OPPED_OR_VOICED | CHANUSERFLAG_INVISIBLE)) | chanuserflags;
         }
         user->flags = (user->flags & ~USERFLAG_ISIRCOP) | userflags;
         user->last_who = time(0);
