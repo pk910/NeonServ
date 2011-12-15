@@ -171,7 +171,7 @@ static void neonserv_cmd_nicklist_async1(struct ClientSocket *client, struct Cli
                         if(db_enfops >= caccess)
                             event->flags |= CMDFLAG_OPLOG;
                         uaccess = db_enfops;
-                    } else if((chanuser->flags & CHANUSERFLAG_VOICED) && db_enfvoice < caccess) {
+                    } else if((chanuser->flags & CHANUSERFLAG_VOICED) && (db_enfvoice < caccess || isGodMode(user))) {
                         if(db_enfvoice >= caccess)
                             event->flags |= CMDFLAG_OPLOG;
                         uaccess = db_enfvoice;
