@@ -103,6 +103,8 @@ int bind_botwise_cmd_to_command(int botid, int clientid, char *cmd, char *func);
 #define unbind_cmd(BOTID,CMD) unbind_botwise_cmd(BOTID, 0, CMD)
 int unbind_botwise_cmd(int botid, int clientid, char *cmd);
 
+int unbind_botwise_allcmd(int clientid);
+
 #define bind_set_parameters(BOTID,CMD,PARAMETERS) bind_botwise_set_parameters(BOTID, 0, CMD, PARAMETERS)
 void bind_botwise_set_parameters(int botid, int clientid, char *cmd, char *parameters);
 

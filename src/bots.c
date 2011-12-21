@@ -95,6 +95,7 @@ void init_bots() {
     init_DummyServ();
     init_NeonHelp();
     
+    set_bot_alias(0, "0");
     start_zero_bots();
     set_trigger_callback(0, zero_bots_trigger_callback);
     
@@ -263,5 +264,5 @@ int resolve_botalias(const char *alias) {
         if(!stricmp(botalias->alias, alias))
             return botalias->botid;
     }
-    return 0;
+    return -1;
 }
