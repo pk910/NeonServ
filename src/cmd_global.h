@@ -50,6 +50,7 @@ CMD_BIND(global_cmd_motd);
 CMD_BIND(global_cmd_netinfo);
 CMD_BIND(global_cmd_notice);
 CMD_BIND(global_cmd_raw);
+CMD_BIND(global_cmd_reconnect);
 CMD_BIND(global_cmd_register);
 CMD_BIND(global_cmd_reload);
 CMD_BIND(global_cmd_restart);

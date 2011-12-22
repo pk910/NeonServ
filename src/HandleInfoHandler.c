@@ -69,6 +69,7 @@ void clear_handleinfoqueue(struct ClientSocket *client) {
         free(entry);
     }
     client->handleinfo_last = NULL;
+    client->handleinfo_first = NULL;
 }
 
 void lookup_authname(char *auth, authlookup_callback_t callback, void *data) {
