@@ -36,7 +36,7 @@ CMD_BIND(global_cmd_reconnect) {
         for(client = getBots(0, NULL); client; client = getBots(0, client)) {
             if(client->clientid == botid) {
                 disconnect_socket(client);
-                connect_socket(client);
+                client->flags |= SOCKET_FLAG_FAST_JUMP;
                 break;
             }
         }
