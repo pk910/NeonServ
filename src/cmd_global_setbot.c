@@ -477,7 +477,7 @@ static int global_cmd_setbot_maxchan(struct UserNode *user, MYSQL_ROW bot, char 
             reply(getTextBot(), user, "NS_SETBOT_MAXCHAN_INVALID", value);
             return 0;
         }
-        printf_mysql_query("UPDATE `bots` SET `maxchan` = '%d' WHERE `id` = '%s'", val, bot[15]);
+        printf_mysql_query("UPDATE `bots` SET `max_channels` = '%d' WHERE `id` = '%s'", val, bot[15]);
         ret = 1;
     }
     reply(getTextBot(), user, "\002MAXCHAN    \002 %d", val);
