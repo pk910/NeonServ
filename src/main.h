@@ -1,4 +1,4 @@
-/* main.h - NeonServ v5.2
+/* main.h - NeonServ v5.3
  * Copyright (C) 2011  Philipp Kreil (pk910)
  * 
  * This program is free software: you can redistribute it and/or modify
@@ -18,8 +18,8 @@
 #define _main_h
 #include "../config.h"
 
-#define NEONSERV_VERSION "5.2"
-#define VERSION_PATCHLEVEL 414
+#define NEONSERV_VERSION "5.3"
+#define VERSION_PATCHLEVEL 543
 
 #ifndef BOTWAR_ALERT_CHAN
 #define BOTWAR_ALERT_CHAN NULL

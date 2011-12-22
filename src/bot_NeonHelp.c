@@ -1,4 +1,4 @@
-/* bot_HelpServ.c - NeonServ v5.2
+/* bot_NeonHelp.c - NeonServ v5.3
  * Copyright (C) 2011  Philipp Kreil (pk910)
  * 
  * This program is free software: you can redistribute it and/or modify

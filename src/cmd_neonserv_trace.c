@@ -1,4 +1,4 @@
-/* cmd_neonserv_trace.c - NeonServ v5.2
+/* cmd_neonserv_trace.c - NeonServ v5.3
  * Copyright (C) 2011  Philipp Kreil (pk910)
  * 
  * This program is free software: you can redistribute it and/or modify
