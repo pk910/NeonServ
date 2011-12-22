@@ -37,10 +37,12 @@
 #include "EventLogger.h"
 #include "bots.h"
 
+CMD_BIND(global_cmd_addbot);
 CMD_BIND(global_cmd_bind);
 CMD_BIND(global_cmd_bots);
 CMD_BIND(global_cmd_command);
 CMD_BIND(global_cmd_commands);
+CMD_BIND(global_cmd_delbot);
 CMD_BIND(global_cmd_die);
 CMD_BIND(global_cmd_emote);
 CMD_BIND(global_cmd_god);

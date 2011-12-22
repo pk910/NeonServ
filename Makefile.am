@@ -121,6 +121,8 @@ neonserv_SOURCES = src/version.c \
       src/cmd_global_die.c \
       src/cmd_neonserv_nicklist.c \
       src/cmd_global_setbot.c \
+      src/cmd_global_addbot.c \
+      src/cmd_global_delbot.c \
       src/cmd_funcmds.c \
       src/ConfigParser.c
 
