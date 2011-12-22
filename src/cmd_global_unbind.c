@@ -34,7 +34,7 @@ CMD_BIND(global_cmd_unbind) {
         reply(getTextBot(), user, "NS_UNBIND_NOT_FOUND", argv[0]);
         return;
     }
-    struct cmd_function *function = find_cmd_function(client->botid, row[1]);
+    struct cmd_function *function = find_cmd_function(client->botid, cbind->func->name);
     if(function && (function->flags & CMDFLAG_REQUIRED)) {
         if(client->botid == 0)
             printf_mysql_query("SELECT `id` FROM `bot_binds` WHERE `botclass` = '0' AND `botid` = '%d' AND `function` = '%s'", client->clientid, escape_string(function->name));
