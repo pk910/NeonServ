@@ -25,7 +25,7 @@
 CMD_BIND(global_cmd_addbot) {
     MYSQL_RES *res;
     int botid;
-    if((botid = resolve_botalias(argv[1])) != -1) {
+    if((botid = resolve_botalias(argv[1])) == -1) {
         reply(getTextBot(), user, "NS_SETBOT_INVALID_CLASS", argv[1]);
         return;
     }

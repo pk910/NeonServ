@@ -348,7 +348,7 @@ static int global_cmd_setbot_class(struct UserNode *user, MYSQL_ROW bot, char *v
     int val = atoi(bot[5]);
     int ret = 0;
     if(value) {
-        if((val = resolve_botalias(value)) != -1) {
+        if((val = resolve_botalias(value)) == -1) {
             reply(getTextBot(), user, "NS_SETBOT_INVALID_CLASS", value);
             return 0;
         }
