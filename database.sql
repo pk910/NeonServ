@@ -58,7 +58,7 @@ CREATE TABLE IF NOT EXISTS `bot_binds` (
   `parameters` varchar(100) NOT NULL,
   `chan_access` varchar(256) DEFAULT NULL,
   `global_access` int(3) DEFAULT NULL,
-  `flags` tinyint(4) NOT NULL,
+  `flags` int(10) NOT NULL,
   PRIMARY KEY (`id`),
   KEY `botid` (`botid`)
 ) ENGINE=MyISAM  DEFAULT CHARSET=latin1;
