@@ -3,6 +3,7 @@ neonserv.ini
 neonserv.conf
 src/version.c
 src/version.php
+src/year.php
 src/.deps
 src/.dirstamp
 src/lib/.deps
