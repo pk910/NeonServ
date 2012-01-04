@@ -358,9 +358,12 @@ void delUser(struct UserNode* user, int freeUser) {
             removeChanUserFromLists(chanUser, 1, 0, freeUser);
         }
     }
-    if(freeUser)
-        free(user);
-    else
+    if(freeUser) {
+        if(user->flags & USERFLAG_IS_ON_WHO_QUEUE)
+            user->flags |= USERFLAG_FREE_AFTER_WHO;
+        else
+            free(user);
+    } else
         user->next = NULL;
 }
 
