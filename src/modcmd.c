@@ -364,7 +364,7 @@ static void handle_command(struct ClientSocket *client, struct UserNode *user, s
             break;
         }
     }
-    if(!found_cmd && !sent_chan)
+    if(!found_cmd && !sent_chan && !(client->flags & SOCKET_FLAG_SILENT))
         reply(get_botwise_prefered_bot(client->botid, (client->botid == 0 ? client->clientid : 0)), user, "MODCMD_UNKNOWN", message);
     free(message);
     if(args_buffer)
