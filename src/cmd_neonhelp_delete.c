@@ -61,7 +61,6 @@ CMD_BIND(neonhelp_cmd_delete) {
         return;
     }
     struct NeonHelpNode *helpnode, *next_helpnode = NULL, *prev_helpnode = NULL;
-    int lowest_id = -1;
     for(helpnode = client->botclass_helpnode; helpnode; helpnode = helpnode->next) {
         if(atoi(argv[0]) == helpnode->suppid) {
             next_helpnode = helpnode;
@@ -73,7 +72,6 @@ CMD_BIND(neonhelp_cmd_delete) {
         reply(getTextBot(), user, "NH_NEXT_NOT_FOUND");
         return;
     }
-    char sendbuf[MAXLEN];
     reply(client, next_helpnode->user, "NH_DELETED", next_helpnode->suppid);
     printf_mysql_query("UPDATE `helpserv_requests` SET `status` = '2' WHERE `id` = '%d'", next_helpnode->suppid);
     if(prev_helpnode)
