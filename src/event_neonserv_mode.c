@@ -124,6 +124,10 @@ static void neonserv_event_mode_async1(struct ClientSocket *client, struct UserN
                     break; //internal Bot error - this should never happen
                 }
                 caccess = getChannelAccess(cuser, chan);
+                if(modes[i] == 'o' && !add && cuser == client->user) {
+                    //someone deopped the bot???
+                    requestOp(client->user, chan);
+                }
                 if(modes[i] == 'o' && !(add && isBot(cuser))) {
                     if(uaccess < db_canop) {
                         reply(textclient, user, "NS_MODE_ENFOPS", chan->name);
