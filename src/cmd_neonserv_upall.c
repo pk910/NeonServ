@@ -26,6 +26,7 @@ CMD_BIND(neonserv_cmd_upall) {
     MYSQL_ROW row, default_row;
     struct ChanUser *chanuser;
     int userid, chan_getop, chan_getvoice, caccess;
+    int botid = client->botid;
     printf_mysql_query("SELECT `user_id` FROM `users` WHERE `user_user` = '%s'", user->auth);
     res = mysql_use();
     if ((row = mysql_fetch_row(res)) == NULL)
@@ -51,6 +52,8 @@ CMD_BIND(neonserv_cmd_upall) {
         }
         caccess = atoi(row[0]);
         int done = 0;
+        client = getChannelBot(chan, botid);
+        if(!client) continue;
         if(caccess >= chan_getop) {
             if(!(chanuser->flags & CHANUSERFLAG_OPPED)) {
                 putsock(client, "MODE %s +o %s", chan->name, user->nick);
