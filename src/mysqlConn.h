@@ -32,6 +32,7 @@ void init_mysql(char *host, int port, char *user, char *pass, char *base);
 void free_mysql();
 void show_mysql_error();
 void printf_mysql_query(const char *text, ...) PRINTF_LIKE(1, 2);
+void printf_long_mysql_query(int len, const char *text, ...) PRINTF_LIKE(2, 3);
 char* escape_string(const char *str);
 
 #endif

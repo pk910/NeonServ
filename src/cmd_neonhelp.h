@@ -19,6 +19,6 @@
 #include "main.h"
 #include "modcmd.h"
 
-
+CMD_BIND(neonhelp_cmd_next);
 
 #endif
