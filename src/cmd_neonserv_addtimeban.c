@@ -36,8 +36,8 @@ struct neonserv_cmd_addtimeban_cache {
 
 CMD_BIND(neonserv_cmd_addtimeban) {
     int duration = strToTime(user, argv[1]);
-    if(duration < 30) {
-        reply(getTextBot(), user, "NS_TIMEBAN_DURATION_TOO_SHORT", 30);
+    if(duration < 5) {
+        reply(getTextBot(), user, "NS_TIMEBAN_DURATION_TOO_SHORT", 5);
         return;
     }
     struct neonserv_cmd_addtimeban_cache *cache = malloc(sizeof(*cache));
