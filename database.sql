@@ -393,6 +393,7 @@ CREATE TABLE IF NOT EXISTS `helpserv_settings` (
   `helpserv_support` varchar(256) NOT NULL,
   `helpserv_public` varchar(256) DEFAULT NULL,
   `helpserv_intern` varchar(256) DEFAULT NULL,
+  `helpserv_intern_announce` TINYINT(1) NOT NULL,
   PRIMARY KEY (`helpserv_botid`)
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1;
 

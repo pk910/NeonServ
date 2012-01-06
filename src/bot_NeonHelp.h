@@ -31,7 +31,8 @@ struct ChanNode;
 struct NeonHelpNode {
     struct UserNode *user;
     int suppid;
-    char status;
+    char status:6;
+    char announce:2;
     struct NeonHelpNode *next;
     struct ChanNode *logchan;
     char **log;
