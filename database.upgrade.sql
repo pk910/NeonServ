@@ -119,3 +119,7 @@ CREATE TABLE IF NOT EXISTS `helpserv_settings` (
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1;
 
 -- version: 11
+
+ALTER TABLE `helpserv_requests` ADD `botid` INT( 11 ) NOT NULL AFTER `id`;
+
+-- version: 12

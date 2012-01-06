@@ -27,8 +27,10 @@
 #include "IRCParser.h"
 #include "bot_NeonHelp.h"
 #include "lang.h"
+#include "tools.h"
 
 CMD_BIND(neonhelp_cmd_delete);
 CMD_BIND(neonhelp_cmd_next);
+CMD_BIND(neonhelp_cmd_requests);
 
 #endif

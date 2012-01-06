@@ -369,6 +369,7 @@ UNIQUE (
 
 CREATE TABLE IF NOT EXISTS `helpserv_requests` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
+  `botid` INT(11) NOT NULL,
   `host` varchar(200) NOT NULL,
   `hand` varchar(50) NOT NULL,
   `nick` varchar(50) NOT NULL,

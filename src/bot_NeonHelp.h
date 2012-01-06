@@ -23,11 +23,18 @@
 #define botclass_helpnode botclassvalue1 
 #define SOCKET_HAVE_HELPNODE SOCKET_HAVE_BOTCLASSVALUE1
 
+#define LOGBUFFERLINES 20
+
+struct UserNode;
+struct ChanNode;
+
 struct NeonHelpNode {
     struct UserNode *user;
     int suppid;
     char status;
     struct NeonHelpNode *next;
+    struct ChanNode *logchan;
+    char **log;
 };
 
 void init_NeonHelp();

@@ -16,7 +16,7 @@
  */
 
 #include "mysqlConn.h"
-#define DATABASE_VERSION "11"
+#define DATABASE_VERSION "12"
 
 struct used_result {
     MYSQL_RES *result;
