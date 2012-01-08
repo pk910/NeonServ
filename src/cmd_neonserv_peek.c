@@ -59,7 +59,7 @@ static void neonserv_cmd_peek_async1(struct ClientSocket *client, struct ClientS
             op_count++;
         else if(chanuser->flags & CHANUSERFLAG_VOICED)
             voice_count++;
-        else if(chanuser->flags & CHANUSERFLAG_VOICED)
+        else if(chanuser->flags & CHANUSERFLAG_INVISIBLE)
             invi_count++;
         else
             normal_count++;
