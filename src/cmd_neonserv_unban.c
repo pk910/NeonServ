@@ -63,7 +63,7 @@ CMD_BIND(neonserv_cmd_unban) {
         if(is_valid_nick(mask)) {
             struct UserNode *cuser = getUserByNick(mask);
             if(!cuser) {
-                cuser = createTempUser(mask);
+                cuser = createTempUserMask(mask);
 				if(!cuser) {
 					break; //internal bot error
 				}
