@@ -53,6 +53,10 @@ CMD_BIND(neonserv_cmd_invite) {
     struct UserNode *cuser = getUserByNick(argv[0]);
     if(!cuser) {
         cuser = createTempUser(argv[0]);
+		if(!cuser) {
+            reply(getTextBot(), user, "NS_USER_UNKNOWN", argv[0]);
+            return;
+        }
         cuser->flags |= USERFLAG_ISTMPUSER;
     } else if(getChanUser(cuser, chan)) {
         reply(getTextBot(), user, "NS_INVITE_ON_CHAN", cuser->nick, chan->name);

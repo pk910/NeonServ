@@ -64,6 +64,9 @@ CMD_BIND(neonserv_cmd_unban) {
             struct UserNode *cuser = getUserByNick(mask);
             if(!cuser) {
                 cuser = createTempUser(mask);
+				if(!cuser) {
+					break; //internal bot error
+				}
                 cuser->flags |= USERFLAG_ISTMPUSER;
                 get_userauth(cuser, neonserv_cmd_unban_userauth_lookup, cache);
                 cache->pending_whos++;

@@ -244,6 +244,9 @@ struct UserNode* createTempUser(const char *mask) {
     for(i = 0; i < strlen(mask)+1; i++) {
         if(cmask[i] == '!') {
             cmask[i] = 0;
+			if(!is_valid_nick(cmask)) {
+				return NULL;
+			}
             user = malloc(sizeof(*user));
             if (!user)
             {
