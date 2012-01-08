@@ -24,10 +24,10 @@ void timeq_tick() {
     time_t now = time(0);
     for(entry = timeq_events; entry; entry = next) {
         if(entry->execute <= now) {
-            entry->callback(entry->data);
             next = entry->next;
             if(timeq_events == entry)
                 timeq_events = next;
+            entry->callback(entry->data);
             free(entry);
         } else
             break;
