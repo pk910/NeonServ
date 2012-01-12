@@ -133,7 +133,7 @@ static void neonserv_cmd_access_async1(struct ClientSocket *client, struct Clien
             else
                 reply(textclient, user, "NS_A_LACKS_ACCESS_BUT_GOD_NICK", auth, chan->name);
         } else
-            reply(textclient, user, "NS_NOT_ON_USERLIST", nick, chan->name);
+            reply(textclient, user, "NS_NOT_ON_USERLIST", (nick ? nick : auth), chan->name);
     } else
         reply(textclient, user, "NS_NOT_ON_USERLIST", (nick ? nick : auth), chan->name);
     if(target && (target->flags & USERFLAG_ISIRCOP))
