@@ -82,6 +82,8 @@ char* generate_banmask(struct UserNode *user, char *buffer);
 char* make_banmask(char *input, char* buffer);
 int isFakeHost(char *host);
 
+int mask_match(char *mask, struct UserNode *user);
+
 unsigned long crc32(const char *text);
 
 void init_tools();

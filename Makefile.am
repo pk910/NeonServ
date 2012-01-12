@@ -19,6 +19,7 @@ neonserv_SOURCES = src/version.c \
       src/ChanUser.c \
       src/ModeNode.c \
       src/BanNode.c \
+      src/IPNode.c \
       src/WHOHandler.c \
       src/modcmd.c \
       src/mysqlConn.c \

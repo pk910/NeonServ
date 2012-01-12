@@ -37,6 +37,7 @@
 
 struct ChanUser;
 struct language;
+struct IPNode;
 
 struct UserNode {
     char nick[NICKLEN+1];
@@ -44,6 +45,7 @@ struct UserNode {
     char host[HOSTLEN+1];
     char realname[REALLEN+1];
     char auth[AUTHLEN+1];
+    struct IPNode *ip;
     unsigned int flags;
     time_t created, last_who;
     struct ChanUser *channel;
