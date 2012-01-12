@@ -37,6 +37,7 @@
 #include "EventLogger.h"
 #include "bots.h"
 #include "bot_NeonServ.h"
+#include "ConfigParser.h"
 
 CMD_BIND(neonserv_cmd_access);
 CMD_BIND(neonserv_cmd_addban);
@@ -50,6 +51,8 @@ CMD_BIND(neonserv_cmd_chanservsync);
 CMD_BIND(neonserv_cmd_clvl);
 CMD_BIND(neonserv_cmd_csuspend);
 CMD_BIND(neonserv_cmd_cunsuspend);
+CMD_BIND(neonserv_cmd_dehalfop);
+CMD_BIND(neonserv_cmd_dehalfopall);
 CMD_BIND(neonserv_cmd_delban);
 CMD_BIND(neonserv_cmd_delme);
 CMD_BIND(neonserv_cmd_delrank);
@@ -63,6 +66,8 @@ CMD_BIND(neonserv_cmd_downall);
 CMD_BIND(neonserv_cmd_events);
 CMD_BIND(neonserv_cmd_extscript);
 CMD_BIND(neonserv_cmd_giveowner);
+CMD_BIND(neonserv_cmd_halfop);
+CMD_BIND(neonserv_cmd_halfopall);
 CMD_BIND(neonserv_cmd_help);
 CMD_BIND(neonserv_cmd_info);
 CMD_BIND(neonserv_cmd_invite);
