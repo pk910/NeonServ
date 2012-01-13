@@ -23,6 +23,10 @@ struct trigger_cache;
 struct ModeNode;
 struct NeonSpamSettings;
 
+#ifdef HAVE_THREADS
+extern pthread_mutex_t cache_sync;
+#endif
+
 #define CHANFLAG_RECEIVED_USERLIST  0x01
 #define CHANFLAG_REQUESTED_CHANINFO 0x02
 #define CHANFLAG_CHAN_REGISTERED    0x04

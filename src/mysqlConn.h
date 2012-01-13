@@ -23,8 +23,6 @@
 
 #define MYSQLMAXLEN 1024
 
-extern MYSQL *mysql_conn;
-
 void check_mysql();
 MYSQL_RES *mysql_use();
 void mysql_free();
@@ -34,5 +32,6 @@ void show_mysql_error();
 void printf_mysql_query(const char *text, ...) PRINTF_LIKE(1, 2);
 void printf_long_mysql_query(int len, const char *text, ...) PRINTF_LIKE(2, 3);
 char* escape_string(const char *str);
+MYSQL *get_mysql_conn();
 
 #endif
