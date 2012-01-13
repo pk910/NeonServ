@@ -25,7 +25,7 @@ CMD_BIND(global_cmd_netinfo) {
     reply(getTextBot(), user, "NS_NETINFO_HEADER");
     char tmp[MAXLEN];
     struct Table *table;
-    table = table_init(2, 18, 0);
+    table = table_init(2, 19, 0);
     char *content[2];
     
     content[0] = get_language_string(user, "NS_NETINFO_UPTIME");
@@ -143,6 +143,13 @@ CMD_BIND(global_cmd_netinfo) {
     sprintf(tmp, "*     %.2f kB", mysql_length[4] / 1024);
     content[1] = tmp;
     table_add(table, content);
+    
+    #ifdef HAVE_THREADS
+    content[0] = get_language_string(user, "NS_NETINFO_THREADS");
+    sprintf(tmp, "%d (current tid: %lu)", running_threads, syscall(SYS_gettid));
+    content[1] = tmp;
+    table_add(table, content);
+    #endif
     
     if(strcmp(revision, ""))
         sprintf(tmp, "%s.%d  (%s)", NEONSERV_VERSION, patchlevel, revision);
