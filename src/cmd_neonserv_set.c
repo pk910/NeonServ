@@ -160,6 +160,7 @@ CMD_BIND(neonserv_cmd_set) {
         while(channel_settings[i].setting) {
             if((channel_settings[i].valid & NS_VALID_IF_HALFOP) && !with_halfops) {
                 j++;
+                i++;
                 continue;
             }
             if(channel_settings[i].chanfield)
