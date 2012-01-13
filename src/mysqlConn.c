@@ -20,7 +20,7 @@
 
 struct mysql_conn_struct {
     unsigned long tid;
-    MYSQL *mysql_conn = NULL;
+    MYSQL *mysql_conn;
     struct used_result *used_results;
     struct escaped_string *escaped_strings;
     struct mysql_conn_struct *next;
@@ -271,7 +271,7 @@ struct mysql_conn_struct *get_mysql_conn_struct() {
             return mysql_conn;
         }
     }
-    mysql_conn = malloc(*mysql_conn);
+    mysql_conn = malloc(sizeof(*mysql_conn));
     mysql_conn->mysql_conn = mysql_init(NULL);
     mysql_conn->tid = tid;
     mysql_conn->used_results = NULL;

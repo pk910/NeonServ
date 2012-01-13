@@ -36,7 +36,7 @@ CMD_BIND(global_cmd_addbot) {
         return;
     }
     printf_mysql_query("INSERT INTO `bots` (`nick`, `botclass`) VALUES ('%s', '%d')", escape_string(argv[0]), botid);
-    botid = (int) mysql_insert_id(mysql_conn);
+    botid = (int) mysql_insert_id(get_mysql_conn());
     reply(getTextBot(), user, "NS_ADDBOT_DONE", argv[0], botid);
     logEvent(event);
 }

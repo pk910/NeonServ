@@ -136,6 +136,7 @@ main:
     statistics_enabled = get_int_field("statistics.enable");
     
     queue_init();
+    init_sockets();
     init_timeq();
     init_lang();
     ssl_init();

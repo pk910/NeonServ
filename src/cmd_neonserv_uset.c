@@ -79,7 +79,7 @@ CMD_BIND(neonserv_cmd_uset) {
                             userid = atoi(row[0]);
                         } else {
                             printf_mysql_query("INSERT INTO `users` (`user_user`) VALUES ('%s')", escape_string(user->auth));
-                            userid = (int) mysql_insert_id(mysql_conn);
+                            userid = (int) mysql_insert_id(get_mysql_conn());
                         }
                         printf_mysql_query("INSERT INTO `noinvite` (`uid`, `cid`) VALUES ('%d', '%d')", userid, chan->channel_id);
                         noinvite = 1;
