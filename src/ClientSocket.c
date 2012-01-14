@@ -447,6 +447,7 @@ void socket_loop(int timeout_seconds) {
                 is_synchronized = 0;
                 DESYNCHRONIZE(synchronized_recv);
                 parse_lines(sock, linesbuf, used);
+                whohandler_end_of_recv(sock); //WHOHandler hack (unlock WHOQueue mutexes)
                 #else
                 int used = parse_lines(sock, sock->buffer, sock->bufferpos);
                 if(used == sock->bufferpos + 1) {
