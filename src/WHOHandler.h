@@ -31,7 +31,8 @@ typedef USERAUTH_CALLBACK(userauth_callback_t);
 
 void clear_whoqueue(struct ClientSocket *client);
 #if HAVE_THREADS
-void whohandler_end_of_recv(struct ClientSocket *client);
+void whohandler_start_of_recv(struct ClientSocket *client, unsigned long tid);
+void whohandler_end_of_recv(struct ClientSocket *client, unsigned long tid);
 #endif
 void recv_whohandler_354(struct ClientSocket *client, char **argv, unsigned int argc);
 void recv_whohandler_315(struct ClientSocket *client, char **argv, unsigned int argc);
