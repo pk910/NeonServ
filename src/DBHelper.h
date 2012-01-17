@@ -39,5 +39,7 @@ char *getBanAffectingMask(struct ChanNode *chan, char *mask); //returns bans tha
 
 int renameAccount(char *oldauth, char *newauth);
 
+void deleteUser(int userid);
+
 void init_DBHelper();
 #endif

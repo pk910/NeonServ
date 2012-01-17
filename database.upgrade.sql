@@ -134,3 +134,9 @@ UPDATE `channels` SET `channel_canhalfop` = '150',
 `channel_gethalfop` = '150' WHERE `channel_name` = 'defaults';
 
 -- version: 14
+
+ALTER TABLE `users` ADD `user_registered` INT( 20 ) NOT NULL ,
+ADD `user_lastcheck` INT( 20 ) NOT NULL;
+
+-- version: 15
+
