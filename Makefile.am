@@ -133,6 +133,7 @@ neonserv_SOURCES = src/version.c \
       src/cmd_neonserv_dehalfop.c \
       src/cmd_neonserv_halfopall.c \
       src/cmd_neonserv_dehalfopall.c \
+      src/cmd_neonhelp_stats.c \
       src/cmd_funcmds.c \
       src/ConfigParser.c \
       src/QServer.c
