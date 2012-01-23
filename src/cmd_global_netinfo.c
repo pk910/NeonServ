@@ -146,7 +146,7 @@ CMD_BIND(global_cmd_netinfo) {
     
     #ifdef HAVE_THREADS
     content[0] = get_language_string(user, "NS_NETINFO_THREADS");
-    sprintf(tmp, "%d (current tid: %lu)", running_threads, syscall(SYS_gettid));
+    sprintf(tmp, "%d (current thread: %i)", running_threads, getCurrentThreadID());
     content[1] = tmp;
     table_add(table, content);
     #endif

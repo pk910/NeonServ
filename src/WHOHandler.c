@@ -242,7 +242,7 @@ static void _recv_whohandler_354(struct ClientSocket *client, char **argv, unsig
     struct WHOQueueEntry* entry = getNextWHOQueueEntry(client, type, 0);
     if(entry == NULL) return;
     #ifdef HAVE_THREADS
-    unsigned long tid = syscall(SYS_gettid);
+    unsigned int tid = (unsigned int) pthread_self_tid();
     while(!clientsocket_parseorder_top(tid)) {
         usleep(1000); //1ms
     }
@@ -338,7 +338,7 @@ static void _recv_whohandler_315(struct ClientSocket *client, char **argv, unsig
     struct WHOQueueEntry* entry = getNextWHOQueueEntry(client, type, 0);
     if(entry == NULL) return;
     #ifdef HAVE_THREADS
-    unsigned long tid = syscall(SYS_gettid);
+    unsigned int tid = (unsigned int) pthread_self_tid();
     while(!clientsocket_parseorder_top(tid)) {
         usleep(1000); //1ms
     }

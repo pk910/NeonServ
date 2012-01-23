@@ -27,6 +27,7 @@ Makefile
 missing
 stamp-h1
 neonserv
-neonserv.exe
+neonserv*.exe
 libmysql.dll
+pthreadGC2.dll
 motd.txt
