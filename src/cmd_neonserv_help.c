@@ -63,15 +63,15 @@ CMD_BIND(neonserv_cmd_help) {
             case '$':
                 switch(row[0][i+1]) {
                     case 'b':
-                        sendBuf[sendBufPos++] = '\002';
+                        sendBuf[sendBufPos++] = 2;
                         i++;
                         break;
                     case 'k':
-                        sendBuf[sendBufPos++] = '\003';
+                        sendBuf[sendBufPos++] = 3;
                         i++;
                         break;
                     case 'u':
-                        sendBuf[sendBufPos++] = '\031';
+                        sendBuf[sendBufPos++] = 31;
                         i++;
                         break;
                     case 'C':
