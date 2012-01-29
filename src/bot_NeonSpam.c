@@ -66,7 +66,6 @@ static const struct default_language_entry msgtab[] = {
 };
 
 static unsigned int convertNeonSpamSettingsToFlags(char *str);
-static int loadNeonSpamSettings(struct ChanNode *chan);
 static void createSpamNode(struct ChanUser *chanuser);
 static void freeJoinNode(struct NeonSpamJoinNode *joinnode);
 static struct NeonSpamJoinNode *getNeonSpamJoinNode(struct ChanUser *chanuser);
@@ -223,7 +222,7 @@ static unsigned int convertNeonSpamSettingsToFlags(char *str) {
     return flags;
 }
 
-static int loadNeonSpamSettings(struct ChanNode *chan) {
+int loadNeonSpamSettings(struct ChanNode *chan) {
     if(chan->spam_settings) return 0;
     struct NeonSpamSettings *settings = malloc(sizeof(*settings));
     if(!settings) {

@@ -137,6 +137,7 @@ static const struct {
 #define MAX_QUERY_LEN 1024
 CMD_BIND(neonspam_cmd_set) {
     int i, j;
+    loadNeonSpamSettings(chan);
     if(argc && !strcmp(argv[0], "defaults")) {
         //reset channel settings
         int uaccess = getChannelAccess(user, chan);

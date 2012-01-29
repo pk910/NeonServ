@@ -20,6 +20,8 @@
 
 #include "main.h"
 
+struct ChanNode;
+
 //SPAMSCAN
 #define SPAMSETTINGS_SPAMSCAN           0x000001
 #define SPAMSETTINGS_SPAMSCAN_OPS       0x000002
@@ -143,5 +145,6 @@ void free_NeonSpam();
 
 void freeNeonSpamSettings(struct NeonSpamSettings *settings);
 char* convertNeonSpamSettingsToString(unsigned int flags, char *buffer);
+int loadNeonSpamSettings(struct ChanNode *chan);
 
 #endif
