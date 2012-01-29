@@ -11,6 +11,7 @@ neonserv_SOURCES = src/version.c \
       src/EventLogger.c \
       src/IRCEvents.c \
       src/main.c \
+      src/signal.c \
       src/ChanNode.c \
       src/IRCParser.c \
       src/ClientSocket.c \
