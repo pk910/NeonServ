@@ -357,6 +357,8 @@ struct UserNode* createTempUserMask(const char *mask) {
                 return NULL;
             }
             strcpy(user->host, cmask);
+            strncpy(user->nick, cmask, NICKLEN);
+            user->nick[NICKLEN] = 0;
             user->created = time(0);
             user->ident[0] = 0;
             user->host[0] = 0;
@@ -365,7 +367,7 @@ struct UserNode* createTempUserMask(const char *mask) {
             user->flags = USERFLAG_ISSERVER;
             user->channel = NULL;
             user->last_who = 0;
-            return user;
+            break;
         } else if(cmask[i] == '@') {
             if(user == NULL) return NULL;
             cmask[i] = 0;
