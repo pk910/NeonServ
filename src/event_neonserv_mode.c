@@ -67,6 +67,7 @@ static USERLIST_CALLBACK(neonserv_event_mode_userlist_lookup) {
         }
         free(cache->argv);
     }
+    free(cache->modes);
     free(cache);
 }
 
