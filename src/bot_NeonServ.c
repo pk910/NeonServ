@@ -374,6 +374,12 @@ static const struct default_language_entry msgtab[] = {
     {"NS_MODCMD_HEADER", "$bSettings for command %s:$b"}, /* {ARGS: "access"} */
     {"NS_MODCMD_OUTRANKED", "$b%s$b outranks you. (required access: %d)"}, /* {ARGS: "die", 1000} */
     {"NS_MODCMD_STATIC_FLAG", "This Flag is added statically. It can't be modified manually."},
+    {"NS_MEMINFO_DISABLED", "Memory Debugger is disabled!"},
+    {"NS_MEMINFO_NAME", "Name"},
+    {"NS_MEMINFO_COUNT", "Count"},
+    {"NS_MEMINFO_SIZE", "Size"},
+    {"NS_MEMINFO_LINE", "Line"},
+    {"NS_MEMINFO_TOTAL", "Total"},
     {NULL, NULL}
 };
 

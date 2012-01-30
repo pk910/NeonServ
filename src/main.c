@@ -149,6 +149,10 @@ main:
     signal(SIGSEGV, sighandler);
     signal(SIGTERM, sighandler);
     
+    #ifdef ENABLE_MEMORY_DEBUG
+    initMemoryDebug();
+    #endif
+    
     start_time = time(0);
     
     #ifdef WIN32
