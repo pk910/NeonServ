@@ -112,6 +112,7 @@ static const struct {
     {"OPLOG",               CMDFLAG_OPLOG},
     {"FUNCMD",              CMDFLAG_FUNCMD},
     {"ESCAPED_ARGS",        CMDFLAG_ESCAPE_ARGS},       //allows arguments to be escaped ("a\ b" = "a b" as one argument)
+    {"NO_CROSSCHAN",        CMDFLAG_NO_CROSSCHAN},
     {NULL, 0}
 };
 

@@ -35,6 +35,7 @@
 #define CMDFLAG_TEMPONARY_BIND          0x1000
 #define CMDFLAG_FUNCMD                  0x2000
 #define CMDFLAG_ESCAPE_ARGS             0x4000
+#define CMDFLAG_NO_CROSSCHAN            0x8000
 
 struct ClientSocket;
 struct UserNode;
