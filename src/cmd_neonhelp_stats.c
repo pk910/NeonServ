@@ -83,5 +83,6 @@ CMD_BIND(neonhelp_cmd_stats) {
         }
         if(table->entrys == 1)
             reply(getTextBot(), user, "NS_TABLE_NONE");
+        table_free(table);
     }
 }

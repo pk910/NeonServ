@@ -78,7 +78,7 @@ CMD_BIND(global_cmd_commands) {
     for(i = 0; i < table->entrys; i++) {
         reply(getTextBot(), user, table_lines[i]);
     }
-    
+    table_free(table);
 }
 
 static int global_cmd_commands_sort(const void *a, const void *b) {

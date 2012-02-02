@@ -186,4 +186,5 @@ static void neonserv_cmd_myaccess_async1(struct ClientSocket *client, struct Cli
     } else {
         reply(textclient, user, "NS_MYACCESS_COUNT", auth, total_count, owner_count);
     }
+    table_free(table);
 }

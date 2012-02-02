@@ -69,4 +69,5 @@ CMD_BIND(global_cmd_bots) {
     for(i = 0; i < table->entrys; i++) {
         reply(getTextBot(), user, table_lines[i]);
     }
+    table_free(table);
 }
