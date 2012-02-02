@@ -57,6 +57,7 @@ static USERLIST_CALLBACK(neonserv_cmd_dehalfop_userlist_lookup) {
     for(i = 0; i < cache->argc; i++) {
         free(cache->argv[i]);
     }
+    free(cache->argv);
     free(cache);
 }
 
