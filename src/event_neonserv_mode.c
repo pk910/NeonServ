@@ -131,7 +131,8 @@ static void neonserv_event_mode_async1(struct ClientSocket *client, struct UserN
                 caccess = getChannelAccess(cuser, chan);
                 if(modes[i] == 'o' && !add && cuser == client->user) {
                     //someone deopped the bot???
-                    requestOp(client->user, chan);
+                    if(!neonserv_cmd_mode_botwar_detect(client, user, chan))
+						requestOp(client->user, chan);
                 }
                 if((modes[i] == 'o' || (modes[i] == 'h' && !with_halfops)) && !(add && isBot(cuser))) {
                     if(uaccess < db_canop) {
