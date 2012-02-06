@@ -40,6 +40,7 @@
 #include <sys/wait.h>
 #endif
 #include <unistd.h>
+#include <getopt.h>
 #include <stdarg.h>
 #include <sys/time.h>
 #include <time.h>
