@@ -24,9 +24,10 @@ struct memoryInfoFiles {
     struct memoryInfoFiles *next;
 };
 
-struct memoryInfoFiles *getMemoryInfoFiles();
-void freeMemoryInfoFiles(struct memoryInfoFiles *files);
-
+#ifndef DND_FUNCTIONS
+/* MODULAR ACCESSIBLE */ struct memoryInfoFiles *getMemoryInfoFiles();
+/* MODULAR ACCESSIBLE */ void freeMemoryInfoFiles(struct memoryInfoFiles *files);
+#endif
 
 struct memoryInfoLines {
     unsigned int line;
@@ -35,8 +36,9 @@ struct memoryInfoLines {
     struct memoryInfoLines *next;
 };
 
-struct memoryInfoLines *getMemoryInfoLines(const char *filename);
-void freeMemoryInfoLines(struct memoryInfoLines *lines);
-
+#ifndef DND_FUNCTIONS
+/* MODULAR ACCESSIBLE */ struct memoryInfoLines *getMemoryInfoLines(const char *filename);
+/* MODULAR ACCESSIBLE */ void freeMemoryInfoLines(struct memoryInfoLines *lines);
+#endif
 
 #endif

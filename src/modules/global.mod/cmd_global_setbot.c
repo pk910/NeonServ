@@ -151,7 +151,7 @@ static int global_cmd_setbot_active(struct UserNode *user, MYSQL_ROW bot, char *
                 struct ClientSocket *client;
                 for(client = getBots(0, NULL); client; client = getBots(0, client)) {
                     if(client->clientid == atoi(bot[15])) {
-                        unbind_botwise_allcmd(client->clientid);
+                        unbind_botwise_allcmd(0, client->clientid);
                         close_socket(client);
                         break;
                     }

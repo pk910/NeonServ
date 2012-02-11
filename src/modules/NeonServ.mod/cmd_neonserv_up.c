@@ -60,7 +60,6 @@ static void neonserv_cmd_up_async1(struct ClientSocket *client, struct ClientSoc
         reply(getTextBot(), user, "NS_NOT_ON_CHANNEL_YOU", chan->name);
         return;
     }
-    check_mysql();
     loadChannelSettings(chan);
     MYSQL_RES *res, *default_res;
     MYSQL_ROW row, default_row;

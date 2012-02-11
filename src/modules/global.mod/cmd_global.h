@@ -16,6 +16,7 @@
  */
 #ifndef _cmd_global_h
 #define _cmd_global_h
+#include "../module.h"
 #include "main.h"
 #include "modcmd.h"
 #include "IRCParser.h"
@@ -36,6 +37,8 @@
 #include "version.h"
 #include "EventLogger.h"
 #include "bots.h"
+
+void register_commands();
 
 CMD_BIND(global_cmd_addbot);
 CMD_BIND(global_cmd_bind);

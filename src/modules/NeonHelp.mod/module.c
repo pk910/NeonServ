@@ -1,4 +1,4 @@
-/* commands.h - NeonServ v5.3
+/* module.c - NeonServ v5.3
  * Copyright (C) 2011-2012  Philipp Kreil (pk910)
  * 
  * This program is free software: you can redistribute it and/or modify
@@ -14,10 +14,25 @@
  * You should have received a copy of the GNU General Public License 
  * along with this program. If not, see <http://www.gnu.org/licenses/>. 
  */
-#ifndef _commands_h
-#define _commands_h
-#include "main.h"
+#include "../module.h"
+#include "bot_NeonHelp.h"
+#include "cmd_neonhelp.h"
 
-void register_commands();
+static int module_initialize() {
+    register_commands();
+    return 0;
+}
 
-#endif
+static void module_start(int type) {
+    init_NeonHelp(type);
+}
+
+static void module_loop() {
+    loop_NeonHelp();
+}
+
+static void module_stop(int type) {
+    free_NeonHelp(type);
+}
+
+MODULE_HEADER(module_initialize, module_start, module_loop, module_stop);

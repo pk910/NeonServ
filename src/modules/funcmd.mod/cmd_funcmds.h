@@ -1,4 +1,4 @@
-/* bot_DummyServ.h - NeonServ v5.3
+/* cmd_funcmds.h - NeonServ v5.3
  * Copyright (C) 2011-2012  Philipp Kreil (pk910)
  * 
  * This program is free software: you can redistribute it and/or modify
@@ -14,13 +14,19 @@
  * You should have received a copy of the GNU General Public License 
  * along with this program. If not, see <http://www.gnu.org/licenses/>. 
  */
-#ifndef _bot_DummyServ_h
-#define _bot_DummyServ_h
-
+#ifndef _cmd_funcmds_h
+#define _cmd_funcmds_h
+#include "../module.h"
 #include "main.h"
+#include "modcmd.h"
 
-void init_DummyServ();
-void loop_DummyServ();
-void free_DummyServ();
+void init_funcmds();
+void register_commands();
+
+CMD_BIND(funcmd_ping);
+CMD_BIND(funcmd_pong);
+CMD_BIND(funcmd_dice);
+CMD_BIND(funcmd_8ball);
+CMD_BIND(funcmd_cookie);
 
 #endif

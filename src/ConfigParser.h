@@ -19,9 +19,10 @@
 #define _ConfigParser_h
 #include "main.h"
 
+#ifndef DND_FUNCTIONS
 int loadConfig(const char *filename);
-int get_int_field(char *field_path);
-char *get_string_field(char *field_path);
+/* MODULAR ACCESSIBLE */ int get_int_field(char *field_path);
+/* MODULAR ACCESSIBLE */ char *get_string_field(char *field_path);
 void free_loaded_config();
-
+#endif
 #endif

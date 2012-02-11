@@ -139,9 +139,9 @@ struct NeonSpamJoinNode {
     struct NeonSpamJoinNode *next;
 };
 
-void init_NeonSpam();
+void init_NeonSpam(int type);
 void loop_NeonSpam();
-void free_NeonSpam();
+void free_NeonSpam(int type);
 
 void freeNeonSpamSettings(struct NeonSpamSettings *settings);
 char* convertNeonSpamSettingsToString(unsigned int flags, char *buffer);

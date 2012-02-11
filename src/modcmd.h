@@ -49,6 +49,7 @@ typedef void trigger_callback_t(int clientid, struct ChanNode *chan, char *trigg
 struct cmd_function {
     char *name;
     int botid;
+    int module_id;
     cmd_bind_t *func;
     unsigned int flags;
     int paramcount;
@@ -83,54 +84,49 @@ struct trigger_cache {
     struct trigger_cache *next;
 };
 
+#define get_prefered_bot(BOTID) get_botwise_prefered_bot(BOTID, 0)
+#define changeChannelTrigger(BOTID,CHAN,NEW) changeBotwiseChannelTrigger(BOTID, 0, CHAN, NEW)
+#define bind_cmd_to_function(BOTID,CMD,FUNC) bind_botwise_cmd_to_function(BOTID, 0, CMD, FUNC)
+#define bind_cmd_to_command(BOTID,CMD,FUNC) bind_botwise_cmd_to_command(BOTID, 0, CMD, FUNC)
+#define unbind_cmd(BOTID,CMD) unbind_botwise_cmd(BOTID, 0, CMD)
+#define unbind_allcmd(BOTID) unbind_botwise_allcmd(BOTID, 0)
+#define bind_set_parameters(BOTID,CMD,PARAMETERS) bind_botwise_set_parameters(BOTID, 0, CMD, PARAMETERS)
+#define bind_set_global_access(BOTID,CMD,GACCESS) bind_botwise_set_global_access(BOTID, 0, CMD, GACCESS)
+#define bind_set_channel_access(BOTID,CMD,CACCESS) bind_botwise_set_channel_access(BOTID, 0, CMD, CACCESS)
+#define bind_set_bind_flags(BOTID,CMD,FLAGS) bind_botwise_set_bind_flags(BOTID, 0, CMD, FLAGS)
+#define find_cmd_binding(BOTID,CMD) find_botwise_cmd_binding(BOTID, 0, CMD)
+#define bind_unbound_required_functions(BOTID) bind_botwise_unbound_required_functions(BOTID, 0)
+
+
+#ifndef DND_FUNCTIONS
 extern int statistics_commands;
 
 void init_modcmd();
 void free_modcmd();
 
-#define get_prefered_bot(BOTID) get_botwise_prefered_bot(BOTID, 0)
-struct ClientSocket* get_botwise_prefered_bot(int botid, int clientid);
+/* MODULAR ACCESSIBLE */ struct ClientSocket* get_botwise_prefered_bot(int botid, int clientid);
 
-int register_command(int botid, char *name, cmd_bind_t *func, int paramcount, char *channel_access, int global_access, unsigned int flags);
-int set_trigger_callback(int botid, trigger_callback_t *func);
+/* MODULAR ACCESSIBLE */ int register_command(int botid, char *name, int module_id, cmd_bind_t *func, int paramcount, char *channel_access, int global_access, unsigned int flags);
+/* MODULAR ACCESSIBLE */ int set_trigger_callback(int botid, int module_id, trigger_callback_t *func);
 
-int flush_trigger_cache(int botid, int clientid);
+/* MODULAR ACCESSIBLE */ int flush_trigger_cache(int botid, int clientid);
+/* MODULAR ACCESSIBLE */ int changeBotwiseChannelTrigger(int botid, int clientid, struct ChanNode *chan, char *new_trigger);
+/* MODULAR ACCESSIBLE */ int bind_botwise_cmd_to_function(int botid, int clientid, char *cmd, struct cmd_function *func);
+/* MODULAR ACCESSIBLE */ int bind_botwise_cmd_to_command(int botid, int clientid, char *cmd, char *func);
+/* MODULAR ACCESSIBLE */ int unbind_botwise_cmd(int botid, int clientid, char *cmd);
+/* MODULAR ACCESSIBLE */ int unbind_botwise_allcmd(int botid, int clientid);
+/* MODULAR ACCESSIBLE */ void bind_botwise_set_parameters(int botid, int clientid, char *cmd, char *parameters);
+/* MODULAR ACCESSIBLE */ void bind_botwise_set_global_access(int botid, int clientid, char *cmd, int gaccess);
+/* MODULAR ACCESSIBLE */ void bind_botwise_set_channel_access(int botid, int clientid, char *cmd, char *chanaccess);
+/* MODULAR ACCESSIBLE */ void bind_botwise_set_bind_flags(int botid, int clientid, char *cmd, unsigned int flags);
+/* MODULAR ACCESSIBLE */ struct cmd_binding *find_botwise_cmd_binding(int botid, int clientid, char *cmd);
+/* MODULAR ACCESSIBLE */ void bind_botwise_unbound_required_functions(int botid, int clientid);
+/* MODULAR ACCESSIBLE */ struct cmd_function *find_cmd_function(int botid, char *name);
+/* MODULAR ACCESSIBLE */ struct ClientSocket *getTextBot();
+/* MODULAR ACCESSIBLE */ void register_command_alias(int botid, char *alias);
+/* MODULAR ACCESSIBLE */ struct cmd_binding *getAllBinds(struct cmd_binding *last);
 
-#define changeChannelTrigger(BOTID,CHAN,NEW) changeBotwiseChannelTrigger(BOTID, 0, CHAN, NEW)
-int changeBotwiseChannelTrigger(int botid, int clientid, struct ChanNode *chan, char *new_trigger);
+void unregister_module_commands(int module_id);
 
-#define bind_cmd_to_function(BOTID,CMD,FUNC) bind_botwise_cmd_to_function(BOTID, 0, CMD, FUNC)
-int bind_botwise_cmd_to_function(int botid, int clientid, char *cmd, struct cmd_function *func);
-
-#define bind_cmd_to_command(BOTID,CMD,FUNC) bind_botwise_cmd_to_command(BOTID, 0, CMD, FUNC)
-int bind_botwise_cmd_to_command(int botid, int clientid, char *cmd, char *func);
-
-#define unbind_cmd(BOTID,CMD) unbind_botwise_cmd(BOTID, 0, CMD)
-int unbind_botwise_cmd(int botid, int clientid, char *cmd);
-
-int unbind_botwise_allcmd(int clientid);
-
-#define bind_set_parameters(BOTID,CMD,PARAMETERS) bind_botwise_set_parameters(BOTID, 0, CMD, PARAMETERS)
-void bind_botwise_set_parameters(int botid, int clientid, char *cmd, char *parameters);
-
-#define bind_set_global_access(BOTID,CMD,GACCESS) bind_botwise_set_global_access(BOTID, 0, CMD, GACCESS)
-void bind_botwise_set_global_access(int botid, int clientid, char *cmd, int gaccess);
-
-#define bind_set_channel_access(BOTID,CMD,CACCESS) bind_botwise_set_channel_access(BOTID, 0, CMD, CACCESS)
-void bind_botwise_set_channel_access(int botid, int clientid, char *cmd, char *chanaccess);
-
-#define bind_set_bind_flags(BOTID,CMD,FLAGS) bind_botwise_set_bind_flags(BOTID, 0, CMD, FLAGS)
-void bind_botwise_set_bind_flags(int botid, int clientid, char *cmd, unsigned int flags);
-
-#define find_cmd_binding(BOTID,CMD) find_botwise_cmd_binding(BOTID, 0, CMD)
-struct cmd_binding *find_botwise_cmd_binding(int botid, int clientid, char *cmd);
-
-#define bind_unbound_required_functions(BOTID) bind_botwise_unbound_required_functions(BOTID, 0)
-void bind_botwise_unbound_required_functions(int botid, int clientid);
-
-struct cmd_function *find_cmd_function(int botid, char *name);
-struct ClientSocket *getTextBot();
-void register_command_alias(int botid, char *alias);
-struct cmd_binding *getAllBinds(struct cmd_binding *last);
-
+#endif
 #endif

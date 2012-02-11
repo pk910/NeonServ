@@ -18,6 +18,8 @@
 #include "mysqlConn.h"
 #define DATABASE_VERSION "15"
 
+static void show_mysql_error();
+
 struct mysql_conn_struct {
     unsigned int tid;
     MYSQL *mysql_conn;
@@ -46,7 +48,7 @@ static char *mysql_host, *mysql_user, *mysql_pass, *mysql_base;
 static pthread_mutex_t synchronized;
 #endif
 
-void check_mysql() {
+static void check_mysql() {
     MYSQL *mysql_conn = get_mysql_conn();
     int errid;
     if((errid = mysql_ping(mysql_conn))) {
@@ -200,7 +202,7 @@ void free_mysql() {
     mysql_conns = NULL;
 }
 
-void show_mysql_error() {
+static void show_mysql_error() {
     MYSQL *mysql_conn = get_mysql_conn();
     //show mysql_error()
     putlog(LOGLEVEL_ERROR, "MySQL Error: %s\n", mysql_error(mysql_conn));

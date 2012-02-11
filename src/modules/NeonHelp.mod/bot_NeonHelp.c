@@ -105,25 +105,27 @@ static void neonhelp_trigger_callback(int clientid, struct ChanNode *chan, char 
         strcpy(trigger, ((row[1] && *row[1]) ? row[1] : "!"));
 }
 
-static void start_bots() {
+static void start_bots(int type) {
     struct ClientSocket *client;
     MYSQL_RES *res, *res2;
     MYSQL_ROW row;
     
-    printf_mysql_query("SELECT `nick`, `ident`, `realname`, `server`, `port`, `pass`, `textbot`, `id`, `queue`, `ssl`, `bind` FROM `bots` WHERE `botclass` = '%d' AND `active` = '1'", BOTID);
-    res = mysql_use();
-    
-    while ((row = mysql_fetch_row(res)) != NULL) {
-        client = create_socket(row[3], atoi(row[4]), row[10], row[5], row[0], row[1], row[2]);
-        client->flags |= (strcmp(row[6], "0") ? SOCKET_FLAG_PREFERRED : 0);
-        client->flags |= (strcmp(row[8], "0") ? SOCKET_FLAG_USE_QUEUE : 0);
-        client->flags |= (strcmp(row[9], "0") ? SOCKET_FLAG_SSL : 0);
-        client->flags |= SOCKET_FLAG_SILENT;
-        client->botid = BOTID;
-        client->clientid = atoi(row[7]);
-        connect_socket(client);
-        //close old, still opened requests
-        printf_mysql_query("UPDATE `helpserv_requests` SET `status` = '2' WHERE `botid` = '%d'", client->clientid);
+    if(type == MODSTATE_STARTSTOP) {
+        printf_mysql_query("SELECT `nick`, `ident`, `realname`, `server`, `port`, `pass`, `textbot`, `id`, `queue`, `ssl`, `bind` FROM `bots` WHERE `botclass` = '%d' AND `active` = '1'", BOTID);
+        res = mysql_use();
+        
+        while ((row = mysql_fetch_row(res)) != NULL) {
+            client = create_socket(row[3], atoi(row[4]), row[10], row[5], row[0], row[1], row[2]);
+            client->flags |= (strcmp(row[6], "0") ? SOCKET_FLAG_PREFERRED : 0);
+            client->flags |= (strcmp(row[8], "0") ? SOCKET_FLAG_USE_QUEUE : 0);
+            client->flags |= (strcmp(row[9], "0") ? SOCKET_FLAG_SSL : 0);
+            client->flags |= SOCKET_FLAG_SILENT;
+            client->botid = BOTID;
+            client->clientid = atoi(row[7]);
+            connect_socket(client);
+            //close old, still opened requests
+            printf_mysql_query("UPDATE `helpserv_requests` SET `status` = '2' WHERE `botid` = '%d'", client->clientid);
+        }
     }
     
     printf_mysql_query("SELECT `command`, `function`, `parameters`, `global_access`, `chan_access`, `flags` FROM `bot_binds` WHERE `botclass` = '%d'", BOTID);
@@ -508,10 +510,11 @@ static void neonhelp_event_quit(struct UserNode *target, char *reason) {
     }
 }
 
-void init_NeonHelp() {
-    
+void init_NeonHelp(int type) {
     set_bot_alias(BOTID, BOTALIAS);
     start_bots();
+    
+    if(type == MODSTATE_REBIND) return;
     
     //register events
     bind_bot_ready(neonhelp_bot_ready);
@@ -530,8 +533,19 @@ void loop_NeonHelp() {
     
 }
 
-void free_NeonHelp() {
-    
+void free_NeonHelp(int type) {
+    unbind_allcmd(BOTID);
+    if(type == MODSTATE_STARTSTOP) {
+        //disconnect all our bots
+        struct ClientSocket *client;
+        for(client = getBots(0, NULL); client; client = getBots(0, client)) {
+            if(client->botid == BOTID) {
+                unbind_botwise_allcmd(0, client->clientid);
+                close_socket(client);
+                break;
+            }
+        }
+    }
 }
 
 #undef BOTID

@@ -1,4 +1,4 @@
-/* cmd_neonhelp.h - NeonServ v5.3
+/* module.c - NeonServ v5.3
  * Copyright (C) 2011-2012  Philipp Kreil (pk910)
  * 
  * This program is free software: you can redistribute it and/or modify
@@ -14,24 +14,23 @@
  * You should have received a copy of the GNU General Public License 
  * along with this program. If not, see <http://www.gnu.org/licenses/>. 
  */
-#ifndef _cmd_neonhelp_h
-#define _cmd_neonhelp_h
-#include "main.h"
-#include "modcmd.h"
-#include "mysqlConn.h"
-#include "ClientSocket.h"
-#include "UserNode.h"
-#include "ChanNode.h"
-#include "ChanUser.h"
-#include "DBHelper.h"
-#include "IRCParser.h"
-#include "bot_NeonHelp.h"
-#include "lang.h"
-#include "tools.h"
+#include "../module.h"
+#include "bot_DummyServ.h"
 
-CMD_BIND(neonhelp_cmd_delete);
-CMD_BIND(neonhelp_cmd_next);
-CMD_BIND(neonhelp_cmd_requests);
-CMD_BIND(neonhelp_cmd_stats);
+static int module_initialize() {
+    return 0;
+}
 
-#endif
+static void module_start(int type) {
+    init_DummyServ(type);
+}
+
+static void module_loop() {
+    loop_DummyServ();
+}
+
+static void module_stop(int type) {
+    free_DummyServ(type);
+}
+
+MODULE_HEADER(module_initialize, module_start, module_loop, module_stop);

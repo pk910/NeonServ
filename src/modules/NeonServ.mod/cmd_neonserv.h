@@ -16,6 +16,7 @@
  */
 #ifndef _cmd_neonserv_h
 #define _cmd_neonserv_h
+#include "../module.h"
 #include "main.h"
 #include "modcmd.h"
 #include "IRCParser.h"
@@ -38,6 +39,8 @@
 #include "bots.h"
 #include "bot_NeonServ.h"
 #include "ConfigParser.h"
+
+void register_commands();
 
 CMD_BIND(neonserv_cmd_access);
 CMD_BIND(neonserv_cmd_addban);

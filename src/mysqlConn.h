@@ -23,15 +23,14 @@
 
 #define MYSQLMAXLEN 1024
 
-void check_mysql();
-MYSQL_RES *mysql_use();
-void mysql_free();
+#ifndef DND_FUNCTIONS
+/* MODULAR ACCESSIBLE */ MYSQL_RES *mysql_use();
+/* MODULAR ACCESSIBLE */ void mysql_free();
 void init_mysql(char *host, int port, char *user, char *pass, char *base);
 void free_mysql();
-void show_mysql_error();
-void printf_mysql_query(const char *text, ...) PRINTF_LIKE(1, 2);
-void printf_long_mysql_query(int len, const char *text, ...) PRINTF_LIKE(2, 3);
-char* escape_string(const char *str);
-MYSQL *get_mysql_conn();
-
+/* MODULAR ACCESSIBLE */ void printf_mysql_query(const char *text, ...) PRINTF_LIKE(1, 2);
+/* MODULAR ACCESSIBLE */ void printf_long_mysql_query(int len, const char *text, ...) PRINTF_LIKE(2, 3);
+/* MODULAR ACCESSIBLE */ char* escape_string(const char *str);
+/* MODULAR ACCESSIBLE */ MYSQL *get_mysql_conn();
+#endif
 #endif

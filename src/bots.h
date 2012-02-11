@@ -24,16 +24,15 @@ struct UserNode;
 struct ChanNode;
 struct ClientSocket;
 
+#ifndef DND_FUNCTIONS
 void init_bots();
-void loop_bots();
-void free_bots();
 
-struct ClientSocket *getChannelBot(struct ChanNode *chan, int botid);
-void requestOp(struct UserNode *user, struct ChanNode *chan);
-TIMEQ_CALLBACK(channel_ban_timeout);
-void general_event_privctcp(struct UserNode *user, struct UserNode *target, char *command, char *text);
-void set_bot_alias(int botid, char *alias);
-const char *resolve_botid(int botid);
-int resolve_botalias(const char *alias);
-
+/* MODULAR ACCESSIBLE */ struct ClientSocket *getChannelBot(struct ChanNode *chan, int botid);
+/* MODULAR ACCESSIBLE */ void requestOp(struct UserNode *user, struct ChanNode *chan);
+/* MODULAR ACCESSIBLE */ TIMEQ_CALLBACK(channel_ban_timeout);
+/* MODULAR ACCESSIBLE */ void general_event_privctcp(struct UserNode *user, struct UserNode *target, char *command, char *text);
+/* MODULAR ACCESSIBLE */ void set_bot_alias(int botid, char *alias);
+/* MODULAR ACCESSIBLE */ const char *resolve_botid(int botid);
+/* MODULAR ACCESSIBLE */ int resolve_botalias(const char *alias);
+#endif
 #endif

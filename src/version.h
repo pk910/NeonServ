@@ -19,10 +19,13 @@
 
 #include "main.h"
 
+#define MODULE_VERSION 1
+
+#ifndef DND_FUNCTIONS
 extern const char *compilation;
 extern const char *creation;
 extern const char *revision;
 extern const char *codelines;
 extern const int patchlevel;
-
+#endif
 #endif

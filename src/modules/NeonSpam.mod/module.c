@@ -1,4 +1,4 @@
-/* bot_NeonServ.h - NeonServ v5.3
+/* module.c - NeonServ v5.3
  * Copyright (C) 2011-2012  Philipp Kreil (pk910)
  * 
  * This program is free software: you can redistribute it and/or modify
@@ -14,17 +14,25 @@
  * You should have received a copy of the GNU General Public License 
  * along with this program. If not, see <http://www.gnu.org/licenses/>. 
  */
-#ifndef _bot_NeonServ_h
-#define _bot_NeonServ_h
+#include "../module.h"
+#include "bot_NeonSpam.h"
+#include "cmd_neonspam.h"
 
-#include "main.h"
+static int module_initialize() {
+    register_commands();
+    return 0;
+}
 
-struct ChanNode;
+static void module_start(int type) {
+    init_NeonSpam(type);
+}
 
-void init_NeonServ();
-void loop_NeonServ();
-void free_NeonServ();
+static void module_loop() {
+    loop_NeonSpam();
+}
 
-struct ClientSocket *getBotForChannel(struct ChanNode *chan);
+static void module_stop(int type) {
+    free_NeonSpam(type);
+}
 
-#endif
+MODULE_HEADER(module_initialize, module_start, module_loop, module_stop);

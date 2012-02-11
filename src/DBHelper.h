@@ -25,21 +25,25 @@ struct ChanNode;
 #define DB_CHANUSER_AUTOINVITE 0x02
 #define DB_CHANUSER_NOAUTOOP 0x04
 
-void _loadUserSettings(struct UserNode* user);
 #define loadUserSettings(USER) if((USER->flags & USERFLAG_ISAUTHED) && !(USER->flags & USERFLAG_LOADED_SETTINGS)) _loadUserSettings(USER)
-int isGodMode(struct UserNode *user);
-char *getChanDefault(char *channel_setting);
-int getChannelAccess(struct UserNode *user, struct ChanNode *chan);
-int checkChannelAccess(struct UserNode *user, struct ChanNode *chan, char *channel_setting, int allow_501);
-void _loadChannelSettings(struct ChanNode *chan);
 #define loadChannelSettings(CHAN) if(!(CHAN->flags & CHANFLAG_REQUESTED_CHANINFO)) _loadChannelSettings(CHAN)
-int isUserProtected(struct ChanNode *chan, struct UserNode *victim, struct UserNode *issuer);
 
-char *getBanAffectingMask(struct ChanNode *chan, char *mask); //returns bans that match a given mask   eg. *!*@ab*  if you pass  *!*@abcdefg.*
+#ifndef DND_FUNCTIONS
+/* MODULAR ACCESSIBLE */ void _loadUserSettings(struct UserNode* user);
+/* MODULAR ACCESSIBLE */ int isGodMode(struct UserNode *user);
+/* MODULAR ACCESSIBLE */ char *getChanDefault(char *channel_setting);
+/* MODULAR ACCESSIBLE */ int getChannelAccess(struct UserNode *user, struct ChanNode *chan);
+/* MODULAR ACCESSIBLE */ int checkChannelAccess(struct UserNode *user, struct ChanNode *chan, char *channel_setting, int allow_501);
+/* MODULAR ACCESSIBLE */ void _loadChannelSettings(struct ChanNode *chan);
 
-int renameAccount(char *oldauth, char *newauth);
+/* MODULAR ACCESSIBLE */ int isUserProtected(struct ChanNode *chan, struct UserNode *victim, struct UserNode *issuer);
 
-void deleteUser(int userid);
+/* MODULAR ACCESSIBLE */ char *getBanAffectingMask(struct ChanNode *chan, char *mask); //returns bans that match a given mask   eg. *!*@ab*  if you pass  *!*@abcdefg.*
+
+/* MODULAR ACCESSIBLE */ int renameAccount(char *oldauth, char *newauth);
+
+/* MODULAR ACCESSIBLE */ void deleteUser(int userid);
 
 void init_DBHelper();
+#endif
 #endif

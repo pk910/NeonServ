@@ -35,8 +35,9 @@ struct Event {
     struct Event *next;
 };
 
+#ifndef DND_FUNCTIONS
 struct Event *createEvent(struct ClientSocket *client, struct UserNode *user, struct ChanNode *chan, struct cmd_binding *command, char **args, int argc, int flags);
-void logEvent(struct Event *event);
+/* MODULAR ACCESSIBLE */ void logEvent(struct Event *event);
 void destroyEvents();
-
+#endif
 #endif
