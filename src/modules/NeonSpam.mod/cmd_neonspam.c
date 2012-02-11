@@ -17,8 +17,8 @@
 #include "../module.h"
 
 #include "cmd_neonspam.h"
-#include "modcmd.h"
-#include "ConfigParser.h"
+#include "../../modcmd.h"
+#include "../../ConfigParser.h"
 
 void register_commands() {
     //NeonSpam Commands

@@ -17,7 +17,7 @@
 #ifndef _bot_NeonHelp_h
 #define _bot_NeonHelp_h
 
-#include "main.h"
+#include "../../main.h"
 
 /* definition for ClientSocket struct */
 #define botclass_helpnode botclassvalue1 

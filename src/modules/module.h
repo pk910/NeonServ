@@ -223,7 +223,7 @@ extern int module_id;
     int init_module(void **functions, int modid) { \
         global = functions; \
         module_id = modid; \
-        return initfunc(data); \
+        return initfunc(); \
     } \
     void start_module(int type) { \
         startfunc(type); \

@@ -17,8 +17,8 @@
 #ifndef _cmd_funcmds_h
 #define _cmd_funcmds_h
 #include "../module.h"
-#include "main.h"
-#include "modcmd.h"
+#include "../../main.h"
+#include "../../modcmd.h"
 
 void init_funcmds();
 void register_commands();

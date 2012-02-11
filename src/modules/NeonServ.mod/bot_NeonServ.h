@@ -17,7 +17,7 @@
 #ifndef _bot_NeonServ_h
 #define _bot_NeonServ_h
 
-#include "main.h"
+#include "../../main.h"
 
 struct ChanNode;
 

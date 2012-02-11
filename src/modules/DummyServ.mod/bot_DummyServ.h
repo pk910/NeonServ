@@ -17,7 +17,7 @@
 #ifndef _bot_DummyServ_h
 #define _bot_DummyServ_h
 
-#include "main.h"
+#include "../../main.h"
 
 void init_DummyServ(int type);
 void loop_DummyServ();

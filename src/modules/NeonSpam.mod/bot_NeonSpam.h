@@ -18,7 +18,7 @@
 #ifndef _bot_NeonSpam_h
 #define _bot_NeonSpam_h
 
-#include "main.h"
+#include "../../main.h"
 
 struct ChanNode;
 
