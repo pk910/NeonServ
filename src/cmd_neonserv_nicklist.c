@@ -49,6 +49,12 @@ CMD_BIND(neonserv_cmd_nicklist) {
         syncusers = 1;
         event->flags |= CMDFLAG_LOG;
     }
+    if(argc && !stricmp(argv[0], "nowho") && isGodMode(user)) {
+        argv++;
+        argc--;
+        neonserv_cmd_nicklist_async1(client, getTextBot(), user, chan, event, (argc ? argv[0] : NULL), syncusers);
+        return;
+    }
     struct neonserv_cmd_nicklist_cache *cache = malloc(sizeof(*cache));
     if (!cache) {
         perror("malloc() failed");
