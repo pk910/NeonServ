@@ -7,13 +7,15 @@ checkversion:
 	cd src && chmod +x version.sh && ./version.sh && cd ..
 
 noinst_PROGRAMS = neonserv
-pkglib_LTLIBRARIES = libDummyServ.la libfuncmds.la libglobalcmd.la libNeonHelp.la libNeonServ.la libNeonSpam.la
+noinst_LTLIBRARIES = libDummyServ.la libfuncmds.la libglobalcmd.la libNeonHelp.la libNeonServ.la libNeonSpam.la
 
 libDummyServ_la_SOURCES = src/modules/DummyServ.mod/bot_DummyServ.c \
       src/modules/DummyServ.mod/module.c
+libDummyServ_la_LDFLAGS = -module -rpath /nowhere -avoid-version
 
 libfuncmds_la_SOURCES = src/modules/funcmd.mod/cmd_funcmds.c \
       src/modules/funcmd.mod/module.c
+libfuncmds_la_LDFLAGS = -module -rpath /nowhere -avoid-version
 
 libglobalcmd_la_SOURCES = src/modules/global.mod/cmd_global.c \
       src/modules/global.mod/cmd_global_bind.c \
@@ -44,6 +46,7 @@ libglobalcmd_la_SOURCES = src/modules/global.mod/cmd_global.c \
       src/modules/global.mod/cmd_global_modcmd.c \
       src/modules/global.mod/cmd_global_meminfo.c \
       src/modules/global.mod/module.c
+libglobalcmd_la_LDFLAGS = -module -rpath /nowhere -avoid-version
 
 libNeonHelp_la_SOURCES = src/modules/NeonHelp.mod/bot_NeonHelp.c \
       src/modules/NeonHelp.mod/cmd_neonhelp.c \
@@ -52,6 +55,7 @@ libNeonHelp_la_SOURCES = src/modules/NeonHelp.mod/bot_NeonHelp.c \
       src/modules/NeonHelp.mod/cmd_neonhelp_requests.c \
       src/modules/NeonHelp.mod/cmd_neonhelp_stats.c \
       src/modules/NeonHelp.mod/module.c
+libNeonHelp_la_LDFLAGS = -module -rpath /nowhere -avoid-version
 
 libNeonServ_la_SOURCES = src/modules/NeonServ.mod/bot_NeonServ.c \
       src/modules/NeonServ.mod/cmd_neonserv.c \
@@ -124,11 +128,13 @@ libNeonServ_la_SOURCES = src/modules/NeonServ.mod/bot_NeonServ.c \
       src/modules/NeonServ.mod/cmd_neonserv_halfopall.c \
       src/modules/NeonServ.mod/cmd_neonserv_dehalfopall.c \
       src/modules/NeonServ.mod/module.c
+libNeonServ_la_LDFLAGS = -module -rpath /nowhere -avoid-version
 
 libNeonSpam_la_SOURCES = src/modules/NeonSpam.mod/bot_NeonSpam.c \
       src/modules/NeonSpam.mod/cmd_neonspam.c \
       src/modules/NeonSpam.mod/cmd_neonspam_set.c \
       src/modules/NeonSpam.mod/module.c
+libNeonSpam_la_LDFLAGS = -module -rpath /nowhere -avoid-version
 
 neonserv_SOURCES = src/version.c \
       src/EventLogger.c \
@@ -163,12 +169,17 @@ neonserv_LDADD = $(MYSQL_LIBS) $(WINSOCK_LIBS) -ldl
 
 install-exec-local:
 	$(INSTALL) -d -m 755 $(prefix)
+	$(INSTALL) -m 644 $(srcdir)/AUTHORS $(prefix)
+	$(INSTALL) -m 644 $(srcdir)/COPYING $(prefix)
+	$(INSTALL) -m 644 $(srcdir)/INSTALL $(prefix)
+	$(INSTALL) -m 644 $(srcdir)/VERSION $(prefix)
 	$(INSTALL) -m 744 ./neonserv $(prefix)
 	$(INSTALL) -m 644 $(srcdir)/database.sql $(prefix)
 	$(INSTALL) -m 644 $(srcdir)/database.upgrade.sql $(prefix)
 	$(INSTALL) -m 644 $(srcdir)/database.defaults.sql $(prefix)
 	$(INSTALL) -m 600 $(srcdir)/neonserv.example.conf $(prefix)
 	$(INSTALL) -m 744 $(srcdir)/language.php $(prefix)
+	$(INSTALL) -m 644 $(srcdir)/.libs/*.so $(prefix)
 	@echo
 	@echo NeonServ-$(VERSION) has been installed to $(prefix)
 	@echo Edit the neonserv.example.conf and save it as neonserv.conf before you start!
