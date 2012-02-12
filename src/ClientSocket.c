@@ -355,9 +355,9 @@ static void destroy_socket(struct ClientSocket *client, int free_socket) {
 int write_socket_force(struct ClientSocket *client, char* msg, int len) {
     SYNCHRONIZE(synchronized);
     #ifdef HAVE_THREADS
-    putlog(LOGLEVEL_RAW, "[%d send %d] %s\n", getCurrentThreadID(), len, msg);
+    putlog(LOGLEVEL_RAW, "[%d send %d] %s", getCurrentThreadID(), len, msg);
     #else
-    putlog(LOGLEVEL_RAW, "[send %d] %s\n", len, msg);
+    putlog(LOGLEVEL_RAW, "[send %d] %s", len, msg);
     #endif
     if(!(client->flags & SOCKET_FLAG_HAVE_SSL) || ssl_write(client, msg, len) == -2) {
         #ifdef WIN32
