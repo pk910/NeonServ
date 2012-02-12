@@ -67,11 +67,11 @@ static void neonserv_event_kick(struct UserNode *user, struct ChanUser *target, 
     cache->chan = target->chan;
     cache->userauth_pending = 0;
     if(!(user->flags & USERFLAG_ISAUTHED)) {
-        get_userauth(user, neonserv_event_kick_nick_lookup, cache);
+        get_userauth(user, module_id, neonserv_event_kick_nick_lookup, cache);
         cache->userauth_pending++;
     }
     if(!(target->user->flags & USERFLAG_ISAUTHED)) {
-        get_userauth(target->user, neonserv_event_kick_nick_lookup, cache);
+        get_userauth(target->user, module_id, neonserv_event_kick_nick_lookup, cache);
         cache->userauth_pending++;
     }
     neonserv_event_kick_async1(cache);

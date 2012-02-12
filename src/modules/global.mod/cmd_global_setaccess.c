@@ -69,7 +69,7 @@ CMD_BIND(global_cmd_setaccess) {
             cache->event = event;
             cache->access = caccess;
             cache->nick = strdup(argv[0]);
-            lookup_authname(argv[0], global_cmd_setaccess_auth_lookup, cache);
+            lookup_authname(argv[0], module_id, global_cmd_setaccess_auth_lookup, cache);
         }
     } else {
         struct UserNode *cuser = getUserByNick(argv[0]);
@@ -95,7 +95,7 @@ CMD_BIND(global_cmd_setaccess) {
             cache->event = event;
             cache->access = caccess;
             cache->nick = strdup(argv[0]);
-            get_userauth(cuser, global_cmd_setaccess_nick_lookup, cache);
+            get_userauth(cuser, module_id, global_cmd_setaccess_nick_lookup, cache);
         }
     }
 }

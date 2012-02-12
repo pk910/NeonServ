@@ -153,13 +153,13 @@ neonserv_SOURCES = src/version.c \
       src/timeq.c \
       src/DBHelper.c \
       src/IRCQueue.c \
-      src/commands.c \
       src/bots.c \
       src/ConfigParser.c \
       src/QServer.c \
+      src/modules.c \
       src/memoryDebug.c
 
-neonserv_LDADD = $(MYSQL_LIBS) $(WINSOCK_LIBS)
+neonserv_LDADD = $(MYSQL_LIBS) $(WINSOCK_LIBS) -ldl
 
 install-exec-local:
 	$(INSTALL) -d -m 755 $(prefix)

@@ -17,7 +17,8 @@
 #ifndef _modules_h
 #define _modules_h
 
-void load_module(char *name);
+void loadModules();
+int loadModule(char *name);
 void start_modules();
 void loop_modules();
 void stop_modules();

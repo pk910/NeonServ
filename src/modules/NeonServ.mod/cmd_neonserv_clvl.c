@@ -77,7 +77,7 @@ CMD_BIND(neonserv_cmd_clvl) {
             cache->event = event;
             cache->nick = strdup(argv[0]);
             cache->access = caccess;
-            get_userauth(cuser, neonserv_cmd_clvl_nick_lookup, cache);
+            get_userauth(cuser, module_id, neonserv_cmd_clvl_nick_lookup, cache);
         }
     }
 }

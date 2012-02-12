@@ -53,7 +53,7 @@ CMD_BIND(neonserv_cmd_users) {
     cache->usermask = (usermask ? strdup(usermask) : NULL);
     cache->min_access = min_access;
     cache->max_access = max_access;
-    get_userlist_with_invisible(chan, neonserv_cmd_users_userlist_lookup, cache);
+    get_userlist_with_invisible(chan, module_id, neonserv_cmd_users_userlist_lookup, cache);
 }
 
 static USERLIST_CALLBACK(neonserv_cmd_users_userlist_lookup) {

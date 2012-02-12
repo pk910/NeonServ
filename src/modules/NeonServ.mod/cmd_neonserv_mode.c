@@ -42,7 +42,7 @@ CMD_BIND(neonserv_cmd_mode) {
     cache->user = user;
     cache->event = event;
     cache->mode = strdup(merge_argv(argv, 0, argc));
-    get_userlist_with_invisible(chan, neonserv_cmd_mode_userlist_lookup, cache);
+    get_userlist_with_invisible(chan, module_id, neonserv_cmd_mode_userlist_lookup, cache);
 }
 
 static USERLIST_CALLBACK(neonserv_cmd_mode_userlist_lookup) {

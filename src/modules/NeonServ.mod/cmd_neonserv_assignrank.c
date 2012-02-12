@@ -68,7 +68,7 @@ CMD_BIND(neonserv_cmd_assignrank) {
             cache->event = event;
             cache->rank_id = rank_id;
             cache->nick = strdup(argv[0]);
-            lookup_authname(argv[0], neonserv_cmd_assignrank_auth_lookup, cache);
+            lookup_authname(argv[0], module_id, neonserv_cmd_assignrank_auth_lookup, cache);
         }
     } else {
         struct UserNode *cuser = getUserByNick(argv[0]);
@@ -94,7 +94,7 @@ CMD_BIND(neonserv_cmd_assignrank) {
             cache->event = event;
             cache->rank_id = rank_id;
             cache->nick = strdup(argv[0]);
-            get_userauth(cuser, neonserv_cmd_assignrank_nick_lookup, cache);
+            get_userauth(cuser, module_id, neonserv_cmd_assignrank_nick_lookup, cache);
         }
     }
 }

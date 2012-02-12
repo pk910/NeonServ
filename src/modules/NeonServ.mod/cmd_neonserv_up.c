@@ -42,7 +42,7 @@ CMD_BIND(neonserv_cmd_up) {
         cache->textclient = getTextBot();
         cache->user = user;
         cache->event = event;
-        get_userlist_if_invisible(chan, neonserv_cmd_up_userlist_lookup, cache);
+        get_userlist_if_invisible(chan, module_id, neonserv_cmd_up_userlist_lookup, cache);
     } else {
         neonserv_cmd_up_async1(client, getTextBot(), user, chan, event);
     }

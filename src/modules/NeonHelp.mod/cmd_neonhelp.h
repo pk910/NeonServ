@@ -26,7 +26,7 @@
 #include "../../ChanUser.h"
 #include "../../DBHelper.h"
 #include "../../IRCParser.h"
-#include "../../bot_NeonHelp.h"
+#include "bot_NeonHelp.h"
 #include "../../lang.h"
 #include "../../tools.h"
 

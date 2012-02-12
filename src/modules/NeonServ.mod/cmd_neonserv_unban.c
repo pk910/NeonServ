@@ -68,7 +68,7 @@ CMD_BIND(neonserv_cmd_unban) {
 					break; //internal bot error
 				}
                 cuser->flags |= USERFLAG_ISTMPUSER;
-                get_userauth(cuser, neonserv_cmd_unban_userauth_lookup, cache);
+                get_userauth(cuser, module_id, neonserv_cmd_unban_userauth_lookup, cache);
                 cache->pending_whos++;
             } else {
                 neonserv_cmd_unban_nick(cache, cuser);

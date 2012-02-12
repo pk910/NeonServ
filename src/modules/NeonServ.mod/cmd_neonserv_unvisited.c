@@ -57,7 +57,7 @@ CMD_BIND(neonserv_cmd_unvisited) {
         if(channel) {
             cache->who_count++;
             channel->channel_id = atoi(row[0]);
-            get_userlist_with_invisible(channel, neonserv_cmd_unvisited_userlist_lookup, cache);
+            get_userlist_with_invisible(channel, module_id, neonserv_cmd_unvisited_userlist_lookup, cache);
         } else {
             reply(getTextBot(), user, "%s", row[1]);
             cache->matches++;

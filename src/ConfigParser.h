@@ -23,6 +23,7 @@
 int loadConfig(const char *filename);
 /* MODULAR ACCESSIBLE */ int get_int_field(char *field_path);
 /* MODULAR ACCESSIBLE */ char *get_string_field(char *field_path);
+char **get_all_fieldnames(char *block_path);
 void free_loaded_config();
 #endif
 #endif

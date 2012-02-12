@@ -41,7 +41,7 @@ static void neonserv_event_channotice(struct UserNode *user, struct ChanNode *ch
         cache->user = user;
         cache->chan = chan;
         cache->message = strdup(message);
-        get_userauth(user, neonserv_event_notice_nick_lookup, cache);
+        get_userauth(user, module_id, neonserv_event_notice_nick_lookup, cache);
     } else
         neonserv_event_notice_async1(client, user, chan, message);
 }
@@ -93,7 +93,7 @@ static void neonserv_event_notice_async1(struct ClientSocket *client, struct Use
                 char banidBuf[20];
                 sprintf(nameBuf, "ban_%d", banid);
                 sprintf(banidBuf, "%d", banid);
-                timeq_add_name(nameBuf, duration, channel_ban_timeout, strdup(banidBuf));
+                timeq_add_name(nameBuf, duration, module_id, channel_ban_timeout, strdup(banidBuf));
             case 1: //KICKBAN
                 if(!banmask)
                     banmask = generate_banmask(user, banmaskBuf);

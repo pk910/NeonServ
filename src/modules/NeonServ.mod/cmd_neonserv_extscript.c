@@ -139,7 +139,7 @@ CMD_BIND(neonserv_cmd_extscript) {
     #ifndef WIN32
     fcntl(fileno(cache->pipe), F_SETFL, O_NONBLOCK);
     #endif
-    timeq_uadd(200, neonserv_cmd_extscript_callback, cache);
+    timeq_uadd(200, module_id, neonserv_cmd_extscript_callback, cache);
 }
 
 static TIMEQ_CALLBACK(neonserv_cmd_extscript_callback) {
@@ -163,7 +163,7 @@ static TIMEQ_CALLBACK(neonserv_cmd_extscript_callback) {
         else
             reply(cache->textclient, cache->user, "%s", command);
     }
-    timeq_uadd(200, neonserv_cmd_extscript_callback, cache);
+    timeq_uadd(200, module_id, neonserv_cmd_extscript_callback, cache);
 }
 
 

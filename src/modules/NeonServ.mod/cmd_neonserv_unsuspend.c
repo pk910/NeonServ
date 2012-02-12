@@ -60,7 +60,7 @@ CMD_BIND(neonserv_cmd_unsuspend) {
             cache->chan = chan;
             cache->event = event;
             cache->nick = strdup(argv[0]);
-            get_userauth(cuser, neonserv_cmd_unsuspend_nick_lookup, cache);
+            get_userauth(cuser, module_id, neonserv_cmd_unsuspend_nick_lookup, cache);
         }
     }
 }

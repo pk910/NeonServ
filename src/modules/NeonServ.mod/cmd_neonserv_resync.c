@@ -61,7 +61,7 @@ CMD_BIND(neonserv_cmd_resync) {
     cache->min_access = min_access;
     cache->max_access = max_access;
     cache->override_noautoop = override_noautoop;
-    get_userlist_with_invisible(chan, neonserv_cmd_resync_userlist_lookup, cache);
+    get_userlist_with_invisible(chan, module_id, neonserv_cmd_resync_userlist_lookup, cache);
 }
 
 static USERLIST_CALLBACK(neonserv_cmd_resync_userlist_lookup) {

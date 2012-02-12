@@ -47,7 +47,7 @@ CMD_BIND(neonserv_cmd_addban) {
         cache->reason = strdup(merge_argv(argv, 1, argc));
     } else
         cache->reason = NULL;
-    get_userlist(chan, neonserv_cmd_addban_userlist_lookup, cache);
+    get_userlist(chan, module_id, neonserv_cmd_addban_userlist_lookup, cache);
 }
 
 static USERLIST_CALLBACK(neonserv_cmd_addban_userlist_lookup) {

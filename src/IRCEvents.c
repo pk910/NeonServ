@@ -104,7 +104,7 @@ int bind_##NAME(FUNCTYPE *func, int module_id) { \
             return 0; \
         } \
         cbind->func = func; \
-        cbind->module_id = module_id \
+        cbind->module_id = module_id; \
         cbind->next = binds[TYPE]; \
         binds[TYPE] = cbind; \
         return 1; \

@@ -44,7 +44,7 @@ CMD_BIND(neonserv_cmd_rename) {
     cache->event = event;
     cache->oldauth = strdup(argv[0]);
     cache->newauth = strdup(argv[1]);
-    lookup_authname(argv[1], neonserv_cmd_rename_auth_lookup, cache);
+    lookup_authname(argv[1], module_id, neonserv_cmd_rename_auth_lookup, cache);
 }
 
 static AUTHLOOKUP_CALLBACK(neonserv_cmd_rename_auth_lookup) {

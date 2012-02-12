@@ -49,7 +49,7 @@ CMD_BIND(neonserv_cmd_myaccess) {
             cache->chan = chan;
             cache->nick = strdup(argv[0]);
             cache->chanmatch = (chanmatch ? strdup(chanmatch) : NULL);
-            get_userauth(user, neonserv_cmd_myaccess_nick_lookup, cache);
+            get_userauth(user, module_id, neonserv_cmd_myaccess_nick_lookup, cache);
         } else
             neonserv_cmd_myaccess_async1(client, getTextBot(), user, chan, user->nick, user->auth, chanmatch);
     }
@@ -87,7 +87,7 @@ CMD_BIND(neonserv_cmd_myaccess) {
             cache->chan = chan;
             cache->nick = strdup(argv[0]);
             cache->chanmatch = (chanmatch ? strdup(chanmatch) : NULL);
-            get_userauth(cuser, neonserv_cmd_myaccess_nick_lookup, cache);
+            get_userauth(cuser, module_id, neonserv_cmd_myaccess_nick_lookup, cache);
         }
     }
 }

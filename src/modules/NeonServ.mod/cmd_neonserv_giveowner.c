@@ -76,7 +76,7 @@ CMD_BIND(neonserv_cmd_giveowner) {
             cache->event = event;
             cache->nick = strdup(argv[0]);
             cache->key = (argc != 1 ? strdup(argv[1]) : NULL);
-            get_userauth(cuser, neonserv_cmd_giveowner_nick_lookup, cache);
+            get_userauth(cuser, module_id, neonserv_cmd_giveowner_nick_lookup, cache);
         }
     }
 }

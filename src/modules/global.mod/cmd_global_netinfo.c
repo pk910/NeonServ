@@ -29,7 +29,7 @@ CMD_BIND(global_cmd_netinfo) {
     char *content[2];
     
     content[0] = get_language_string(user, "NS_NETINFO_UPTIME");
-    content[1] = timeToStr(user, (time(0) - start_time), 3, tmp);
+    content[1] = timeToStr(user, (time(0) - getStartTime()), 3, tmp);
     table_add(table, content);
     
     content[0] = get_language_string(user, "NS_NETINFO_BOTS");
@@ -146,25 +146,25 @@ CMD_BIND(global_cmd_netinfo) {
     
     #ifdef HAVE_THREADS
     content[0] = get_language_string(user, "NS_NETINFO_THREADS");
-    sprintf(tmp, "%d (current thread: %i)", running_threads, getCurrentThreadID());
+    sprintf(tmp, "%d (current thread: %i)", getRunningThreads(), getCurrentThreadID());
     content[1] = tmp;
     table_add(table, content);
     #endif
     
-    if(strcmp(revision, ""))
-        sprintf(tmp, "%s.%d  (%s)", NEONSERV_VERSION, patchlevel, revision);
+    if(strcmp(get_revision(), ""))
+        sprintf(tmp, "%s.%d  (%s)", NEONSERV_VERSION, get_patchlevel(), get_revision());
     else 
-        sprintf(tmp, "%s.%d", NEONSERV_VERSION, patchlevel);
+        sprintf(tmp, "%s.%d", NEONSERV_VERSION, get_patchlevel());
     content[0] = get_language_string(user, "NS_NETINFO_VERSION");
     content[1] = tmp;
     table_add(table, content);
     
     content[0] = get_language_string(user, "NS_NETINFO_COMPILER");
-    content[1] = build_language_string(user, tmp, "NS_NETINFO_COMPILER_VALUE", COMPILER, creation);
+    content[1] = build_language_string(user, tmp, "NS_NETINFO_COMPILER_VALUE", COMPILER, get_creation());
     table_add(table, content);
     
     content[0] = get_language_string(user, "NS_NETINFO_CODE");
-    content[1] = build_language_string(user, tmp, "NS_NETINFO_CODE_VALUE", codelines);
+    content[1] = build_language_string(user, tmp, "NS_NETINFO_CODE_VALUE", get_codelines());
     table_add(table, content);
     
     char **table_lines = table_end(table);

@@ -106,7 +106,7 @@ CMD_BIND(neonserv_cmd_chanservsync) {
     cache->last_response = time(0);
     neonserv_cmd_chanservsync_used = cache;
     putsock(client, "PRIVMSG %s :users %s", botnick, chan->name);
-    bind_privnotice(neonserv_cmd_chanservsync_notice_listener);
+    bind_privnotice(neonserv_cmd_chanservsync_notice_listener, module_id);
     reply(getTextBot(), user, "NS_CHANSERVSYNC_SYNCHRONIZING", chan->name, botnick);
     logEvent(event);
 }
@@ -224,7 +224,7 @@ static void neonserv_cmd_chanservsync_notice_listener(struct UserNode *user, str
             cache->caccess = caccess;
             cache->seen = seen_time;
             cache->flags = flags;
-            lookup_authname(username, neonserv_cmd_chanservsync_auth_lookup, cache);
+            lookup_authname(username, module_id, neonserv_cmd_chanservsync_auth_lookup, cache);
         }
     }
 }

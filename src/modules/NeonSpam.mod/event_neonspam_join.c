@@ -54,7 +54,7 @@ static void neonspam_event_join(struct ChanUser *chanuser) {
             cache->chanuser = chanuser;
             cache->settings = settings;
             cache->action = result;
-            get_userauth(chanuser->user, neonspam_event_join_nick_lookup, cache);
+            get_userauth(chanuser->user, module_id, neonspam_event_join_nick_lookup, cache);
         }
     }
 }
@@ -102,7 +102,7 @@ static void neonspam_event_join_punish(struct ClientSocket *client, struct ChanU
                     char banidBuf[20];
                     sprintf(nameBuf, "ban_%d", banid);
                     sprintf(banidBuf, "%d", banid);
-                    timeq_add_name(nameBuf, duration, channel_ban_timeout, strdup(banidBuf));
+                    timeq_add_name(nameBuf, duration, module_id, channel_ban_timeout, strdup(banidBuf));
                 }
             case 1: //KICKBAN
                 if(!banmask)

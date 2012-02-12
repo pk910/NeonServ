@@ -41,7 +41,7 @@ static void neonserv_event_topic(struct UserNode *user, struct ChanNode *chan, c
         cache->user = user;
         cache->chan = chan;
         cache->new_topic = strdup(new_topic);
-        get_userauth(user, neonserv_event_topic_nick_lookup, cache);
+        get_userauth(user, module_id, neonserv_event_topic_nick_lookup, cache);
     } else
         neonserv_event_topic_async1(client, user, chan, new_topic);
 }

@@ -26,7 +26,6 @@ CMD_BIND(neonserv_cmd_devoiceall) {
     char *nickmask = NULL;
     struct ChanUser *chanuser;
     struct ModeBuffer *modeBuf;
-    check_mysql();
     if(argc > 0)
         nickmask = argv[0];
     modeBuf = initModeBuffer(client, chan);

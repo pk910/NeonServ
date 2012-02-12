@@ -37,7 +37,7 @@
 #include "../../version.h"
 #include "../../EventLogger.h"
 #include "../../bots.h"
-#include "../../bot_NeonServ.h"
+#include "bot_NeonServ.h"
 #include "../../ConfigParser.h"
 
 void register_commands();

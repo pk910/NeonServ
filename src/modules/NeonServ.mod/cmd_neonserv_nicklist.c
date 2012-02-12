@@ -69,7 +69,7 @@ CMD_BIND(neonserv_cmd_nicklist) {
     } else
         cache->nickmask = NULL;
     cache->syncusers = syncusers;
-    get_userlist_with_invisible(chan, neonserv_cmd_nicklist_userlist_lookup, cache);
+    get_userlist_with_invisible(chan, module_id, neonserv_cmd_nicklist_userlist_lookup, cache);
 }
 
 static USERLIST_CALLBACK(neonserv_cmd_nicklist_userlist_lookup) {

@@ -37,7 +37,9 @@
 #include "../../version.h"
 #include "../../EventLogger.h"
 #include "../../bots.h"
-#include "../../bot_NeonSpam.h"
+#include "bot_NeonSpam.h"
+
+void register_commands();
 
 CMD_BIND(neonspam_cmd_set);
 

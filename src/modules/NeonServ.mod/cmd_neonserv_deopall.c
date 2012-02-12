@@ -47,7 +47,7 @@ CMD_BIND(neonserv_cmd_deopall) {
         cache->argv[i] = strdup(argv[i]);
     }
     cache->argc = argc;
-    get_userlist(chan, neonserv_cmd_deopall_userlist_lookup, cache);
+    get_userlist(chan, module_id, neonserv_cmd_deopall_userlist_lookup, cache);
 }
 
 static USERLIST_CALLBACK(neonserv_cmd_deopall_userlist_lookup) {

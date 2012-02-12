@@ -16,7 +16,7 @@
  */
 
 #include "cmd_global.h"
-#include "memoryInfo.h"
+#include "../../memoryInfo.h"
 
 /*
 * no arguments
