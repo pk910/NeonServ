@@ -45,6 +45,7 @@ libglobalcmd_la_SOURCES = src/modules/global.mod/cmd_global.c \
       src/modules/global.mod/cmd_global_reconnect.c \
       src/modules/global.mod/cmd_global_modcmd.c \
       src/modules/global.mod/cmd_global_meminfo.c \
+      src/modules/global.mod/cmd_global_extscript.c \
       src/modules/global.mod/module.c
 libglobalcmd_la_LDFLAGS = -module -rpath /nowhere -avoid-version
 
@@ -120,7 +121,6 @@ libNeonServ_la_SOURCES = src/modules/NeonServ.mod/bot_NeonServ.c \
       src/modules/NeonServ.mod/cmd_neonserv_info.c \
       src/modules/NeonServ.mod/cmd_neonserv_rename.c \
       src/modules/NeonServ.mod/cmd_neonserv_unvisited.c \
-      src/modules/NeonServ.mod/cmd_neonserv_extscript.c \
       src/modules/NeonServ.mod/cmd_neonserv_noregister.c \
       src/modules/NeonServ.mod/cmd_neonserv_nicklist.c \
       src/modules/NeonServ.mod/cmd_neonserv_halfop.c \

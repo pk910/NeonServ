@@ -1,4 +1,4 @@
-/* cmd_neonserv_extscript.c - NeonServ v5.3
+/* cmd_global_extscript.c - NeonServ v5.3
  * Copyright (C) 2011-2012  Philipp Kreil (pk910)
  * 
  * This program is free software: you can redistribute it and/or modify
@@ -15,7 +15,7 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>. 
  */
 
-#include "cmd_neonserv.h"
+#include "cmd_global.h"
 #include <fcntl.h>
 
 /*
@@ -24,9 +24,9 @@
 * argv[argc-1] all arguments passed to the command
 */
 
-static TIMEQ_CALLBACK(neonserv_cmd_extscript_callback);
+static TIMEQ_CALLBACK(global_cmd_extscript_callback);
 
-struct neonserv_cmd_extscript_cache {
+struct global_cmd_extscript_cache {
     struct ClientSocket *client, *textclient;
     struct Event *event;
     struct UserNode *user;
@@ -35,7 +35,7 @@ struct neonserv_cmd_extscript_cache {
     FILE *pipe;
 };
 
-CMD_BIND(neonserv_cmd_extscript) {
+CMD_BIND(global_cmd_extscript) {
     int i, j;
     char *args[MAXNUMPARAMS];
     int argpos = 0;
@@ -124,7 +124,7 @@ CMD_BIND(neonserv_cmd_extscript) {
     command[commandpos] = '\0';
     //we should now have a valid command
     
-    struct neonserv_cmd_extscript_cache *cache = malloc(sizeof(*cache));
+    struct global_cmd_extscript_cache *cache = malloc(sizeof(*cache));
     if (!cache) {
         perror("malloc() failed");
         return;
@@ -139,11 +139,11 @@ CMD_BIND(neonserv_cmd_extscript) {
     #ifndef WIN32
     fcntl(fileno(cache->pipe), F_SETFL, O_NONBLOCK);
     #endif
-    timeq_uadd(200, module_id, neonserv_cmd_extscript_callback, cache);
+    timeq_uadd(200, module_id, global_cmd_extscript_callback, cache);
 }
 
-static TIMEQ_CALLBACK(neonserv_cmd_extscript_callback) {
-    struct neonserv_cmd_extscript_cache *cache = data;
+static TIMEQ_CALLBACK(global_cmd_extscript_callback) {
+    struct global_cmd_extscript_cache *cache = data;
     char command[512];
     char *a;
     if(feof(cache->pipe)) {
@@ -163,7 +163,7 @@ static TIMEQ_CALLBACK(neonserv_cmd_extscript_callback) {
         else
             reply(cache->textclient, cache->user, "%s", command);
     }
-    timeq_uadd(200, module_id, neonserv_cmd_extscript_callback, cache);
+    timeq_uadd(200, module_id, global_cmd_extscript_callback, cache);
 }
 
 

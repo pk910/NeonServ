@@ -67,7 +67,6 @@ CMD_BIND(neonserv_cmd_devoiceall);
 CMD_BIND(neonserv_cmd_down);
 CMD_BIND(neonserv_cmd_downall);
 CMD_BIND(neonserv_cmd_events);
-CMD_BIND(neonserv_cmd_extscript);
 CMD_BIND(neonserv_cmd_giveowner);
 CMD_BIND(neonserv_cmd_halfop);
 CMD_BIND(neonserv_cmd_halfopall);

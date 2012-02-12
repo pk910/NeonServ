@@ -48,6 +48,7 @@ CMD_BIND(global_cmd_commands);
 CMD_BIND(global_cmd_delbot);
 CMD_BIND(global_cmd_die);
 CMD_BIND(global_cmd_emote);
+CMD_BIND(global_cmd_extscript);
 CMD_BIND(global_cmd_god);
 CMD_BIND(global_cmd_meminfo);
 CMD_BIND(global_cmd_modcmd);
