@@ -273,7 +273,7 @@ static void unregister_module_hooks(int module_id);
 void loadModules() {
     char **modulelist = get_all_fieldnames("modules");
     int i = 0;
-    while(*modulelist[i]) {
+    while(modulelist[i]) {
         loadModule(modulelist[i]);
         i++;
     }
