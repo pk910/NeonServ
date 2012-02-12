@@ -1052,7 +1052,7 @@ void unregister_module_commands(int module_id) {
         } else
             prevfunct = cmdfunct;
     }
-    static struct trigger_callback *cb, *prevcb = NULL, *nextcb;
+    struct trigger_callback *cb, *prevcb = NULL, *nextcb;
     for(cb = trigger_callbacks; cb; cb = nextcb) {
         nextcb = cb->next;
         if(cb->module_id == module_id) {
