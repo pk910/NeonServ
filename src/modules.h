@@ -17,6 +17,24 @@
 #ifndef _modules_h
 #define _modules_h
 
+#define MODINFO_STATE_STARTED 0x01
+
+struct ModuleInfo {
+    char *name;
+    int module_id;
+    #ifndef WIN32
+    void *module;
+    #else
+    HMODULE module;
+    #endif
+    int state;
+    void *startfunc;
+    void *loopfunc;
+    void *stopfunc;
+    struct ModuleInfo *next;
+};
+
+#ifndef DND_FUNCTIONS
 void loadModules();
 int loadModule(char *name);
 void start_modules();
@@ -24,4 +42,9 @@ void loop_modules();
 void stop_modules();
 int module_loaded(int module_id);
 
+int ext_load_module(char *name);
+int ext_unload_module(char *name);
+int ext_reload_module(char *name);
+struct ModuleInfo *ext_get_modules(struct ModuleInfo *last);
+#endif
 #endif

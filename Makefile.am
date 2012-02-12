@@ -163,6 +163,7 @@ neonserv_SOURCES = src/version.c \
       src/ConfigParser.c \
       src/QServer.c \
       src/modules.c \
+      src/module_commands.c \
       src/memoryDebug.c
 
 neonserv_LDADD = $(MYSQL_LIBS) $(WINSOCK_LIBS) -ldl

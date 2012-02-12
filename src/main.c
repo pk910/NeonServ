@@ -39,6 +39,7 @@
 #include "QServer.h"
 #include "version.h"
 #include "modules.h"
+#include "module_commands.h"
 
 time_t start_time;
 static int running, hard_restart;
@@ -280,6 +281,7 @@ main:
     init_ModeNode();
     init_bind();
 	init_modcmd();
+    register_module_commands();
     init_handleinfohandler();
     init_tools();
     loadModules();
