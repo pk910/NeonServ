@@ -30,6 +30,7 @@
 #define SOCKET_FLAG_QUITTED   0x100
 #define SOCKET_FLAG_FAST_JUMP 0x200
 #define SOCKET_FLAG_SILENT    0x400
+#define SOCKET_FLAG_CHANGENICK 0x800
 
 #define SOCKET_HAVE_BOTCLASSVALUE1 0x10000000
 #define SOCKET_HAVE_BOTCLASSVALUE2 0x20000000
@@ -73,6 +74,8 @@ struct ClientSocket {
     void *botclassvalue1;
     void *botclassvalue2;
     void *botclassvalue3;
+    
+    void *changenick_channels; //parted channels due raw 437
     
     struct ClientSocket *next;
 };
