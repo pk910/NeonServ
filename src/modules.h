@@ -16,6 +16,7 @@
  */
 #ifndef _modules_h
 #define _modules_h
+#include "main.h"
 
 #define MODINFO_STATE_STARTED   0x01
 #define MODINFO_STATE_PROTECTED 0x02

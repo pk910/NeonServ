@@ -192,10 +192,15 @@ int main(int argc, char *argv[]) {
             break;
         }
     }
+    #ifndef WIN32
     if(geteuid() == 0 || getuid() == 0) {
         fprintf(stderr, "NeonServ may not be run with super user privileges.\n");
         exit(0);
     }
+    #endif
+    #ifdef ENABLE_MEMORY_DEBUG
+    initMemoryDebug();
+    #endif
     if(!loadConfig(CONF_FILE)) {
         fprintf(stderr, "Unable to load " CONF_FILE "\n");
         exit(0);
@@ -243,10 +248,6 @@ main:
     signal(SIGINT, sighandler);
     signal(SIGSEGV, sighandler);
     signal(SIGTERM, sighandler);
-    
-    #ifdef ENABLE_MEMORY_DEBUG
-    initMemoryDebug();
-    #endif
     
     start_time = time(0);
     
