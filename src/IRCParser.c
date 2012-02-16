@@ -1,4 +1,4 @@
-/* IRCParser.c - NeonServ v5.3
+/* IRCParser.c - NeonServ v5.4
  * Copyright (C) 2011-2012  Philipp Kreil (pk910)
  * 
  * This program is free software: you can redistribute it and/or modify
