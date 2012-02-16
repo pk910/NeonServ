@@ -1,4 +1,4 @@
-/* cmd_neonserv_move.c - NeonServ v5.4
+/* cmd_global_move.c - NeonServ v5.4
  * Copyright (C) 2011-2012  Philipp Kreil (pk910)
  * 
  * This program is free software: you can redistribute it and/or modify
@@ -15,13 +15,13 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>. 
  */
 
-#include "cmd_neonserv.h"
+#include "cmd_global.h"
 
 /*
 * argv[0] - channel
 * argv[1] - new channel
 */
-CMD_BIND(neonserv_cmd_move) {
+CMD_BIND(global_cmd_move) {
     MYSQL_RES *res;
     MYSQL_ROW row;
     char *channel = argv[0];
@@ -61,13 +61,19 @@ CMD_BIND(neonserv_cmd_move) {
     }
     int botid = atoi(row[0]);
     struct ClientSocket *bot;
-    for(bot = getBots(SOCKET_FLAG_READY, NULL); bot; bot = getBots(SOCKET_FLAG_READY, bot)) {
-        if(bot->clientid == botid)
-            break;
-    }
-    if(bot) {
-        putsock(bot, "PART %s :Channel moved to %s.", channel, new_channel);
-        putsock(bot, "JOIN %s", new_channel);
+    struct ChanNode *channode = getChanByName(channel);
+    if(channode) {
+        for(bot = getBots(SOCKET_FLAG_READY, NULL); bot; bot = getBots(SOCKET_FLAG_READY, bot)) {
+            if(isUserOnChan(bot->user, channode)) {
+                putsock(bot, "PART %s", channel);
+                putsock(bot, "JOIN %s", new_channel);
+            }
+        }
+    } else {
+        for(bot = getBots(SOCKET_FLAG_READY, NULL); bot; bot = getBots(SOCKET_FLAG_READY, bot)) {
+            if(bot->clientid == botid)
+                putsock(bot, "JOIN %s", new_channel);
+        }
     }
     printf_mysql_query("SELECT `channel_id` FROM `channels` WHERE `channel_name` = '%s'", escape_string(new_channel));
     res = mysql_use();
@@ -81,7 +87,7 @@ CMD_BIND(neonserv_cmd_move) {
         printf_mysql_query("DELETE FROM `channels` WHERE `channel_id` = '%d'", chanid);
     }
     printf_mysql_query("UPDATE `channels` SET `channel_name` = '%s' WHERE `channel_name` = '%s'", escape_string(new_channel), escape_string(channel));
-    struct ChanNode *channode = getChanByName(channel);
+    
     if(channode && channode->flags & CHANFLAG_REQUESTED_CHANINFO) {
         channode->flags &= ~CHANFLAG_CHAN_REGISTERED;
         channode->channel_id = 0;

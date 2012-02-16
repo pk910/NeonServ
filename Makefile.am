@@ -48,6 +48,7 @@ libglobalcmd_la_SOURCES = src/modules/global.mod/cmd_global.c \
       src/modules/global.mod/cmd_global_modcmd.c \
       src/modules/global.mod/cmd_global_meminfo.c \
       src/modules/global.mod/cmd_global_extscript.c \
+      src/modules/global.mod/cmd_global_move.c \
       src/modules/global.mod/module.c
 libglobalcmd_la_LDFLAGS = -module -rpath /nowhere -avoid-version -no-undefined
 libglobalcmd_la_LIBADD = $(MYSQL_LIBS)
@@ -92,7 +93,6 @@ libNeonServ_la_SOURCES = src/modules/NeonServ.mod/bot_NeonServ.c \
       src/modules/NeonServ.mod/cmd_neonserv_kickban.c \
       src/modules/NeonServ.mod/cmd_neonserv_mdeluser.c \
       src/modules/NeonServ.mod/cmd_neonserv_mode.c \
-      src/modules/NeonServ.mod/cmd_neonserv_move.c \
       src/modules/NeonServ.mod/cmd_neonserv_myaccess.c \
       src/modules/NeonServ.mod/cmd_neonserv_op.c \
       src/modules/NeonServ.mod/cmd_neonserv_opall.c \

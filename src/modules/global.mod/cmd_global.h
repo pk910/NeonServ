@@ -53,6 +53,7 @@ CMD_BIND(global_cmd_god);
 CMD_BIND(global_cmd_meminfo);
 CMD_BIND(global_cmd_modcmd);
 CMD_BIND(global_cmd_motd);
+CMD_BIND(global_cmd_move);
 CMD_BIND(global_cmd_netinfo);
 CMD_BIND(global_cmd_notice);
 CMD_BIND(global_cmd_raw);

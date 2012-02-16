@@ -79,7 +79,6 @@ CMD_BIND(neonserv_cmd_kickban);
 CMD_BIND(neonserv_cmd_listrank);
 CMD_BIND(neonserv_cmd_mdeluser);
 CMD_BIND(neonserv_cmd_mode);
-CMD_BIND(neonserv_cmd_move);
 CMD_BIND(neonserv_cmd_myaccess);
 CMD_BIND(neonserv_cmd_nicklist);
 CMD_BIND(neonserv_cmd_noregister);
