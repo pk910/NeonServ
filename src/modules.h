@@ -44,6 +44,8 @@ void loop_modules();
 void stop_modules();
 int module_loaded(int module_id);
 
+/* MODULAR ACCESSIBLE */ char *get_module_name(int module_id);
+
 int ext_load_module(char *name);
 int ext_unload_module(char *name);
 int ext_reload_module(char *name);

@@ -140,3 +140,10 @@ ADD `user_lastcheck` INT( 20 ) NOT NULL;
 
 -- version: 15
 
+CREATE TABLE IF NOT EXISTS `settings` (
+  `name` varchar(100) NOT NULL,
+  `value` text NOT NULL,
+  PRIMARY KEY (`name`)
+) ENGINE=MyISAM DEFAULT CHARSET=latin1;
+
+-- version: 16
