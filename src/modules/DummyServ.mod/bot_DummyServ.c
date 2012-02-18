@@ -15,6 +15,7 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>. 
  */
 #include "../module.h"
+#include "../botid.h"
 
 #include "bot_DummyServ.h"
 #include "../../modcmd.h"
@@ -37,7 +38,7 @@
 #include "../../EventLogger.h"
 #include "../../bots.h"
 
-#define BOTID 3
+#define BOTID DUMMYSERV_BOTID
 #define BOTALIAS "DummyServ"
 
 static void dummyserv_bot_ready(struct ClientSocket *client) {

@@ -42,6 +42,9 @@
 
 void register_commands();
 
+/* cmd_neonserv_unvisited.c */
+void neonserv_cmd_unvisited_init();
+
 CMD_BIND(neonserv_cmd_access);
 CMD_BIND(neonserv_cmd_addban);
 CMD_BIND(neonserv_cmd_addrank);
