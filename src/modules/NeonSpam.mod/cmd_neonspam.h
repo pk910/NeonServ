@@ -41,6 +41,9 @@
 
 void register_commands();
 
+CMD_BIND(neonspam_cmd_addbad);
+CMD_BIND(neonspam_cmd_badwords);
+CMD_BIND(neonspam_cmd_delbad);
 CMD_BIND(neonspam_cmd_set);
 
 #endif

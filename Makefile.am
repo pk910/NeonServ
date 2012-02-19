@@ -138,6 +138,9 @@ libNeonServ_la_LIBADD = $(MYSQL_LIBS)
 libNeonSpam_la_SOURCES = src/modules/NeonSpam.mod/bot_NeonSpam.c \
       src/modules/NeonSpam.mod/cmd_neonspam.c \
       src/modules/NeonSpam.mod/cmd_neonspam_set.c \
+      src/modules/NeonSpam.mod/cmd_neonspam_addbad.c \
+      src/modules/NeonSpam.mod/cmd_neonspam_delbad.c \
+      src/modules/NeonSpam.mod/cmd_neonspam_badwords.c \
       src/modules/NeonSpam.mod/module.c
 libNeonSpam_la_LDFLAGS = -module -rpath /nowhere -avoid-version -no-undefined
 libNeonSpam_la_LIBADD = $(MYSQL_LIBS)

@@ -16,7 +16,7 @@
  */
 
 #include "mysqlConn.h"
-#define DATABASE_VERSION "16"
+#define DATABASE_VERSION "17"
 
 static void show_mysql_error();
 
