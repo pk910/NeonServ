@@ -37,6 +37,8 @@ void timeq_tick() {
             if(timeq_events == entry)
                 timeq_events = next;
             entry->callback(entry->data);
+            if(entry->name)
+                free(entry->name);
             free(entry);
         } else
             break;
