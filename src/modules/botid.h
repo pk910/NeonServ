@@ -21,5 +21,6 @@
 #define NEONSPAM_BOTID 2
 #define DUMMYSERV_BOTID 3
 #define NEONHELP_BOTID 4
+#define NEONFUN_BOTID 5
 
 #endif
