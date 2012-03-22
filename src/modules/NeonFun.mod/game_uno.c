@@ -652,6 +652,7 @@ void uno_event_freechan(struct ChanNode *chan) {
     for(game = uno_active_games; game; game = game->next) {
         if(game->channel == chan) {
             uno_free_game(game);
+            return;
         }
     }
 }

@@ -46,4 +46,8 @@ CMD_BIND(neonfun_cmd_uno);
 CMD_BIND(neonfun_cmd_unotake);
 CMD_BIND(neonfun_cmd_unoplay);
 
+CMD_BIND(neonfun_cmd_4wins);
+CMD_BIND(neonfun_cmd_4stone);
+CMD_BIND(neonfun_cmd_4view);
+
 #endif

@@ -24,11 +24,13 @@ void loop_NeonFun();
 void free_NeonFun(int type);
 
 struct uno_game;
+struct fourwins_game;
 struct ChanNode;
 struct UserNode;
 
 char* getSetting(struct UserNode *user, struct ChanNode *chan, const char *setting);
 void setSetting(struct UserNode *user, struct ChanNode *chan, const char *setting, const char *value);
 void uno_reply(struct uno_game *game, struct UserNode *user, const char *text, ...);
+void fourwins_reply(struct fourwins_game *game, const char *text, ...);
 
 #endif
