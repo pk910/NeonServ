@@ -668,6 +668,11 @@ static IRC_CMD(raw_mode) {
         event_mode(user, chan, argv[1], argv+2, argc-2);
     } else {
         //UserMode
+        if(stricmp(client->user->nick, argv[0])) {
+            DESYNCHRONIZE(cache_sync);
+            return 0;
+        }
+        parseUserModes(client->user, argv[1]);
     }
     DESYNCHRONIZE(cache_sync);
     return 1;

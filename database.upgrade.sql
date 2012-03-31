@@ -172,4 +172,9 @@ UPDATE `channels` SET `channel_badword_reaction` = '0',
 `channel_badword_reaction_duration` = '60',
 `channel_badword_except` = '400' WHERE `channel_name` = 'defaults';
 
---version: 17
+-- version: 17
+
+ALTER TABLE `bots` ADD `oper_user` VARCHAR( 50 ) NULL AFTER `automodes` ,
+ADD `oper_pass` VARCHAR( 50 ) NULL AFTER `oper_user`;
+
+-- version: 18

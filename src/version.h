@@ -19,7 +19,7 @@
 
 #include "main.h"
 
-#define MODULE_VERSION 2
+#define MODULE_VERSION 3
 
 #ifndef DND_FUNCTIONS
 extern const char *compilation;
