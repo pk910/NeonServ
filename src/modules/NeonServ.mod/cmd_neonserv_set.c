@@ -451,7 +451,7 @@ static char* neonserv_cmd_set_nodelete(struct ClientSocket *client, struct UserN
         //change the channel setting
         if(!strcmp(argument, "0") || !strcmp(argument, "off") || !strcmp(argument, get_language_string(user, "NS_SET_OFF"))) {
             argument = "0";
-        } else if(!strcmp(argument, "0") || !strcmp(argument, "off") || !strcmp(argument, get_language_string(user, "NS_SET_OFF"))) {
+        } else if(!strcmp(argument, "1") || !strcmp(argument, "on") || !strcmp(argument, get_language_string(user, "NS_SET_ON"))) {
             argument = "1";
         } else {
             reply(getTextBot(), user, "NS_SET_INVALID_BOOLEAN", argument);
