@@ -29,6 +29,8 @@ struct NeonSpamSettings;
 #define CHANFLAG_HAVE_INVISIBLES    0x08
 #define CHANFLAG_REJOINING          0x10
 
+#define CHANFLAG_SCRIPTFLAG1        0x80 /* used by neonserv_cmd_search */
+
 struct ChanNode {
     char name[CHANNELLEN+1];
     char topic[TOPICLEN+1];
