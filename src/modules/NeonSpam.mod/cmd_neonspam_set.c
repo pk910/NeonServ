@@ -206,7 +206,7 @@ CMD_BIND(neonspam_cmd_set) {
                         int maxoption = (neonspam_settings[i].flags & SET_OPT_MAX) >> SET_OPT_SHIFT;
                         for(j = 0; j < maxoption; j++) {
                             sprintf(nameBuf, "SS_SET_OPTION_%s_%d", neonspam_settings[i].setting, j);
-                            
+                            option_help = get_language_string(user, nameBuf);
                             reply(getTextBot(), user, " \002%d\002 - %s", j, option_help);
                         }
                     }
