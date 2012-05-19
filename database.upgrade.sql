@@ -178,3 +178,7 @@ ALTER TABLE `bots` ADD `oper_user` VARCHAR( 50 ) NULL AFTER `automodes` ,
 ADD `oper_pass` VARCHAR( 50 ) NULL AFTER `oper_user`;
 
 -- version: 18
+
+ALTER TABLE `users` ADD `user_block_invites` TINYINT NOT NULL AFTER `user_reply_privmsg`;
+
+-- version: 19
