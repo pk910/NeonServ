@@ -56,6 +56,12 @@ CMD_BIND(neonserv_cmd_cunsuspend) {
     if(bot) {
         putsock(bot, "JOIN %s", channel);
     }
+    if(client->botid == NEONSERV_BOTID) {
+        char setting[128];
+        sprintf(setting, "modules.%s.auto_backup_register", get_module_name(module_id));
+        if(get_int_field(setting))
+            module_global_cmd_register_neonbackup(channel);
+    }
     printf_mysql_query("UPDATE `bot_channels` SET `suspended` = '0' WHERE `id` = '%s'", row[1]);
     reply(getTextBot(), user, "NS_CUNSUSPEND_DONE", channel);
     logEvent(event);

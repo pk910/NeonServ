@@ -17,6 +17,7 @@
 #ifndef _cmd_global_h
 #define _cmd_global_h
 #include "../module.h"
+#include "../botid.h"
 #include "../../main.h"
 #include "../../modcmd.h"
 #include "../../IRCParser.h"
@@ -70,5 +71,6 @@ CMD_BIND(global_cmd_staff);
 CMD_BIND(global_cmd_unbind);
 CMD_BIND(global_cmd_unregister);
 CMD_BIND(global_cmd_version);
+
 
 #endif

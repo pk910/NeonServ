@@ -17,6 +17,7 @@
 #ifndef _cmd_neonserv_h
 #define _cmd_neonserv_h
 #include "../module.h"
+#include "../botid.h"
 #include "../../main.h"
 #include "../../modcmd.h"
 #include "../../IRCParser.h"

@@ -29,6 +29,7 @@ void init_bots();
 
 /* MODULAR ACCESSIBLE */ struct ClientSocket *getChannelBot(struct ChanNode *chan, int botid);
 /* MODULAR ACCESSIBLE */ void requestOp(struct UserNode *user, struct ChanNode *chan);
+/* MODULAR ACCESSIBLE */ void requestInvite(struct UserNode *user, struct ChanNode *chan);
 /* MODULAR ACCESSIBLE */ TIMEQ_CALLBACK(channel_ban_timeout);
 /* MODULAR ACCESSIBLE */ void general_event_privctcp(struct UserNode *user, struct UserNode *target, char *command, char *text);
 /* MODULAR ACCESSIBLE */ void set_bot_alias(int botid, char *alias);
