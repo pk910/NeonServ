@@ -70,17 +70,15 @@ CMD_BIND(global_cmd_unregister) {
     if(client->botid == NEONSERV_BOTID && sync_neonspam_unreg) {
         printf_mysql_query("SELECT `botid`, `bot_channels`.`id`, `suspended` FROM `bot_channels` LEFT JOIN `bots` ON `bot_channels`.`botid` = `bots`.`id` LEFT JOIN `channels` ON `chanid` = `channel_id` WHERE `channel_name` = '%s' AND `botclass` = '%d'", escape_string(channel), NEONSPAM_BOTID);
         res = mysql_use();
-        if ((row = mysql_fetch_row(res)) == NULL) {
-            return;
-        }
-        botid = atoi(row[0]);
-        for(bot = getBots(SOCKET_FLAG_READY, NULL); bot; bot = getBots(SOCKET_FLAG_READY, bot)) {
-            if(bot->clientid == botid)
-                break;
-        }
-        printf_mysql_query("DELETE FROM `bot_channels` WHERE `id` = '%s'", row[1]);
-        if(bot && strcmp(row[2], "1")) {
-            putsock(bot, "PART %s :Channel unregistered.", channel);
+        if ((row = mysql_fetch_row(res))) {
+            botid = atoi(row[0]);
+            for(bot = getBots(SOCKET_FLAG_READY, NULL); bot; bot = getBots(SOCKET_FLAG_READY, bot)) {
+                if(bot->clientid == botid)
+                    break;
+            }
+            printf_mysql_query("DELETE FROM `bot_channels` WHERE `id` = '%s'", row[1]);
+            if(bot && strcmp(row[2], "1"))
+                putsock(bot, "PART %s :Channel unregistered.", channel);
         }
     }
     // NeonBackup SubBlock
