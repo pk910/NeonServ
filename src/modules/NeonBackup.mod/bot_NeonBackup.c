@@ -40,6 +40,8 @@ static const struct default_language_entry msgtab[] = {
 };
 
 static void neonbackup_bot_ready(struct ClientSocket *client) {
+    if(client->botid != BOTID)
+        return;
     MYSQL_RES *res;
     MYSQL_ROW row;
     
