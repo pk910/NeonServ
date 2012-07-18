@@ -25,6 +25,7 @@
 #include "version.h"
 #include "modcmd.h"
 #include "DBHelper.h"
+#include "IRCEvents.h"
 
 struct cmd_bot_alias {
     int botid;
