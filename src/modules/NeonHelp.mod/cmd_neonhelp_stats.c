@@ -53,7 +53,7 @@ CMD_BIND(neonhelp_cmd_stats) {
         }
     }
     if(!caccess) {
-        reply(getTextBot(), user, "MODCMD_ACCESS_DENIED");
+        reply(textclient, user, "MODCMD_ACCESS_DENIED");
         return;
     }
     if(argc > 0) {
@@ -79,10 +79,10 @@ CMD_BIND(neonhelp_cmd_stats) {
         char **table_lines = table_end(table);
         int i;
         for(i = 0; i < table->entrys; i++) {
-            reply(getTextBot(), user, table_lines[i]);
+            reply(textclient, user, table_lines[i]);
         }
         if(table->entrys == 1)
-            reply(getTextBot(), user, "NS_TABLE_NONE");
+            reply(textclient, user, "NS_TABLE_NONE");
         table_free(table);
     }
 }

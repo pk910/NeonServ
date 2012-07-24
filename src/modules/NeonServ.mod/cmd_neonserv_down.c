@@ -24,7 +24,7 @@
 CMD_BIND(neonserv_cmd_down) {
     struct ChanUser *chanuser = getChanUser(user, chan);
     if(!chanuser) {
-        reply(getTextBot(), user, "NS_NOT_ON_CHANNEL_YOU", chan->name);
+        reply(textclient, user, "NS_NOT_ON_CHANNEL_YOU", chan->name);
         return;
     }
     if((chanuser->flags & CHANUSERFLAG_OPPED)) {
@@ -34,5 +34,5 @@ CMD_BIND(neonserv_cmd_down) {
         putsock(client, "MODE %s -v %s", chan->name, user->nick);
         logEvent(event);
     } else
-        reply(getTextBot(), user, "NS_DOWN_ALREADY", chan->name);
+        reply(textclient, user, "NS_DOWN_ALREADY", chan->name);
 }

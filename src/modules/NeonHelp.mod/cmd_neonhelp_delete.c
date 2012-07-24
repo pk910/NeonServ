@@ -53,11 +53,11 @@ CMD_BIND(neonhelp_cmd_delete) {
         }
     }
     if(!caccess) {
-        reply(getTextBot(), user, "MODCMD_ACCESS_DENIED");
+        reply(textclient, user, "MODCMD_ACCESS_DENIED");
         return;
     }
     if(!(client->flags & SOCKET_HAVE_HELPNODE) || client->botclass_helpnode == NULL) {
-        reply(getTextBot(), user, "NH_NEXT_NONE");
+        reply(textclient, user, "NH_NEXT_NONE");
         return;
     }
     struct NeonHelpNode *helpnode, *next_helpnode = NULL, *prev_helpnode = NULL;
@@ -69,7 +69,7 @@ CMD_BIND(neonhelp_cmd_delete) {
             prev_helpnode = helpnode;
     }
     if(!next_helpnode) {
-        reply(getTextBot(), user, "NH_NEXT_NOT_FOUND");
+        reply(textclient, user, "NH_NEXT_NOT_FOUND");
         return;
     }
     reply(client, next_helpnode->user, "NH_DELETED", next_helpnode->suppid);
@@ -78,6 +78,6 @@ CMD_BIND(neonhelp_cmd_delete) {
         prev_helpnode->next = next_helpnode->next;
     else
         client->botclass_helpnode = next_helpnode->next;
-    reply(getTextBot(), user, "NH_DELETED_STAFF", next_helpnode->suppid, next_helpnode->user->nick);
+    reply(textclient, user, "NH_DELETED_STAFF", next_helpnode->suppid, next_helpnode->user->nick);
     free(next_helpnode);
 }

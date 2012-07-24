@@ -44,7 +44,7 @@ CMD_BIND(neonserv_cmd_help) {
             res = mysql_use();
         }
         if ((row = mysql_fetch_row(res)) == NULL) {
-            reply(getTextBot(), user, "NS_HELP_TOPIC");
+            reply(textclient, user, "NS_HELP_TOPIC");
             return;
         }
     }
@@ -56,7 +56,7 @@ CMD_BIND(neonserv_cmd_help) {
             case '\n':
                 if(sendBufPos) {
                     sendBuf[sendBufPos] = '\0';
-                    reply(getTextBot(), user, "%s", sendBuf);
+                    reply(textclient, user, "%s", sendBuf);
                     sendBufPos = 0;
                 }
                 break;
@@ -91,7 +91,7 @@ CMD_BIND(neonserv_cmd_help) {
     }
     if(sendBufPos) {
         sendBuf[sendBufPos] = '\0';
-        reply(getTextBot(), user, "%s", sendBuf);
+        reply(textclient, user, "%s", sendBuf);
         sendBufPos = 0;
     }
 }

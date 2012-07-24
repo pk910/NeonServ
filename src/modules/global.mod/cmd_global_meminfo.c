@@ -24,7 +24,7 @@
 
 CMD_BIND(global_cmd_meminfo) {
     #ifndef ENABLE_MEMORY_DEBUG
-    reply(getTextBot(), user, "NS_MEMINFO_DISABLED");
+    reply(textclient, user, "NS_MEMINFO_DISABLED");
     #else
     if(argc > 0) {
         struct Table *table;
@@ -70,7 +70,7 @@ CMD_BIND(global_cmd_meminfo) {
         char **table_lines = table_end(table);
         int i;
         for(i = 0; i < table->entrys; i++) {
-            reply(getTextBot(), user, table_lines[i]);
+            reply(textclient, user, table_lines[i]);
         }
         table_free(table);
     } else {
@@ -110,7 +110,7 @@ CMD_BIND(global_cmd_meminfo) {
         char **table_lines = table_end(table);
         int i;
         for(i = 0; i < table->entrys; i++) {
-            reply(getTextBot(), user, table_lines[i]);
+            reply(textclient, user, table_lines[i]);
         }
         table_free(table);
     }

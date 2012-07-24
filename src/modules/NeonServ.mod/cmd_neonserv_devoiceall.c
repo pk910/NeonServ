@@ -39,7 +39,7 @@ CMD_BIND(neonserv_cmd_devoiceall) {
         done_users++;
     }
     freeModeBuffer(modeBuf);
-    reply(getTextBot(), user, "NS_DEVOICEALL_DONE", done_users, chan->name);
+    reply(textclient, user, "NS_DEVOICEALL_DONE", done_users, chan->name);
     if(done_users)
         logEvent(event);
 }

@@ -57,7 +57,6 @@ static struct cmd_binding **cmd_binds;
 static struct cmd_function *cmd_functions = NULL;
 static struct trigger_callback *trigger_callbacks = NULL;
 static struct cmd_bot_alias *bot_aliases = NULL;
-static struct ClientSocket *tmp_text_client;
 static int total_triggered = 0;
 int statistics_commands = 0;
 
@@ -124,13 +123,12 @@ static char* get_channel_trigger(int botid, int clientid, struct ChanNode *chan)
     return trigger->trigger;
 }
 
-static void handle_command_async(struct ClientSocket *client, struct UserNode *user, struct ChanNode *chan, struct ChanNode *sent_chan, struct cmd_binding *cbind, char **argv, int argc);
+static void handle_command_async(struct ClientSocket *client, struct ClientSocket *textclient, struct UserNode *user, struct ChanNode *chan, struct ChanNode *sent_chan, struct cmd_binding *cbind, char **argv, int argc);
 
 static USERAUTH_CALLBACK(command_checked_auth) {
     struct command_check_user_cache *cache = data;
-    tmp_text_client = cache->textclient;
     if(user)
-        handle_command_async(cache->client, user, cache->chan, cache->sent_chan, cache->cbind, cache->argv, cache->argc);
+        handle_command_async(cache->client, cache->textclient, user, cache->chan, cache->sent_chan, cache->cbind, cache->argv, cache->argc);
     free(cache->message);
     if(cache->args_buffer)
         free(cache->args_buffer);
@@ -143,7 +141,7 @@ static CMD_BIND(modcmd_linker) {
     //just empty
 }
 
-static struct cmd_binding *modcmd_linker_command(struct ClientSocket *client, struct UserNode *user, struct cmd_binding *cbind, int bind_index, char **args_ptr) {
+static struct cmd_binding *modcmd_linker_command(struct ClientSocket *client, struct ClientSocket *textclient, struct UserNode *user, struct cmd_binding *cbind, int bind_index, char **args_ptr) {
     //links subcommands
     char command[MAXLEN];
     struct cmd_binding *parent_bind = cbind;
@@ -162,7 +160,7 @@ static struct cmd_binding *modcmd_linker_command(struct ClientSocket *client, st
         }
         *args_ptr = args;
         if(cbind && cbind->func->func == modcmd_linker) {
-            return modcmd_linker_command(client, user, cbind, bind_index, args_ptr);
+            return modcmd_linker_command(client, textclient, user, cbind, bind_index, args_ptr);
         }
         return cbind;
     } else {
@@ -176,7 +174,7 @@ static struct cmd_binding *modcmd_linker_command(struct ClientSocket *client, st
                 subcompos += sprintf(subcommands + subcompos, (subcompos ? ", %s" : "%s"), cbind->cmd + commandlen);
             }
         }
-        reply(tmp_text_client, user, "MODCMD_SUBCOMMANDS", parent_bind->cmd, (subcompos ? subcommands : "none"));
+        reply(textclient, user, "MODCMD_SUBCOMMANDS", parent_bind->cmd, (subcompos ? subcommands : "none"));
         return NULL;
     }
 }
@@ -207,9 +205,9 @@ static void handle_command(struct ClientSocket *client, struct UserNode *user, s
         if(cbind->botid == client->botid && (cbind->botid || cbind->clientid == client->clientid) && stricmp(cbind->cmd, message) == 0) {
             found_cmd = 1;
             //get a text bot
-            tmp_text_client = get_botwise_prefered_bot(client->botid, (client->botid == 0 ? client->clientid : 0));
+            struct ClientSocket *textclient = get_botwise_prefered_bot(client->botid, (client->botid == 0 ? client->clientid : 0));
             if(cbind->func->func == modcmd_linker) {
-                cbind = modcmd_linker_command(client, user, cbind, bind_index, &args);
+                cbind = modcmd_linker_command(client, textclient, user, cbind, bind_index, &args);
                 if(cbind == NULL) break;
             }
             if(statistics_enabled)
@@ -343,11 +341,11 @@ static void handle_command(struct ClientSocket *client, struct UserNode *user, s
                 }
             }
             if(argc < cbind->func->paramcount) {
-                reply(tmp_text_client, user, "MODCMD_LESS_PARAM_COUNT");
+                reply(textclient, user, "MODCMD_LESS_PARAM_COUNT");
                 break;
             }
             if((BIND_FLAGS(cbind) & CMDFLAG_REQUIRE_CHAN) && !chan) {
-                reply(tmp_text_client, user, "MODCMD_CHAN_REQUIRED");
+                reply(textclient, user, "MODCMD_CHAN_REQUIRED");
                 break;
             }
             if(((BIND_FLAGS(cbind) & CMDFLAG_CHECK_AUTH) || (chan && chan != sent_chan && !isUserOnChan(user, chan))) && !(user->flags & USERFLAG_ISAUTHED)) {
@@ -368,11 +366,11 @@ static void handle_command(struct ClientSocket *client, struct UserNode *user, s
                 data->message = message;
                 data->args_buffer = args_buffer;
                 data->cbind = cbind;
-                data->textclient = tmp_text_client;
+                data->textclient = textclient;
                 get_userauth(user, 0, command_checked_auth, data);
                 return;
             } else
-                handle_command_async(client, user, chan, sent_chan, cbind, argv, argc);
+                handle_command_async(client, textclient, user, chan, sent_chan, cbind, argv, argc);
             break;
         }
     }
@@ -383,14 +381,14 @@ static void handle_command(struct ClientSocket *client, struct UserNode *user, s
         free(args_buffer);
 }
 
-static void handle_command_async(struct ClientSocket *client, struct UserNode *user, struct ChanNode *chan, struct ChanNode *sent_chan, struct cmd_binding *cbind, char **argv, int argc) {
+static void handle_command_async(struct ClientSocket *client, struct ClientSocket *textclient, struct UserNode *user, struct ChanNode *chan, struct ChanNode *sent_chan, struct cmd_binding *cbind, char **argv, int argc) {
     MYSQL_RES *res;
     MYSQL_ROW row;
     int uaccess;
     char requested_uaccess = 0;
     int eventflags = (BIND_FLAGS(cbind) & (CMDFLAG_LOG | CMDFLAG_OPLOG));
     if((BIND_FLAGS(cbind) & CMDFLAG_REQUIRE_AUTH) && !(user->flags & USERFLAG_ISAUTHED)) {
-        reply(tmp_text_client, user, "MODCMD_AUTH_REQUIRED");
+        reply(textclient, user, "MODCMD_AUTH_REQUIRED");
         return;
     }
     if(chan && sent_chan != chan && (BIND_FLAGS(cbind) & CMDFLAG_NO_CROSSCHAN) && !isUserOnChan(user, chan)) {
@@ -413,7 +411,7 @@ static void handle_command_async(struct ClientSocket *client, struct UserNode *u
                 if(isGodMode(user)) {
                     eventflags |= CMDFLAG_OPLOG;
                 } else {
-                    reply(tmp_text_client, user, "MODCMD_CROSSCHAN", chan->name);
+                    reply(textclient, user, "MODCMD_CROSSCHAN", chan->name);
                     return;
                 }
             }
@@ -426,7 +424,7 @@ static void handle_command_async(struct ClientSocket *client, struct UserNode *u
         if ((row = mysql_fetch_row(res)) != NULL) {
             int saccess = getChannelAccess(user, sent_chan);
             if(row[0] && saccess < atoi(row[0]) && !isGodMode(user)) { //NOTE: HARDCODED DEFAULT: pubcmd = 0
-                reply(tmp_text_client, user, "MODCMD_PUBCMD", sent_chan->name);
+                reply(textclient, user, "MODCMD_PUBCMD", sent_chan->name);
                 return;
             }
         }
@@ -441,9 +439,9 @@ static void handle_command_async(struct ClientSocket *client, struct UserNode *u
         }
         if(user_global_access < global_access) {
             if(!user_global_access)
-                reply(tmp_text_client, user, "MODCMD_PRIVILEGED", cbind->cmd);
+                reply(textclient, user, "MODCMD_PRIVILEGED", cbind->cmd);
             else
-                reply(tmp_text_client, user, "MODCMD_ACCESS_DENIED");
+                reply(textclient, user, "MODCMD_ACCESS_DENIED");
             return;
         }
     }
@@ -499,7 +497,7 @@ static void handle_command_async(struct ClientSocket *client, struct UserNode *u
                         eventflags |= CMDFLAG_OPLOG;
                     } else if(uaccess < minaccess) {
                         //ACCESS DENIED
-                        reply(tmp_text_client, user, "MODCMD_ACCESS_DENIED");
+                        reply(textclient, user, "MODCMD_ACCESS_DENIED");
                         return;
                     }
                     if(!row[1] && !defaults) {
@@ -511,7 +509,7 @@ static void handle_command_async(struct ClientSocket *client, struct UserNode *u
                             eventflags |= CMDFLAG_OPLOG;
                         } else {
                             //PUBCMD
-                            reply(tmp_text_client, user, "MODCMD_PUBCMD", chan->name);
+                            reply(textclient, user, "MODCMD_PUBCMD", chan->name);
                             return;
                         }
                     }
@@ -525,7 +523,7 @@ static void handle_command_async(struct ClientSocket *client, struct UserNode *u
                             if(isGodMode(user)) {
                                 eventflags |= CMDFLAG_OPLOG;
                             } else {
-                                reply(tmp_text_client, user, "MODCMD_ACCESS_DENIED");
+                                reply(textclient, user, "MODCMD_ACCESS_DENIED");
                                 return;
                             }
                         }
@@ -535,25 +533,25 @@ static void handle_command_async(struct ClientSocket *client, struct UserNode *u
             chan->flags |= CHANFLAG_REQUESTED_CHANINFO;
         }
         if(!(chan->flags & CHANFLAG_CHAN_REGISTERED)) {
-            reply(tmp_text_client, user, "MODCMD_CHAN_REQUIRED");
+            reply(textclient, user, "MODCMD_CHAN_REQUIRED");
             return;
         }
         printf_mysql_query("SELECT `botid`, `suspended` FROM `bot_channels` LEFT JOIN `bots` ON `bot_channels`.`botid` = `bots`.`id` WHERE `chanid` = '%d' AND `botclass` = '%d'", chan->channel_id, client->botid);
         res = mysql_use();
         if ((row = mysql_fetch_row(res)) == NULL) {
-            reply(tmp_text_client, user, "MODCMD_CHAN_REQUIRED");
+            reply(textclient, user, "MODCMD_CHAN_REQUIRED");
             return;
         } else if(!strcmp(row[1], "1")) {
-            reply(tmp_text_client, user, "MODCMD_CHAN_SUSPENDED");
+            reply(textclient, user, "MODCMD_CHAN_SUSPENDED");
             return;
         }
     }
     if((BIND_FLAGS(cbind) & CMDFLAG_REQUIRE_GOD) && !isGodMode(user)) {
-        reply(tmp_text_client, user, "MODCMD_PRIVILEGED", cbind->cmd);
+        reply(textclient, user, "MODCMD_PRIVILEGED", cbind->cmd);
         return;
     }
     struct Event *event = createEvent(client, user, chan, cbind, argv, argc, eventflags);
-    cbind->func->func(client, user, chan, argv, argc, event);
+    cbind->func->func(client, textclient, user, chan, argv, argc, event);
 }
 
 static void got_chanmsg(struct UserNode *user, struct ChanNode *chan, char *message) {
@@ -819,10 +817,6 @@ struct cmd_function *find_cmd_function(int botid, char *name) {
             break;
     }
     return cmdfunc;
-}
-
-struct ClientSocket *getTextBot() {
-    return tmp_text_client;
 }
 
 void init_modcmd() {

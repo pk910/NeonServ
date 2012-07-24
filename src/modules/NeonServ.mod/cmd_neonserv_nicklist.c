@@ -40,7 +40,7 @@ CMD_BIND(neonserv_cmd_nicklist) {
             if(isGodMode(user)) {
                 event->flags |= CMDFLAG_OPLOG;
             } else {
-                reply(getTextBot(), user, "NS_ACCESS_DENIED");
+                reply(textclient, user, "NS_ACCESS_DENIED");
                 return;
             }
         }
@@ -52,7 +52,7 @@ CMD_BIND(neonserv_cmd_nicklist) {
     if(argc && !stricmp(argv[0], "nowho") && isGodMode(user)) {
         argv++;
         argc--;
-        neonserv_cmd_nicklist_async1(client, getTextBot(), user, chan, event, (argc ? argv[0] : NULL), syncusers);
+        neonserv_cmd_nicklist_async1(client, textclient, user, chan, event, (argc ? argv[0] : NULL), syncusers);
         return;
     }
     struct neonserv_cmd_nicklist_cache *cache = malloc(sizeof(*cache));
@@ -61,7 +61,7 @@ CMD_BIND(neonserv_cmd_nicklist) {
         return;
     }
     cache->client = client;
-    cache->textclient = getTextBot();
+    cache->textclient = textclient;
     cache->user = user;
     cache->event = event;
     if(argc) {

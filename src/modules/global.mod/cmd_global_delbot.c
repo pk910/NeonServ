@@ -27,7 +27,7 @@ CMD_BIND(global_cmd_delbot) {
     printf_mysql_query("SELECT `id` FROM `bots` WHERE `nick` = '%s' OR `id` = '%s'", escape_string(argv[0]), escape_string(argv[0]));
     res = mysql_use();
     if((row = mysql_fetch_row(res)) == NULL) {
-        reply(getTextBot(), user, "NS_DELBOT_NOT_FOUND", argv[0]);
+        reply(textclient, user, "NS_DELBOT_NOT_FOUND", argv[0]);
         return;
     }
     int botid = atoi(row[0]);
@@ -40,6 +40,6 @@ CMD_BIND(global_cmd_delbot) {
             break;
         }
     }
-    reply(getTextBot(), user, "NS_DELBOT_DONE");
+    reply(textclient, user, "NS_DELBOT_DONE");
     logEvent(event);
 }

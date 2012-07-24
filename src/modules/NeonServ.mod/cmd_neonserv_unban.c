@@ -45,7 +45,7 @@ CMD_BIND(neonserv_cmd_unban) {
         return;
     }
     cache->client = client;
-    cache->textclient = getTextBot();
+    cache->textclient = textclient;
     cache->user = user;
     cache->chan = chan;
     cache->event = event;

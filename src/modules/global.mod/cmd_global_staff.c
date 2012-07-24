@@ -30,7 +30,7 @@ CMD_BIND(global_cmd_staff) {
         printf_mysql_query("SELECT `user_user`, `user_god` FROM `users` WHERE `user_rank` = '%s'", row[0]);
         res2 = mysql_use();
         if(mysql_num_rows(res2)) {
-            reply(getTextBot(), user, "\002%s\002", row[1]);
+            reply(textclient, user, "\002%s\002", row[1]);
             while ((row2 = mysql_fetch_row(res2)) != NULL) {
                 if(strcmp(row2[1], "0")) {
                     //god enabled - show nicks
@@ -41,11 +41,11 @@ CMD_BIND(global_cmd_staff) {
                         loggedinPos += sprintf(loggedinBuf+loggedinPos, (loggedinPos ? ", %s" : "%s"), cuser->nick);
                     }
                     if(loggedinPos)
-                        reply(getTextBot(), user, "  %s (%s: %s)", row2[0], get_language_string(user, "NS_STAFF_LOGGEDIN"), loggedinBuf);
+                        reply(textclient, user, "  %s (%s: %s)", row2[0], get_language_string(user, "NS_STAFF_LOGGEDIN"), loggedinBuf);
                     else
-                        reply(getTextBot(), user, "  %s", row2[0]);
+                        reply(textclient, user, "  %s", row2[0]);
                 } else
-                    reply(getTextBot(), user, "  %s", row2[0]);
+                    reply(textclient, user, "  %s", row2[0]);
             }
         }
     }

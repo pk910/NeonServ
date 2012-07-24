@@ -39,7 +39,7 @@ CMD_BIND(neonserv_cmd_rename) {
         return;
     }
     cache->client = client;
-    cache->textclient = getTextBot();
+    cache->textclient = textclient;
     cache->user = user;
     cache->event = event;
     cache->oldauth = strdup(argv[0]);

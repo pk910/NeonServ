@@ -29,7 +29,7 @@ CMD_BIND(neonspam_cmd_badwords) {
         printf_mysql_query("SELECT `badword_match` FROM `spamserv_badwords` WHERE `badword_id` = '%d' AND `badword_cid` = '%d'", badword_id, chan->channel_id);
         res = mysql_use();
         if(!(row = mysql_fetch_row(res))) {
-            reply(getTextBot(), user, "SS_BADWORD_ID_UNKNOWN", badword_id, chan->name);
+            reply(textclient, user, "SS_BADWORD_ID_UNKNOWN", badword_id, chan->name);
             return;
         }
         //to be continued...
@@ -99,7 +99,7 @@ CMD_BIND(neonspam_cmd_badwords) {
         char **table_lines = table_end(table);
         int i;
         for(i = 0; i < table->entrys; i++) {
-            reply(getTextBot(), user, table_lines[i]);
+            reply(textclient, user, table_lines[i]);
         }
         table_free(table);
     }

@@ -33,7 +33,7 @@ CMD_BIND(neonserv_cmd_devoice) {
         chanuser = getChanUser(cuser, chan);
         if(!chanuser) continue;
         if(isUserProtected(chan, cuser, user)) {
-            reply(getTextBot(), user, "NS_USER_PROTECTED", cuser->nick);
+            reply(textclient, user, "NS_USER_PROTECTED", cuser->nick);
             continue;
         }
         done_users++;
@@ -42,9 +42,9 @@ CMD_BIND(neonserv_cmd_devoice) {
     }
     freeModeBuffer(modeBuf);
     if(done_users == argc)
-        reply(getTextBot(), user, "NS_DEVOICE_DONE", chan->name);
+        reply(textclient, user, "NS_DEVOICE_DONE", chan->name);
     else
-        reply(getTextBot(), user, "NS_DEVOICE_FAIL", client->user->nick);
+        reply(textclient, user, "NS_DEVOICE_FAIL", client->user->nick);
     if(done_users)
         logEvent(event);
 }

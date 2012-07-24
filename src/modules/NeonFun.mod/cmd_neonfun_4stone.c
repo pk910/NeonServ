@@ -33,17 +33,17 @@ CMD_BIND(neonfun_cmd_4stone) {
     if(game) {
         //check if it's the player's turn
         if(game->player[game->active_player] != chanuser) {
-            reply(getTextBot(), user, "NF_4WINS_NOT_YOUR_TURN");
+            reply(textclient, user, "NF_4WINS_NOT_YOUR_TURN");
             return;
         }
         int x = atoi(argv[0])-1;
         if(x < 0 || x >= FOURWINS_MATRIX_WIDTH) {
-            reply(getTextBot(), user, "NF_4WINS_INVALID_COLUMN");
+            reply(textclient, user, "NF_4WINS_INVALID_COLUMN");
             return;
         }
         int y = fourwins_next_free_y(game, x);
         if(y < 0) {
-            reply(getTextBot(), user, "NF_4WINS_COLUMN_FULL");
+            reply(textclient, user, "NF_4WINS_COLUMN_FULL");
             return;
         }
         timeq_del(game->timer);

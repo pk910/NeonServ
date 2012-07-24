@@ -47,19 +47,19 @@ static struct neonserv_cmd_invite_timeout *first_timeout = NULL, *last_timeout =
 
 CMD_BIND(neonserv_cmd_invite) {
     if(neonserv_cmd_invite_is_timeout(argv[0], chan->name)) {
-        reply(getTextBot(), user, "NS_INVITE_TIMEOUT", argv[0], chan->name);
+        reply(textclient, user, "NS_INVITE_TIMEOUT", argv[0], chan->name);
         return;
     }
     struct UserNode *cuser = getUserByNick(argv[0]);
     if(!cuser) {
         cuser = createTempUser(argv[0]);
 		if(!cuser) {
-            reply(getTextBot(), user, "NS_USER_UNKNOWN", argv[0]);
+            reply(textclient, user, "NS_USER_UNKNOWN", argv[0]);
             return;
         }
         cuser->flags |= USERFLAG_ISTMPUSER;
     } else if(getChanUser(cuser, chan)) {
-        reply(getTextBot(), user, "NS_INVITE_ON_CHAN", cuser->nick, chan->name);
+        reply(textclient, user, "NS_INVITE_ON_CHAN", cuser->nick, chan->name);
         /* BUG
          This check does not work if the user is invisible (CHMODE +D/+d)
          to fix this we'd need to request the full userlist...
@@ -68,7 +68,7 @@ CMD_BIND(neonserv_cmd_invite) {
         return;
     }
     if(cuser->flags & USERFLAG_ISAUTHED) {
-        neonserv_cmd_invite_async1(client, getTextBot(), user, chan, event, argv[0], cuser->auth);
+        neonserv_cmd_invite_async1(client, textclient, user, chan, event, argv[0], cuser->auth);
     } else {
         struct neonserv_cmd_invite_cache *cache = malloc(sizeof(*cache));
         if (!cache) {
@@ -76,7 +76,7 @@ CMD_BIND(neonserv_cmd_invite) {
             return;
         }
         cache->client = client;
-        cache->textclient = getTextBot();
+        cache->textclient = textclient;
         cache->user = user;
         cache->chan = chan;
         cache->event = event;

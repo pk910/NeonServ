@@ -33,7 +33,7 @@ struct neonserv_cmd_opall_cache {
 
 CMD_BIND(neonserv_cmd_opall) {
     if(!argc || strcmp(argv[0], "FORCE")) {
-        reply(getTextBot(), user, "NS_OPALL_SECURITY", chan->name);
+        reply(textclient, user, "NS_OPALL_SECURITY", chan->name);
         return;
     }
     struct neonserv_cmd_opall_cache *cache = malloc(sizeof(*cache));
@@ -42,7 +42,7 @@ CMD_BIND(neonserv_cmd_opall) {
         return;
     }
     cache->client = client;
-    cache->textclient = getTextBot();
+    cache->textclient = textclient;
     cache->user = user;
     cache->event = event;
     if(argc > 1) {

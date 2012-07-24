@@ -57,10 +57,10 @@ CMD_BIND(neonserv_cmd_listrank) {
     char **table_lines = table_end(table);
     int i;
     for(i = 0; i < table->entrys; i++) {
-        reply(getTextBot(), user, table_lines[i]);
+        reply(textclient, user, table_lines[i]);
     }
     if(!ranks)
-        reply(getTextBot(), user, "NS_TABLE_NONE");
+        reply(textclient, user, "NS_TABLE_NONE");
     table_free(table);
     printf_mysql_query("SELECT `user_user` FROM `users` WHERE `user_rank` = '0' AND `user_access` > 0");
     res2 = mysql_use();
@@ -70,8 +70,8 @@ CMD_BIND(neonserv_cmd_listrank) {
         usersPos += sprintf(usersBuf+usersPos, (usersPos ? ", %s%s" : "%s%s"), (strcmp(row2[1], "0") ? "@" : ""), row2[0]);
         userCount++;
     }
-    reply(getTextBot(), user, "NS_LISTRANK_UNRANKED", userCount);
+    reply(textclient, user, "NS_LISTRANK_UNRANKED", userCount);
     if(userCount) {
-        reply(getTextBot(), user, "  %s", usersBuf);
+        reply(textclient, user, "  %s", usersBuf);
     }
 }

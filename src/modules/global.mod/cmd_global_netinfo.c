@@ -22,7 +22,7 @@
 */
 
 CMD_BIND(global_cmd_netinfo) {
-    reply(getTextBot(), user, "NS_NETINFO_HEADER");
+    reply(textclient, user, "NS_NETINFO_HEADER");
     char tmp[MAXLEN];
     struct Table *table;
     table = table_init(2, 19, 0);
@@ -170,7 +170,7 @@ CMD_BIND(global_cmd_netinfo) {
     char **table_lines = table_end(table);
     int i;
     for(i = 0; i < table->entrys; i++) {
-        reply(getTextBot(), user, table_lines[i]);
+        reply(textclient, user, table_lines[i]);
     }
     table_free(table);
 }

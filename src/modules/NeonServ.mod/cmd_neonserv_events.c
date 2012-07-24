@@ -40,7 +40,7 @@ CMD_BIND(neonserv_cmd_events) {
     struct tm *timeinfo;
     time_t event_time;
     if(skip < 0) skip = 0;
-    reply(getTextBot(), user, "NS_EVENTS_HEADER");
+    reply(textclient, user, "NS_EVENTS_HEADER");
     while ((row = mysql_fetch_row(res)) != NULL) {
         if(skip) {
             skip--;
@@ -51,7 +51,7 @@ CMD_BIND(neonserv_cmd_events) {
         event_time = (time_t) atol(row[0]);
         timeinfo = localtime(&event_time);
         strftime(timeBuf, 80, "%X %x", timeinfo);
-        reply(getTextBot(), user, "[%s] [%s:%s]: %s", timeBuf, row[2], row[1], row[3]);
+        reply(textclient, user, "[%s] [%s:%s]: %s", timeBuf, row[2], row[1], row[3]);
     }
-    reply(getTextBot(), user, "NS_TABLE_COUNT", count);
+    reply(textclient, user, "NS_TABLE_COUNT", count);
 }

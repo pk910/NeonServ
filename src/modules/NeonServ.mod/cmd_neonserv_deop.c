@@ -38,7 +38,7 @@ CMD_BIND(neonserv_cmd_deop) {
         return;
     }
     cache->client = client;
-    cache->textclient = getTextBot();
+    cache->textclient = textclient;
     cache->user = user;
     cache->event = event;
     cache->argv = calloc(argc, sizeof(char*));

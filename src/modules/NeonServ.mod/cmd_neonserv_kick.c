@@ -39,7 +39,7 @@ CMD_BIND(neonserv_cmd_kick) {
         return;
     }
     cache->client = client;
-    cache->textclient = getTextBot();
+    cache->textclient = textclient;
     cache->user = user;
     cache->event = event;
     cache->nicks = strdup(argv[0]);
@@ -159,9 +159,9 @@ static void neonserv_cmd_kick_async1(struct ClientSocket *client, struct ClientS
         }
     }
     if(kicked_users == provided_nicks)
-        reply(getTextBot(), user, "NS_KICK_DONE", kicked_users, chan->name);
+        reply(textclient, user, "NS_KICK_DONE", kicked_users, chan->name);
     else
-        reply(getTextBot(), user, "NS_KICK_FAIL", client->user->nick);
+        reply(textclient, user, "NS_KICK_FAIL", client->user->nick);
     if(kicked_users)
         logEvent(event);
 }

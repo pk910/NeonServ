@@ -39,12 +39,12 @@ CMD_BIND(neonserv_cmd_up) {
             return;
         }
         cache->client = client;
-        cache->textclient = getTextBot();
+        cache->textclient = textclient;
         cache->user = user;
         cache->event = event;
         get_userlist_if_invisible(chan, module_id, neonserv_cmd_up_userlist_lookup, cache);
     } else {
-        neonserv_cmd_up_async1(client, getTextBot(), user, chan, event);
+        neonserv_cmd_up_async1(client, textclient, user, chan, event);
     }
 }
 
@@ -57,7 +57,7 @@ static USERLIST_CALLBACK(neonserv_cmd_up_userlist_lookup) {
 static void neonserv_cmd_up_async1(struct ClientSocket *client, struct ClientSocket *textclient, struct UserNode *user, struct ChanNode *chan, struct Event *event) {
     struct ChanUser *chanuser = getChanUser(user, chan);
     if(!chanuser) {
-        reply(getTextBot(), user, "NS_NOT_ON_CHANNEL_YOU", chan->name);
+        reply(textclient, user, "NS_NOT_ON_CHANNEL_YOU", chan->name);
         return;
     }
     loadChannelSettings(chan);
@@ -83,13 +83,13 @@ static void neonserv_cmd_up_async1(struct ClientSocket *client, struct ClientSoc
             putsock(client, "MODE %s +o %s", chan->name, user->nick);
             logEvent(event);
         } else
-            reply(getTextBot(), user, "NS_UP_ALREADY_OP", chan->name);
+            reply(textclient, user, "NS_UP_ALREADY_OP", chan->name);
     } else if(caccess >= chan_getvoice) {
         if(!(chanuser->flags & CHANUSERFLAG_VOICED)) {
             putsock(client, "MODE %s +v %s", chan->name, user->nick);
             logEvent(event);
         } else
-            reply(getTextBot(), user, "NS_UP_ALREADY_VOICE", chan->name);
+            reply(textclient, user, "NS_UP_ALREADY_VOICE", chan->name);
     } else
-        reply(getTextBot(), user, "NS_NOT_ON_USERLIST_YOU", chan->name);
+        reply(textclient, user, "NS_NOT_ON_USERLIST_YOU", chan->name);
 }

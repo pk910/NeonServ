@@ -44,8 +44,8 @@ CMD_BIND(neonserv_cmd_delban) {
     }
     if(matching_bans) {
         putsock(client, "MODE %s -b %s", chan->name, mask);
-        reply(getTextBot(), user, "NS_DELBAN_DONE", mask, chan->name);
+        reply(textclient, user, "NS_DELBAN_DONE", mask, chan->name);
         logEvent(event);
     } else
-        reply(getTextBot(), user, "NS_DELBAN_FAIL", mask);
+        reply(textclient, user, "NS_DELBAN_FAIL", mask);
 }

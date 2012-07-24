@@ -30,7 +30,7 @@ CMD_BIND(global_cmd_motd) {
     while (fgets(line, MAXLEN, f) != NULL) {
         if((a = strchr(line, '\n'))) 
             *a = '\0';
-        reply(getTextBot(), user, "%s", line);
+        reply(textclient, user, "%s", line);
     }
     fclose(f);
 }

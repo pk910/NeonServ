@@ -38,7 +38,7 @@ CMD_BIND(neonserv_cmd_deopall) {
         return;
     }
     cache->client = client;
-    cache->textclient = getTextBot();
+    cache->textclient = textclient;
     cache->user = user;
     cache->event = event;
     cache->argv = calloc(argc, sizeof(char*));
@@ -79,7 +79,7 @@ static void neonserv_cmd_deopall_async1(struct ClientSocket *client, struct Clie
         done_users++;
     }
     freeModeBuffer(modeBuf);
-    reply(getTextBot(), user, "NS_DEOPALL_DONE", done_users, chan->name);
+    reply(textclient, user, "NS_DEOPALL_DONE", done_users, chan->name);
     if(done_users)
         logEvent(event);
 }

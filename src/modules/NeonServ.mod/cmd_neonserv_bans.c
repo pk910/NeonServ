@@ -66,10 +66,10 @@ CMD_BIND(neonserv_cmd_bans) {
     table_change(table, 0, content);
     char **table_lines = table_end(table);
     for(i = 0; i < table->entrys; i++) {
-        reply(getTextBot(), user, table_lines[i]);
+        reply(textclient, user, table_lines[i]);
     }
     if(!cindex)
-        reply(getTextBot(), user, "NS_TABLE_NONE");
-    reply(getTextBot(), user, "NS_TABLE_COUNT", cindex);
+        reply(textclient, user, "NS_TABLE_NONE");
+    reply(textclient, user, "NS_TABLE_COUNT", cindex);
     table_free(table);
 }

@@ -37,7 +37,7 @@ CMD_BIND(neonserv_cmd_voiceall) {
         return;
     }
     cache->client = client;
-    cache->textclient = getTextBot();
+    cache->textclient = textclient;
     cache->user = user;
     cache->event = event;
     if(argc > 0) {

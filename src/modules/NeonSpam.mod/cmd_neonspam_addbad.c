@@ -53,5 +53,5 @@ CMD_BIND(neonspam_cmd_addbad) {
     badword->reaction_time = reaction_time;
     badword->next = settings->badwords;
     settings->badwords = badword;
-    reply(getTextBot(), user, "SS_BADWORD_ADDED", cbadword, badword_id);
+    reply(textclient, user, "SS_BADWORD_ADDED", cbadword, badword_id);
 }

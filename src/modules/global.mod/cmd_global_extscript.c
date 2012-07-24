@@ -56,7 +56,7 @@ CMD_BIND(global_cmd_extscript) {
         row = mysql_fetch_row(res);
         if(!row || !strcmp(row[0], "0")) {
             //disabled
-            reply(getTextBot(), user, "NS_FUN_DISABLED", chan->name);
+            reply(textclient, user, "NS_FUN_DISABLED", chan->name);
             return;
         } else if(!strcmp(row[0], "2"))
             answere_channel = 1;
@@ -130,7 +130,7 @@ CMD_BIND(global_cmd_extscript) {
         return;
     }
     cache->client = client;
-    cache->textclient = getTextBot();
+    cache->textclient = textclient;
     cache->event = event;
     cache->user = user;
     cache->chan = chan;

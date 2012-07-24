@@ -50,7 +50,7 @@ CMD_BIND(neonserv_cmd_topic) {
     if(argc == 0) {
         //default topic!
         putsock(client, "TOPIC %s :%s", chan->name, row[5]);
-        reply(getTextBot(), user, "NS_TOPIC_DONE", row[5]);
+        reply(textclient, user, "NS_TOPIC_DONE", row[5]);
         logEvent(event);
         return;
     }
@@ -63,7 +63,7 @@ CMD_BIND(neonserv_cmd_topic) {
             printf_mysql_query("UPDATE `channels` SET `channel_defaulttopic` = '%s' WHERE `channel_id` = '%d'", escape_string(newtopic), chan->channel_id);
         }
         putsock(client, "TOPIC %s :%s", chan->name, newtopic);
-        reply(getTextBot(), user, "NS_TOPIC_DONE", newtopic);
+        reply(textclient, user, "NS_TOPIC_DONE", newtopic);
         logEvent(event);
         return;
     }
@@ -72,7 +72,7 @@ CMD_BIND(neonserv_cmd_topic) {
         int topic_id = 0;
         topic_id = atoi(argv[0]);
         if(!topic_id || topic_id > ADVANCEDTOPIC_MAXID) {
-            reply(getTextBot(), user, "NS_EXTTOPIC_INVALID_ID", argv[0]);
+            reply(textclient, user, "NS_EXTTOPIC_INVALID_ID", argv[0]);
             return;
         }
         //parse topics
@@ -89,7 +89,7 @@ CMD_BIND(neonserv_cmd_topic) {
             advtopics[i] = "";
         if(argc < 2) {
             //just show the topic with this id
-            reply(getTextBot(), user, "NS_EXTTOPIC_TOPICID", topic_id, advtopics[topic_id-1]);
+            reply(textclient, user, "NS_EXTTOPIC_TOPICID", topic_id, advtopics[topic_id-1]);
             return;
         }
         newtopic = merge_argv(argv, 1, argc);
@@ -127,7 +127,7 @@ CMD_BIND(neonserv_cmd_topic) {
         if(topiclistpos > MAXLEN)
             topiclist[MAXLEN] = '\0';
         putsock(client, "TOPIC %s :%s", chan->name, topiclist);
-        reply(getTextBot(), user, "NS_TOPIC_DONE", topiclist);
+        reply(textclient, user, "NS_TOPIC_DONE", topiclist);
         logEvent(event);
     } else {
         newtopic = merge_argv(argv, 0, argc);
@@ -149,7 +149,7 @@ CMD_BIND(neonserv_cmd_topic) {
         if(topiclistpos > MAXLEN)
             topiclist[MAXLEN] = '\0';
         putsock(client, "TOPIC %s :%s", chan->name, topiclist);
-        reply(getTextBot(), user, "NS_TOPIC_DONE", topiclist);
+        reply(textclient, user, "NS_TOPIC_DONE", topiclist);
         logEvent(event);
     }
 }

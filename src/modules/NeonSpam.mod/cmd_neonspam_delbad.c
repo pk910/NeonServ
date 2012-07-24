@@ -28,7 +28,7 @@ CMD_BIND(neonspam_cmd_delbad) {
     printf_mysql_query("SELECT `badword_match` FROM `spamserv_badwords` WHERE `badword_id` = '%d' AND `badword_cid` = '%d'", badword_id, chan->channel_id);
     res = mysql_use();
     if(!(row = mysql_fetch_row(res))) {
-        reply(getTextBot(), user, "SS_BADWORD_ID_UNKNOWN", badword_id, chan->name);
+        reply(textclient, user, "SS_BADWORD_ID_UNKNOWN", badword_id, chan->name);
         return;
     }
     struct NeonSpamBadword *badword, *prev = NULL;
@@ -45,5 +45,5 @@ CMD_BIND(neonspam_cmd_delbad) {
             prev = badword;
     }
     printf_mysql_query("DELETE FROM `spamserv_badwords` WHERE `badword_id` = '%d'", badword_id);
-    reply(getTextBot(), user, "SS_BADWORD_DELETED", row[0], badword_id);
+    reply(textclient, user, "SS_BADWORD_DELETED", row[0], badword_id);
 }

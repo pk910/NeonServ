@@ -29,7 +29,7 @@ CMD_BIND(global_cmd_command) {
     MYSQL_ROW row;
     struct cmd_binding *cbind = find_botwise_cmd_binding(client->botid, client->clientid, argv[0]);
     if (!cbind) {
-        reply(getTextBot(), user, "NS_UNBIND_NOT_FOUND", argv[0]);
+        reply(textclient, user, "NS_UNBIND_NOT_FOUND", argv[0]);
         return;
     }
     ident = argv[0];
@@ -41,9 +41,9 @@ CMD_BIND(global_cmd_command) {
         }
     } else
         parameters[0] = '\0';
-    reply(getTextBot(), user, "NS_COMMAND_BINDING", cbind->cmd, cbind->func->name, parameters);
+    reply(textclient, user, "NS_COMMAND_BINDING", cbind->cmd, cbind->func->name, parameters);
     if(chan)
-        reply(getTextBot(), user, "NS_COMMAND_ACCESS", global_cmd_command_chanaccess(cbind, chan), global_cmd_command_operaccess(cbind));
+        reply(textclient, user, "NS_COMMAND_ACCESS", global_cmd_command_chanaccess(cbind, chan), global_cmd_command_operaccess(cbind));
     printf_mysql_query("SELECT `user_lang` FROM `users` WHERE `user_user` = '%s'", escape_string(user->auth));
     res = mysql_use();
     char *lang;
@@ -80,7 +80,7 @@ CMD_BIND(global_cmd_command) {
             case '\n':
                 if(sendBufPos) {
                     sendBuf[sendBufPos] = '\0';
-                    reply(getTextBot(), user, "%s", sendBuf);
+                    reply(textclient, user, "%s", sendBuf);
                     sendBufPos = 0;
                 }
                 break;
@@ -115,7 +115,7 @@ CMD_BIND(global_cmd_command) {
     }
     if(sendBufPos) {
         sendBuf[sendBufPos] = '\0';
-        reply(getTextBot(), user, "%s", sendBuf);
+        reply(textclient, user, "%s", sendBuf);
         sendBufPos = 0;
     }
 }

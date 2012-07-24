@@ -36,8 +36,8 @@ CMD_BIND(neonserv_cmd_unbanme) {
     }
     freeModeBuffer(modeBuf);
     if(bans) {
-        reply(getTextBot(), user, "NS_UNBANME_DONE", bans, chan->name);
+        reply(textclient, user, "NS_UNBANME_DONE", bans, chan->name);
         logEvent(event);
     } else
-        reply(getTextBot(), user, "NS_UNBANME_FAIL", client->user->nick, usermask);
+        reply(textclient, user, "NS_UNBANME_FAIL", client->user->nick, usermask);
 }

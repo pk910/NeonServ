@@ -25,7 +25,7 @@ CMD_BIND(neonserv_cmd_recover) {
     MYSQL_ROW row, row2;
     char *channel = argv[0];
     if(!is_valid_chan(channel)) {
-        reply(getTextBot(), user, "NS_INVALID_CHANNEL_NAME", argv[0]);
+        reply(textclient, user, "NS_INVALID_CHANNEL_NAME", argv[0]);
         return;
     }
     int chanid;
@@ -34,13 +34,13 @@ CMD_BIND(neonserv_cmd_recover) {
     if ((row = mysql_fetch_row(res)) != NULL) {
         chanid = atoi(row[0]);
     } else {
-        reply(getTextBot(), user, "NS_UNREGISTER_NOT_REGISTERED", argv[0], client->user->nick);
+        reply(textclient, user, "NS_UNREGISTER_NOT_REGISTERED", argv[0], client->user->nick);
         return;
     }
     printf_mysql_query("SELECT `botid`, `bot_channels`.`id` FROM `bot_channels` LEFT JOIN `bots` ON `bot_channels`.`botid` = `bots`.`id` WHERE `chanid` = '%d' AND `botclass` = '%d'", chanid, client->botid);
     res = mysql_use();
     if ((row = mysql_fetch_row(res)) != NULL) {
-        reply(getTextBot(), user, "NS_REGISTER_ALREADY", argv[0], client->user->nick);
+        reply(textclient, user, "NS_REGISTER_ALREADY", argv[0], client->user->nick);
         return;
     }
     printf_mysql_query("SELECT `id`, `max_channels`, `defaulttrigger` FROM `bots` WHERE `botclass` = '%d' ORDER BY `register_priority` DESC", client->botid);
@@ -58,7 +58,7 @@ CMD_BIND(neonserv_cmd_recover) {
         }
     }
     if(!botid) {
-        reply(getTextBot(), user, "NS_REGISTER_FULL");
+        reply(textclient, user, "NS_REGISTER_FULL");
         return;
     }
     struct ClientSocket *bot;
@@ -69,8 +69,8 @@ CMD_BIND(neonserv_cmd_recover) {
     if(bot) {
         putsock(bot, "JOIN %s", channel);
     } else
-        reply(getTextBot(), user, "NS_REGISTER_DISCONNECTED");
+        reply(textclient, user, "NS_REGISTER_DISCONNECTED");
     printf_mysql_query("INSERT INTO `bot_channels` (`botid`, `chanid`, `trigger`) VALUES ('%d', '%d', '%s')", botid, chanid, bottrigger);
-    reply(getTextBot(), user, "NS_RECOVER_DONE", channel);
+    reply(textclient, user, "NS_RECOVER_DONE", channel);
     logEvent(event);
 }

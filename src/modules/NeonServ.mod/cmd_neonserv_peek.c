@@ -35,7 +35,7 @@ CMD_BIND(neonserv_cmd_peek) {
         return;
     }
     cache->client = client;
-    cache->textclient = getTextBot();
+    cache->textclient = textclient;
     cache->user = user;
     get_userlist_if_invisible(chan, module_id, neonserv_cmd_peek_userlist_lookup, cache);
 }

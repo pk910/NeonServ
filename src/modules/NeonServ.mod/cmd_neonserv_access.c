@@ -40,30 +40,30 @@ CMD_BIND(neonserv_cmd_access) {
                 return;
             }
             cache->client = client;
-            cache->textclient = getTextBot();
+            cache->textclient = textclient;
             cache->user = user;
             cache->chan = chan;
             cache->nick = strdup(user->nick);
             get_userauth(user, module_id, neonserv_cmd_access_nick_lookup, cache);
         } else
-            neonserv_cmd_access_async1(client, getTextBot(), user, chan, user->nick, user->auth, user);
+            neonserv_cmd_access_async1(client, textclient, user, chan, user->nick, user->auth, user);
     }
     else if(argv[0][0] == '*') {
         //we've got an auth
         argv[0]++;
-        neonserv_cmd_access_async1(client, getTextBot(), user, chan, NULL, argv[0], NULL);
+        neonserv_cmd_access_async1(client, textclient, user, chan, NULL, argv[0], NULL);
     } else {
         struct UserNode *cuser = getUserByNick(argv[0]);
         if(!cuser) {
             cuser = createTempUser(argv[0]);
             if(!cuser) {
-                reply(getTextBot(), user, "NS_USER_UNKNOWN", argv[0]);
+                reply(textclient, user, "NS_USER_UNKNOWN", argv[0]);
                 return;
             }
             cuser->flags |= USERFLAG_ISTMPUSER;
         }
         if(cuser->flags & USERFLAG_ISAUTHED) {
-            neonserv_cmd_access_async1(client, getTextBot(), user, chan, argv[0], cuser->auth, cuser);
+            neonserv_cmd_access_async1(client, textclient, user, chan, argv[0], cuser->auth, cuser);
         } else {
             struct neonserv_cmd_access_cache *cache = malloc(sizeof(*cache));
             if (!cache) {
@@ -71,7 +71,7 @@ CMD_BIND(neonserv_cmd_access) {
                 return;
             }
             cache->client = client;
-            cache->textclient = getTextBot();
+            cache->textclient = textclient;
             cache->user = user;
             cache->chan = chan;
             cache->nick = strdup(argv[0]);

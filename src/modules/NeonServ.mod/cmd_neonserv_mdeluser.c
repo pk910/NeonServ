@@ -31,7 +31,7 @@ CMD_BIND(neonserv_cmd_mdeluser) {
         min_access = atoi(argv[0]);
         max_access = atoi(seperator);
         if(max_access < min_access) {
-            reply(getTextBot(), user, "NS_INVALID_ACCESS_RANGE", min_access, max_access);
+            reply(textclient, user, "NS_INVALID_ACCESS_RANGE", min_access, max_access);
             return;
         }
     } else {
@@ -42,7 +42,7 @@ CMD_BIND(neonserv_cmd_mdeluser) {
         if(isGodMode(user)) {
             event->flags |= CMDFLAG_OPLOG;
         } else {
-            reply(getTextBot(), user, "NS_NO_ACCESS");
+            reply(textclient, user, "NS_NO_ACCESS");
             return;
         }
     }
@@ -57,7 +57,7 @@ CMD_BIND(neonserv_cmd_mdeluser) {
             printf_mysql_query("DELETE FROM `chanusers` WHERE `chanuser_id` = '%s'", row[1]);
         }
     }
-    reply(getTextBot(), user, "NS_MDELUSER_DONE", del_count, argv[1], min_access, max_access, chan->name);
+    reply(textclient, user, "NS_MDELUSER_DONE", del_count, argv[1], min_access, max_access, chan->name);
     if(del_count)
         logEvent(event);
 }

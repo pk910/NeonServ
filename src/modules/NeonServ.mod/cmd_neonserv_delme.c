@@ -34,7 +34,7 @@ CMD_BIND(neonserv_cmd_delme) {
         res = mysql_use();
         if ((row = mysql_fetch_row(res)) != NULL) {
             if(atoi(row[0]) == 500) {
-                reply(getTextBot(), user, "NS_DELME_OWNER", chan->name);
+                reply(textclient, user, "NS_DELME_OWNER", chan->name);
                 return;
             }
             //check key
@@ -47,16 +47,16 @@ CMD_BIND(neonserv_cmd_delme) {
                 seed = (seed * 0xEECE66DL ^ ((*tmp << 24) | (*tmp << 16) | (*tmp << 8) | *tmp));
             sprintf(unregkey, "%08x", seed);
             if(argc < 1 || strcmp(argv[0], unregkey)) {
-                reply(getTextBot(), user, "NS_DELME_KEY", unregkey);
+                reply(textclient, user, "NS_DELME_KEY", unregkey);
                 return;
             } else {
                 //delete
                 printf_mysql_query("DELETE FROM `chanusers` WHERE `chanuser_id` = '%s'", row[1]);
-                reply(getTextBot(), user, "NS_DELME_DONE", atoi(row[0]), chan->name);
+                reply(textclient, user, "NS_DELME_DONE", atoi(row[0]), chan->name);
                 logEvent(event);
                 return;
             }
         }
     }
-    reply(getTextBot(), user, "NS_NOT_ON_USERLIST_YOU", chan->name);
+    reply(textclient, user, "NS_NOT_ON_USERLIST_YOU", chan->name);
 }

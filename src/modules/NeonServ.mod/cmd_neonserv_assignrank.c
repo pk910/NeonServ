@@ -42,7 +42,7 @@ CMD_BIND(neonserv_cmd_assignrank) {
         printf_mysql_query("SELECT `rank_id`, `rank_name` FROM `support_ranks` WHERE `rank_name` = '%s'", escape_string(name));
         res = mysql_use();
         if ((row = mysql_fetch_row(res)) == NULL) {
-            reply(getTextBot(), user, "NS_DELRANK_NOT_FOUND", name);
+            reply(textclient, user, "NS_DELRANK_NOT_FOUND", name);
             return;
         }
         rank_id = atoi(row[0]);
@@ -53,7 +53,7 @@ CMD_BIND(neonserv_cmd_assignrank) {
         printf_mysql_query("SELECT `user_user` FROM `users` WHERE `user_user` = '%s'", escape_string(argv[0]));
         res = mysql_use();
         if ((row = mysql_fetch_row(res)) != NULL) {
-            neonserv_cmd_assignrank_async1(client, getTextBot(), user, event, argv[0], row[0], rank_id);
+            neonserv_cmd_assignrank_async1(client, textclient, user, event, argv[0], row[0], rank_id);
         } else {
             //we need to create a new user...
             //but first lookup the auth to check if it really exists
@@ -63,7 +63,7 @@ CMD_BIND(neonserv_cmd_assignrank) {
                 return;
             }
             cache->client = client;
-            cache->textclient = getTextBot();
+            cache->textclient = textclient;
             cache->user = user;
             cache->event = event;
             cache->rank_id = rank_id;
@@ -75,13 +75,13 @@ CMD_BIND(neonserv_cmd_assignrank) {
         if(!cuser) {
             cuser = createTempUser(argv[0]);
 			if(!cuser) {
-                reply(getTextBot(), user, "NS_USER_UNKNOWN", argv[0]);
+                reply(textclient, user, "NS_USER_UNKNOWN", argv[0]);
                 return;
             }
             cuser->flags |= USERFLAG_ISTMPUSER;
         }
         if(cuser->flags & USERFLAG_ISAUTHED) {
-            neonserv_cmd_assignrank_async1(client, getTextBot(), user, event, argv[0], cuser->auth, rank_id);
+            neonserv_cmd_assignrank_async1(client, textclient, user, event, argv[0], cuser->auth, rank_id);
         } else {
             struct neonserv_cmd_assignrank_cache *cache = malloc(sizeof(*cache));
             if (!cache) {
@@ -89,7 +89,7 @@ CMD_BIND(neonserv_cmd_assignrank) {
                 return;
             }
             cache->client = client;
-            cache->textclient = getTextBot();
+            cache->textclient = textclient;
             cache->user = user;
             cache->event = event;
             cache->rank_id = rank_id;

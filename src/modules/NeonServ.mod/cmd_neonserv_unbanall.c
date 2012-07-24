@@ -32,8 +32,8 @@ CMD_BIND(neonserv_cmd_unbanall) {
     }
     freeModeBuffer(modeBuf);
     if(bans) {
-        reply(getTextBot(), user, "NS_UNBANALL_DONE", bans, chan->name);
+        reply(textclient, user, "NS_UNBANALL_DONE", bans, chan->name);
         logEvent(event);
     } else
-        reply(getTextBot(), user, "NS_UNBANALL_FAIL", client->user->nick, chan->name);
+        reply(textclient, user, "NS_UNBANALL_FAIL", client->user->nick, chan->name);
 }

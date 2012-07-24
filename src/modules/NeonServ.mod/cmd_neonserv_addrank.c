@@ -28,9 +28,9 @@ CMD_BIND(neonserv_cmd_addrank) {
     printf_mysql_query("SELECT `rank_name` FROM `support_ranks` WHERE `rank_name` = '%s'", escape_string(name));
     res = mysql_use();
     if ((row = mysql_fetch_row(res)) != NULL) {
-        reply(getTextBot(), user, "NS_ADDRANK_EXISTS", row[0]);
+        reply(textclient, user, "NS_ADDRANK_EXISTS", row[0]);
         return;
     }
     printf_mysql_query("INSERT INTO `support_ranks` (`rank_name`) VALUES ('%s')", escape_string(name));
-    reply(getTextBot(), user, "NS_ADDRANK_DONE", name);
+    reply(textclient, user, "NS_ADDRANK_DONE", name);
 }

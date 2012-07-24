@@ -28,10 +28,10 @@ CMD_BIND(neonserv_cmd_delrank) {
     printf_mysql_query("SELECT `rank_id`, `rank_name` FROM `support_ranks` WHERE `rank_name` = '%s'", escape_string(name));
     res = mysql_use();
     if ((row = mysql_fetch_row(res)) == NULL) {
-        reply(getTextBot(), user, "NS_DELRANK_NOT_FOUND", name);
+        reply(textclient, user, "NS_DELRANK_NOT_FOUND", name);
         return;
     }
     printf_mysql_query("UPDATE `users` SET `user_rank` = '0', `user_access` = '0' WHERE `user_rank` = '%s'", row[0]);
     printf_mysql_query("DELETE FROM `support_ranks` WHERE `rank_id` = '%s'", row[0]);
-    reply(getTextBot(), user, "NS_DELRANK_DELETED", row[1]);
+    reply(textclient, user, "NS_DELRANK_DELETED", row[1]);
 }

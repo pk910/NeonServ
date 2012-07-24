@@ -55,7 +55,7 @@ CMD_BIND(neonserv_cmd_resync) {
         return;
     }
     cache->client = client;
-    cache->textclient = getTextBot();
+    cache->textclient = textclient;
     cache->user = user;
     cache->usermask = (usermask ? strdup(usermask) : NULL);
     cache->min_access = min_access;

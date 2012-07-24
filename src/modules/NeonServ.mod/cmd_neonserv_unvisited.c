@@ -34,11 +34,11 @@ static TIMEQ_CALLBACK(neonserv_check_unvisited_timer);
 
 CMD_BIND(neonserv_cmd_unvisited) {
     int duration = (argc ? strToTime(user, argv[0]) : 60*60*24*7*3);
-    reply(getTextBot(), user, "NS_SEARCH_HEADER");
+    reply(textclient, user, "NS_SEARCH_HEADER");
     int unreg = 0;
     if(argc > 1 && !stricmp(argv[1], "unregister")) 
         unreg = 1;
-    neonserv_check_unvisited(client, getTextBot(), user, duration, unreg);
+    neonserv_check_unvisited(client, textclient, user, duration, unreg);
 }
 
 void neonserv_cmd_unvisited_init() {

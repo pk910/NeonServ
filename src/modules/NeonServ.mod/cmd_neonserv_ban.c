@@ -37,7 +37,7 @@ CMD_BIND(neonserv_cmd_ban) {
         return;
     }
     cache->client = client;
-    cache->textclient = getTextBot();
+    cache->textclient = textclient;
     cache->user = user;
     cache->event = event;
     cache->masks = strdup(merge_argv_char(argv, 0, argc, ','));
@@ -114,9 +114,9 @@ static void neonserv_cmd_ban_async1(struct ClientSocket *client, struct ClientSo
     }
     freeModeBuffer(modeBuf);
     if(done_masks == provided_masks)
-        reply(getTextBot(), user, "NS_BAN_DONE", done_masks, chan->name, total_match);
+        reply(textclient, user, "NS_BAN_DONE", done_masks, chan->name, total_match);
     else
-        reply(getTextBot(), user, "NS_BAN_FAIL", client->user->nick);
+        reply(textclient, user, "NS_BAN_FAIL", client->user->nick);
     if(done_masks)
         logEvent(event);
 }

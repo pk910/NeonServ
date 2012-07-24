@@ -28,8 +28,8 @@ CMD_BIND(global_cmd_reloadlang) {
     res = mysql_use();
     if((row = mysql_fetch_row(res)) != NULL) {
         load_language(row[1], row[0]);
-        reply(getTextBot(), user, "NS_RELOADLANG_DONE", row[0], row[1]);
+        reply(textclient, user, "NS_RELOADLANG_DONE", row[0], row[1]);
     } else {
-        reply(getTextBot(), user, "NS_RELOADLANG_UNKNOWN", argv[0]);
+        reply(textclient, user, "NS_RELOADLANG_UNKNOWN", argv[0]);
     }
 }
