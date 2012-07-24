@@ -25,6 +25,8 @@
 #include "IRCEvents.h"
 #include "HandleInfoHandler.h"
 #include "ClientSocket.h"
+#include "bots.h"
+#include "ConfigParser.h"
 
 void _loadUserSettings(struct UserNode *user) {
     SYNCHRONIZE(cache_sync);
@@ -243,6 +245,14 @@ int renameAccount(char *oldauth, char *newauth) {
         } else {
             //simply rename the account
             printf_mysql_query("UPDATE `users` SET `user_user` = '%s' WHERE `user_id` = '%d'", escape_string(newauth), userid);
+        }
+        char *alertchan = get_string_field("General.CheckAuths.alertchan");
+        if(alertchan) {
+            struct ChanNode *alertchan_chan = getChanByName(alertchan);
+            struct ClientSocket *alertclient;
+            if(alertchan_chan && (alertclient = getChannelBot(alertchan_chan, 0)) != NULL) {
+                putsock(alertclient, "PRIVMSG %s :Renamed User %s to %s", alertchan_chan->name, oldauth, newauth);
+            }
         }
         return 1;
     }
