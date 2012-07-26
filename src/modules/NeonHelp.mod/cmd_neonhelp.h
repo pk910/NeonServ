@@ -33,6 +33,7 @@
 void register_commands();
 
 CMD_BIND(neonhelp_cmd_delete);
+CMD_BIND(neonhelp_cmd_history);
 CMD_BIND(neonhelp_cmd_next);
 CMD_BIND(neonhelp_cmd_requests);
 CMD_BIND(neonhelp_cmd_stats);
