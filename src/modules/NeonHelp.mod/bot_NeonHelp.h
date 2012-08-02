@@ -28,8 +28,13 @@
 struct UserNode;
 struct ChanNode;
 
+struct NeonHelpNodeUser {
+	struct UserNode *user;
+	struct NeonHelpNodeUser *next;
+};
+
 struct NeonHelpNode {
-    struct UserNode *user;
+    struct NeonHelpNodeUser *user;
     int suppid;
     char status:6;
     char announce:2;
@@ -41,5 +46,7 @@ struct NeonHelpNode {
 void init_NeonHelp(int type);
 void loop_NeonHelp();
 void free_NeonHelp(int type);
+
+void neonhelp_destroy_support_request(struct ClientSocket *client, struct NeonHelpNode *helpnode, int do_reply);
 
 #endif
