@@ -84,6 +84,7 @@ CMD_BIND(neonhelp_cmd_delete) {
             putsock(client, "MODE %s -i", support->name); //clear invite list
             if(isModeSet(support->modes, 'i'))
                 putsock(client, "MODE %s +i", support->name);
+            neonhelp_invite_active_requests(client, support, public, helpnode->user);
         }
     }
     if(prev_helpnode)
