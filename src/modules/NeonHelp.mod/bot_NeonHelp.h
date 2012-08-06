@@ -27,14 +27,10 @@
 
 struct UserNode;
 struct ChanNode;
-
-struct NeonHelpNodeUser {
-	struct UserNode *user;
-	struct NeonHelpNodeUser *next;
-};
+struct ClientSocket;
 
 struct NeonHelpNode {
-    struct NeonHelpNodeUser *user;
+    struct UserNode *user;
     int suppid;
     char status:6;
     char announce:2;
