@@ -92,5 +92,5 @@ CMD_BIND(neonhelp_cmd_delete) {
     else
         client->botclass_helpnode = helpnode->next;
     reply(textclient, user, "NH_DELETED_STAFF", helpnode->suppid, helpnode->user->nick);
-    neonhelp_neonhelp_destroy_support_request(client, helpnode, 1);
+    neonhelp_destroy_support_request(client, helpnode, 1);
 }
