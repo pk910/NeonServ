@@ -106,7 +106,6 @@ int uno_check_card_valid(struct uno_game *game, struct uno_card *card);
 void uno_play_card(struct uno_game *game, struct uno_player *player, struct uno_card *card);
 
 void uno_event_part(struct ChanUser *chanuser);
-void uno_event_quit(struct UserNode *user);
 void uno_event_freechan(struct ChanNode *chan);
 
 #endif

@@ -40,7 +40,6 @@ struct ChanNode {
     struct ModeNode *modes;
     struct BanNode *bans;
     
-    struct UserNode *chanbot;
     struct trigger_cache *trigger;
     int channel_id;
     

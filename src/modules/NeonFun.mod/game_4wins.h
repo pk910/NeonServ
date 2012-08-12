@@ -57,7 +57,6 @@ void fourwins_show_matrix(struct fourwins_game *game);
 TIMEQ_CALLBACK(fourwins_timeout);
 void fourwins_free_game(struct fourwins_game *game);
 void fourwins_event_part(struct ChanUser *chanuser);
-void fourwins_event_quit(struct UserNode *user);
 void fourwins_event_freechan(struct ChanNode *chan);
 
 #endif

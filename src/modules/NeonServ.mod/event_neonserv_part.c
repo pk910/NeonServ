@@ -15,7 +15,7 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>. 
  */
 
-static void neonserv_event_part(struct ChanUser *chanuser, char *reason) {
+static void neonserv_event_part(struct ChanUser *chanuser, int quit, char *reason) {
     struct ChanNode *chan = chanuser->chan;
     struct UserNode *user = chanuser->user;
     MYSQL_RES *res;

@@ -34,6 +34,8 @@ struct ChanUser {
     struct ChanNode *chan;
     struct UserNode *user;
     
+    int visCount; //visible counter - if this is 0, the ChanUser gets removed
+    
     int chageEvents;
     time_t changeTime;
     
