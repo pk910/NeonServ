@@ -122,7 +122,7 @@ static void increase_viscount_butone(struct ChanNode *chan, struct ChanUser *ign
     for(chanuser = getChannelUsers(chan, NULL); chanuser; chanuser = getChannelUsers(chan, chanuser)) {
         if(chanuser == ignore)
             continue;
-        chanuser2->visCount++;
+        chanuser->visCount++;
     }
 }
 
