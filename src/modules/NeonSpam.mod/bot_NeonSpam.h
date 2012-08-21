@@ -161,7 +161,6 @@ struct NeonSpamJoinNode {
 };
 
 void init_NeonSpam(int type);
-void loop_NeonSpam();
 void free_NeonSpam(int type);
 
 void freeNeonSpamSettings(struct NeonSpamSettings *settings);

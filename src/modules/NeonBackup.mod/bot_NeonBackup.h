@@ -20,7 +20,6 @@
 #include "../../main.h"
 
 void init_NeonBackup(int type);
-void loop_NeonBackup();
 void free_NeonBackup(int type);
 
 #endif

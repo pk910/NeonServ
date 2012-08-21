@@ -20,7 +20,6 @@
 #include "../../main.h"
 
 void init_DummyServ(int type);
-void loop_DummyServ();
 void free_DummyServ(int type);
 
 #endif

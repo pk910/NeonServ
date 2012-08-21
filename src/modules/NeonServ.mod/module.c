@@ -27,12 +27,8 @@ static void module_start(int type) {
     init_NeonServ(type);
 }
 
-static void module_loop() {
-    loop_NeonServ();
-}
-
 static void module_stop(int type) {
     free_NeonServ(type);
 }
 
-MODULE_HEADER(module_initialize, module_start, module_loop, module_stop);
+MODULE_HEADER(module_initialize, module_start, module_stop);

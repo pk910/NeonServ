@@ -20,7 +20,6 @@
 #include "main.h"
 
 void qserver_init();
-void qserver_loop();
 void qserver_free();
 
 #endif

@@ -20,7 +20,6 @@
 #include "../../main.h"
 
 void init_NeonFun(int type);
-void loop_NeonFun();
 void free_NeonFun(int type);
 
 struct uno_game;

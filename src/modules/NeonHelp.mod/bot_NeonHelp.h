@@ -40,7 +40,6 @@ struct NeonHelpNode {
 };
 
 void init_NeonHelp(int type);
-void loop_NeonHelp();
 void free_NeonHelp(int type);
 
 void neonhelp_destroy_support_request(struct ClientSocket *client, struct NeonHelpNode *helpnode, int do_reply);

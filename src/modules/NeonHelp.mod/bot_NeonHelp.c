@@ -567,10 +567,6 @@ void init_NeonHelp(int type) {
     register_default_language_table(msgtab);
 }
 
-void loop_NeonHelp() {
-    
-}
-
 void free_NeonHelp(int type) {
     unbind_allcmd(BOTID);
     if(type == MODSTATE_STARTSTOP) {
