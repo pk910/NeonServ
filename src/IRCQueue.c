@@ -55,6 +55,12 @@ static struct BotQueue *initialize_queue(struct ClientSocket *client) {
     return queue;
 }
 
+static int calculate_penalty(char *message) {
+    int msglen = strlen(message);
+    int penalty = (2 + msglen / 100);
+    return penalty;
+}
+
 int queue_add(struct ClientSocket *client, char* msg, int len) {
     if(!client->queue)
         client->queue = initialize_queue(client);
@@ -151,12 +157,6 @@ int queue_add(struct ClientSocket *client, char* msg, int len) {
         }
     }
     return 1;
-}
-
-static int calculate_penalty(char *message) {
-    int msglen = strlen(message);
-    int penalty = (2 + msglen / 100);
-    return penalty;
 }
 
 static void dequeue_bot(struct ClientSocket *client) {
