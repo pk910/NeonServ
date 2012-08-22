@@ -26,7 +26,7 @@ if test "x$git_revision" = "x" ; then
   git_commitcount="0"
 else
   git_commitcount=`git rev-list --oneline --header master | wc -l | sed "s/[ \t]//g"`
-  git_revision="git-$git_commitcount-$svn_revision"
+  git_revision="git-$git_commitcount-$git_revision"
 fi
 
 
