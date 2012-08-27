@@ -202,6 +202,7 @@ int main(int argc, char *argv[]) {
         fprintf(stderr, "Unable to load " CONF_FILE "\n");
         exit(0);
     }
+    init_bind();
     event_reload(1);
     #if HAVE_THREADS
     THREAD_MUTEX_INIT(log_sync);
