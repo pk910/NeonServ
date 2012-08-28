@@ -28,12 +28,8 @@ static void module_start(int type) {
     srand(time(NULL));
 }
 
-static void module_loop() {
-    loop_NeonFun();
-}
-
 static void module_stop(int type) {
     free_NeonFun(type);
 }
 
-MODULE_HEADER(module_initialize, module_start, module_loop, module_stop);
+MODULE_HEADER(module_initialize, module_start, module_stop);

@@ -26,12 +26,8 @@ static void module_start(int type) {
     
 }
 
-static void module_loop() {
-    
-}
-
 static void module_stop(int type) {
     
 }
 
-MODULE_HEADER(module_initialize, module_start, module_loop, module_stop);
+MODULE_HEADER(module_initialize, module_start, module_stop);

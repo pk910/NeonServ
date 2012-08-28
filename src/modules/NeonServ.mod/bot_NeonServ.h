@@ -22,7 +22,6 @@
 struct ChanNode;
 
 void init_NeonServ(int type);
-void loop_NeonServ();
 void free_NeonServ(int type);
 
 struct ClientSocket *getBotForChannel(struct ChanNode *chan);

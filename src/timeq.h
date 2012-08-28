@@ -22,19 +22,19 @@
 #define TIMEQ_CALLBACK(NAME) void NAME(UNUSED_ARG(void *data))
 typedef TIMEQ_CALLBACK(timeq_callback_t);
 
+struct IODescriptor;
+
 struct timeq_entry {
+    struct IODescriptor *iofd;
     char *name;
     int module_id;
-    struct timeval execute;
     timeq_callback_t *callback;
     void *data;
     
-    struct timeq_entry *next;
+    struct timeq_entry *prev, *next;
 };
 
 #ifndef DND_FUNCTIONS
-void init_timeq();
-void timeq_tick();
 /* MODULAR ACCESSIBLE */ struct timeq_entry* timeq_add(int seconds, int module_id, timeq_callback_t *callback, void *data);
 /* MODULAR ACCESSIBLE */ struct timeq_entry* timeq_uadd(int useconds, int module_id, timeq_callback_t *callback, void *data);
 /* MODULAR ACCESSIBLE */ struct timeq_entry* timeq_add_name(char *name, int seconds, int module_id, timeq_callback_t *callback, void *data);

@@ -31,7 +31,6 @@ struct ModuleInfo {
     #endif
     int state;
     void *startfunc;
-    void *loopfunc;
     void *stopfunc;
     struct ModuleInfo *next;
 };
@@ -40,7 +39,6 @@ struct ModuleInfo {
 void loadModules();
 struct ModuleInfo *loadModule(char *name);
 void start_modules();
-void loop_modules();
 void stop_modules();
 int module_loaded(int module_id);
 

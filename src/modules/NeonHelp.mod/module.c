@@ -27,12 +27,8 @@ static void module_start(int type) {
     init_NeonHelp(type);
 }
 
-static void module_loop() {
-    loop_NeonHelp();
-}
-
 static void module_stop(int type) {
     free_NeonHelp(type);
 }
 
-MODULE_HEADER(module_initialize, module_start, module_loop, module_stop);
+MODULE_HEADER(module_initialize, module_start, module_stop);

@@ -36,7 +36,7 @@ extern int statistics_privmsg;
 extern int statistics_network_users;
 extern int statistics_network_channels;
 
-int parse_lines(struct ClientSocket *client, char *lines, int len);
+void parse_line(struct ClientSocket *client, char *line);
 void bot_disconnect(struct ClientSocket *client);
 void init_parser();
 void free_parser();

@@ -1,5 +1,5 @@
-/* ssl.h - NeonServ v5.5
- * Copyright (C) 2011-2012  Philipp Kreil (pk910)
+/* IOHandler_SSL.h - IOMultiplexer
+ * Copyright (C) 2012  Philipp Kreil (pk910)
  * 
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -14,32 +14,31 @@
  * You should have received a copy of the GNU General Public License 
  * along with this program. If not, see <http://www.gnu.org/licenses/>. 
  */
-#ifndef _ssl_h
-#define _ssl_h
+#ifndef _IOHandler_SSL_h
+#define _IOHandler_SSL_h
 
-#include "main.h"
-
-struct ClientSocket;
+struct IODescriptor;
 
 #ifdef HAVE_SSL
 #include <openssl/rand.h>
 #include <openssl/ssl.h>
 #include <openssl/err.h>
 
-struct SSLConnection {
+struct IOSSLNode {
     SSL *sslHandle;
     SSL_CTX *sslContext;
 };
 #else
-struct SSLConnection {
+struct IOSSLNode {
     //just unused
 };
 #endif
 
-void ssl_init();
-void ssl_connect(struct ClientSocket *client);
-void ssl_disconnect(struct ClientSocket *client);
-int ssl_read(struct ClientSocket *client, char *buffer, int len);
-int ssl_write(struct ClientSocket *client, char *buffer, int len);
+void iohandler_ssl_init();
+void iohandler_ssl_connect(struct IODescriptor *iofd);
+void iohandler_ssl_client_handshake(struct IODescriptor *iofd);
+void iohandler_ssl_disconnect(struct IODescriptor *iofd);
+int iohandler_ssl_read(struct IODescriptor *iofd, char *buffer, int len);
+int iohandler_ssl_write(struct IODescriptor *iofd, char *buffer, int len);
 
 #endif
