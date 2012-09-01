@@ -62,6 +62,8 @@ void qserver_init() {
 }
 
 void qserver_free() {
+    if(!server_iofd)
+        return;
     struct QServerClient *client, *next;
     for (client = qserver_clients; client; client = next) {
         next = client->next;
