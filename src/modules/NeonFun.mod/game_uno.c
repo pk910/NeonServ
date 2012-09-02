@@ -141,6 +141,7 @@ void uno_free_deck(struct uno_card_deck *deck) {
             free(card);
         }
     }
+    free(deck);
 }
 
 void uno_free_player(struct uno_player *player, struct uno_card_deck *deck) {
