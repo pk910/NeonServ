@@ -1,4 +1,4 @@
-/* HandleInfoHandler.h - NeonServ v5.5
+/* HandleInfoHandler.h - NeonServ v5.6
  * Copyright (C) 2011-2012  Philipp Kreil (pk910)
  * 
  * This program is free software: you can redistribute it and/or modify

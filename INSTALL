@@ -53,15 +53,15 @@ Compiling:
 
   7) Copy neonserv.example.conf to neonserv.conf and edit the mysql information.
 
- 10) Once you have NeonServ for the first time, it will create the neccesary
-     tables in your database. Take a look into `bots` to edit Bot settings like
-     nick and server (You need to restart the bot to apply these settings). 
-     You also need to add youself into the `users` table with 1000 access. 
+  8) Start NeonServ by executing the "neonserv" binary.
+     When you start NeonServ for the first time, it will create the neccesary
+     tables in your database and ask you for the initial bot settings
+     (Bot Administrator, first IRC Connection)
 
- 11) To get the actual language pack (including help strings) run the included 
+  9) To get the actual language pack (including help strings) run the included 
      language.php  (and rehash the bot's language cache with `reloadlang <tag>`)
 
- 12) You can now register a channel via the bots query ;)
+ 10) You can now register a channel via the bots query ;)
 
 End of file, INSTALL.
 
