@@ -4,7 +4,7 @@ AM_CFLAGS = $(MYSQL_CFLAGS)
 BUILT_SOURCES = version.c
 version.c: checkversion
 checkversion:
-	cd src && chmod +x version.sh && ./version.sh && cd ..
+	cd src && ./version.sh && cd ..
 
 noinst_PROGRAMS = neonserv
 noinst_LTLIBRARIES = libDummyServ.la libfuncmds.la libglobalcmd.la libNeonHelp.la libNeonBackup.la libNeonServ.la libNeonSpam.la libstats.la libNeonFun.la libNeonKick.la
