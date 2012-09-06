@@ -23,5 +23,6 @@
 #define NEONHELP_BOTID 4
 #define NEONFUN_BOTID 5
 #define NEONBACKUP_BOTID 6
+#define NEONKICK_BOTID 7
 
 #endif
