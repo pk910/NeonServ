@@ -49,6 +49,7 @@
 /* 191-193 */ #include "ModuleFunctions.h"
 /* 194     */ /* bots.h */
 /* 195-196 */ /* version.h */
+/* 197-198 */ /* IRCEvents.h */
 
 #define Function void *
 
@@ -260,7 +261,9 @@ void *global_functions[] = {
 /* 193 */ (Function) module_neonbackup_recover_chan,
 /* 194 */ (Function) requestInvite,
 /* 195 */ (Function) is_stable_revision,
-/* 196 */ (Function) get_dev_revision
+/* 196 */ (Function) get_dev_revision,
+/* 197 */ (Function) bind_freeclient,
+/* 198 */ (Function) unbind_freeclient
 };
 
 static int module_id_counter = 1;

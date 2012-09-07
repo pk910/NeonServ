@@ -163,4 +163,11 @@ typedef int reload_func_t(int initialization);
 int event_reload(int initialization);
 #endif
 
+typedef void freeclient_func_t(struct ClientNode *client);
+#ifndef DND_FUNCTIONS
+/* MODULAR ACCESSIBLE */ int bind_freeclient(freeclient_func_t *func, int module_id);
+/* MODULAR ACCESSIBLE */ void unbind_freeclient(freeclient_func_t *func);
+int event_freeclient(struct ClientNode *chan);
+#endif
+
 #endif
