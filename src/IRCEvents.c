@@ -233,4 +233,4 @@ FUNC_EVENT(reload, reload_func_t, BIND_TYPE_RELOAD, (int initialization), (initi
 
 FUNC_BIND(freeclient, freeclient_func_t, BIND_TYPE_FREECLIENT)
 FUNC_UNBIND(freeclient, freeclient_func_t, BIND_TYPE_FREECLIENT)
-FUNC_EVENT(freeclient, freeclient_func_t, BIND_TYPE_FREECLIENT, (struct ClientNode *client), (client))
+FUNC_EVENT(freeclient, freeclient_func_t, BIND_TYPE_FREECLIENT, (struct ClientSocket *client), (client))

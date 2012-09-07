@@ -28,5 +28,6 @@ CMD_BIND(funcmd_pong);
 CMD_BIND(funcmd_dice);
 CMD_BIND(funcmd_8ball);
 CMD_BIND(funcmd_cookie);
+CMD_BIND(funcmd_bomb);
 
 #endif
