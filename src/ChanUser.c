@@ -21,6 +21,9 @@
 #include "UserNode.h"
 
 struct ChanUser* addChanUser(struct ChanNode *chan, struct UserNode *user) {
+    if(isUserOnChan(user, chan)) {
+        putlog(LOGLEVEL_ERROR, "CACHE FAIL");
+    }
     struct ChanUser *chanuser = malloc(sizeof(*chanuser));
     if (!chanuser)
     {

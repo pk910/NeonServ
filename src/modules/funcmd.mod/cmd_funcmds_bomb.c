@@ -106,8 +106,8 @@ CMD_BIND(funcmd_bomb) {
             funcmd_bomb_plant(header, event, argv, argc, 1);
         else if(!stricmp(subcmd, "defuse"))
             funcmd_bomb_defuse(header, event, argv, argc);
-        //else if(!stricmp(subcmd, "return"))
-        //    funcmd_bomb_return(header, event, argv, argc);
+        else if(!stricmp(subcmd, "return"))
+            funcmd_bomb_return(header, event, argv, argc);
         else {
             char tmp[MAXLEN];
             sprintf(tmp, "%s %s", event->command->cmd, subcmd);
