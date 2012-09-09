@@ -190,7 +190,7 @@ void requestOp(struct UserNode *user, struct ChanNode *chan) {
 }
 
 void requestInvite(struct UserNode *user, struct ChanNode *chan) {
-    struct ClientSocket *bot, *userbot = NULL;
+    struct ClientSocket *bot;
     struct ChanUser *chanuser = getChanUser(user, chan);
     char invited = 0;
     if(chanuser) return;
@@ -198,9 +198,6 @@ void requestInvite(struct UserNode *user, struct ChanNode *chan) {
         if(!invited && (chanuser = getChanUser(bot->user, chan)) != NULL && (chanuser->flags & CHANUSERFLAG_OPPED)) {
             invited = 1;
             putsock(bot, "INVITE %s %s", user->nick, chan->name);
-        }
-        if(bot->user == user) {
-            userbot = bot;
         }
     }
 }
