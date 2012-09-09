@@ -94,7 +94,7 @@ static TIMEQ_CALLBACK(stats_timer_callback) {
     if(get_int_field(tmp))
         pkgpos += sprintf(pkgbuf + pkgpos, "*\n");
     else {
-        struct ClientSocket *bot, *bot1, *bot2, *bot3;
+        struct ClientSocket *bot, *bot1 = NULL, *bot2 = NULL, *bot3 = NULL;
         for(bot = getBots(SOCKET_FLAG_READY, NULL); bot; bot = getBots(SOCKET_FLAG_READY, bot)) {
             if(bot->botid == 1 && (bot->flags & SOCKET_FLAG_PREFERRED))
                 bot1 = bot;
