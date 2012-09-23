@@ -78,6 +78,7 @@ CMD_BIND(neonserv_cmd_help);
 CMD_BIND(neonserv_cmd_info);
 CMD_BIND(neonserv_cmd_invite);
 CMD_BIND(neonserv_cmd_inviteme);
+CMD_BIND(neonserv_cmd_invitemeall);
 CMD_BIND(neonserv_cmd_kick);
 CMD_BIND(neonserv_cmd_kickban);
 CMD_BIND(neonserv_cmd_listrank);
