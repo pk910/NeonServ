@@ -113,6 +113,7 @@ static const struct {
     {"FUNCMD",              CMDFLAG_FUNCMD},
     {"ESCAPED_ARGS",        CMDFLAG_ESCAPE_ARGS},       //allows arguments to be escaped ("a\ b" = "a b" as one argument)
     {"NO_CROSSCHAN",        CMDFLAG_NO_CROSSCHAN},
+    {"SUB_LINKER",          CMDFLAG_SUB_LINKER},        //adds a "quiet" subcommand linker with the binding function as default
     {NULL, 0}
 };
 
