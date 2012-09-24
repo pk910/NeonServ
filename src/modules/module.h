@@ -27,11 +27,11 @@ extern int module_id;
 /**** global function list ****/
 /* 000 */ #define getStartTime ((time_t (*)(void))global[0])
 /* 001 */ #define getRunningThreads ((int (*)(void))global[1])
-/* 002 */ #define exit_daemon ((int (*)(void))global[2])
+/* 002 */ #define getCurrentSecondsOfDay ((int (*)(void))global[2])
 /* 003 */ #define stricmp ((int (*)(const char *, const char *))global[3])
 /* 004 */ #define stricmplen ((int (*)(const char *, const char *, int))global[4])
-/* 005 */ #define restart_process ((void (*)(void))global[5])
-/* 006 */ #define cleanup ((void (*)(void))global[6])
+/* 005 */ /* deprecated */
+/* 006 */ /* deprecated */
 /* 007 */ #define restart_bot ((void (*)(int))global[7])
 /* 008 */ #define stop_bot ((void (*)(void))global[8])
 /* 009 */ #define reload_config ((void (*)(void))global[9])

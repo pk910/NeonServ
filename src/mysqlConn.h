@@ -30,7 +30,8 @@
 #ifndef DND_FUNCTIONS
 /* MODULAR ACCESSIBLE */ MYSQL_RES *mysql_use();
 /* MODULAR ACCESSIBLE */ void mysql_free();
-void init_mysql(char *host, int port, char *user, char *pass, char *base);
+int reload_mysql();
+void init_mysql();
 void free_mysql();
 /* MODULAR ACCESSIBLE */ void printf_mysql_query(const char *text, ...) PRINTF_LIKE(1, 2);
 /* MODULAR ACCESSIBLE */ void printf_long_mysql_query(int len, const char *text, ...) PRINTF_LIKE(2, 3);
