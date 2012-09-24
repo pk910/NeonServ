@@ -168,8 +168,8 @@ static int reload_configuration() {
             return 3;
         }
         free(modulelist);
+        event_reload(0);
     }
-    event_reload(!process_state.loaded_config);
     process_state.loaded_config = 1;
     return 0;
 }
@@ -198,9 +198,9 @@ void initialize_subsystems() {
 }
 
 void shutdown_subsystems() {
-    stop_modules();
     free_sockets(1);
     usleep(10000); //wait for disconnect (10ms)
+    stop_modules();
     free_sockets(0);
     qserver_free();
     free_parser();

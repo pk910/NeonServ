@@ -296,7 +296,8 @@ void free_sockets(int close_only) {
         } else
             destroy_socket(client);
     }
-    if(!close_only)
+    if(!close_only) {
         free(sockets);
-    sockets = NULL;
+        sockets = NULL;
+    }
 }
