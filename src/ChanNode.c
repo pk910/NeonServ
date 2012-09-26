@@ -21,6 +21,7 @@
 #include "modcmd.h"
 #include "ModeNode.h"
 #include "IRCEvents.h"
+#include "tools.h"
 
 static struct ChanNode **chanList;
 

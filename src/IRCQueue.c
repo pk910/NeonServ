@@ -17,6 +17,7 @@
 #include "IRCQueue.h"
 #include "ClientSocket.h"
 #include "IOHandler.h"
+#include "tools.h"
 
 #define MAXPENALTY 8 /* 4 messages */
 

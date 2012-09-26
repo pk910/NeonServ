@@ -17,6 +17,7 @@
 
 #include "timeq.h"
 #include "IOHandler.h"
+#include "tools.h"
 
 static struct timeq_entry *timeq_events;
 #ifdef HAVE_THREADS

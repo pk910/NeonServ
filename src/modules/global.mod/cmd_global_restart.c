@@ -22,7 +22,5 @@
 */
 
 CMD_BIND(global_cmd_restart) {
-    int hard_restart = 1;
-    if(argc > 0 && !stricmp(argv[0], "soft")) hard_restart = 0;
-    restart_bot(hard_restart);
+    restart_bot(0);
 }

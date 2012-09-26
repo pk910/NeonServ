@@ -18,11 +18,28 @@
 #define _main_h
 #include "overall.h"
 
+struct ProcessState {
+    time_t start_time;
+    int running : 1;
+    int restart : 1;
+    int run_as_daemon : 1;
+    int daemonized : 1;
+    int loglevel : 8;
+    int loaded_config : 1;
+    int running_threads : 8;
+    
+    int argc;
+    char **argv;
+    
+    char config[MAXLEN];
+    char pidfile[MAXLEN];
+};
+
 #ifndef DND_FUNCTIONS
-extern time_t start_time;
-extern int statistics_enabled;
+
+extern struct ProcessState process_state;
+
 #ifdef HAVE_THREADS
-extern int running_threads;
 extern pthread_mutex_t cache_sync;
 extern pthread_mutex_t whohandler_sync, whohandler_mass_sync;
 
@@ -32,18 +49,9 @@ extern pthread_mutex_t whohandler_sync, whohandler_mass_sync;
 /* MODULAR ACCESSIBLE */ time_t getStartTime();
 /* MODULAR ACCESSIBLE */ int getRunningThreads();
 
-void exit_daemon();
-
-/* MODULAR ACCESSIBLE */ int stricmp (const char *s1, const char *s2);
-/* MODULAR ACCESSIBLE */ int stricmplen (const char *s1, const char *s2, int len);
-
-/* MODULAR ACCESSIBLE */ void restart_process();
-/* MODULAR ACCESSIBLE */ void cleanup();
-/* MODULAR ACCESSIBLE */ void restart_bot(int do_hard_restart);
+/* MODULAR ACCESSIBLE */ void restart_bot(int crash);
 /* MODULAR ACCESSIBLE */ void stop_bot();
 /* MODULAR ACCESSIBLE */ void reload_config();
-
-int statistics_update();
 
 /* MODULAR ACCESSIBLE */ void putlog(int loglevel, const char *text, ...) PRINTF_LIKE(2, 3);
 #endif

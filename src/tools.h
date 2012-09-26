@@ -75,6 +75,7 @@ struct ModeBuffer {
 
 /* MODULAR ACCESSIBLE */ char* timeToStr(struct UserNode *user, int seconds, int items, char *buf);
 /* MODULAR ACCESSIBLE */ int strToTime(struct UserNode *user, char *str);
+/* MODULAR ACCESSIBLE */ int getCurrentSecondsOfDay();
 
 /* MODULAR ACCESSIBLE */ struct ModeBuffer* initModeBuffer(struct ClientSocket *client, struct ChanNode *chan);
 /* MODULAR ACCESSIBLE */ void modeBufferSet(struct ModeBuffer *modeBuf, int add, char mode, char *param);
@@ -90,6 +91,9 @@ struct ModeBuffer {
 /* MODULAR ACCESSIBLE */ int mask_match(char *mask, struct UserNode *user);
 
 /* MODULAR ACCESSIBLE */ unsigned long crc32(const char *text);
+
+/* MODULAR ACCESSIBLE */ int stricmp (const char *s1, const char *s2);
+/* MODULAR ACCESSIBLE */ int stricmplen (const char *s1, const char *s2, int len);
 
 void init_tools();
 
