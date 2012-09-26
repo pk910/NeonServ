@@ -25,6 +25,7 @@
 #include "ConfigParser.h"
 #include "bots.h"
 #include "IOHandler.h"
+#include "tools.h"
 
 #ifdef WIN32
 typedef uint32_t socklen_t;

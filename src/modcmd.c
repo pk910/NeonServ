@@ -27,6 +27,7 @@
 #include "mysqlConn.h"
 #include "DBHelper.h"
 #include "EventLogger.h"
+#include "tools.h"
 
 struct trigger_callback {
     int botid;

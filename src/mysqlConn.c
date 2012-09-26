@@ -17,6 +17,7 @@
 
 #include "mysqlConn.h"
 #include "ConfigParser.h"
+#include "tools.h"
 #define DATABASE_VERSION "20"
 
 static void show_mysql_error();
