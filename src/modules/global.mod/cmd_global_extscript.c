@@ -126,7 +126,7 @@ CMD_BIND(global_cmd_extscript) {
     
     struct global_cmd_extscript_cache *cache = malloc(sizeof(*cache));
     if (!cache) {
-        perror("malloc() failed");
+        printf_log("global", LOG_ERROR, "%s:%d malloc() failed", __FILE__, __LINE__);
         return;
     }
     cache->client = client;

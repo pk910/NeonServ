@@ -35,7 +35,7 @@ static void neonserv_cmd_rename_async1(struct ClientSocket *client, struct Clien
 CMD_BIND(neonserv_cmd_rename) {
     struct neonserv_cmd_rename_cache *cache = malloc(sizeof(*cache));
     if (!cache) {
-        perror("malloc() failed");
+        printf_log("neonserv", LOG_ERROR, "%s:%d malloc() failed", __FILE__, __LINE__);
         return;
     }
     cache->client = client;

@@ -27,6 +27,7 @@
 #include "DBHelper.h"
 #include "IRCEvents.h"
 #include "tools.h"
+#include "log.h"
 
 struct cmd_bot_alias {
     int botid;
@@ -275,7 +276,7 @@ void set_bot_alias(int botid, char *alias) {
     }
     botalias = malloc(sizeof(*botalias));
     if (!botalias) {
-        perror("malloc() failed");
+        printf_log("main", LOG_ERROR, "%s:%d malloc() failed", __FILE__, __LINE__);
         return;
     }
     botalias->botid = botid;

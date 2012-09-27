@@ -58,7 +58,7 @@ static void neonserv_event_kick(struct UserNode *user, struct ChanUser *target, 
     if(!(chan->flags & CHANFLAG_CHAN_REGISTERED)) return;
     struct neonserv_event_kick_cache *cache = malloc(sizeof(*cache));
     if (!cache) {
-        perror("malloc() failed");
+        printf_log("neonserv", LOG_ERROR, "%s:%d malloc() failed", __FILE__, __LINE__);
         return;
     }
     cache->client = client;
