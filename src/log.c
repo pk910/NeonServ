@@ -138,7 +138,7 @@ static void write_log(const char *module, const int section, const char *line, i
         if(!(target->section & section))
             continue;
         if(target->type == LOG_TARGET_TYPE_IRC) {
-            if(section == LOG_IRCRAW || (!stricmp(module, "iohandler") && section == LOG_DEBUG))
+            if(section == LOG_IRCRAW || !stricmp(module, "iohandler"))
                 continue; //endless loop ;)
             struct ChanNode *channel = getChanByName(target->target.channel);
             struct ClientSocket *client;
