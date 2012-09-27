@@ -31,6 +31,9 @@ static void load_log_targets();
 static void unload_log_targets();
 static int reload_log_targets(int init);
 
+#ifdef HAVE_THREADS
+static pthread_mutex_t log_sync;
+#endif
 
 #define LOG_TARGET_TYPE_FILE   1
 #define LOG_TARGET_TYPE_STDOUT 2
@@ -284,6 +287,9 @@ static IOHANDLER_LOG_BACKEND(log_iohandler_backend) {
 }
 
 void init_log() {
+    #if HAVE_THREADS
+    THREAD_MUTEX_INIT(log_sync);
+    #endif
     load_log_targets();
     bind_reload(reload_log_targets, 0);
     iolog_backend = log_iohandler_backend;
