@@ -95,7 +95,7 @@ CMD_BIND(neonserv_cmd_chanservsync) {
     }
     struct neonserv_cmd_chanservsync_cache *cache = malloc(sizeof(*cache));
     if (!cache) {
-        perror("malloc() failed");
+        printf_log("neonserv", LOG_ERROR, "%s:%d malloc() failed", __FILE__, __LINE__);
         return;
     }
     cache->client = client;
@@ -214,7 +214,7 @@ static void neonserv_cmd_chanservsync_notice_listener(struct UserNode *user, str
             //lookup auth
             struct neonserv_cmd_chanservsync_auth_cache *cache = malloc(sizeof(*cache));
             if (!cache) {
-                perror("malloc() failed");
+                printf_log("neonserv", LOG_ERROR, "%s:%d malloc() failed", __FILE__, __LINE__);
                 return;
             }
             cache->client = neonserv_cmd_chanservsync_used->client;

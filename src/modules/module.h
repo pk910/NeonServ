@@ -20,6 +20,7 @@
 #include "../overall.h"
 #include "../version.h"
 #include "../mysqlConn.h"
+#include "../log.h"
 
 extern void **global;
 extern int module_id;
@@ -35,7 +36,7 @@ extern int module_id;
 /* 007 */ #define restart_bot ((void (*)(int))global[7])
 /* 008 */ #define stop_bot ((void (*)(void))global[8])
 /* 009 */ #define reload_config ((void (*)(void))global[9])
-/* 010 */ #define putlog ((void (*)(int, const char *, ...))global[10])
+/* 010 */ #define printf_log ((void (*)(char *, int, const char *, ...))global[10])
 #ifdef HAVE_THREADS
 /* 011 */ #define getCurrentThreadID ((int (*)(void))global[11])
 #endif
