@@ -213,7 +213,8 @@ neonserv_SOURCES = src/version.c \
       src/ModuleFunctions.c \
       src/statistics.c \
       src/log.c \
-      src/memoryDebug.c
+      src/memoryDebug.c \
+      src/mutexDebug.c
 
 neonserv_LDADD = $(MYSQL_LIBS) $(SYSTEM_LIBS)
 
