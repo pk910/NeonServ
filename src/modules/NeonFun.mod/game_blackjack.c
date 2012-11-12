@@ -201,6 +201,7 @@ int bj_get_player_card_points(struct bj_player *player) {
 static void bj_print_player_cards(struct bj_player *player, char *cards_buf) {
     struct bj_card *card;
     int cards_bufpos = 0;
+    cards_buf[0] = '\0';
     for(card = player->cards; card; card = card->next) {
         int cardcolor = 1;
         char *cardchar = "";
