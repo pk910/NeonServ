@@ -50,4 +50,8 @@ CMD_BIND(neonfun_cmd_4wins);
 CMD_BIND(neonfun_cmd_4stone);
 CMD_BIND(neonfun_cmd_4view);
 
+CMD_BIND(neonfun_cmd_blackjack);
+CMD_BIND(neonfun_cmd_bjtake);
+CMD_BIND(neonfun_cmd_bjenough);
+
 #endif
