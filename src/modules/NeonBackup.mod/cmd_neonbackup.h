@@ -32,5 +32,6 @@
 
 void register_commands();
 
+CMD_BIND(neonbackup_cmd_recover);
 
 #endif
