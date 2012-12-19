@@ -27,10 +27,13 @@ CMD_BIND(global_cmd_version) {
     reply(textclient, user, "NeonServ can be found on: http://dev.pk910.de/NeonServ");
     //helpers :D
     reply(textclient, user, "special thanks to:");
-    reply(textclient, user, "  Zer0n, TeaTow, Phil  (testing and ideas current version)");
-    reply(textclient, user, "  Buschman, Zer0n, Neon  (translating current version)");
-    reply(textclient, user, "  Patschi95, DerGrinch, Darkfly, Zer0n, Buschman  (testing and ideas older versions)");
-    reply(textclient, user, "  Buschman, Georg, richard  (translating older versions)");
+    reply(textclient, user, "  Testing and Ideas:");
+    reply(textclient, user, "    Zer0n, TeaTow, Phil, Stricted");
+    reply(textclient, user, "  Translations:");
+    reply(textclient, user, "    Buschman (de), Zer0n (de), Neon (de), TheFlie (nl), GodsWarriors (pt)");
+    reply(textclient, user, "  Others:");
+    reply(textclient, user, "    Patschi95, DerGrinch, Darkfly, Zer0n, Buschman  (testing and ideas older versions)");
+    reply(textclient, user, "    Buschman, Georg, richard  (translating older versions)");
     reply(textclient, user, "and all the other users that reported all these nasty bugs :D");
     reply(textclient, user, "\002If you found a bug or if you have a good idea report it on http://dev.pk910.de/BugTrack\002");
     

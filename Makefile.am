@@ -67,6 +67,7 @@ libNeonHelp_la_LIBADD = $(MYSQL_LIBS)
 
 libNeonBackup_la_SOURCES = src/modules/NeonBackup.mod/bot_NeonBackup.c \
       src/modules/NeonBackup.mod/cmd_neonbackup.c \
+      src/modules/NeonBackup.mod/cmd_neonbackup_recover.c \
       src/modules/NeonBackup.mod/module.c
 libNeonBackup_la_LDFLAGS = -module -rpath /nowhere -avoid-version -no-undefined
 libNeonBackup_la_LIBADD = $(MYSQL_LIBS)
